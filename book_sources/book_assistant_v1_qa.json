@@ -1,0 +1,12 @@
+{
+  "version": "book-assistant-v1-qa-candidates",
+  "date": "2026-11-28",
+  "source_policy": "book_sources/book_assistant_v1.json",
+  "source_lock": "data/book_assistant_v1/sources/source_manifest.json",
+  "output": "data/book_assistant_v1/qa_pairs_v1",
+  "maximum_question_lines": 12,
+  "maximum_question_words": 120,
+  "minimum_answer_words": 12,
+  "method": "Conservative line-based dialogue boundary candidates; preserve original question/answer wording with whitespace normalization. PDF font styling is unavailable.",
+  "approval": "All exported pairs remain unapproved for model training. Structural eligibility and sampled boundary review are not full semantic approval."
+}

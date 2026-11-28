@@ -1,0 +1,114 @@
+{
+  "version": "book-assistant-v1-boundary-review-1",
+  "reviewer": "assistant",
+  "date": "2026-11-28",
+  "scope": "Targeted review of 17 full Q/A candidates, including known ambiguous cases. Boundary alignment only; no model-target or factual-currentness approval.",
+  "candidate_sha256": {
+    "train": "403c4fd3b26f85b4f803d0c0704a9f5947c0faff54998badc57a94b34d730ff2",
+    "validation": "9626284710d6d183be87a3267b498dba53d74b49625dec79c1761536c0a36474"
+  },
+  "decisions": [
+    {
+      "id": "qa-section-00-001-e4b04880ff",
+      "decision": "accepted",
+      "reason": "Leadership definition and answer align; answer correctly continues onto the following page.",
+      "text_sha256": "e4b04880ff54eee5f34b1d4948b6bad79ddf77cdf3a27c974fb7aba375012c26"
+    },
+    {
+      "id": "qa-section-00-002-a2bcc90d1c",
+      "decision": "accepted",
+      "reason": "Compound DevRel question is one interviewer turn; answer covers roles, engineering foundation and gradual transition.",
+      "text_sha256": "a2bcc90d1c92e4cf2279ba49018f2cfe5d99ebce80a6f49451ea90bbff07471a"
+    },
+    {
+      "id": "qa-section-01-001-5b699baa5e",
+      "decision": "accepted",
+      "reason": "The question inside the answer is a respondent rhetorical question; it does not introduce a new interview turn.",
+      "text_sha256": "5b699baa5e29ad2abc80f9b1d22566cb6ce2a2e8e3891db2d11f41d213c299ed"
+    },
+    {
+      "id": "qa-section-01-002-d6a4855156",
+      "decision": "hold",
+      "reason": "Answer swallows the follow-up question about developing apps for clients and its reply, plus a pull quote. Split and clean before use.",
+      "text_sha256": "d6a48551560b67f9878c480fa0c1ea982fc0eb8ce87a06dd1ef0896eb5c15851"
+    },
+    {
+      "id": "qa-section-02-001-63ffca8c2f",
+      "decision": "accepted",
+      "reason": "Historical Kotlin question and answer align; retain source attribution and publication-time context.",
+      "text_sha256": "63ffca8c2f47d4675e5f755417ca1dc9719badacc45f5fda0b63782fbf105b17"
+    },
+    {
+      "id": "qa-section-04-001-2e51686975",
+      "decision": "accepted",
+      "reason": "Remote-work reading preference question aligns with the visual-learning and book response.",
+      "text_sha256": "2e5168697537f9068bab3dde69c3510bf4a8ac222adb79ed77b0351496943c87"
+    },
+    {
+      "id": "qa-section-05-001-fe5b065ae3",
+      "decision": "accepted",
+      "reason": "Three-book question aligns with the response and its explanation of interpersonal challenges; preserve original wording, not bibliographic endorsement.",
+      "text_sha256": "fe5b065ae37928d7326d661fcc4a568de749b91f31c744481b04bc796435e57c"
+    },
+    {
+      "id": "qa-section-06-001-5e947b7634",
+      "decision": "accepted",
+      "reason": "The volunteer-work preface is included; reply ends before the separate inclusion/accountability question.",
+      "text_sha256": "5e947b76348b374885b4db0995de93fee25e4a0f71ea1e846ecaff0c74d19c8b"
+    },
+    {
+      "id": "qa-section-08-001-685d718bc6",
+      "decision": "accepted",
+      "reason": "Junior-developer complexity question and its reply end before the separate suggestions question.",
+      "text_sha256": "685d718bc64242126aaf1f599c2c1daedc355dca81cbafa14dad73224aa2d34a"
+    },
+    {
+      "id": "qa-section-14-002-140d6f2ae0",
+      "decision": "accepted",
+      "reason": "Public-speaking advice question has a short complete reply about sharing and starting at meetups.",
+      "text_sha256": "140d6f2ae01b7ec3c63ff0b75d31b3dbd04d49a4455061fb5b766c648e945073"
+    },
+    {
+      "id": "qa-section-17-001-ce5e1eca5e",
+      "decision": "accepted",
+      "reason": "Freelance/company tradeoff question aligns with the complete response before the qualities question.",
+      "text_sha256": "ce5e1eca5e3ee9045264c010046ba522b0cd01f9dcade81e97bb62dd9efc97fe"
+    },
+    {
+      "id": "qa-section-26-001-c2c3ffc9d1",
+      "decision": "accepted",
+      "reason": "Compound morning-routine question aligns with the respondent routine and focused-work response.",
+      "text_sha256": "c2c3ffc9d193e9776e5ce833d74d0878893298ff7ce2e60cfffa0e2a8f8a4174"
+    },
+    {
+      "id": "qa-section-03-001-4542d08856",
+      "decision": "hold",
+      "reason": "Answer includes a decorative quote and a declarative interviewer follow-up about the QA-to-developer transition. Separate those turns.",
+      "text_sha256": "4542d08856bcbc544edc77aa281a1237352b03e3ab149ec1d0b71e5fa1d6d6e8"
+    },
+    {
+      "id": "qa-section-03-002-b0819fe3e3",
+      "decision": "accepted",
+      "reason": "Community advice question and complete reply align; contextual interviewer preface retained.",
+      "text_sha256": "b0819fe3e3fe4c2b84e28c1d0f274852ab430de45859eabc7de2984377733424"
+    },
+    {
+      "id": "qa-section-10-001-eb25567f77",
+      "decision": "accepted",
+      "reason": "Automation question and response align. This verifies dialogue boundaries, not the historical accuracy of every claim or prediction.",
+      "text_sha256": "eb25567f77380db86bbb22cf1a0b09101d646093a79f5a72e6855bec65ac34ca"
+    },
+    {
+      "id": "qa-section-12-001-acfdcd101c",
+      "decision": "accepted",
+      "reason": "AI/ML clarification question and complete subset explanation align.",
+      "text_sha256": "acfdcd101c4524bc6d1fa718beb2c50e1ba3ef5922df3364291685a36b21cdab"
+    },
+    {
+      "id": "qa-section-45-001-3fe760810b",
+      "decision": "hold",
+      "reason": "First answer ends with a decorative quote about rockstar job listings from the next topic. Remove that quote from this pair before use.",
+      "text_sha256": "3fe760810ba1491f65f6e0cba201e9308e8b96a6559368543d0f4496dfa7876f"
+    }
+  ]
+}

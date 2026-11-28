@@ -1,0 +1,132 @@
+{
+  "version": "book-assistant-v1-chat-review-1",
+  "reviewer": "assistant",
+  "scope": "Reviewed starter set, not approval of all extracted candidates. Targets are attributed paraphrases of the selected excerpts. No current factual endorsement of historical claims.",
+  "max_length": 512,
+  "examples": [
+    {
+      "pair": "qa-section-00-001-e4b04880ff",
+      "end": "then build the intermediate layer.",
+      "question": "According to Britt Barak, what makes a good leader?",
+      "target": "Britt Barak emphasizes empathy, humility, and balancing vision with execution. A leader turns a vision into a shared plan, leaves room for others to contribute, supports their growth, and listens to both the team and management.",
+      "missing_question": "Which issue-tracking software does Britt Barak recommend in this excerpt?"
+    },
+    {
+      "pair": "qa-section-00-002-a2bcc90d1c",
+      "start": "My recommendation is to acquire a strong foundation",
+      "end": "before stepping to the other side as an advocate.",
+      "question": "What foundation does Britt Barak recommend before moving into developer advocacy?",
+      "target": "Britt Barak recommends building a strong technical and engineering foundation first. She explains that advocacy shifts attention toward representing developers and producing educational code, which can limit further growth as a developer."
+    },
+    {
+      "pair": "qa-section-01-001-5b699baa5e",
+      "start": "I’m better at iOS than at Android.",
+      "end": "both platforms attack the same problem.",
+      "question": "How does Ellen Shapiro keep learning from both mobile platforms?",
+      "target": "Ellen Shapiro says she has more expertise in iOS, while continuing to work with Android teams and follow Android news and development trends. She learns from how the two platforms approach the same problem."
+    },
+    {
+      "pair": "qa-section-02-001-63ffca8c2f",
+      "question": "Did Antonio Leiva know Kotlin would become important, and what does he suggest doing with a promising new trend?",
+      "target": "Antonio Leiva says he did not know. He tried Kotlin out of frustration with the existing language and became enthusiastic about sharing it. He suggests explaining a promising trend through articles, talks, books, or courses: the skills gained are valuable even if the trend does not take off."
+    },
+    {
+      "pair": "qa-section-04-001-2e51686975",
+      "question": "Why does Sarah Olson prefer books to podcasts?",
+      "target": "Sarah Olson describes herself as a visual learner: written words stay with her better than spoken ones. She therefore tends to prefer books to podcasts.",
+      "missing_question": "Which podcast episode does Sarah Olson recommend in this excerpt?"
+    },
+    {
+      "pair": "qa-section-05-001-fe5b065ae3",
+      "start": "A technical book I recommend",
+      "end": "Reading this book helped validate my approach.",
+      "question": "How did Functional Reactive Domain Modeling help Paco Estévez García?",
+      "target": "Paco Estévez García says he was working in isolation when starting functional programming. Reading Debasish Ghosh’s Functional Reactive Domain Modeling helped validate his approach."
+    },
+    {
+      "pair": "qa-section-06-001-5e947b7634",
+      "end": "That’s the sort of thing I’m interested in.",
+      "question": "What motivates Corey Leigh Latislaw’s volunteering, and what examples does she give?",
+      "target": "Corey Leigh Latislaw wants her work to have a meaningful impact on people’s lives. She describes installing solar power in rural Tanzania and working with a nonprofit to install computer labs in emerging markets, connecting people and children with technology."
+    },
+    {
+      "pair": "qa-section-08-001-685d718bc6",
+      "question": "What recurring junior-developer mistake does Zarah Dominguez describe?",
+      "target": "Zarah Dominguez describes making things more complex than necessary, often because of pressure to know everything and do everything at once. Recognizing simpler approaches takes experience.",
+      "missing_question": "Which code-analysis tool does Zarah Dominguez name in this excerpt?"
+    },
+    {
+      "pair": "qa-section-14-002-140d6f2ae0",
+      "question": "What advice does Hadi Hariri give developers starting public speaking?",
+      "target": "Hadi Hariri says everyone has something to share. He recommends starting at user groups or meetups; a first talk does not have to be at a conference.",
+      "missing_question": "What exact date does Hadi Hariri give for his next speaking workshop in this excerpt?"
+    },
+    {
+      "pair": "qa-section-17-001-ce5e1eca5e",
+      "end": "many times you are responsible for those things.",
+      "question": "What tradeoff does John Sundell describe between freelancing and company work?",
+      "target": "John Sundell describes greater freedom together with greater responsibility. Freelancers manage their own time, clients, and work quality, and may take on planning and testing responsibilities that a company’s supporting structure would otherwise provide."
+    },
+    {
+      "pair": "qa-section-26-001-c2c3ffc9d1",
+      "end": "I don’t check email or any other communications.",
+      "question": "How does Marcin Moskala protect important work at the start of his day?",
+      "target": "Marcin Moskala starts with the most important task rather than the most urgent one. He describes it as focused deep work, avoids interruptions, and does not check email or other communications."
+    },
+    {
+      "pair": "qa-section-03-002-b0819fe3e3",
+      "question": "What community advice does Lara Martin give people moving into development?",
+      "target": "Lara Martin recommends connecting with peers through meetups and conferences, including people with similar backgrounds. She also encourages giving back by organizing or volunteering, writing posts, giving talks, or leading workshops.",
+      "missing_question": "Which specific meetup website URL does Lara Martin give in this excerpt?"
+    },
+    {
+      "pair": "qa-section-10-001-eb25567f77",
+      "end": "advancement made on the tools we work on.",
+      "question": "What major change in development does Erik Hellman describe in this historical interview?",
+      "target": "In this interview, Erik Hellman identifies automation at every level as the major change. He points to automated tests, code completion, build tools, and automatic formatting, and says developers may underappreciate advances in their tools."
+    },
+    {
+      "pair": "qa-section-12-001-acfdcd101c",
+      "question": "How does Eduardo Castelló Ferrer distinguish machine learning from artificial intelligence?",
+      "target": "Eduardo Castelló Ferrer describes AI as the broader field of algorithms that perform tasks considered smart. Machine learning is a subfield in which algorithms learn patterns from data. All machine learning is AI, but not all AI is machine learning.",
+      "missing_question": "Which benchmark accuracy percentage does Eduardo Castelló Ferrer report in this excerpt?"
+    },
+    {
+      "pair": "qa-section-01-002-d6a4855156",
+      "start": "When I first started Designated Nerd,",
+      "end": "That was the birth of Designated Nerd Technical Support.",
+      "question": "How does Ellen Shapiro describe the origins of Designated Nerd Technical Support?",
+      "target": "Ellen Shapiro traces it to helping people with computers while working in television production. Knowing how to set up a networked printer led to more technical questions, and she began getting paid to set up home networks and troubleshoot computers.",
+      "repair": "First answer only; stop before the follow-up about developing apps for clients and exclude the decorative teaching quote."
+    },
+    {
+      "pair": "qa-section-01-002-d6a4855156",
+      "start": "When I first started developing apps,",
+      "end": "trying to show that I could grow an idea over time",
+      "question": "Why did Ellen Shapiro start building a portfolio of apps?",
+      "target": "Ellen Shapiro wanted work she could show because she did not have a computer science degree. She had an application-development certificate and built progressively better apps to demonstrate that she could develop an idea over time.",
+      "repair": "Recover the reply after the swallowed follow-up question. Use a self-contained excerpt, excluding the trailing decorative teaching quote."
+    },
+    {
+      "pair": "qa-section-03-001-4542d08856",
+      "end": "I ended up working with a Moai team.",
+      "question": "How did Lara Martin move from biology into software testing?",
+      "target": "Lara Martin enjoyed trying basic programming, then found that a biotechnology master’s program was not the direction she wanted. She tried online QA work, gained experience, and eventually found a full-time QA position in Berlin.",
+      "repair": "Stop the first reply before the decorative quote and the declarative follow-up about becoming a developer."
+    },
+    {
+      "pair": "qa-section-03-001-4542d08856",
+      "start": "I can’t say it was easy, to be honest.",
+      "question": "Was Lara Martin’s move from QA to Android development easy?",
+      "target": "Lara Martin says it was not easy. She began with a study group, continued learning Android during evenings and weekends while working full time in QA, and found that junior roles without prior experience were scarce. The switch took time.",
+      "repair": "Recover the second reply following the declarative interviewer prompt; omit the intervening decorative quote."
+    },
+    {
+      "pair": "qa-section-45-001-3fe760810b",
+      "end": "I wish I’d learned that earlier.",
+      "question": "What does Huyen Tue Dao wish she had learned earlier about asking questions?",
+      "target": "Huyen Tue Dao wishes she had been less afraid to ask questions. Trying to appear capable and know everything kept her from learning. She encourages doing one’s best while asking about things one does not understand, and values questions that make others think.",
+      "repair": "Remove the trailing decorative quote about rockstar job listings, which belongs to another topic."
+    }
+  ]
+}

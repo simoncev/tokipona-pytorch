@@ -73,6 +73,36 @@ def generate_answer(model, tokenizer, messages, max_new_tokens, return_metadata=
     return text
 
 
+def validate_split_rows(train_rows, valid_rows):
+    """Accept legacy nested provenance and reviewed book chats without losing split guards."""
+    def group(row):
+        direct = row.get('group_id')
+        nested = row.get('source', {}).get('group_id')
+        if direct and nested and direct != nested:
+            raise ValueError('Conflicting source group identifiers')
+        value = direct or nested
+        if not isinstance(value, str) or not value:
+            raise ValueError('Examples need a source group identifier')
+        return value
+
+    if not train_rows or not valid_rows:
+        raise ValueError('Pilot needs nonempty training and validation datasets')
+    for split, rows in [('train', train_rows), ('validation', valid_rows)]:
+        for row in rows:
+            approved = row.get('approved_for_training') is True
+            if split == 'validation':
+                approved = approved or row.get('approved_for_evaluation') is True
+            expected_usage = 'training' if split == 'train' else 'validation_only'
+            if (not approved or row.get('split') != split or
+                    row.get('usage', expected_usage) != expected_usage):
+                raise ValueError('Use reviewed examples with explicit source split membership and matching usage')
+    if {group(r) for r in train_rows} & {group(r) for r in valid_rows}:
+        raise ValueError('Training and validation source groups overlap')
+    ids = [r['id'] for r in train_rows + valid_rows]
+    if len(ids) != len(set(ids)):
+        raise ValueError('Example IDs must be unique across splits')
+
+
 def run_pilot(config, model_and_tokenizer=None):
     import psutil
     import torch
@@ -88,15 +118,7 @@ def run_pilot(config, model_and_tokenizer=None):
         raise ValueError('Choose an empty output directory to preserve previous runs')
     train_rows = [row for _,row in read_rows(config.train)]
     valid_rows = [row for _,row in read_rows(config.valid)]
-    if not train_rows or not valid_rows:
-        raise ValueError('Pilot needs nonempty training and validation datasets')
-    train_groups = {row['source']['group_id'] for row in train_rows}
-    valid_groups = {row['source']['group_id'] for row in valid_rows}
-    if train_groups & valid_groups:
-        raise ValueError('Training and validation source groups overlap')
-    for split, rows in [('train',train_rows),('validation',valid_rows)]:
-        if any(row.get('approved_for_training') is not True or row.get('split')!=split for row in rows):
-            raise ValueError('Use reviewed examples with explicit source split membership')
+    validate_split_rows(train_rows, valid_rows)
     torch.set_num_threads(config.threads)
     set_seed(config.seed)
     started = time.perf_counter()
@@ -125,6 +147,7 @@ def run_pilot(config, model_and_tokenizer=None):
         dump(out/'before_after.json',comparisons)
         print('Baseline generation:',row['id'],flush=True)
     initial_valid = validation_loss(model,valid_data)
+    initial_train = validation_loss(model,train_data)
     model = add_lora(model,SimpleNamespace(layers=config.layers,rank=config.rank,alpha=config.alpha,four_bit=False))
     model.config.use_cache = False
     model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={'use_reentrant':False})
@@ -136,7 +159,7 @@ def run_pilot(config, model_and_tokenizer=None):
         dataset_sha256={k:hashlib.sha256(Path(p).read_bytes()).hexdigest() for k,p in [('train',config.train),('validation',config.valid)]},
         train_examples=len(train_data),validation_examples=len(valid_data),
         trainable_parameters=sum(p.numel() for p in parameters),total_parameters=sum(p.numel() for p in model.parameters()),
-        initial_validation_loss=initial_valid,final_test_used=False)
+        initial_validation_loss=initial_valid,initial_training_loss=initial_train,final_test_used=False)
     dump(out/'run.json',manifest)
     print(json.dumps(manifest,indent=2),flush=True)
     order, rng = list(range(len(train_data))), random.Random(config.seed)
@@ -171,7 +194,8 @@ def run_pilot(config, model_and_tokenizer=None):
         row['after_generation']=record
         dump(out/'before_after.json',comparisons)
         print('Tuned generation:',row['id'],flush=True)
-    manifest.update(final_validation_loss=evaluation,elapsed_seconds=time.perf_counter()-started)
+    manifest.update(final_validation_loss=evaluation,final_training_loss=validation_loss(model,train_data),
+        elapsed_seconds=time.perf_counter()-started)
     dump(out/'run.json',manifest)
     return manifest, comparisons
 

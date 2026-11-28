@@ -12,6 +12,10 @@ These files are source text, not approved instruction targets. Next, recover can
 
 The policy is `book_sources/book_assistant_v1.json`; outputs are in `data/book_assistant_v1/sources/`. Verify or reproduce them with `python -m scripts.prepare_book_sources_v1`. The script preserves source provenance, enforces token budgets and checks cross-split text duplicates; changed frozen output is rejected.
 
+[Step 02: natural Q/A candidates](docs/book_assistant_v1_step_02_qa.md) is complete: 382 training, 47 validation and 48 reserved test candidates. Of 477 total pairs, 180 are structurally eligible and 297 carry review flags. A targeted assistant review accepted 14 dialogue boundaries and held three cases for repair. None are approved training examples yet. Inspect `data/book_assistant_v1/qa_pairs_v1/boundary_reviewed/reviewed_pair_examples.csv` for readable examples and decisions.
+
+Extract with `python -m scripts.extract_book_qa_v1`, then apply the recorded boundary review with `python -m scripts.apply_book_qa_review_v1`. The next stage is reviewed, attributed context-grounded chat-format data with complete token budgeting; original first-person interview replies must not become claims about the assistant itself.
+
 ## Current implementation
 
 This project began as a standalone port of the Slavic Prism training path from the Tokipona source archive at commit `29b46d647b3b7c62caf5e9437408358b1e86ac89`.
@@ -182,7 +186,7 @@ Rebuild sections and assign draft examples with:
 
 The script checks complete page-record coverage, unique draft IDs, contributor identity and cited-page membership. Human review must still check answers against the cited pages, extraction quality, and near-duplicate content across groups. Source-level grouping alone cannot prevent repeated ideas across interviews. Advice is attributed to its speaker; historical technology predictions should not become unqualified present-day recommendations.
 
-Raw book text and generated examples remain in ignored `data/`; only preparation code, metadata and documentation are tracked. The assistant reviewed the pilot against its cited source pages; see `docs/pilot_review.md`. Keep the draft unchanged and edit reviewed copies deliberately. `scripts/prepare_book.py` rebuilds source sections and draft assignments, not the reviewed examples. A larger dataset still needs further review. The training implementation now accepts SmolLM2; no book-model run has completed.
+Raw book text and generated examples remain in ignored `data/`; only preparation code, metadata and documentation are tracked. The assistant reviewed the pilot against its cited source pages; see `docs/pilot_review.md`. Keep the draft unchanged and edit reviewed copies deliberately. `scripts/prepare_book.py` rebuilds source sections and draft assignments, not the reviewed examples. A larger dataset still needs further review. The training implementation accepts SmolLM2. Subsequent supervised runs and the saved book-assistant starter adapter are documented below.
 
 Run the offline verification suite with:
 
@@ -211,3 +215,18 @@ Settings and data hashes are fixed in `book_sources/expanded_pilot_protocol.json
 The CPU runner accepts `--eval-every` (default 5); the expanded experiment uses 25. Saved comparisons now include generation token counts, end-token and output-limit status. Every validation example is compared, plus two training examples.
 
 The single-example fitting diagnostic uses `book_sources/single_refusal_protocol.json` and `python -m scripts.fit_single_refusal`. It is separate from the train/validation pilot and never opens validation or final-test examples. Interval checkpoints include optimizer/RNG recovery material, but there is no automatic resume command. Inspect the saved trajectory with `notebooks/02_single_refusal_fit.ipynb`; that notebook only reads artifacts and does not start training.
+
+## Book assistant v1: reviewed dataset preparation
+
+The next pipeline uses interview questions and answers from the prepared book source. [Step 2](docs/book_assistant_v1_step_02_qa.md) exports 477 **unapproved candidates** across the existing source splits. Structural checks and dialogue-boundary review are separate from approving training targets.
+
+[Step 3](docs/book_assistant_v1_step_03_chat.md) prepares a reviewed **starter set** at `data/book_assistant_v1/chat_v1/`: 17 training chats (13 answerable, 4 missing evidence) and 8 validation chats (6 answerable, 2 missing evidence). Three problematic candidates are repaired into five source-grounded examples. Advice is attributed, evidence has exact page offsets, and all 25 chats fit within 512 tokens with complete response labels and EOS. Most book candidates still require review. Final-test groups remain reserved; no new model training occurs in this preparation step.
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.prepare_book_chat_v1
+.\.venv\Scripts\python.exe -m unittest discover -s tests -p test_book_chat_v1.py -v
+```
+
+Inspect source text, targets, and actual token masks with `notebooks/03_book_chat_dataset.ipynb`. The explicit review specification is `book_sources/book_assistant_v1_chat_review.json`; the builder records source and tokenizer hashes and refuses changed outputs. These local book data and model assets are ignored by Git and are required to rebuild. The completed CPU supervised run on this fixed starter set is documented below; broader reviewed coverage remains pending.
+
+[Step 4: CPU supervised training completed](docs/book_assistant_v1_step_04_training.md). The fresh adapter is saved at `runs/book-assistant-v1-sft-001/adapter/`. It trained for 51 updates (3 passes over 17 examples), taking 159.74 seconds, with maximum sampled process RSS of 1,961.6 MiB. Full training loss fell from 1.89407 to 1.87306 and validation loss from 2.05521 to 2.04228. One career-transition contradiction was corrected; missing-evidence hallucinations persisted. Saved-adapter reload reproduced validation loss and one fixed generation. Inspect `notebooks/04_book_sft_results.ipynb`. This is supervised LoRA training; reinforcement learning and final-test evaluation have not occurred.

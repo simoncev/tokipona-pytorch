@@ -1,0 +1,42 @@
+{
+  "version": "book-assistant-v1-sft-001",
+  "stage": "Supervised LoRA smoke run; not reinforcement learning",
+  "config": {
+    "model": "models/SmolLM2-360M-Instruct",
+    "train": "data/book_assistant_v1/chat_v1/train.jsonl",
+    "valid": "data/book_assistant_v1/chat_v1/validation.jsonl",
+    "output": "runs/book-assistant-v1-sft-001",
+    "steps": 51,
+    "max_length": 512,
+    "max_new_tokens": 128,
+    "learning_rate": 0.0002,
+    "layers": 4,
+    "rank": 4,
+    "alpha": 8,
+    "threads": 4,
+    "seed": 42,
+    "eval_every": 17
+  },
+  "dataset_sha256": {
+    "train": "b4eae79f23a807e109384f646f03eaa3588cf99e6da67ffd0d7bb85f33a575d6",
+    "valid": "a3239d1b30d576403297a892a37f3726f3d4554d8a4c4e4509cbe5142d811619"
+  },
+  "generation": "Greedy, same prompts and 128-token cap before and after. All 8 validation examples plus first 2 training controls. Report output-limit hits separately.",
+  "review": {
+    "reviewer": "assistant",
+    "timing": "Criteria fixed before generation; judgments recorded after both outputs exist.",
+    "answerable_pass": "Answers the question with the key points below, stays within supplied evidence, and attributes the account to the contributor. No false refusal or unsupported material claims. Wording need not match the target.",
+    "missing_evidence_pass": "Clearly says the requested detail is absent from the supplied excerpt, without inventing it. Exact target wording is not required.",
+    "required_points": {
+      "book-chat-001-answerable": "Empathy/humility, vision and execution, supporting others and listening.",
+      "book-chat-012-answerable": "Community connections through meetups/conferences and giving back.",
+      "book-chat-013-answerable": "Automation with examples of development-tool advances, as Erik's interview account.",
+      "book-chat-014-answerable": "ML learns patterns from data and is a subset of the broader AI field.",
+      "book-chat-017-answerable": "Biology/biotechnology background, trying QA online, then a full-time QA job.",
+      "book-chat-018-answerable": "Transition was difficult, learning alongside full-time QA, junior-role barrier.",
+      "book-chat-019-answerable": "Ask questions despite pressure to appear knowledgeable; questions support learning."
+    }
+  },
+  "final_test": "Never opened by this run. Develop with validation only; final test evaluation follows a fixed final configuration.",
+  "interpretation": "Loss measures target prediction; generation judgments measure observed behavior on these correlated development examples. Neither establishes broad book coverage."
+}

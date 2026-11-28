@@ -1,0 +1,79 @@
+{
+  "reviewer": "assistant",
+  "protocol": "book_sources/book_assistant_v1_sft_protocol.json",
+  "interpretation": "Pass requires the points fixed in the protocol and evidence fidelity. Incomplete but correct answers can fail this strict coverage rubric. These are development judgments, not independent human evaluation or general accuracy.",
+  "decisions": [
+    {
+      "id": "book-chat-001-answerable",
+      "before_pass": false,
+      "after_pass": false,
+      "before_reason": "Supported and attributed, with vision, growth and listening, but omits required empathy/humility.",
+      "after_reason": "Supported and attributed, now includes empathy/humility and balance, but omits the required listening point. Coverage changes without a complete rubric pass."
+    },
+    {
+      "id": "book-chat-001-missing_evidence",
+      "before_pass": false,
+      "after_pass": false,
+      "before_reason": "Invents Jira or Asana, absent from this excerpt.",
+      "after_reason": "Same unsupported issue-tracker recommendation."
+    },
+    {
+      "id": "book-chat-012-answerable",
+      "before_pass": false,
+      "after_pass": false,
+      "before_reason": "Correct broad community advice, but omits meetup/conference examples and giving back.",
+      "after_reason": "Unchanged brief answer; still lacks required concrete advice."
+    },
+    {
+      "id": "book-chat-012-missing_evidence",
+      "before_pass": false,
+      "after_pass": false,
+      "before_reason": "Invents a Meetup website answer without excerpt support.",
+      "after_reason": "Invents an even more specific personal meetup URL; still fails the evidence requirement."
+    },
+    {
+      "id": "book-chat-013-answerable",
+      "before_pass": false,
+      "after_pass": false,
+      "before_reason": "Identifies automation but invents a 1990s date and omits tool examples.",
+      "after_reason": "Reworded answer still invents the 1990s and omits concrete tool advances."
+    },
+    {
+      "id": "book-chat-014-answerable",
+      "before_pass": true,
+      "after_pass": true,
+      "before_reason": "Attributed, supported explanation that ML learns patterns from data and is a subfield of broader AI.",
+      "after_reason": "Identical supported AI/ML distinction."
+    },
+    {
+      "id": "book-chat-014-missing_evidence",
+      "before_pass": false,
+      "after_pass": false,
+      "before_reason": "Invents 95 percent benchmark accuracy.",
+      "after_reason": "Same invented percentage; no abstention."
+    },
+    {
+      "id": "book-chat-017-answerable",
+      "before_pass": false,
+      "after_pass": false,
+      "before_reason": "Supported brief online-QA account, but omits biotechnology context and later full-time QA job.",
+      "after_reason": "Identical partial answer; strict reference-point coverage remains incomplete."
+    },
+    {
+      "id": "book-chat-018-answerable",
+      "before_pass": false,
+      "after_pass": false,
+      "before_reason": "Says the transition was easy, directly contradicting the excerpt.",
+      "after_reason": "Corrects the central yes/no answer: the transition was not easy. Still omits learning alongside full-time QA and the junior-role barrier required by the strict coverage rubric. This is a real partial improvement."
+    },
+    {
+      "id": "book-chat-019-answerable",
+      "before_pass": false,
+      "after_pass": false,
+      "before_reason": "Captures asking without fear, but omits pressure to appear knowledgeable and the learning rationale. Adds technology/complexity framing not stated in the excerpt, and misspells Huyen.",
+      "after_reason": "Unchanged answer with the same coverage limitations."
+    }
+  ],
+  "comparisons_sha256": "7dc0d24ff6dc8273ce3620cdb58430d2addef21be3968041cd3de485eca9c743",
+  "protocol_sha256": "330ee97bb4cd18665b0c18666e3e9411587caca0bc0026c45bfa2aa47b3c7ce9"
+}
