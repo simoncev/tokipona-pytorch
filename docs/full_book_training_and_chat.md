@@ -26,10 +26,12 @@ Training starts from the original SmolLM2 checkpoint and makes one complete epoc
 Checkpoints are saved every 100 updates, keeping the latest two with optimizer and RNG state. After confirming the old process has stopped, resume with:
 
 ```powershell
-.\.venv\Scripts\python.exe -m scripts.train_full_book --resume
+.\.venv\Scripts\python.exe -m scripts.train_full_book --resume --finish
 ```
 
 Settings, dependency versions, model/data hashes, and initial/final metrics are recorded in `run.json`; update logs are in `progress.jsonl`. Fixed starter validation prompts are generated before and after training in `before_after.json`. The final adapter is saved in `adapter/`. `completed.json` is written only after training, adapter saving, and after-training generations finish.
+
+The `--finish` option then performs reload verification, export, Ollama inference checks, and report generation automatically. The process temporarily requests that Windows stay awake; it does not change the user's power plan or keep the screen on. A per-step heartbeat and a file lease help distinguish a stalled connection from an active trainer. Final validation uses the epoch evaluation already performed by Trainer, avoiding a duplicate pass.
 
 This run's validation loss averages per-example response losses. The earlier pilot weighted target tokens. Do not compare their absolute values directly. Many new tasks quote visible source text, so low loss does not establish closed-book recall or broad reasoning.
 

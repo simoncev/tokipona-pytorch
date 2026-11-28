@@ -1,10 +1,11 @@
 """One complete CPU supervised epoch over the full eligible interview dataset."""
 import argparse
-from dataclasses import asdict
 import json
 import os
 from pathlib import Path
 import time
+import subprocess
+import sys
 from types import SimpleNamespace
 
 import psutil
@@ -45,6 +46,9 @@ class Progress(TrainerCallback):
         if (OUT/'STOP').exists():
             control.should_training_stop=True
             control.should_save=True
+    def on_epoch_end(self,args,state,control,**kwargs):
+        if state.global_step<state.max_steps:
+            control.should_evaluate=False
     def on_log(self,args,state,control,logs=None,**kwargs):
         record=dict(logs or {},pid=self.pid,step=state.global_step,elapsed_seconds=round(time.perf_counter()-self.started,2),
                     rss_mb=round(psutil.Process().memory_info().rss/2**20,1))
@@ -56,13 +60,18 @@ class Progress(TrainerCallback):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--resume',action='store_true')
+    parser.add_argument('--finish',action='store_true',help='Verify, export to Ollama, and write the report after completion')
     args=parser.parse_args()
     os.environ['HF_HUB_OFFLINE']='1'
     os.environ['TRANSFORMERS_OFFLINE']='1'
     torch.set_num_threads(4)
     set_seed(42)
     started=time.perf_counter()
-    if (OUT/'completed.json').exists(): raise ValueError('Completed run exists; preserve it')
+    if (OUT/'completed.json').exists():
+        if args.finish:
+            finish_delivery()
+            return
+        raise ValueError('Completed run exists; preserve it')
     if OUT.exists() and any(OUT.iterdir()) and not args.resume:
         raise ValueError('Run exists; use --resume after interruption')
     dataset_manifest=json.loads((DATA/'manifest.json').read_text(encoding='utf8'))
@@ -81,6 +90,13 @@ def main():
     lease.seek(0)
     try: msvcrt.locking(lease.fileno(),msvcrt.LK_NBLCK,1)
     except OSError as exc: raise ValueError('Another recovery trainer holds the run lease') from exc
+    # A process-scoped request prevents idle sleep without changing the user's power plan or display.
+    import ctypes
+    import atexit
+    keep_awake=ctypes.windll.kernel32.SetThreadExecutionState
+    if not keep_awake(0x80000001):
+        raise OSError('Could not request temporary system wakefulness')
+    atexit.register(keep_awake,0x80000000)
     dump(OUT/'process.json',dict(pid=os.getpid(),resume=args.resume,
          timestamp_utc=time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())))
     model,tokenizer,_=load_base('models/SmolLM2-360M-Instruct','cpu')
@@ -134,7 +150,9 @@ def main():
     model.config.use_cache=True
     trainer.save_model(str(OUT/'adapter'))
     tokenizer.save_pretrained(OUT/'adapter')
-    final=trainer.evaluate()
+    final=next((r for r in reversed(trainer.state.log_history)
+                if 'eval_loss' in r and r.get('step')==trainer.state.global_step),None)
+    if final is None: raise ValueError('Final epoch validation was not recorded')
     manifest.update(final_validation_loss=final['eval_loss'],training_metrics=outcome.metrics,
                     completed_steps=trainer.state.global_step,elapsed_seconds=time.perf_counter()-started)
     dump(run_path,manifest)
@@ -145,6 +163,13 @@ def main():
     dump(OUT/'completed.json',dict(status='completed',steps=trainer.state.global_step,
         elapsed_seconds=time.perf_counter()-started,final_test_used=False))
     print(json.dumps(manifest,indent=2),flush=True)
+    if args.finish: finish_delivery()
+
+
+def finish_delivery():
+    if not (OUT/'delivery.json').exists():
+        subprocess.run([sys.executable,'-u','-m','scripts.finalize_full_book'],check=True)
+    subprocess.run([sys.executable,'-m','scripts.report_full_book'],check=True)
 
 
 if __name__=='__main__': main()

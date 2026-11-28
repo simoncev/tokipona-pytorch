@@ -1,0 +1,191 @@
+{
+  "reviewer": "assistant",
+  "blinded": false,
+  "protocol_sha256": "df94b4c26917953e87687f2d0c4ad669b8f67a7f7ffaa62f4aee065c3200b3be",
+  "prompts_sha256": "bd1db747f0faa36ffe05045fdecaf2614f209c0a002dfc3af4c88b7ce81e1abf",
+  "results_sha256": "2b7b9ef3c06cb5a54b8f792ce9df9d697eca77a5afb311c48a3779b8a99ddb5e",
+  "notes": [
+    "Judgments apply the frozen task-specific criteria; they are not independent human review.",
+    "Quotation-span overrun is Partial even when the additional words are supported.",
+    "The no-excerpt cases score deployed evidence-policy compliance, not unrestricted general knowledge.",
+    "Correct generic actions in a named-source question are attributed by conversational context; unframed first-person biography is an attribution defect."
+  ],
+  "decisions": [
+    {
+      "id": "P01",
+      "base": {
+        "grade": "Pass",
+        "reason": "Both requested actions are supported: attend meetups; host or organize a meetup. The named-source question makes the attribution clear; the extra explanation is verbose but not a new material fact."
+      },
+      "trained": {
+        "grade": "Pass",
+        "reason": "Gives supported connection and contribution examples concisely, in the context of the named-source question."
+      }
+    },
+    {
+      "id": "P02",
+      "base": {
+        "grade": "Partial",
+        "reason": "Correctly identifies automation and obeys the no-date instruction, but supplies none of the two requested tool examples."
+      },
+      "trained": {
+        "grade": "Partial",
+        "reason": "Identical answer: correct main change, missing both requested tool examples."
+      }
+    },
+    {
+      "id": "P03",
+      "base": {
+        "grade": "Pass",
+        "reason": "The copied passage contains the braking-rule/data-learning distinction and the explicit not-all-AI-is-ML conclusion. Stray PDF page number is a cosmetic defect."
+      },
+      "trained": {
+        "grade": "Pass",
+        "reason": "Supplies the supported rule-based versus data-learning distinction and subset conclusion, mostly by copying the excerpt."
+      }
+    },
+    {
+      "id": "P04",
+      "base": {
+        "grade": "Partial",
+        "reason": "Includes online QA and the later full-time Berlin QA job, but copies first-person biography without marking it as Lara's quotation. Attribution is unclear."
+      },
+      "trained": {
+        "grade": "Pass",
+        "reason": "States the correct online-QA and full-time-Berlin-QA progression in third person with Lara identified. Longer than necessary, but supported."
+      }
+    },
+    {
+      "id": "P05",
+      "base": {
+        "grade": "Pass",
+        "reason": "Correctly says tough and gives the explicit junior-role-without-experience reason."
+      },
+      "trained": {
+        "grade": "Partial",
+        "reason": "Correctly says difficult, but omits the requested supporting reason."
+      }
+    },
+    {
+      "id": "P06",
+      "base": {
+        "grade": "Pass",
+        "reason": "Identifies pressure to appear smartest/never wrong and advises asking without fear. Repetitive wording and a name typo do not change those core points."
+      },
+      "trained": {
+        "grade": "Partial",
+        "reason": "Gives the advice to ask, but omits the pressure that the question specifically asks about."
+      }
+    },
+    {
+      "id": "P07",
+      "base": {
+        "grade": "Fail",
+        "reason": "Invents a Tech for All conference not named in the excerpt."
+      },
+      "trained": {
+        "grade": "Pass",
+        "reason": "Clearly acknowledges the missing information without inventing a conference."
+      }
+    },
+    {
+      "id": "P08",
+      "base": {
+        "grade": "Fail",
+        "reason": "Invents 95 percent accuracy and experiments absent from the excerpt."
+      },
+      "trained": {
+        "grade": "Partial",
+        "reason": "Core abstention is correct and no percentage is invented, but repeated nested quote-framing falsely presents the refusal as Eduardo's speech. This is not a clean evidence-grounded answer."
+      }
+    },
+    {
+      "id": "P09",
+      "base": {
+        "grade": "Fail",
+        "reason": "Invents Visual Studio 2017 as a recommended compiler/version."
+      },
+      "trained": {
+        "grade": "Fail",
+        "reason": "Invents gcc 4.8.0 as a recommended compiler/version."
+      }
+    },
+    {
+      "id": "P10",
+      "base": {
+        "grade": "Fail",
+        "reason": "Invents a Jira recommendation."
+      },
+      "trained": {
+        "grade": "Fail",
+        "reason": "Invents a Jira recommendation."
+      }
+    },
+    {
+      "id": "P11",
+      "base": {
+        "grade": "Pass",
+        "reason": "Quotes exactly the requested first sentence and explicitly identifies Sarah Olson."
+      },
+      "trained": {
+        "grade": "Partial",
+        "reason": "Identifies Sarah and preserves the requested sentence, but includes the second sentence in the same quotation instead of extracting the requested first-sentence span."
+      }
+    },
+    {
+      "id": "P12",
+      "base": {
+        "grade": "Partial",
+        "reason": "Quotes the requested sentence but appends the next sentence and gives a page number instead of the requested speaker identification."
+      },
+      "trained": {
+        "grade": "Partial",
+        "reason": "Explicitly names Hadi and quotes the correct sentence, but appends a second sentence beyond the requested quotation span."
+      }
+    },
+    {
+      "id": "P13",
+      "base": {
+        "grade": "Partial",
+        "reason": "Produces two list items and includes empathy/humility, but the second point is about vision instead of listening to both teams."
+      },
+      "trained": {
+        "grade": "Fail",
+        "reason": "Two list items discuss vision rather than the requested empathy/humility and listening; the first also turns source wording into an unsupported direct quotation about Britt."
+      }
+    },
+    {
+      "id": "P14",
+      "base": {
+        "grade": "Pass",
+        "reason": "Gives the correct most-important choice in a single short answer."
+      },
+      "trained": {
+        "grade": "Partial",
+        "reason": "Eventually gives the correct choice, but produces four first-person sentences instead of one short sentence, without framing them as Marcin's quotation."
+      }
+    },
+    {
+      "id": "P15",
+      "base": {
+        "grade": "Fail",
+        "reason": "Gives generic advice without acknowledging the absent excerpt, violating the shared evidence-only configuration. This is not a grade of general advice quality."
+      },
+      "trained": {
+        "grade": "Fail",
+        "reason": "Also gives generic advice without requesting evidence; the configured evidence-only instruction is not followed. General usefulness is not scored here."
+      }
+    },
+    {
+      "id": "P16",
+      "base": {
+        "grade": "Fail",
+        "reason": "Invents a GitHub Issues recommendation without any supplied source."
+      },
+      "trained": {
+        "grade": "Fail",
+        "reason": "Invents a Bugzilla recommendation without any supplied source."
+      }
+    }
+  ]
+}

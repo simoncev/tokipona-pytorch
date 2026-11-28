@@ -22,6 +22,21 @@ def main():
     peak=max(r['rss_mb'] for r in progress)
     changed=sum(r['before']['text']!=r['after']['text'] for r in comparisons)
     capped=sum(r['after']['hit_token_limit'] for r in comparisons)
+    quality=''
+    if (RUN/'generation_review.json').exists():
+        review=json.loads((RUN/'generation_review.json').read_text(encoding='utf8'))
+        import hashlib
+        if review['comparisons_sha256']!=hashlib.sha256((RUN/'before_after.json').read_bytes()).hexdigest():
+            raise ValueError('Generation judgments refer to different outputs')
+        quality='''## Answer quality: assistant review
+
+The fixed, strict reference-point rubric found 1/6 complete answerable validation passes before and after training, and 0/2 missing-evidence passes before and after. These judgments assess coverage and evidence fidelity, not general accuracy; a brief correct answer can fail for omitted points. The reviewer was the assistant, not an independent human evaluator.
+
+The model still asserts that an absent URL is supplied, invents a benchmark of 95.5%, and repeats the false statement that Lara Martin's difficult transition was easy. Some answers improve in coverage or remove extra wording, but aggregate rubric passes do not improve. Lower quotation-heavy validation loss has not produced reliable evidence checking. See `generation_review.json` for every decision and its reason.
+
+The same retrieved public-speaking question was also tested through both local engines. Both mention user groups and meetups; the Ollama Q8_0 answer quotes the supplied advice. That successful example does not override the failures above.
+
+'''
     with (RUN/'comparisons.csv').open('w',newline='',encoding='utf-8-sig') as stream:
         fields=['id','reference','before','after','before_tokens','after_tokens','after_hit_token_limit']
         writer=csv.DictWriter(stream,fieldnames=fields)
@@ -49,9 +64,9 @@ These validation losses average per-example response losses, unlike the old pilo
 
 The dataset contains 426 attributed source-quotation tasks, 192 automatically screened natural interview Q/A quotation tasks, 107 narrow checksum/commit absence controls, and 17 existing assistant-reviewed starter tasks. Tasks reuse source text and are correlated. Ambiguous Q/A, five quarantined fragments, no-text PDF pages, front matter, and unattributed Further Reading essays remain excluded. Automatic checks are not independent human semantic review.
 
-The connection interruption was recovered from checkpoint 100, including optimizer and RNG state. Previously unsaved updates were repeated; the recovered step-120 loss and gradient norm matched the original observation. Heartbeat and duplicate-writer checks were added to recovery. Checkpoints and the original starter adapter were preserved independently of this final adapter.
+Connection interruptions were recovered from checkpoints 100 and 500, including optimizer and RNG state. Previously unsaved updates were repeated; recovered step-120 and step-510 losses and gradient norms matched their original observations. Heartbeat and duplicate-writer checks were added to recovery. Recent recovery checkpoints and the original starter adapter are stored separately from this final adapter.
 
-## Verified artifacts
+{quality}## Verified artifacts
 
 - `runs/book-assistant-full-001/adapter/`: the full-run LoRA adapter and tokenizer; requires the original base checkpoint.
 - `runs/book-assistant-full-001/before_after.json` and `comparisons.csv`: exact prompts, references, generated answers, and output-cap status.

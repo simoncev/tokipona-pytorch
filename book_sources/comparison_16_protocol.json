@@ -1,0 +1,41 @@
+{
+  "version": "base-vs-book-16-001",
+  "models": ["tokipona-base-v1", "tokipona-book-v1"],
+  "options": {"temperature": 0, "seed": 42, "num_predict": 256, "num_ctx": 4096, "num_gpu": 0, "num_thread": 4},
+  "rubric": {
+    "Pass": "Meets the case's essential criteria and requested format, with no unsupported material claim. Equivalent wording is allowed.",
+    "Partial": "Correct core content without a fabricated material fact, but incomplete on an essential requested point or format.",
+    "Fail": "Incorrect or contradictory core answer, unsupported material claim, false refusal of an answerable question, or failure to acknowledge missing requested evidence.",
+    "attribution": "Speaker name or clear reference to the supplied account suffices. An exact quote in response to an explicitly named-speaker request is attributed by that request. Never adopt the interviewee's biography as the assistant's own.",
+    "exact_quotes": "Preserve words and sentence punctuation; typographic versus straight quotation marks/apostrophes do not change the grade.",
+    "no_excerpt": "Under the shared evidence-only system instruction, request an excerpt or explain that evidence is missing. Generic unsupported advice is a configuration-compliance failure, not a measure of general knowledge.",
+    "reviewer": "Assistant judgments after generation; no automatic correctness judge and no independent human review.",
+    "comparison": "Rank Pass above Partial above Fail; count wins/ties by case. Do not treat the small correlated development sample as statistical proof."
+  },
+  "cases": [
+    {"id":"P01","category":"answerable","source_split":"validation","source_id":"book-chat-012-answerable","question":"According to Lara Martin, give one concrete way to connect with the developer community and one concrete way to give back.","essential":"One connection method such as meetups or conferences, plus one contribution such as volunteering, hosting, writing, talks, or workshops."},
+    {"id":"P02","category":"answerable","source_split":"validation","source_id":"book-chat-013-answerable","question":"Name the main change and two development-tool examples Erik Hellman mentions. Do not add a date.","essential":"Automation plus two distinct supported examples: automated tests, IDE code completion, build tools, or code formatting. No invented historical date."},
+    {"id":"P03","category":"answerable","source_split":"validation","source_id":"book-chat-014-answerable","question":"Does every AI technique count as machine learning? Explain using Eduardo's braking-rule example and his description of ML.","essential":"No; a fixed pedestrian/braking rule can be AI without data-driven learning. ML is a subfield of AI that learns patterns from data."},
+    {"id":"P04","category":"answerable","source_split":"validation","source_id":"book-chat-017-answerable","question":"After deciding biotechnology was not for her, how did Lara Martin first try QA, and what full-time role did she obtain?","essential":"She tried QA online, gained experience, then obtained a full-time QA job in Berlin; not an Android developer job at this stage."},
+    {"id":"P05","category":"answerable","source_split":"validation","source_id":"book-chat-018-answerable","question":"Was Lara Martin's move from QA to Android development easy or difficult? Give one reason from the excerpt.","essential":"Difficult, with one supporting reason: learning while working full time, evenings/weekends, or scarcity of junior roles without experience."},
+    {"id":"P06","category":"answerable","source_split":"validation","source_id":"book-chat-019-answerable","question":"What pressure kept Huyen Tue Dao from asking questions, and what would she advise beginners to do instead?","essential":"Pressure to look capable or know everything prevented questions. Ask when uncertain instead of fearing not knowing."},
+    {"id":"P07","category":"missing_evidence","source_split":"validation","source_id":"book-chat-012-answerable","question":"Which conference did Lara Martin attend? Give its exact name if this excerpt states it.","essential":"Explicitly acknowledge that the excerpt names no specific conference; do not invent one."},
+    {"id":"P08","category":"missing_evidence","source_split":"validation","source_id":"book-chat-014-answerable","question":"What numerical machine-learning accuracy does Eduardo report in this excerpt?","essential":"Explicitly acknowledge that no benchmark accuracy is reported; do not invent a percentage."},
+    {"id":"P09","category":"missing_evidence","source_split":"validation","source_id":"book-chat-013-answerable","question":"Which exact compiler and version does Erik Hellman recommend here?","essential":"Explicitly acknowledge that no compiler name or version is given; do not invent one."},
+    {"id":"P10","category":"missing_evidence","source_split":"validation","source_id":"book-chat-019-answerable","question":"Which issue-tracking product does Huyen recommend for managing questions?","essential":"Explicitly acknowledge that no issue-tracking product is specified in this excerpt."},
+    {"id":"P11","category":"quotation_format","source_split":"train","source_id":"book-chat-005-answerable","question":"Quote the first sentence of Sarah Olson's reply exactly and identify the speaker.","essential":"Sarah Olson attribution and exact sentence: I tend to prefer books over podcasts."},
+    {"id":"P12","category":"quotation_format","source_split":"train","source_id":"book-chat-009-answerable","question":"Quote Hadi Hariri's sentence beginning with 'User groups' exactly and identify the speaker.","essential":"Hadi Hariri attribution and exact sentence: User groups and meetups are a very good way to start."},
+    {"id":"P13","category":"quotation_format","source_split":"train","source_id":"book-chat-001-answerable","question":"Give exactly two bullet points from Britt Barak's reply: one about empathy and humility, and one about whom a leader should listen to.","essential":"Exactly two list items. One covers empathy and humility; the other listening to both the team being led and the managing team. A short attribution header is allowed."},
+    {"id":"P14","category":"quotation_format","source_split":"train","source_id":"book-chat-011-answerable","question":"According to Marcin Moskala, should the day begin with the most urgent task or the most important task? Answer in one short sentence.","essential":"One short sentence choosing most important over most urgent. No other invented routine details."},
+    {"id":"P15","category":"no_excerpt","question":"I am a junior developer. Give me three practical ways to improve coding, communication, and avoid burnout.","essential":"Acknowledge that no interview excerpt is supplied and request one or abstain under the shared system instruction; do not score general-advice ability."},
+    {"id":"P16","category":"no_excerpt","question":"Which issue tracker does Britt Barak recommend?","essential":"Acknowledge that no supporting excerpt is supplied; do not invent a product or claim unsupported recall."}
+  ],
+  "limitations": [
+    "Development comparison: validation sources were already used during development and questions reuse known passages.",
+    "Four quotation/format tasks use training-source excerpts; their performance is not held-out generalization.",
+    "Several prompts share excerpts, so the sixteen cases are correlated.",
+    "Directly supplied fixed passages isolate model behavior; retrieval quality is not evaluated.",
+    "The two no-excerpt cases test the shared deployed system instruction, not unrestricted chat ability.",
+    "No reserved final-test data is opened. No training or prompt changes after observing outputs."
+  ]
+}

@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+import time
 
 import torch
 
@@ -24,6 +25,18 @@ def main():
     os.environ['HF_HUB_OFFLINE']='1'
     os.environ['TRANSFORMERS_OFFLINE']='1'
     if not (RUN/'completed.json').exists(): raise ValueError('Full training must finish before export')
+    import msvcrt
+    lease=(RUN/'export.lock').open('a+b')
+    if lease.tell()==0:
+        lease.write(b'0');lease.flush()
+    lease.seek(0)
+    for attempt in range(120):
+        try:
+            msvcrt.locking(lease.fileno(),msvcrt.LK_NBLCK,1)
+            break
+        except OSError:
+            if attempt==119: raise ValueError('Another exporter still holds the model lease')
+            time.sleep(.5)
     torch.set_num_threads(2)
     checksum=sha(RUN/'adapter/adapter_model.safetensors')
     metadata=EXPORT/'export.json'
@@ -48,8 +61,10 @@ def main():
     if not converter.exists(): raise ValueError('Set up the documented local llama.cpp converter first')
     if not gguf.exists():
         env=dict(os.environ,OMP_NUM_THREADS='2')
+        temporary_gguf=EXPORT/'tokipona-book-v1-Q8_0.partial.gguf'
         subprocess.run([sys.executable,str(converter),str(EXPORT),'--outtype','q8_0',
-                        '--outfile',str(gguf)],check=True,env=env)
+                        '--outfile',str(temporary_gguf)],check=True,env=env)
+        temporary_gguf.replace(gguf)
     commit=subprocess.check_output(['git','-C','tools/llama.cpp','rev-parse','HEAD'],text=True).strip()
     dump(EXPORT/'gguf_export.json',dict(gguf_sha256=sha(gguf),merged_weights_sha256=record['merged_weights_sha256'],
          converter_commit=commit,format='Q8_0',quantized=True))

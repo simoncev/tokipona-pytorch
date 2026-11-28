@@ -4,19 +4,42 @@ An interactive experiment for understanding instruction tuning in Python/PyTorch
 
 The goal is to turn an English PDF into traceable instruction/answer examples, train a small LoRA adapter, and inspect exactly what changes before and after training. GPU training is outside the current experiment.
 
-## Book assistant v1: current preparation stage
+## Book assistant v1: current status
 
-The full interview dataset is now prepared: **742 training examples across all 33 training interviews**, with 94 validation examples and reserved final-test groups. It includes every eligible training passage as an attributed quotation task, screened natural Q/A, and the reviewed starter tasks. Automatic qualification is distinguished from semantic review. The full CPU run is `runs/book-assistant-full-001/`; see [training, local chat, and Ollama instructions](docs/full_book_training_and_chat.md) and `notebooks/05_full_book_results.ipynb`. Training completion and verified local export are marked separately by `completed.json` and `delivery.json` in that run directory.
+**Completed:** one CPU supervised epoch over **742 examples from all 33 training interviews**, with 94 separate validation examples. The adapter, merged model, and local Ollama model **`tokipona-book-v1` (Q8_0, about 386 MB)** are saved and verified. Final-test interviews remain reserved. Validation response loss fell from 0.482553 to 0.152802, but the strict generation-review pass counts did not improve and missing-evidence failures persist. See the [verified result and limitations](docs/full_book_run_result.md), [scope and commands](docs/full_book_training_and_chat.md), and `notebooks/05_full_book_results.ipynb`.
+
+```powershell
+.\.venv\Scripts\python.exe -m tokipona_torch.book_chat
+.\.venv\Scripts\python.exe -m tokipona_torch.book_chat --backend ollama
+ollama run tokipona-book-v1
+```
+
+The Python commands retrieve book excerpts and show source citations. Direct `ollama run` does not attach the book index. The full dataset includes every eligible training passage as an attributed quotation task, screened natural Q/A, and reviewed starter examples. Automatic checks are distinct from independent semantic review. Training and verified export are marked by `completed.json` and `delivery.json` under `runs/book-assistant-full-001/`.
+
+For a controlled comparison, the original **HuggingFaceTB/SmolLM2-360M-Instruct**, without our adapter, is imported locally as **`tokipona-base-v1`**. It uses the same Q8_0 quantization, converter revision, ChatML template, evidence-only system instruction, decoding parameters, context size, and CPU settings as `tokipona-book-v1`. The original checkpoint weights are checked against the training run's hash. Files are under `models/tokipona-base-v1/`; rebuild/import with `python -m scripts.export_base_ollama`.
+
+```powershell
+ollama run tokipona-base-v1
+ollama run tokipona-book-v1
+
+# Compare with the same automatic book retrieval:
+.\.venv\Scripts\python.exe -m tokipona_torch.book_chat --backend ollama --model tokipona-base-v1
+.\.venv\Scripts\python.exe -m tokipona_torch.book_chat --backend ollama --model tokipona-book-v1
+```
+
+Use the same question and excerpt for both models. Matching configuration checks and a two-prompt smoke comparison are saved in `runs/base-vs-book-ollama-001/comparison.json`. This baseline is the original instruction-tuned model, not the separate non-instruct SmolLM2 checkpoint. Both models are registered locally; neither was pushed to a public registry.
+
+The [16-prompt comparison report](docs/comparisons/base_vs_book_16.md) includes all 32 answers, task-specific assistant judgments, provenance, and limitations. A [side-by-side HTML report](docs/comparisons/base_vs_book_16.html) and `runs/base-vs-book-16-001/comparison.csv` are also available. On this small development set, the base model wins 5 cases, the trained model wins 3, and 8 tie; there is no consistent quality upgrade. Four format tasks use training-source excerpts, ten cases reuse validation sources, and two test the deployed no-excerpt policy. The final test remains reserved. Frozen prompts and grading rules are in `book_sources/comparison_16_protocol.json`; raw responses and review hashes are in the run directory. Reproduce saved report artifacts with `python -m scripts.report_ollama_16`; the comparison runner preserves existing responses.
 
 We are moving from small mechanics experiments to a repeatable book-based assistant. [Step 01: source preparation](docs/book_assistant_v1_step_01_sources.md) is complete: 426 training, 42 validation and 46 reserved final-test source passages, preserving the original 33/4/4 interview split. Five short fragments are quarantined. The ten Further Reading essays remain outside version 1 pending attribution review.
 
-These files are source text, not approved instruction targets. Next, recover candidate question/answer pairs from the book's existing interviews, review their boundaries and source support, and prepare chat-format examples before training. No book-wide adapter has been trained and no final-test performance has been measured.
+These files are source text rather than instruction targets. Subsequent stages recover and screen interview Q/A, prepare attributed chat tasks, and train the full interview adapter described above. Final-test performance has not been measured.
 
 The policy is `book_sources/book_assistant_v1.json`; outputs are in `data/book_assistant_v1/sources/`. Verify or reproduce them with `python -m scripts.prepare_book_sources_v1`. The script preserves source provenance, enforces token budgets and checks cross-split text duplicates; changed frozen output is rejected.
 
-[Step 02: natural Q/A candidates](docs/book_assistant_v1_step_02_qa.md) is complete: 382 training, 47 validation and 48 reserved test candidates. Of 477 total pairs, 180 are structurally eligible and 297 carry review flags. A targeted assistant review accepted 14 dialogue boundaries and held three cases for repair. None are approved training examples yet. Inspect `data/book_assistant_v1/qa_pairs_v1/boundary_reviewed/reviewed_pair_examples.csv` for readable examples and decisions.
+[Step 02: natural Q/A candidates](docs/book_assistant_v1_step_02_qa.md) is complete: 382 training, 47 validation and 48 reserved test candidates. Of 477 total pairs, 180 are structurally eligible and 297 carry review flags. A targeted assistant review accepted 14 dialogue boundaries and held three cases for repair. The boundary-review export itself does not grant training approval; later stages create separate qualified instruction files. Inspect `data/book_assistant_v1/qa_pairs_v1/boundary_reviewed/reviewed_pair_examples.csv` for readable examples and decisions.
 
-Extract with `python -m scripts.extract_book_qa_v1`, then apply the recorded boundary review with `python -m scripts.apply_book_qa_review_v1`. The next stage is reviewed, attributed context-grounded chat-format data with complete token budgeting; original first-person interview replies must not become claims about the assistant itself.
+Extract with `python -m scripts.extract_book_qa_v1`, then apply the recorded boundary review with `python -m scripts.apply_book_qa_review_v1`. Subsequent stages prepare attributed source-grounded chat data with complete token budgeting. Original first-person interview replies remain explicitly quoted rather than claims about the assistant itself.
 
 ## Current implementation
 
