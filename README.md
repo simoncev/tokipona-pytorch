@@ -6,6 +6,8 @@ The goal is to turn an English PDF into traceable instruction/answer examples, t
 
 ## Book assistant v1: current preparation stage
 
+The full interview dataset is now prepared: **742 training examples across all 33 training interviews**, with 94 validation examples and reserved final-test groups. It includes every eligible training passage as an attributed quotation task, screened natural Q/A, and the reviewed starter tasks. Automatic qualification is distinguished from semantic review. The full CPU run is `runs/book-assistant-full-001/`; see [training, local chat, and Ollama instructions](docs/full_book_training_and_chat.md) and `notebooks/05_full_book_results.ipynb`. Training completion and verified local export are marked separately by `completed.json` and `delivery.json` in that run directory.
+
 We are moving from small mechanics experiments to a repeatable book-based assistant. [Step 01: source preparation](docs/book_assistant_v1_step_01_sources.md) is complete: 426 training, 42 validation and 46 reserved final-test source passages, preserving the original 33/4/4 interview split. Five short fragments are quarantined. The ten Further Reading essays remain outside version 1 pending attribution review.
 
 These files are source text, not approved instruction targets. Next, recover candidate question/answer pairs from the book's existing interviews, review their boundaries and source support, and prepare chat-format examples before training. No book-wide adapter has been trained and no final-test performance has been measured.
