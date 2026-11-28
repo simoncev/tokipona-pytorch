@@ -1,0 +1,19 @@
+{
+  "version": "book-assistant-v1-sources",
+  "date": "2026-11-28",
+  "goal": "A local assistant answering software-engineering practice, career, community and leadership questions from supplied book evidence.",
+  "stage": "Source preparation only; not a training-ready instruction dataset.",
+  "source_sections": "data/prepared/living_by_the_code/sections.jsonl",
+  "source_manifest": "data/prepared/living_by_the_code/manifest.json",
+  "raw_pages": "data/extracted/living_by_the_code/pages.jsonl",
+  "output": "data/book_assistant_v1/sources",
+  "tokenizer": "models/SmolLM2-360M-Instruct",
+  "scope": "Interview bodies only; preserve existing contributor groups and split membership. Further Reading attribution requires separate review.",
+  "part_divider_pdf_pages": [19, 181, 395],
+  "max_source_tokens": 256,
+  "preferred_min_tokens": 128,
+  "minimum_words": 24,
+  "near_duplicate_jaccard": 0.85,
+  "instruction_plan": "Use the book's existing interview questions and answers as candidates; review dialogue boundaries and source support before training. Add missing-evidence examples separately.",
+  "constraints": "CPU only, Intel i7 and 32 GB RAM. No model training, generation or evaluation in this preparation stage."
+}

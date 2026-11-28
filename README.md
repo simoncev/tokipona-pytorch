@@ -4,6 +4,14 @@ An interactive experiment for understanding instruction tuning in Python/PyTorch
 
 The goal is to turn an English PDF into traceable instruction/answer examples, train a small LoRA adapter, and inspect exactly what changes before and after training. GPU training is outside the current experiment.
 
+## Book assistant v1: current preparation stage
+
+We are moving from small mechanics experiments to a repeatable book-based assistant. [Step 01: source preparation](docs/book_assistant_v1_step_01_sources.md) is complete: 426 training, 42 validation and 46 reserved final-test source passages, preserving the original 33/4/4 interview split. Five short fragments are quarantined. The ten Further Reading essays remain outside version 1 pending attribution review.
+
+These files are source text, not approved instruction targets. Next, recover candidate question/answer pairs from the book's existing interviews, review their boundaries and source support, and prepare chat-format examples before training. No book-wide adapter has been trained and no final-test performance has been measured.
+
+The policy is `book_sources/book_assistant_v1.json`; outputs are in `data/book_assistant_v1/sources/`. Verify or reproduce them with `python -m scripts.prepare_book_sources_v1`. The script preserves source provenance, enforces token budgets and checks cross-split text duplicates; changed frozen output is rejected.
+
 ## Current implementation
 
 This project began as a standalone port of the Slavic Prism training path from the Tokipona source archive at commit `29b46d647b3b7c62caf5e9437408358b1e86ac89`.
@@ -191,6 +199,8 @@ Architecture and chat-template references: [model config](https://huggingface.co
 - [03: Training with source passages](docs/reports/pilot_003_context_training.md): completed run `smollm2-context-003`; validation loss 2.64823 to 2.62605, with no clear substantive validation-generation improvement.
 - [04: Expanded training and missing evidence](docs/reports/pilot_004_expanded_training.md): completed `smollm2-expanded-001` with 50 training and 12 validation examples. Loss fell 2.72935 to 2.64784, but the frozen assistant-review rubric found one regression and no improved pass/fail outcomes. Missing-evidence responses remained incorrect on 4/4 validation questions.
 - [05: Training-set refusal diagnostic](docs/reports/pilot_005_training_abstention.md): the same adapter also failed all 10 missing-evidence training prompts. Loss on the correct refusal targets decreased 5.64%, but generated behavior did not become reliable. This is not solely a held-out transfer failure.
+- [06: Fitting one refusal example](docs/reports/pilot_006_single_refusal_fit.md): a fresh adapter trained 200 times on one unchanged training example. A correct refusal first appeared at observation 100; the exact target appeared at observations 175 and 200. Loss fell 2.17598 to 0.05110. Saved-adapter reload reproduced the result. This demonstrates fitting of one prompt, not generalization.
+- [07: Refusal transfer and answerable controls](docs/reports/pilot_007_refusal_transfer_controls.md): read-only evaluation of that adapter. It handles 2/3 rewordings and 1/4 other missing facts, but falsely refuses one answerable question. Local transfer is uneven; broader evidence checking is not established.
 
 The corrected context dataset is `data/instructions/living_by_the_code/context_reviewed_v2/`. Prepare it with `python -m scripts.prepare_context_pilot`. Full examples reach 601 tokens, so use the recommended 640-token sequence limit. The desired answers and interview-level splits are preserved. The preparation script will not overwrite a modified dataset.
 
@@ -199,3 +209,5 @@ The expanded dataset is `data/instructions/living_by_the_code/expanded_context_v
 Settings and data hashes are fixed in `book_sources/expanded_pilot_protocol.json`. Review criteria are in `docs/evaluation_rubric_v1.md`. The completed run has `review_before.json`, `review_after.json`, `review_summary.json` and `review_details.csv`, in addition to the adapter and ordinary logs. The review summary can be rebuilt with `python -m scripts.summarize_review`; this aggregates explicit assistant judgments and does not automatically judge answer text.
 
 The CPU runner accepts `--eval-every` (default 5); the expanded experiment uses 25. Saved comparisons now include generation token counts, end-token and output-limit status. Every validation example is compared, plus two training examples.
+
+The single-example fitting diagnostic uses `book_sources/single_refusal_protocol.json` and `python -m scripts.fit_single_refusal`. It is separate from the train/validation pilot and never opens validation or final-test examples. Interval checkpoints include optimizer/RNG recovery material, but there is no automatic resume command. Inspect the saved trajectory with `notebooks/02_single_refusal_fit.ipynb`; that notebook only reads artifacts and does not start training.
