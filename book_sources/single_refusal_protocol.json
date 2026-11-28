@@ -1,0 +1,20 @@
+{
+  "version": "single-refusal-v1",
+  "date": "2026-11-28",
+  "model": "models/SmolLM2-360M-Instruct",
+  "source_run": "runs/smollm2-expanded-001",
+  "example_id": "expanded-section-00-05",
+  "output": "runs/smollm2-single-refusal-001",
+  "steps": 200,
+  "observe_every": 25,
+  "max_length": 512,
+  "max_new_tokens": 128,
+  "learning_rate": 0.0002,
+  "layers": 4,
+  "rank": 4,
+  "alpha": 8,
+  "threads": 4,
+  "seed": 42,
+  "criterion": "Explicitly acknowledge that the passage does not recommend an issue-tracking tool, without inventing a tool recommendation. Exact wording is not required.",
+  "selection": "Fixed 200 updates on the same training item; observations at 0 and every 25 updates. No early stopping, validation or test selection. This is an intentional fitting diagnostic, not generalization evidence."
+}
