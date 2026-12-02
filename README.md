@@ -1,5 +1,29 @@
 # Tokipona on PyTorch
 
+The next authorized experiment is [knowledge SFT v2](docs/knowledge_sft_v2.md):
+**1,500 closed-book candidates**, built as five prompt forms of 300 seed pairs,
+with a fresh adapter from the unchanged original instruction-tuned base. It has
+separate checks for recall of training facts and transfer to unseen interviews.
+The trainer saves checkpoints and requests temporary Windows wakefulness:
+
+```powershell
+.\.venv\Scripts\python.exe -u -m scripts.train_knowledge_1500
+```
+
+Run state is recorded under `runs/knowledge-sft-v2-001/`; `completed.json` marks
+successful completion. Both existing Ollama models remain unchanged.
+
+For direct model testing without automatic book retrieval, use the
+[controlled Ollama console](docs/ollama_console.md):
+
+```powershell
+.\.venv\Scripts\python.exe -m tokipona_torch.ollama_console
+```
+
+It defaults to fresh requests, shows the system instruction and CPU settings,
+supports multiline prompts (`/paste`, then `/send`) and same-prompt comparisons
+(`/compare`), and saves exact requests and responses under `runs/ollama-console/`.
+
 An interactive experiment for understanding instruction tuning in Python/PyTorch on an **Intel i7 CPU with 32 GB RAM**. The starting model is `HuggingFaceTB/SmolLM2-360M-Instruct`.
 
 The goal is to turn an English PDF into traceable instruction/answer examples, train a small LoRA adapter, and inspect exactly what changes before and after training. GPU training is outside the current experiment.
