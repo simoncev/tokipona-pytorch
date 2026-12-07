@@ -1,0 +1,186 @@
+"""Paired access questions from 120 reviewed source cards, 30 PDF pages.
+
+Social judgments and predictions are attributed to the book, not verified facts.
+"""
+CARDS = {
+9: [
+('Where do the authors see algorithms affecting everyday life?', 'In work, social interaction, health care, transportation, commerce and industry.', 'Which parts of life illustrate the broad reach of algorithms in the introduction?', 'Professional and social life, alongside services such as transport and health care.', 'professional lives'),
+('How do the authors describe algorithms\' contribution to research?', 'They transform research across the natural sciences, social sciences and humanities.', 'Which research domains are affected beyond the natural sciences?', 'The social sciences and humanities.', 'humanities'),
+('Why are some large algorithms compared with cathedrals?', 'The comparison emphasizes their ambition, scale and contributions from thousands of people.', 'Which analogy illustrates the ambition and scale of large software systems?', 'Cathedrals.', 'cathedrals'),
+('What kinds of fears accompany the promised benefits of algorithms?', 'The introduction discusses fears about jobs, surveillance, financial disruption and loss of control.', 'Why does the introduction present algorithms as both impressive and troubling?', 'Their benefits coexist with fears about their social consequences.', 'worrisome'),
+],
+13: [
+('Why does a practiced baker not reinvent bread making each day?', 'The baker has learned and remembers a repeatable recipe.', 'What does the experienced baker reuse instead of improvising each time?', 'A learned bread recipe.', 'recipe'),
+('How does the bread recipe reduce uncertainty?', 'It gives the baker a dependable procedure for producing the bread.', 'Which benefit of a recipe is illustrated by knowing bread will be ready for dinner?', 'Reduced uncertainty about the outcome.', 'uncertainty'),
+('Why can people without baking talent still make chapatis?', 'They can follow a recipe developed by more skilled bakers.', 'How does a recipe make another person\'s expertise reusable?', 'It describes a procedure that others can follow without reinventing it.', 'chapati'),
+('What role does copying play in the authors\' account of civilization?', 'People preserve and spread inventions by copying them and sometimes improving them.', 'How can an invention contribute beyond the original inventor?', 'Others can copy, use and improve it.', 'civilization'),
+],
+16: [
+('When does the described Euclidean remainder computation stop?', 'When a division leaves remainder zero.', 'What condition terminates the repeated division procedure?', 'A zero remainder.', 'remainder is zero'),
+('What is returned when that Euclidean computation reaches a zero remainder?', 'The current divisor, called b in the description.', 'Which current number is the result at termination of the remainder procedure?', 'The divisor b.', 'number b'),
+('Where does the word algorithm come from according to the book?', 'From the name of the mathematician al-Khwarizmi.', 'Which mathematician\'s name is the source of the word algorithm?', 'Muhammad ibn Musa al-Khwarizmi.', 'name gave us'),
+('Why is walking from the Louvre to the Eiffel Tower an algorithm example?', 'Following the stated route is a procedure for reaching a destination.', 'Where does the book\'s Paris walking procedure take the traveler?', 'From the Louvre Museum to the Eiffel Tower.', 'Louvre'),
+],
+20: [
+('Why need an algorithm not be written in words to be executed?', 'A procedure can exist and be carried out independently of its verbal description.', 'What does executing a familiar route without describing it illustrate?', 'An algorithm can be used without being put into words.', 'independently'),
+('How do successful scout ants guide other ants toward food?', 'They leave a pheromone trail that other ants follow.', 'Which signal communicates a food route to nearby ants?', 'A pheromone trail.', 'pheromones'),
+('Why does the shorter ant trail receive more reinforcement?', 'Ants can complete more round trips in the same time and deposit more pheromones.', 'How does faster travel strengthen a shorter route in the ant example?', 'More frequent trips deposit more pheromones along it.', 'round trips'),
+('What happens to a poorly reinforced longer ant trail?', 'Its pheromones evaporate and the trail can disappear.', 'Which property of pheromones helps an unused route fade?', 'Their volatility.', 'volatile'),
+],
+27: [
+('Why do the authors say new inventions can inspire both hope and worry?', 'The same expanded possibilities can support desirable or harmful futures.', 'What does technological possibility alone fail to determine in the conclusion?', 'Whether society chooses a better or a worse outcome.', 'possibilities'),
+('When would elder-care robots count as progress in the authors\' example?', 'When they improve care, provide daily assistance and increase autonomy.', 'Which benefits make elder-care robots desirable in the conclusion?', 'Better medical care, practical support and greater autonomy.', 'autonomy'),
+('When would the use of elder-care robots be a step backward?', 'When it becomes an excuse for people to abandon caring for those in need.', 'Why should robots not become a reason to withdraw human care?', 'The authors regard disengagement from caring for vulnerable people as a regression.', 'excuse'),
+('Who must choose how the possibilities created by algorithms are used?', 'People and society must make those choices.', 'What final responsibility do the authors place on us?', 'To choose the kind of world we build with algorithms.', 'choose'),
+],
+28: [
+('What other objects must be considered to explain the modern importance of algorithms?', 'Computers and programs, rather than algorithms alone.', 'Why is the modern transformation not explained merely by algorithms being ancient?', 'Machines and programs made it possible to execute them in new ways.', 'computers and programs'),
+('How has the focus of technological anxiety shifted in the authors\' account?', 'From computers and robots as objects toward algorithms and the idea that objects think.', 'Which newer word replaced computers and robots at the center of the described fears?', 'Algorithms.', 'shift'),
+('Why can a learned algorithm be performed mechanically?', 'Its procedure can be followed without inventing a solution again.', 'What does mechanically applying a learned procedure avoid requiring each time?', 'Fresh imagination or invention for that same task.', 'mechanically'),
+('How can routine execution free human imagination?', 'It allows people to devote their creativity to other tasks, including inventing algorithms.', 'Where can talent be directed once a routine procedure has been learned?', 'Toward new tasks and new algorithmic inventions.', 'invent new algorithms'),
+],
+31: [
+('Why do the authors call a smartphone a pocket computer?', 'One programmable object performs functions such as calling, photography, timekeeping and music playback.', 'Which formerly separate devices are combined in the smartphone example?', 'A telephone, camera, watch and music player.', 'pocket computer'),
+('How did networking extend the role of individual computers?', 'Connected computers could form increasingly complex computer systems.', 'What does connecting computers into networks enable?', 'More complex systems built from multiple computers.', 'networks'),
+('What is a computer program in the book\'s definition?', 'A description of an algorithm in a programming language.', 'How is an algorithm specified for an all-purpose machine to execute?', 'It is described as a program in a programming language.', 'programming language'),
+('Why is the modern transformation about more than procedures alone?', 'It also depends on machines that execute procedures and the development of computer science.', 'Which invention makes the automatic execution of algorithms central to the transformation?', 'The computer, together with programs and computer science.', 'machines to run'),
+],
+38: [
+('What historical use of computers opens the chapter on applications?', 'Performing computations that transform data, typically numbers.', 'Which original computer role includes solving equations?', 'Numerical and other data computation.', 'Computation'),
+('What three operations characterize the information-management examples?', 'Storing, querying and updating information.', 'How does a computer manage a library catalog or client records?', 'By storing the records, answering queries and updating them.', 'store, query'),
+('Why can a computer be useful even when a lookup algorithm is simple?', 'The quantity of data may be too large for convenient manual handling.', 'What makes straightforward catalog lookup worth automating?', 'The volume of information involved.', 'volume'),
+('Why must valuable information be protected against hardware failure?', 'Losing it would harm the community of users that depends on it.', 'Which practical requirement accompanies storing a valuable shared catalog?', 'Protection against failures that could lose the information.', 'hardware failure'),
+],
+41: [
+('How does the chapter distinguish analog and digital sound representation?', 'Analog representation varies continuously; digital representation uses a sequence of numbers.', 'What does a digital microphone produce as its representation of sound?', 'A series of numbers or symbols.', 'series of numbers'),
+('Why can computers process digitally represented sound?', 'Its numerical representation can be manipulated by algorithms.', 'Which sound representation is directly suited to algorithmic processing?', 'The digital representation.', 'treated by algorithms'),
+('How can algorithms help correct a digitally captured image?', 'They can compensate for distortions in the captured image.', 'What image-processing task illustrates correcting a capture problem in software?', 'Correcting geometric image distortion.', 'distortion'),
+('Why do the authors associate digital tools with wider access to production?', 'Ordinary computers and signal-processing software make formerly professional tools more accessible.', 'Which combination lets beginning musicians process recordings without a traditional studio?', 'A digital microphone, an ordinary computer and signal-processing software.', 'ordinary computer'),
+],
+45: [
+('What is a computable problem in the chapter\'s terminology?', 'A problem that can be solved by an algorithm.', 'Which term is used for a problem admitting an algorithmic solution?', 'Computable, or decidable in the chapter\'s terminology.', 'computable'),
+('What does undecidable mean here?', 'No algorithm can solve the problem in general.', 'When is a problem beyond algorithmic solution rather than just inconvenient?', 'When it is undecidable.', 'undecidable'),
+('Why would gathering more programmers not solve an undecidable problem?', 'The obstacle is the absence of a general algorithm, not a shortage of programming effort.', 'Which computational limit cannot be removed simply by adding programmers?', 'Undecidability.', 'programmers'),
+('What common computational class did the compared formal languages express?', 'The same class of algorithmically solvable problems.', 'Why does changing among the discussed equivalent formal languages not remove undecidability?', 'They express the same computational capabilities.', 'same class'),
+],
+48: [
+('Why do compilers use heuristics to remove unused code?', 'A completely general algorithm for identifying all useless code is unavailable.', 'What can heuristic dead-code removal fail to guarantee?', 'That every unused piece of code has been eliminated.', 'heuristics'),
+('Why can a computable problem still be impractical to solve?', 'The required computation time may be prohibitively large.', 'Which distinction separates algorithmic solvability from practical feasibility?', 'An algorithm may exist but require too much time.', 'computable'),
+('How does exhaustive route search attack the traveling-salesman example?', 'It lists possible routes and tests them.', 'Why does enumerating all possible tours become impractical?', 'The number of candidate routes grows extremely rapidly with the number of clients.', 'routes'),
+('When can the described brute-force route search be used in practice?', 'Only when the number of clients is very small.', 'Which input-size restriction keeps exhaustive tour enumeration manageable?', 'A very small number of destinations.', 'very small'),
+],
+54: [
+('What changes besides knowledge during a scientific revolution in the authors\' account?', 'Ways of thinking, asking questions and answering them.', 'Why is a scientific revolution more than a list of new results?', 'It also changes the methods used to seek and justify answers.', 'ways of thinking'),
+('Where did the older approach described in this chapter seek answers?', 'In authoritative ancient texts.', 'Which authority-based method is contrasted with modern observation?', 'Accepting answers from ancient writers without questioning their basis.', 'ancient texts'),
+('Which two methods gradually displaced the described reliance on ancient authority?', 'Mathematization and observation.', 'How did the newer scientific method seek support beyond inherited texts?', 'Through mathematical treatment and empirical observation.', 'mathematization'),
+('What alternative name do the authors give computational thinking?', 'Algorithmic thinking.', 'Which two terms are treated as roughly synonymous for the new ways of thinking?', 'Computational thinking and algorithmic thinking.', 'algorithmic thinking'),
+],
+57: [
+('Why do the mechanic and traffic officer use different descriptions of a car?', 'Their tasks require different levels of abstraction.', 'Which viewpoint needs more internal car detail, the mechanic\'s or the traffic officer\'s?', 'The mechanic\'s viewpoint.', 'mechanic'),
+('How can the same banknote have several accurate descriptions?', 'It can be viewed as paper, money or an information carrier at different abstraction levels.', 'What does describing a banknote as paper and as money illustrate?', 'Different valid levels of abstraction for the same object.', 'banknote'),
+('Which three views of a circuit board illustrate shifting abstraction levels?', 'Transistors, logic gates and an implementation of an algorithm.', 'How can a computer scientist change viewpoint without changing the physical circuit?', 'By interpreting it at transistor, logic-gate or algorithm level.', 'logic gates'),
+('What should a computer scientist seek first when describing a new problem?', 'A suitable level of abstraction.', 'Why does abstraction matter in programming and circuit design?', 'Choosing the right level helps express and solve the problem.', 'right level'),
+],
+62: [
+('What did Benjamin Sabatier do in the performance described in the chapter?', 'He sharpened pencils for thirty-five hours over five days.', 'When did the described pencil-sharpening performance take place?', 'In 2002.', '2002'),
+('Why does the pencil-sharpener example suggest sharing could reduce production?', 'Most individually owned sharpeners are used only briefly and remain idle most of the time.', 'What underused property of personal sharpeners motivates the communal alternative?', 'Their very low utilization.', 'few minutes'),
+('Which objects are offered as further candidates for sharing?', 'Drills, bicycles and lawn mowers.', 'Where else might the underused-tool sharing argument apply?', 'To items such as drills, bicycles and lawn mowers.', 'drills'),
+('Why are pacemakers and toothbrushes exceptions to the sharing example?', 'Pacemakers are continuously needed, while toothbrushes are highly personal.', 'When is sharing less suitable in the chapter\'s examples?', 'When an object is needed continuously or is too personal to share.', 'toothbrushes'),
+],
+65: [
+('What boundary problem can accompany telecommuting according to the authors?', 'Work and personal life can become harder to separate.', 'Which drawback qualifies the transport-time benefit of remote work?', 'The breakdown of boundaries between professional and personal life.', 'boundaries'),
+('Why can algorithms reduce the extra cost of sharing resources?', 'Much of the coordination cost is information processing, which algorithms can make cheaper.', 'Which cost links car sharing and space sharing in the authors\' analysis?', 'The cost of processing coordination information.', 'information processing'),
+('How can one home serve several roles in the described digital economy?', 'It can function as office space, tourist accommodation and a place to order goods or food.', 'Which example illustrates a single space supporting several services?', 'A home used for remote work, rentals and online purchasing.', 'home'),
+('What factors influence whether a company hires a full-time translator?', 'The volume of translations and the difficulty of finding translators when needed.', 'Why might repeatedly arranging individual translations be costly?', 'Searching, waiting, negotiating prices and agreeing delivery all require coordination.', 'translator'),
+],
+70: [
+('When might driving and translation occupations shrink in the authors\' scenario?', 'If algorithms perform the relevant tasks as well as or better than humans.', 'Which condition underlies the chapter\'s possible disappearance of some occupations?', 'Comparable or superior algorithmic performance on their tasks.', 'perform as well'),
+('What new kinds of work can automation create in the chapter\'s account?', 'Designing, implementing and supporting algorithms.', 'Which human activities remain necessary around newly automated systems?', 'Their design, implementation and support.', 'implement'),
+('Why do the authors question the robustness of the current concept of work?', 'The same goods and services may require substantially less human labor.', 'What possible change motivates rethinking work rather than only individual jobs?', 'A reduction in the total work required to provide services and goods.', 'much less work'),
+('What concern does the cited Andrew Ng passage raise about the pace of change?', 'Workers may have much less time to adapt than during earlier industrial transitions.', 'Why might the comparison with a two-century industrial transition be unsettling?', 'A faster transition can leave affected workers less time to adjust.', 'two centuries'),
+],
+73: [
+('Why do the authors reject the idea that intellectual professions are immune to automation?', 'Those professions also contain repetitive tasks that algorithms can perform.', 'Which feature makes parts of legal, medical and teaching work automatable?', 'Repetitive tasks within those professions.', 'repetitive'),
+('What legal task is named as an example of repetitive intellectual work?', 'Case-law research.', 'Where do the authors locate an automation opportunity within lawyers\' work?', 'In repetitive activities such as researching case law.', 'case-law'),
+('How might online teaching change instructors\' use of time in the authors\' view?', 'Less repeated course delivery could leave more time for individual student support.', 'Which teaching activity could receive more attention when routine delivery is reduced?', 'Individual student support.', 'individual student support'),
+('What benefit beyond cost savings do the authors claim for online instruction?', 'Improving the transmission of knowledge between generations.', 'Why is cheaper delivery not the only goal assigned to online instruction?', 'The authors also see potential improvements in learning and knowledge transmission.', 'transmission of knowledge'),
+],
+79: [
+('What makes a good rival?', 'One person\'s use reduces or prevents another person\'s use of that same good.', 'Why does eating one apple illustrate rivalry?', 'Another person cannot eat that same apple afterward.', 'rival goods'),
+('How does a non-rival good differ from a rival one?', 'One person\'s use need not reduce the amount available to another.', 'Which property lets multiple people benefit without splitting a fixed share?', 'Non-rivalry.', 'non-rival'),
+('Why is radio listening used as a non-rival example?', 'One listener does not prevent another from listening.', 'Which older service illustrates non-rival consumption before digital copying?', 'Radio broadcasts.', 'radio'),
+('How does digitization change the sharing of books, recordings and films in the book\'s account?', 'Copies can be reproduced at negligible marginal cost without consuming the original.', 'Why do the authors classify digital copies as non-rival?', 'Making or using a copy does not deprive others of their copies.', 'duplicated'),
+],
+82: [
+('Why do reproducible digital goods raise a compensation question?', 'Creators still need income even when additional copies cost very little.', 'What economic problem remains despite cheap digital reproduction?', 'How to compensate creators for their work.', 'mechanisms'),
+('How do subscription streaming platforms provide a compensation mechanism?', 'They collect subscription revenue and can redistribute some of it to musicians.', 'Where can artists\' income come from when an extra streamed song has no extra user charge?', 'From revenue collected through subscriptions.', 'subscription'),
+('Who created the General Public License according to the book?', 'Richard Stallman.', 'Which license is associated with Stallman in the chapter?', 'The GNU General Public License, or GPL.', 'General Public'),
+('Why does copyleft use copyright principles?', 'To preserve users\' rights to use, modify and redistribute free software.', 'Which freedoms is the described copyleft mechanism intended to protect?', 'Using, modifying and distributing the software.', 'copyright'),
+],
+90: [
+('What online activity illustrates digitized public administration?', 'Filing taxes through an online service.', 'Where do citizens encounter digital government in the chapter\'s first example?', 'In online tax filing.', 'taxes'),
+('How can digital tools help residents report public infrastructure problems?', 'A website can let them notify authorities about roads needing repair.', 'Which local problem can residents report through the described website?', 'Roads in need of repair.', 'roads'),
+('Why might digital administration improve consistency in the authors\' view?', 'A system can apply the same stated rule to everyone more consistently.', 'Which potential fairness benefit do the authors associate with applying one rule uniformly?', 'More equitable administrative treatment.', 'same rule'),
+('Why can online-only social-assistance applications exclude vulnerable people?', 'Some intended beneficiaries lack the digital skills needed to use them.', 'When can administrative digitization create a barrier instead of easier access?', 'When people who need the service cannot readily use its online interface.', 'vulnerable'),
+],
+98: [
+('What makes community life possible in the opening definition?', 'Rules specifying members\' rights and obligations.', 'Which two kinds of commitments are central to the chapter\'s community definition?', 'Rights and obligations.', 'obligations'),
+('Which collective entities are considered alongside individual people?', 'Companies and associations.', 'How has the chapter\'s notion of community membership broadened?', 'It can include groups of people treated as entities with rights and duties.', 'companies'),
+('Why introduce a hypothetical roommate group in the accounting example?', 'It simplifies debts by relating members to the group rather than directly to one another.', 'How does a group account simplify a shared grocery purchase?', 'It records contributions and reimbursement through the group.', 'roommate group'),
+('What practical need supports giving the roommate group a distinct identity?', 'Opening a bank account in the group\'s name with associated rights and obligations.', 'Where would the hypothetical group need an identity separate from its members?', 'In its relationship with a bank.', 'bank account'),
+],
+105: [
+('Why can an algorithm be used for harmful as well as beneficial purposes?', 'It is a tool whose design and use can serve different human intentions.', 'What does comparing personalized medicine with surveillance illustrate?', 'The same analytical capability can be used for benefit or harm.', 'better or for worse'),
+('What makes the payroll-bonus example discriminatory?', 'It gives bonuses according to characteristics such as nationality, skin color or gender.', 'Why does automating a discriminatory bonus policy not make it morally acceptable?', 'The discrimination remains objectionable regardless of whether a person or algorithm carries it out.', 'bonus'),
+('Why do the authors deny that an algorithm itself is a moral actor?', 'They argue that it has no intention of its own.', 'Where does the intention to discriminate come from in the payroll example?', 'From the people designing the discriminatory rule.', 'intention'),
+('Who bears responsibility for an algorithm\'s actions in the authors\' account?', 'The people who design, adapt, configure, choose and use it.', 'Which human roles must examine and answer for harmful algorithmic behavior?', 'Its designers and the people who configure, select and operate it.', 'responsible'),
+],
+113: [
+('What intellectual capacity do digital storage systems especially externalize?', 'Memory.', 'How do computers extend the storage of information beyond human recall?', 'They keep information outside our heads for later access.', 'memory'),
+('Which tools illustrate sophisticated access to externalized information?', 'Digital calendars, search engines and database-management systems.', 'Where can someone retrieve information they no longer need to memorize?', 'Through tools such as calendars, search engines and databases.', 'search engines'),
+('Why can externalizing memory create privacy problems?', 'Personal information stored outside our heads can be collected and accessed in new ways.', 'What social concept is changed by widespread storage of personal information?', 'Privacy.', 'privacy'),
+('What kinds of everyday activity generate personal data in the chapter?', 'Messages, photos, purchases, web activity, social-media interactions and recorded journeys.', 'Which mobile-phone feature can preserve a history of someone\'s routes?', 'GPS itinerary recording.', 'GPS'),
+],
+116: [
+('Why do the authors call for questioning broad surveillance?', 'They argue that security measures can restrict fundamental rights, especially privacy.', 'Which fundamental right is emphasized in the surveillance critique?', 'The right to privacy.', 'fundamental rights'),
+('Who should independently oversee surveillance in the authors\' proposal?', 'An independent judiciary.', 'Which institution is named as a check on surveillance powers?', 'The judiciary, acting independently.', 'judiciary'),
+('What limits do the authors want society to impose on surveillance?', 'Collectively justified restrictions and independent oversight.', 'Why is technical capacity to collect data not sufficient justification for surveillance?', 'Its legitimacy and limits require collective scrutiny.', 'collective responsibility'),
+('Which actors besides governments are interested in personal data?', 'Companies, especially major web businesses.', 'Why is privacy not solely a question of government surveillance?', 'Commercial organizations also monitor and analyze personal data.', 'Governments'),
+],
+124: [
+('Why do fairness and related expectations matter for algorithms in the community?', 'The authors see them as conditions for trust and peaceful coexistence.', 'What social benefit motivates demanding fair algorithmic behavior?', 'A climate of trust.', 'trust'),
+('When do the authors consider algorithmic expectations especially critical?', 'When an algorithm exercises power over people\'s lives.', 'Which decision example illustrates the power of an algorithm over an individual?', 'Approving or refusing a bank loan.', 'bank loan'),
+('What does blindfolded Justice symbolize in the chapter\'s fairness account?', 'Deliberately disregarding certain personal characteristics in a decision.', 'Which characteristics do the authors say a fair decision should deliberately ignore?', 'Characteristics such as gender and ethnic origin.', 'blindfolded'),
+('Why can fairness in human decisions be difficult to verify?', 'People can favor others unconsciously because of appearance or social status.', 'What do the restaurant and oral-exam examples illustrate?', 'The difficulty of detecting unconscious favoritism.', 'unconsciously'),
+],
+134: [
+('Why examine the digital revolution alongside the ecological transition?', 'They are simultaneous transformations whose interactions affect society and nature.', 'Which two transformations frame the chapter on ecology?', 'The digital revolution and the ecological transition.', 'ecological transition'),
+('Why is comparing computer science and ecological thinking difficult?', 'Neither field has one unanimous viewpoint.', 'What prevents either movement from being treated as a single uniform opinion?', 'Internal diversity and disagreement within each.', 'unanimity'),
+('What mistake can arise when comparing the two movements?', 'Confusing the positions of particular individuals with those of an entire field.', 'Why must individual computer scientists\' and ecologists\' views be distinguished from broad trends?', 'Their personal agreements or conflicts need not represent everyone.', 'certain computer scientists'),
+('Which computational development helped make large-scale climate analysis possible?', 'The development of large algorithmic models.', 'How did the earliest computers contribute to the scientific study of climate in the authors\' account?', 'They enabled large-scale algorithmic modeling.', 'large-scale'),
+],
+142: [
+('What did the cited 2012 Royal Society report recommend?', 'Introducing computer science education in schools.', 'Which institution published the report Shutdown or Restart?', 'The Royal Society.', 'Royal Society'),
+('Why did the cited critique distinguish software use from computer science education?', 'Using software does not explain how software is made.', 'What understanding was missing from a curriculum focused only on operating software?', 'How programs and computing systems are created.', 'how it'),
+('When was AP Computer Science introduced according to the book?', 'In 1984.', 'Which United States high-school subject is cited as an early specialized computing course?', 'AP Computer Science.', '1984'),
+('Why does offering a national course name not guarantee universal access in the described US system?', 'Schools in the fragmented system were not required to offer it.', 'Which limitation qualified the availability of AP Computer Science in the account?', 'Individual schools were not obliged to provide the course.', 'not required'),
+],
+152: [
+('Which human capacities does the chapter initially list as markers of uniqueness?', 'Speech, cultural transmission, self-awareness, exchange and empathy.', 'What examples introduce the question of whether humans are unique?', 'Capacities such as language, culture, self-awareness and empathy.', 'empathy'),
+('Why does animal-behavior research challenge claims of exclusive human capacities?', 'Some capacities appear to varying degrees in other animals.', 'Where else does the chapter locate forms of capacities once thought uniquely human?', 'In the animal kingdom.', 'animal kingdom'),
+('How can algorithm design challenge the idea of uniquely human faculties?', 'An algorithm may simulate a faculty that people previously regarded as exclusive to humans.', 'When does the authors\' argument say human uniqueness is reduced by computing?', 'When an algorithm can simulate a supposedly unique faculty.', 'simulating a faculty'),
+('What tension do the authors identify in discussion of humanism?', 'Human uniqueness is questioned while moral commitments such as respect for human life are celebrated.', 'Which moral commitment is cited as a positive effect alongside questions about human uniqueness?', 'Respect for human life.', 'respect for human life'),
+],
+159: [
+('What preliminary question must be addressed when asking whether an algorithm can be intelligent?', 'What the word intelligent means.', 'Why is the algorithmic-intelligence question partly a question of definition?', 'It depends on the meaning assigned to intelligence.', 'adjective'),
+('How does computing change the status of creating an intelligent being in the authors\' account?', 'It makes the possibility a scientific question rather than only a literary or mythical theme.', 'Where did the idea of artificially created intelligent beings appear before computer science?', 'In mythology, magic and literature.', 'mythology'),
+('Who creates the wooden puppet Pinocchio in the example?', 'Geppetto.', 'Which artificial character is associated with Geppetto?', 'Pinocchio.', 'Geppetto'),
+('What role does the Golem example play in the discussion?', 'It illustrates the longstanding cultural theme of making an artificial humanlike being.', 'Which clay humanoid appears among the examples of created beings?', 'The Golem.', 'Golem'),
+],
+165: [
+('How do the authors characterize the boundary between human and machine abilities?', 'They suggest it can be a matter of degree rather than a fixed difference in nature.', 'Why does considering many different faculties blur a single human-machine boundary?', 'People and machines can excel at different tasks to different degrees.', 'degree'),
+('Which futurist made the predictions about brain backup described in the chapter?', 'Ray Kurzweil\'s predictions.', 'Which futurist is cited in the discussion of biological and non-biological intelligence?', 'Ray Kurzweil.', 'Ray'),
+('Why should the cited future brain-backup prediction not be presented as an established fact?', 'The book explicitly identifies such predictions as their author\'s views.', 'How do the authors qualify Kurzweil\'s forecasts?', 'As predictions belonging to their author, not demonstrated outcomes.', 'predictions'),
+('Which faculties does the chapter cautiously suggest computers may not share with us?', 'Creativity, emotions and self-awareness.', 'What three capacities end the page\'s discussion of possible remaining differences?', 'Creativity, emotions and self-awareness.', 'emotions'),
+],
+}
