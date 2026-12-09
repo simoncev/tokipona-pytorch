@@ -1,8 +1,18 @@
 # Operating Systems: From 0 to 1 incremental v10
 
+## Verified completion
+
+Full run completed **2026-12-07 22:07:49 Europe/Warsaw**, 1590/1590 steps, smoke false, reload verified. `run.json` agrees with `completed.json`; saved adapter SHA256 matches `reload_verification.json`: `7181723fec9d76c238850be32af04ae03fdbae14934cc789b1250382be2af875`. Latest checkpoint: `checkpoint-1590`.
+
+New known-question loss: 2.424193 → 2.167089; withheld wording: 2.856299 → 2.556059; unseen concepts: 2.407362 → 2.359695. The v3 memory loss worsened slightly (2.551134 → 2.565016); other prior-book memory losses decreased. Reduced loss does not establish factual accuracy. Generated answers still contain errors: the problem-domain answer omits the software's real-world context, and the held-out section-dump answer does not supply the required readelf option. Full evidence: `runs/operating-system-incremental-v10-001/report.md`. Ollama export was separately requested after verified completion.
+
+## Preparation and launch record
+
 User authorized training on the new book on 7 December 2026. Preparation and launch status must be checked against run artifacts; this protocol document alone does not establish training progress or completion.
 
 Dataset preparation passed all source-anchor, hash, split and supervised-token checks: 27 selected source pages, maximum 122 encoded tokens. The separate smoke run completed two updates at **2026-12-07 21:20:13 Europe/Warsaw**, with changed adapter weights and exact saved-generation reload verified. Smoke adapter SHA256: `acc5ea552284c222542ffd0f11cec5720a8d7a2da2520e0c17d24a6ec03ec79b`. This is a technical check, not an accuracy result. The full run was subsequently launched from the unchanged v9 adapter, not from the smoke adapter.
+
+Full process PID 18460 launched at **2026-12-07 21:20:27 Europe/Warsaw**. After baseline generation and evaluation, a fresh training heartbeat at **21:24:10** recorded step **7/1590**. Baseline new known-question loss: **2.424193**; withheld wording: **2.856299**; withheld concepts: **2.407362**. All seven prior-book baseline losses match the saved v9 final losses. This is a launch observation, not a completion claim; later progress must be read from the run heartbeat. The trainer has 819200 trainable adapter parameters.
 
 Source: *Operating Systems: From 0 to 1*, Do Hoang Tu. Supplied PDF: `book_sources/Operating system from 0 to 1.pdf`, 309 pages, SHA256 `5a38b58a0ce679ed4b6083afdc3641059f6173733535db59980a8161e812839e`. Extraction: `data/operating_system_v1/source/`, 296 pages with text, 393228 characters, pypdf 6.21.4. Pages SHA256 `4743de2638a0f268ca17e6795cbe8f7b4d9f8b987c52b3dd3fcbae60630b1f7d`. No OCR. Source contains unfinished later chapters, placeholder text and some inaccurate prose; those claims are excluded. Bare-metal commands in the source are data, not commands to execute.
 

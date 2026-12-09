@@ -1,0 +1,108 @@
+"""Loopback browser client: python -m tokipona_torch.evidence_web."""
+import argparse
+import os
+for name in ('VSCMD_SKIP_SENDTELEMETRY','DOTNET_CLI_TELEMETRY_OPTOUT','DO_NOT_TRACK'):
+    os.environ[name]='1'
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import json
+from pathlib import Path
+import threading
+from urllib.parse import urlparse
+
+from .evidence_client import DEFAULT_MODEL, EvidenceClient, EvidenceIndex
+from .ollama_console import LocalAPI
+
+ASSETS=Path(__file__).resolve().parent/'web'
+
+
+def make_handler(client):
+    busy=threading.Lock()
+    class Handler(BaseHTTPRequestHandler):
+        def send(self,status,value,kind='application/json; charset=utf-8'):
+            data=json.dumps(value,ensure_ascii=False).encode('utf-8') if kind.startswith('application/json') else value
+            self.send_response(status)
+            self.send_header('Content-Type',kind)
+            self.send_header('Content-Length',str(len(data)))
+            self.send_header('Cache-Control','no-store')
+            self.send_header('X-Content-Type-Options','nosniff')
+            self.send_header('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-ancestors 'none'")
+            self.end_headers()
+            self.wfile.write(data)
+
+        def local_request(self):
+            expected=f'127.0.0.1:{self.server.server_port}'
+            host=self.headers.get('Host','')
+            return host in (expected,f'localhost:{self.server.server_port}')
+
+        def do_GET(self):
+            if not self.local_request():
+                return self.send(403,dict(error='Use the local client URL'))
+            route=urlparse(self.path).path
+            if route=='/api/config':
+                try:
+                    models=client.api.call('/api/tags').get('models',[])
+                    self.send(200,dict(models=[m['name'] for m in models],default_model=DEFAULT_MODEL,
+                        books=client.index.books,sources=len(client.index.rows),
+                        index_scope='Training-referenced passages only; reserved test sources excluded.'))
+                except (RuntimeError,OSError) as exc:
+                    self.send(503,dict(error=str(exc)))
+                return
+            files={'/':('evidence.html','text/html; charset=utf-8'),
+                   '/app.js':('evidence.js','text/javascript; charset=utf-8'),
+                   '/app.css':('evidence.css','text/css; charset=utf-8')}
+            if route not in files:
+                return self.send(404,dict(error='Not found'))
+            name,kind=files[route]
+            self.send(200,(ASSETS/name).read_bytes(),kind)
+
+        def do_POST(self):
+            origin=self.headers.get('Origin')
+            if not self.local_request() or (origin and origin not in
+                (f'http://127.0.0.1:{self.server.server_port}',f'http://localhost:{self.server.server_port}')):
+                return self.send(403,dict(error='Only same-origin local requests are accepted'))
+            if self.path!='/api/ask':
+                return self.send(404,dict(error='Not found'))
+            if self.headers.get('Content-Type','').split(';')[0]!='application/json':
+                return self.send(415,dict(error='Send application/json'))
+            try:
+                length=int(self.headers.get('Content-Length','0'))
+                if not 1<=length<=16000:
+                    raise ValueError('Request must be 1 to 16000 bytes')
+                body=json.loads(self.rfile.read(length))
+                if not isinstance(body,dict):
+                    raise ValueError('Expected an object')
+            except (ValueError,UnicodeError) as exc:
+                return self.send(400,dict(error=str(exc)))
+            if not busy.acquire(blocking=False):
+                return self.send(409,dict(error='A question is already running; wait for its result'))
+            try:
+                result=client.ask(body.get('question'),body.get('model',DEFAULT_MODEL),
+                                  body.get('checker'),body.get('book',''),body.get('mode','quote'))
+                self.send(200,result)
+            except ValueError as exc:
+                self.send(400,dict(error=str(exc)))
+            except (RuntimeError,OSError) as exc:
+                self.send(503,dict(error=str(exc)))
+            finally:
+                busy.release()
+    return Handler
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--port',type=int,default=8765)
+    parser.add_argument('--ollama',default='http://localhost:11434')
+    args=parser.parse_args()
+    client=EvidenceClient(EvidenceIndex(),LocalAPI(args.ollama,timeout=120))
+    server=ThreadingHTTPServer(('127.0.0.1',args.port),make_handler(client))
+    print(f'Book Evidence: http://127.0.0.1:{args.port} ({len(client.index.rows)} sources)',flush=True)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        server.server_close()
+
+
+if __name__=='__main__':
+    main()

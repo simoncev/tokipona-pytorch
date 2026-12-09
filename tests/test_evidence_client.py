@@ -1,0 +1,144 @@
+import json
+from pathlib import Path
+import tempfile
+import threading
+import unittest
+from http.client import HTTPConnection
+from http.server import ThreadingHTTPServer
+
+from tokipona_torch.evidence_client import EvidenceClient, EvidenceIndex, validate_claims, quote_candidates, unpack_draft
+from tokipona_torch.evidence_web import make_handler
+
+QUOTE='This name gave us the word algorithm.'
+SOURCE=dict(id='origin',book='Example',book_key='example',pages=[8],contributor='',excerpt=QUOTE,score=3)
+
+
+class FakeIndex:
+    fingerprint='test'
+    def search(self,question,book='',k=3):
+        return [SOURCE]
+
+
+class FakeAPI:
+    def __init__(self, replies):
+        self.replies=iter(replies)
+        self.calls=[]
+    def call(self,path,body=None):
+        if path=='/api/tags':
+            return dict(models=[dict(name='test:latest',digest='abc')])
+        self.calls.append(body)
+        return dict(done=True,done_reason='stop',message=dict(content=json.dumps(next(self.replies))))
+
+
+def draft(quote=QUOTE):
+    return dict(answerable=True,claims=[dict(text='This name gave us the word algorithm.',source_id='origin',quote=quote)])
+
+
+class EvidenceTests(unittest.TestCase):
+    def test_selection_copies_quote_from_source_not_generated_text(self):
+        selected=unpack_draft(dict(quote_id='Q1'),[dict(quote_id='Q1',source_id='origin',quote=QUOTE)])
+        self.assertEqual(selected['claims'][0]['text'],QUOTE)
+        self.assertEqual(selected['claims'][0]['quote'],QUOTE)
+
+    def test_question_sentences_are_not_answer_candidates(self):
+        source=dict(SOURCE,excerpt='Who named it? Al-Khwarizmi supplied the name algorithm.')
+        candidates=quote_candidates([source],'Who named the algorithm?')
+        self.assertTrue(candidates)
+        self.assertTrue(all('?' not in c['quote'] for c in candidates))
+
+    def test_math_notation_dots_do_not_break_a_definition(self):
+        source=dict(SOURCE,excerpt='Definition 3.4 For a and b, gcd.a;b/ is the largest number dividing both. We use it to reduce fractions.')
+        candidates=quote_candidates([source],'What is gcd?')
+        self.assertTrue(any('gcd.a;b/ is the largest number dividing both.' in c['quote'] for c in candidates))
+
+    def test_new_numbers_and_unrelated_content_are_rejected(self):
+        for answer in ('This name gave us the word algorithm in 1900.', 'Alan Turing invented a computer in England.'):
+            value=draft()
+            value['claims'][0]['text']=answer
+            with self.assertRaises(ValueError):
+                validate_claims(value,[SOURCE])
+
+    def test_fabricated_quote_and_unknown_source_are_rejected(self):
+        for value in [draft('Alan Turing invented this word.'),
+                      dict(answerable=True,claims=[dict(text='Answer',source_id='fake',quote=QUOTE)])]:
+            with self.assertRaises(ValueError):
+                validate_claims(value,[SOURCE])
+
+    def test_valid_quote_does_not_bypass_semantic_rejection(self):
+        api=FakeAPI([draft(),dict(verdict='unsupported',reason='Wrong name'),
+                     draft(),dict(verdict='uncertain',reason='Not enough evidence')])
+        with tempfile.TemporaryDirectory() as temp:
+            r=EvidenceClient(FakeIndex(),api,temp).ask('Origin?',model='test:latest')
+            self.assertEqual(r['status'],'excerpts_only')
+            self.assertEqual(len(api.calls),4)
+            self.assertFalse(r['claims'])
+            self.assertEqual(len(list(Path(temp).glob('*.json'))),1)
+
+    def test_success_preserves_exact_prompts_and_uses_fresh_contexts(self):
+        api=FakeAPI([draft(),dict(verdict='supported',reason='Matches')])
+        with tempfile.TemporaryDirectory() as temp:
+            r=EvidenceClient(FakeIndex(),api,temp).ask('Origin?',model='test:latest')
+        self.assertEqual(r['status'],'source_selected')
+        self.assertEqual(len(api.calls),2)
+        self.assertTrue(all(len(c['messages'])==2 for c in api.calls))
+        self.assertEqual(r['model_digest'],'abc')
+
+    def test_missing_quote_revises_once_then_returns_excerpts(self):
+        api=FakeAPI([draft('Fabricated quotation about Turing.'),draft('Another fabricated quotation.')])
+        with tempfile.TemporaryDirectory() as temp:
+            r=EvidenceClient(FakeIndex(),api,temp).ask('Origin?',model='test:latest')
+        self.assertEqual(r['status'],'excerpts_only')
+        self.assertEqual(len(api.calls),2)
+
+    def test_no_retrieval_never_calls_generation(self):
+        index=FakeIndex()
+        index.search=lambda *args,**kwargs: []
+        api=FakeAPI([])
+        with tempfile.TemporaryDirectory() as temp:
+            r=EvidenceClient(index,api,temp).ask('xyz',model='test:latest')
+        self.assertEqual(r['status'],'excerpts_only')
+        self.assertFalse(api.calls)
+
+    def test_index_excludes_unreferenced_reserved_sources(self):
+        with tempfile.TemporaryDirectory() as temp:
+            p=Path(temp)
+            row=dict(split='train',approved_for_training=True,evidence_ids=['allowed'],
+                     book='Example',book_key='example',messages=[dict(content='What is algorithm?'),dict(content='TARGET NEVER INDEXED')])
+            (p/'train.jsonl').write_text(json.dumps(row)+'\n',encoding='utf-8')
+            evidence=[dict(evidence_id='allowed',source_text='An algorithm is a finite procedure.',pdf_page=3),
+                      dict(evidence_id='reserved',source_text='SECRET HELDOUT PASSAGE',split='test')]
+            (p/'evidence.jsonl').write_text('\n'.join(map(json.dumps,evidence)),encoding='utf-8')
+            index=EvidenceIndex(p)
+            self.assertEqual([r['id'] for r in index.rows],['allowed'])
+            self.assertNotIn('target',index.counts[0])
+            self.assertTrue(index.search('algorithm',book='example'))
+            with self.assertRaises(ValueError):
+                index.search('algorithm',book='fake')
+
+    def test_http_rejects_cross_origin_and_non_json_posts(self):
+        server=ThreadingHTTPServer(('127.0.0.1',0),make_handler(object()))
+        thread=threading.Thread(target=server.serve_forever,daemon=True)
+        thread.start()
+        try:
+            conn=HTTPConnection('127.0.0.1',server.server_port)
+            conn.request('POST','/api/ask',body='{}',headers={
+                'Content-Type':'application/json','Origin':'https://untrusted.example'})
+            response=conn.getresponse()
+            self.assertEqual(response.status,403)
+            response.read()
+            conn.request('POST','/api/ask',body='{}',headers={'Content-Type':'text/plain'})
+            response=conn.getresponse()
+            self.assertEqual(response.status,415)
+            response.read()
+            conn.request('GET','/../../README.md')
+            response=conn.getresponse()
+            self.assertEqual(response.status,404)
+            response.read()
+            conn.close()
+        finally:
+            server.shutdown()
+            server.server_close()
+
+
+if __name__=='__main__':
+    unittest.main()

@@ -1,5 +1,13 @@
 # Tokipona on PyTorch
 
+The new [Book Evidence browser client](docs/evidence_client.md) retrieves selected passages from all eight books, uses bounded answer/review prompts, and shows citations and request traces. Exact source wording is the default; generated explanations remain experimental.
+
+```powershell
+.\.venv\Scripts\python.exe -m tokipona_torch.evidence_web
+```
+
+Open http://127.0.0.1:8765 while the server is running.
+
 The next authorized experiment is [knowledge SFT v2](docs/knowledge_sft_v2.md):
 **1,500 closed-book candidates**, built as five prompt forms of 300 seed pairs,
 with a fresh adapter from the unchanged original instruction-tuned base. It has

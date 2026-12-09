@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book Evidence · Local Ollama</title><link rel="stylesheet" href="/app.css"><script src="/app.js" defer></script></head>
+<body><div class="layout"><aside>
+<div class="brand"><span class="mark">B</span> BOOK EVIDENCE</div><p class="eyebrow">YOUR LOCAL READING DESK</p>
+<h1>Answers with<br>something behind them.</h1><p class="intro">Search your books. Read the evidence. Inspect how an answer was built.</p>
+<label for="book">Book collection</label><select id="book"><option value="">All eight books</option></select>
+<label for="model">Answer model</label><select id="model"></select>
+<label for="checker">Review model</label><select id="checker"><option value="">Same as answer model</option></select>
+<label for="mode">Answer style</label><select id="mode"><option value="quote">Exact source wording</option><option value="explain">Checked explanation · experimental</option></select>
+<p class="note">Using the same model twice is a consistency check, not independent verification.</p>
+<div class="collection"><span class="dot"></span><span id="collection">Connecting to local Ollama…</span></div>
+<p class="note" id="scope"></p></aside><main>
+<header><span class="eyebrow">READ · QUESTION · CHECK</span><span class="local">LOCAL OLLAMA</span></header>
+<section class="question"><h2>What would you like to understand?</h2><p>Ask naturally. Add a book or contributor when attribution matters.</p>
+<form id="ask"><label class="sr" for="question">Your question</label><textarea id="question" maxlength="2000" rows="3" required placeholder="Where does the word algorithm come from?"></textarea>
+<div class="question-footer"><span>Fresh context for every question</span><button id="submit" type="submit">Find an answer <span>↗</span></button></div></form>
+<div class="examples"><button type="button" data-question="Which mathematician's name is the source of the word algorithm?">Origin of “algorithm”</button><button type="button" data-question="In Living by the Code, what qualities does Britt Barak emphasize in a good leader?">Britt Barak on leadership</button><button type="button" data-question="How does an algorithm differ from a computer program?">Algorithm vs. program</button></div></section>
+<div id="progress" class="progress" role="status" aria-live="polite" hidden></div><div id="error" class="error" role="alert" hidden></div>
+<section id="result" hidden><div class="section-heading"><h2>The answer</h2><span id="status" class="badge"></span></div><p id="answer" class="answer"></p><p id="caveat" class="note"></p><div id="claims"></div>
+<div class="section-heading source-heading"><h2>Evidence on the desk</h2><span id="timing"></span></div><div id="sources" class="sources"></div>
+<details class="trace"><summary>Inspect the answer process</summary><p>Requests and responses are saved locally. A model's approval does not establish factual truth.</p><div id="trace"></div><button id="download" type="button">Download this record</button></details></section>
+<section id="empty" class="empty"><div class="lines">01 — Find relevant passages<br>02 — Draft claims with quotations<br>03 — Check, revise once, or show excerpts</div><p>The goal is a supported answer.<br>When that fails, the source stays visible.</p></section>
+</main></div></body></html>
