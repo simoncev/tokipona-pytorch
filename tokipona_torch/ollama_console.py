@@ -12,6 +12,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 from uuid import uuid4
+from .book_catalog import greeting, is_hello
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OPTIONS = dict(temperature=0.0, seed=42, num_ctx=4096, num_predict=256,
@@ -138,6 +139,11 @@ class Console:
                     options=dict(self.options))
 
     def ask(self, model, prompt, independent=False, comparison_id=None):
+        if comparison_id is None and not independent and is_hello(prompt):
+            answer = greeting()
+            self.journal.write('catalog', model=model, prompt=prompt, answer=answer)
+            print('\nAssistant: ' + answer)
+            return dict(message=dict(role='assistant', content=answer), done=True)
         body = self.build_request(model, prompt, independent)
         self.last_request = deepcopy(body)
         request_id = uuid4().hex

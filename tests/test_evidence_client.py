@@ -83,6 +83,26 @@ class EvidenceTests(unittest.TestCase):
         self.assertTrue(all(len(c['messages'])==2 for c in api.calls))
         self.assertEqual(r['model_digest'],'abc')
 
+    def test_attribution_reaches_draft_revision_and_both_reviews(self):
+        for mode in ('quote','explain'):
+            with self.subTest(mode=mode):
+                index=FakeIndex()
+                index.search=lambda *args,**kwargs: [dict(SOURCE,
+                    book='Living by the Code',contributor='Britt Barak')]
+                api=FakeAPI([draft(),dict(verdict='unsupported',reason='Revise'),
+                             draft(),dict(verdict='supported',reason='Supported')])
+                with tempfile.TemporaryDirectory() as temp:
+                    result=EvidenceClient(index,api,temp).ask('Origin?',model='test:latest',mode=mode)
+                self.assertEqual(len(api.calls),4)
+                for call in api.calls:
+                    prompt=call['messages'][1]['content']
+                    self.assertIn('Book: Living by the Code',prompt)
+                    self.assertIn('Contributor: Britt Barak',prompt)
+                    self.assertIn('PDF pages: 8',prompt)
+                    self.assertIn('SOURCE origin',prompt)
+                self.assertIn('Q1 (SOURCE origin):',api.calls[0]['messages'][1]['content'])
+                self.assertEqual(result['status'],'source_selected' if mode=='quote' else 'model_checked')
+
     def test_missing_quote_revises_once_then_returns_excerpts(self):
         api=FakeAPI([draft('Fabricated quotation about Turing.'),draft('Another fabricated quotation.')])
         with tempfile.TemporaryDirectory() as temp:

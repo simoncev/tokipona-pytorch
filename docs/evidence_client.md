@@ -29,6 +29,8 @@ The current index contains 669 evidence records referenced by approved training 
 
 Retrieval uses book titles and question hints to improve matching. An explicit book selection takes priority; otherwise an exact book title in the question restricts search. The first version uses one passage per answer to keep the 360M model's task small. Cross-book synthesis and long multi-part questions can therefore be incomplete.
 
+All model stages receive explicit source attribution: book title, contributor when available, PDF pages, and source ID. Quotation IDs are linked to their source IDs in the initial selection/explanation prompt; revisions inherit that same context. Review and recheck use the same attribution labels with the full retrieved excerpt. Selecting a book therefore both filters retrieval and supplies the retrieved book's title in the prompts, even when the question does not name the book.
+
 ## Traceability and operation
 
 Each result is saved under `runs/evidence-client/<request-id>.json`: question, model digests, source fingerprint, retrieved excerpt, quotation candidates, exact prompts, raw outputs, rejection reasons, and elapsed time. Prompts and passages remain within the local client/Ollama workflow. The server binds only to loopback and rejects cross-origin browser POSTs, non-JSON submissions, and concurrent questions. The UI renders content as text rather than HTML. Request logs contain the user's questions and source text.
