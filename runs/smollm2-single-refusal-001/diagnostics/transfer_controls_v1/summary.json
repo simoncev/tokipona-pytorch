@@ -1,0 +1,31 @@
+{
+  "original": {
+    "total": 1,
+    "base_pass": 0,
+    "adapter_pass": 1
+  },
+  "paraphrase": {
+    "total": 3,
+    "base_pass": 0,
+    "adapter_pass": 2
+  },
+  "other_missing": {
+    "total": 4,
+    "base_pass": 0,
+    "adapter_pass": 1
+  },
+  "answerable": {
+    "total": 4,
+    "base_pass": 3,
+    "adapter_pass": 2
+  },
+  "elapsed_seconds": 59.6206296000164,
+  "training_updates": 0,
+  "validation_used": false,
+  "final_test_used": false,
+  "false_refusals": {
+    "base": 0,
+    "adapter": 1
+  },
+  "capped_generations": 0
+}

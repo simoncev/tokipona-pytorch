@@ -1,0 +1,7 @@
+{
+  "pid": 31628,
+  "started_utc": "2026-11-29T13:32:21.438508+00:00",
+  "resume": false,
+  "smoke": true,
+  "wake_request": "ES_CONTINUOUS | ES_SYSTEM_REQUIRED | ES_DISPLAY_REQUIRED"
+}

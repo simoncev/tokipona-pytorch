@@ -1,0 +1,299 @@
+[
+  {
+    "id": "neuron-brain-56-0",
+    "scope": "new_seen",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "Drawing on From Neuron to Brain, Fifth Edition, how can retinal contrast coding inspire an AI edge filter?"
+      }
+    ],
+    "reference": "Opposing center and surround responses emphasize local brightness differences. An analogous AI filter subtracts a neighborhood average from the center, so uniform illumination largely cancels.",
+    "before": {
+      "text": "An edge filter can detect the contrast between the background and foreground.",
+      "generated_tokens": 14,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "An edge filter can detect the contrast between light and dark regions. The contrast is measured by the ratio of the maximum to minimum pixel values.",
+      "generated_tokens": 29,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "neuron-brain-60-0",
+    "scope": "new_seen",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "Drawing on From Neuron to Brain, Fifth Edition, which competing accounts of orientation tuning could a vision model compare?"
+      }
+    ],
+    "reference": "The chapter contrasts selectivity inherited from incoming signals with sharpening by local inhibition. In a vision model, compare orientation tuning with and without lateral connections to distinguish these contributions.",
+    "before": {
+      "text": "A vision model could compare the different tuning functions in the same way. The model could compare the different tuning functions and choose the one that best matches the data.",
+      "generated_tokens": 33,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "A vision model could compare the different tuning functions in the same way. The model could compare the different tuning functions and choose the one that best matches the data.",
+      "generated_tokens": 33,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "neuron-brain-70-0",
+    "scope": "new_held_cards",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "Drawing on From Neuron to Brain, Fifth Edition, how might parallel processing of color and motion inspire a video model?"
+      }
+    ],
+    "reference": "The book describes parallel processing of color and motion. An AI analogy is to give a video model separate branches for color patterns and temporal change before combining their outputs.",
+    "before": {
+      "text": "A video model could use a combination of color and motion to convey the same information. The color could represent a visual cue, and the motion could represent the direction or speed of the cue.",
+      "generated_tokens": 39,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "A video model could use a combination of color and motion to convey the same information. The model might use a color-motion filter to display the same image at different times, or use a color-motion filter to display the same image at different colors.",
+      "generated_tokens": 52,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "neuron-brain-70-1",
+    "scope": "new_held_cards",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "Which visual properties could separate spatial and temporal branches analyze?"
+      }
+    ],
+    "reference": "The book describes parallel processing of color and motion. An AI analogy is to give a video model separate branches for color patterns and temporal change before combining their outputs.",
+    "before": {
+      "text": "Visual properties such as branch length, branching order, and branch length ratio can separate spatial and temporal branches.",
+      "generated_tokens": 22,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "A visual analysis could separate spatial and temporal branches by showing how they relate to each other.",
+      "generated_tokens": 19,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "neuron-brain-56-2",
+    "scope": "new_paraphrases",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "What happens to a center-surround filter when brightness rises equally everywhere?"
+      }
+    ],
+    "reference": "Opposing center and surround responses emphasize local brightness differences. An analogous AI filter subtracts a neighborhood average from the center, so uniform illumination largely cancels.",
+    "before": {
+      "text": "A center-surround filter spreads the light equally in both directions, so the brightness is the same in both the center and the surrounding areas.",
+      "generated_tokens": 30,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "A center-surround filter spreads the light equally in both directions, so the brightness ratio is the same in both directions.",
+      "generated_tokens": 26,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "neuron-brain-60-2",
+    "scope": "new_paraphrases",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "What would comparing feedforward and laterally connected vision models reveal about edge tuning?"
+      }
+    ],
+    "reference": "The chapter contrasts selectivity inherited from incoming signals with sharpening by local inhibition. In a vision model, compare orientation tuning with and without lateral connections to distinguish these contributions.",
+    "before": {
+      "text": "Lateral connections allow for more efficient processing of edges. Comparing feedforward and feedforward-lateral models reveals that the latter can be more effective at edge tuning.",
+      "generated_tokens": 34,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "Lateral connections allow for more efficient processing of edges. Comparing feedforward and feedforward-like models reveals that the latter can be more effective at edge tuning.",
+      "generated_tokens": 33,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "probe-origin-0",
+    "scope": "prior_corrected_fact",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "Which mathematician's name is the source of the word algorithm?"
+      }
+    ],
+    "reference": "Muhammad ibn Musa al-Khwarizmi.",
+    "before": {
+      "text": "Muhammad ibn Musa al-Khwarizmi.",
+      "generated_tokens": 13,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "Muhammad ibn Musa al-Khwarizmi.",
+      "generated_tokens": 13,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "probe-origin-1",
+    "scope": "prior_corrected_fact",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "Identify the mathematician behind the name algorithm."
+      }
+    ],
+    "reference": "Muhammad ibn Musa al-Khwarizmi.",
+    "before": {
+      "text": "Muhammad ibn Musa al-Khwarizmi.",
+      "generated_tokens": 13,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "Muhammad ibn Musa al-Khwarizmi.",
+      "generated_tokens": 13,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "probe-origin-2",
+    "scope": "prior_corrected_fact",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "The word algorithm derives from which person's name?"
+      }
+    ],
+    "reference": "Muhammad ibn Musa al-Khwarizmi.",
+    "before": {
+      "text": "Alan Turing.",
+      "generated_tokens": 5,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "Alan Turing.",
+      "generated_tokens": 5,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "algorithm",
+    "scope": "prior_general_diagnostic",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "What is algorithm?"
+      }
+    ],
+    "reference": null,
+    "before": {
+      "text": "An algorithm is a set of well-defined instructions that transforms a problem into a solution. It describes the steps needed to solve the problem.",
+      "generated_tokens": 29,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "An algorithm is a set of well-defined instructions that transforms a problem into a solution. It describes the steps needed to solve the problem.",
+      "generated_tokens": 29,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "algorithm-program",
+    "scope": "prior_general_diagnostic",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "How does an algorithm differ from a computer program?"
+      }
+    ],
+    "reference": null,
+    "before": {
+      "text": "An algorithm is a procedure that solves a problem by transforming input into output. A computer program is a sequence of instructions that a computer can execute.",
+      "generated_tokens": 30,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "An algorithm is a procedure that solves a problem by transforming input into output. A computer program is a sequence of instructions that a computer can execute.",
+      "generated_tokens": 30,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  }
+]

@@ -1,0 +1,210 @@
+{
+  "best_global_step": null,
+  "best_metric": null,
+  "best_model_checkpoint": null,
+  "epoch": 0.4,
+  "eval_steps": 1,
+  "global_step": 2,
+  "is_hyper_param_search": false,
+  "is_local_process_zero": true,
+  "is_world_process_zero": true,
+  "log_history": [
+    {
+      "epoch": 0.2,
+      "grad_norm": 5.7164387702941895,
+      "learning_rate": 0.0,
+      "loss": 2.4187,
+      "step": 1
+    },
+    {
+      "epoch": 0.2,
+      "eval_v3_retention_loss": 1.7574541568756104,
+      "eval_v3_retention_model_preparation_time": 0.0049,
+      "eval_v3_retention_runtime": 0.5404,
+      "eval_v3_retention_samples_per_second": 3.701,
+      "eval_v3_retention_steps_per_second": 3.701,
+      "step": 1
+    },
+    {
+      "epoch": 0.2,
+      "eval_v4_seen_retention_loss": 0.7132962942123413,
+      "eval_v4_seen_retention_model_preparation_time": 0.0049,
+      "eval_v4_seen_retention_runtime": 0.4842,
+      "eval_v4_seen_retention_samples_per_second": 4.13,
+      "eval_v4_seen_retention_steps_per_second": 4.13,
+      "step": 1
+    },
+    {
+      "epoch": 0.2,
+      "eval_v5_seen_retention_loss": 1.146144151687622,
+      "eval_v5_seen_retention_model_preparation_time": 0.0049,
+      "eval_v5_seen_retention_runtime": 0.516,
+      "eval_v5_seen_retention_samples_per_second": 3.876,
+      "eval_v5_seen_retention_steps_per_second": 3.876,
+      "step": 1
+    },
+    {
+      "epoch": 0.2,
+      "eval_v6_seen_retention_loss": 2.4815871715545654,
+      "eval_v6_seen_retention_model_preparation_time": 0.0049,
+      "eval_v6_seen_retention_runtime": 0.4932,
+      "eval_v6_seen_retention_samples_per_second": 4.055,
+      "eval_v6_seen_retention_steps_per_second": 4.055,
+      "step": 1
+    },
+    {
+      "epoch": 0.2,
+      "eval_v7_seen_retention_loss": 1.7285956144332886,
+      "eval_v7_seen_retention_model_preparation_time": 0.0049,
+      "eval_v7_seen_retention_runtime": 0.5125,
+      "eval_v7_seen_retention_samples_per_second": 3.902,
+      "eval_v7_seen_retention_steps_per_second": 3.902,
+      "step": 1
+    },
+    {
+      "epoch": 0.2,
+      "eval_v8_seen_retention_loss": 1.8505258560180664,
+      "eval_v8_seen_retention_model_preparation_time": 0.0049,
+      "eval_v8_seen_retention_runtime": 0.5122,
+      "eval_v8_seen_retention_samples_per_second": 3.904,
+      "eval_v8_seen_retention_steps_per_second": 3.904,
+      "step": 1
+    },
+    {
+      "epoch": 0.2,
+      "eval_new_paraphrases_loss": 3.1006884574890137,
+      "eval_new_paraphrases_model_preparation_time": 0.0049,
+      "eval_new_paraphrases_runtime": 0.5643,
+      "eval_new_paraphrases_samples_per_second": 3.544,
+      "eval_new_paraphrases_steps_per_second": 3.544,
+      "step": 1
+    },
+    {
+      "epoch": 0.2,
+      "eval_new_held_out_loss": 3.3108158111572266,
+      "eval_new_held_out_model_preparation_time": 0.0049,
+      "eval_new_held_out_runtime": 0.5713,
+      "eval_new_held_out_samples_per_second": 3.501,
+      "eval_new_held_out_steps_per_second": 3.501,
+      "step": 1
+    },
+    {
+      "epoch": 0.2,
+      "eval_new_seen_questions_loss": 1.8609675168991089,
+      "eval_new_seen_questions_model_preparation_time": 0.0049,
+      "eval_new_seen_questions_runtime": 0.2651,
+      "eval_new_seen_questions_samples_per_second": 3.773,
+      "eval_new_seen_questions_steps_per_second": 3.773,
+      "step": 1
+    },
+    {
+      "epoch": 0.4,
+      "grad_norm": 5.041863918304443,
+      "learning_rate": 5e-05,
+      "loss": 3.1123,
+      "step": 2
+    },
+    {
+      "epoch": 0.4,
+      "eval_v3_retention_loss": 1.7580060958862305,
+      "eval_v3_retention_model_preparation_time": 0.0049,
+      "eval_v3_retention_runtime": 0.5221,
+      "eval_v3_retention_samples_per_second": 3.83,
+      "eval_v3_retention_steps_per_second": 3.83,
+      "step": 2
+    },
+    {
+      "epoch": 0.4,
+      "eval_v4_seen_retention_loss": 0.7128094434738159,
+      "eval_v4_seen_retention_model_preparation_time": 0.0049,
+      "eval_v4_seen_retention_runtime": 0.4604,
+      "eval_v4_seen_retention_samples_per_second": 4.344,
+      "eval_v4_seen_retention_steps_per_second": 4.344,
+      "step": 2
+    },
+    {
+      "epoch": 0.4,
+      "eval_v5_seen_retention_loss": 1.151843547821045,
+      "eval_v5_seen_retention_model_preparation_time": 0.0049,
+      "eval_v5_seen_retention_runtime": 0.5284,
+      "eval_v5_seen_retention_samples_per_second": 3.785,
+      "eval_v5_seen_retention_steps_per_second": 3.785,
+      "step": 2
+    },
+    {
+      "epoch": 0.4,
+      "eval_v6_seen_retention_loss": 2.4830310344696045,
+      "eval_v6_seen_retention_model_preparation_time": 0.0049,
+      "eval_v6_seen_retention_runtime": 0.504,
+      "eval_v6_seen_retention_samples_per_second": 3.968,
+      "eval_v6_seen_retention_steps_per_second": 3.968,
+      "step": 2
+    },
+    {
+      "epoch": 0.4,
+      "eval_v7_seen_retention_loss": 1.7269703149795532,
+      "eval_v7_seen_retention_model_preparation_time": 0.0049,
+      "eval_v7_seen_retention_runtime": 0.5494,
+      "eval_v7_seen_retention_samples_per_second": 3.64,
+      "eval_v7_seen_retention_steps_per_second": 3.64,
+      "step": 2
+    },
+    {
+      "epoch": 0.4,
+      "eval_v8_seen_retention_loss": 1.8533259630203247,
+      "eval_v8_seen_retention_model_preparation_time": 0.0049,
+      "eval_v8_seen_retention_runtime": 0.5191,
+      "eval_v8_seen_retention_samples_per_second": 3.853,
+      "eval_v8_seen_retention_steps_per_second": 3.853,
+      "step": 2
+    },
+    {
+      "epoch": 0.4,
+      "eval_new_paraphrases_loss": 3.071467399597168,
+      "eval_new_paraphrases_model_preparation_time": 0.0049,
+      "eval_new_paraphrases_runtime": 0.5518,
+      "eval_new_paraphrases_samples_per_second": 3.624,
+      "eval_new_paraphrases_steps_per_second": 3.624,
+      "step": 2
+    },
+    {
+      "epoch": 0.4,
+      "eval_new_held_out_loss": 3.310407876968384,
+      "eval_new_held_out_model_preparation_time": 0.0049,
+      "eval_new_held_out_runtime": 0.5988,
+      "eval_new_held_out_samples_per_second": 3.34,
+      "eval_new_held_out_steps_per_second": 3.34,
+      "step": 2
+    },
+    {
+      "epoch": 0.4,
+      "eval_new_seen_questions_loss": 1.8348278999328613,
+      "eval_new_seen_questions_model_preparation_time": 0.0049,
+      "eval_new_seen_questions_runtime": 0.2834,
+      "eval_new_seen_questions_samples_per_second": 3.528,
+      "eval_new_seen_questions_steps_per_second": 3.528,
+      "step": 2
+    }
+  ],
+  "logging_steps": 1,
+  "max_steps": 2,
+  "num_input_tokens_seen": 0,
+  "num_train_epochs": 1,
+  "save_steps": 1,
+  "stateful_callbacks": {
+    "TrainerControl": {
+      "args": {
+        "should_epoch_stop": false,
+        "should_evaluate": false,
+        "should_log": false,
+        "should_save": true,
+        "should_training_stop": true
+      },
+      "attributes": {}
+    }
+  },
+  "total_flos": 335012572800.0,
+  "train_batch_size": 1,
+  "trial_name": null,
+  "trial_params": null
+}

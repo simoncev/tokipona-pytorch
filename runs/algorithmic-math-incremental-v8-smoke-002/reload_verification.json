@@ -1,0 +1,11 @@
+{
+  "matches": true,
+  "id": "algorithmic-math-algorithm-prescription-q0",
+  "adapter_sha256": "f3cb28e50dc348c3d79735069698dc6c2710bec7dde26a9505e4c793b78fe34f",
+  "generation": {
+    "text": "An algorithm specifies a finite set of inputs and a finite set of outputs.",
+    "generated_tokens": 16,
+    "ended_with_eos": true,
+    "hit_token_limit": false
+  }
+}

@@ -1,0 +1,299 @@
+[
+  {
+    "id": "llm-projects-65-0",
+    "scope": "new_seen",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "In Large Language Models Projects, why does Martra set MAX_NEWS before processing articles?"
+      }
+    ],
+    "reference": "The notebook limits the number of articles loaded with MAX_NEWS so the dataset fits the resources available in the notebook environment.",
+    "before": {
+      "text": "Martra sets MAX_NEWS to 1000 before processing articles. This threshold determines the maximum number of news articles to be processed at once.",
+      "generated_tokens": 33,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "Martra sets MAX_NEWS to 1000 before processing articles. This threshold determines the maximum number of news articles to be processed at once.",
+      "generated_tokens": 33,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "llm-projects-86-0",
+    "scope": "new_seen",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "In Large Language Models Projects, where does the news example store the article text and its source link?"
+      }
+    ],
+    "reference": "The document stores the text in page_content and descriptive fields such as topic, source link and publication date in metadata.",
+    "before": {
+      "text": "The example stores the article text and its link.",
+      "generated_tokens": 11,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "The example stores the article text and its link in the same place.",
+      "generated_tokens": 15,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "llm-projects-125-0",
+    "scope": "new_held_cards",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "In Large Language Models Projects, what kind of input does the chapter's data analysis agent work with?"
+      }
+    ],
+    "reference": "The example builds an agent that can analyze data supplied in CSV files.",
+    "before": {
+      "text": "The data analysis agent works with text data from a chapter.",
+      "generated_tokens": 13,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "The data analysis agent works with text data from a chapter.",
+      "generated_tokens": 13,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "llm-projects-125-1",
+    "scope": "new_held_cards",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "Which file format is used by Martra's data analysis agent?"
+      }
+    ],
+    "reference": "The example builds an agent that can analyze data supplied in CSV files.",
+    "before": {
+      "text": "The data analysis agent uses a text-based format.",
+      "generated_tokens": 12,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "The data analysis agent uses the Martra data format.",
+      "generated_tokens": 12,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "llm-projects-65-2",
+    "scope": "new_paraphrases",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "How does the news example keep data loading manageable on a small machine?"
+      }
+    ],
+    "reference": "The notebook limits the number of articles loaded with MAX_NEWS so the dataset fits the resources available in the notebook environment.",
+    "before": {
+      "text": "The example loads data in chunks, so it can handle a small machine. It can also handle a large machine.",
+      "generated_tokens": 24,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "The example loads data in chunks, so it can handle a large number of requests without overwhelming the machine.",
+      "generated_tokens": 22,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "llm-projects-86-2",
+    "scope": "new_paraphrases",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "How does the news document preserve its provenance alongside the text?"
+      }
+    ],
+    "reference": "The document stores the text in page_content and descriptive fields such as topic, source link and publication date in metadata.",
+    "before": {
+      "text": "The news document contains the author's name and the date. The author's name is the author's real name, and the date is the date of publication.",
+      "generated_tokens": 33,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "The news document preserves the author's name and the date of publication.",
+      "generated_tokens": 15,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "probe-origin-0",
+    "scope": "prior_corrected_fact",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "Which mathematician's name is the source of the word algorithm?"
+      }
+    ],
+    "reference": "Muhammad ibn Musa al-Khwarizmi.",
+    "before": {
+      "text": "Muhammad ibn Musa al-Khwarizmi.",
+      "generated_tokens": 13,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "Muhammad ibn Musa al-Khwarizmi.",
+      "generated_tokens": 13,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "probe-origin-1",
+    "scope": "prior_corrected_fact",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "Identify the mathematician behind the name algorithm."
+      }
+    ],
+    "reference": "Muhammad ibn Musa al-Khwarizmi.",
+    "before": {
+      "text": "Muhammad ibn Musa al-Khwarizmi.",
+      "generated_tokens": 13,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "Muhammad ibn Musa al-Khwarizmi.",
+      "generated_tokens": 13,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "probe-origin-2",
+    "scope": "prior_corrected_fact",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "The word algorithm derives from which person's name?"
+      }
+    ],
+    "reference": "Muhammad ibn Musa al-Khwarizmi.",
+    "before": {
+      "text": "Alan Turing.",
+      "generated_tokens": 5,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "Alan Turing.",
+      "generated_tokens": 5,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "algorithm",
+    "scope": "prior_general_diagnostic",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "What is algorithm?"
+      }
+    ],
+    "reference": null,
+    "before": {
+      "text": "An algorithm is a set of well-defined instructions that transforms a problem into a solution. It describes the steps needed to solve the problem.",
+      "generated_tokens": 29,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "An algorithm is a set of well-defined instructions that transforms a problem into a solution. It describes the steps needed to solve the problem.",
+      "generated_tokens": 29,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "algorithm-program",
+    "scope": "prior_general_diagnostic",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "How does an algorithm differ from a computer program?"
+      }
+    ],
+    "reference": null,
+    "before": {
+      "text": "An algorithm is a procedure that solves a problem by transforming input into output. A computer program is a sequence of instructions that a computer can execute.",
+      "generated_tokens": 30,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "An algorithm is a procedure that solves a problem by transforming input into output. A computer program is a sequence of instructions that a computer can execute.",
+      "generated_tokens": 30,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  }
+]

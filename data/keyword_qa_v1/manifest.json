@@ -1,0 +1,36 @@
+{
+  "version": "keyword-qa-v1",
+  "candidate_training_rows": 128,
+  "development_rows": 7,
+  "reused_or_rephrased_focused_seeds": 108,
+  "additional_questions": 20,
+  "keywords": {
+    "HOW": 22,
+    "WHAT": 39,
+    "WHEN": 8,
+    "WHERE": 8,
+    "WHICH": 22,
+    "WHO": 13,
+    "WHY": 16
+  },
+  "contributors": 33,
+  "max_tokens": 114,
+  "source_sha256": "ff7eec0d75d11ae86731c35066a73945f0aa76d4e1f92fab72b72d26bb6956c1",
+  "generator_sha256": "256c14a5aca84d320ca4fdd7d13a10a0e10a669a0aef6c599796724ece7c5a15",
+  "output_sha256": {
+    "train.jsonl": "7563d1d38c19c146491adfe01acc208eefe69a76e8769e3bd7ebb442cc6d9110",
+    "development.jsonl": "c5b815b6be227df69a307ea5aabc870de5afbd73294c6d60cf9fe4815cc27df5",
+    "questions.csv": "5562a30677d481eeb2c53ae44ce63218e6a6b415103dbf52c78661d4962b7969"
+  },
+  "final_test_used": false,
+  "training_started": false,
+  "limitations": [
+    "Question count is not independent-fact count; WHO and other views can share a fact.",
+    "Uneven keyword counts reflect available support; no quota-based invented answers.",
+    "Development examples share training facts and were authored alongside training examples.",
+    "Includes facts and sources already used for knowledge-v2 training; not a new held-out benchmark.",
+    "Exact supporting substring and checksums establish traceability, not semantic correctness.",
+    "All rows are candidates; approved_for_training is false pending dataset selection.",
+    "Historical technical advice is attributed to its interview, not current best-practice guidance."
+  ]
+}

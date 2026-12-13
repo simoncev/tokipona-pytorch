@@ -1,0 +1,29 @@
+{
+  "device": "cpu",
+  "reloaded_validation_loss": 2.042281612895784,
+  "recorded_validation_loss": 2.042281612895784,
+  "loss_matches": true,
+  "generation_id": "book-chat-012-answerable",
+  "generation_matches": true,
+  "generation": {
+    "text": "Lara Martin gives advice on connecting to the community to grow as a professional in development.",
+    "generated_tokens": 19,
+    "ended_with_eos": true,
+    "hit_token_limit": false
+  },
+  "final_test_used": false,
+  "adapter_tensor_count": 16,
+  "nonzero_lora_B_tensors": 8,
+  "lora_B_tensor_count": 8,
+  "adapter_sha256": {
+    "adapter_config.json": "453b191f7f766f45f2456573a272ab2a84def3e0bd6a5f045c265193c14bbb61",
+    "adapter_model.safetensors": "b9f6c68452d2c34e332b537316ee60978899efd0fdbae0d5afc25d7346302525",
+    "chat_template.jinja": "d1c0ce73f56a3eb57c157fec6019c9a9812d60f6d67078a0f375e0d90a7dddaf",
+    "merges.txt": "0b54e8aa4e53d5383e2e4bc635a56b43f9647f7b13832d5d9ecd8f82dac4f510",
+    "README.md": "cd2a9f9ac73a9dbb5a54f21f0499c47c33946f739c959980d8af4d51a8dcdf73",
+    "special_tokens_map.json": "68d920624c05998fa87a133555aff625768fc69f1b41baf0592f8d09b60896b3",
+    "tokenizer.json": "7d27c493c729a66ecefc837280b05d948b1ed50d130eebdbf911b1b36cf38ed7",
+    "tokenizer_config.json": "2cc400b5016d790d4123eb95d6cf5af17a9c1fa874564414f2eb034b0b4c6969",
+    "vocab.json": "82b84012e3add4d01d12ba14442026e49b8cbbaead1f79ecf3d919784f82dc79"
+  }
+}

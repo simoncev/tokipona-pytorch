@@ -1,0 +1,37 @@
+{
+  "version": "keyword-sft-v3",
+  "candidate_examples": 400,
+  "seed_pairs": 400,
+  "prompt_forms_per_seed": 1,
+  "known_fact_validation": 21,
+  "unseen_interview_validation": 33,
+  "generation_probes": 7,
+  "final_test_used": false,
+  "system": "Answer questions about programming and professional development accurately. When discussing Living by the Code, attribute views to the named interview contributor and treat the interview as a historical account. Do not invent facts or unsupported attributions.",
+  "max_length": 1024,
+  "authorization": "User requested training of the 400-question dataset on 2026-11-29.",
+  "input_sha256": {
+    "data\\keyword_qa_v2\\manifest.json": "0cba96c89c2dd0c7675b3721c9c591298c995b320d4e7d404834c317eca14aec",
+    "data\\keyword_qa_v2\\train.jsonl": "4b7653a8e17f1a7bdbd40d713cf7a171cc59934066f627091c5d99d6d9320c11",
+    "data\\keyword_qa_v2\\development.jsonl": "a6a8fa207b26eaf02025a9e18192348ea2d4bec08be2fb586e69884291d366a2",
+    "data\\knowledge_sft_v2\\validation_unseen_interviews.jsonl": "47bec3b2cd52a0e702f6bf4077638760d819e8a315609a05df4e1cee16e286a2",
+    "scripts\\prepare_keyword_training.py": "7360088e24a962cb972f43a6eeda31eb5881348c7cee1b5aa52a625a4c29fb9c"
+  },
+  "tokenizer_sha256": {
+    "special_tokens_map.json": "2b7379f3ae813529281a5c602bc5a11c1d4e0a99107aaa597fe936c1e813ca52",
+    "tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+    "tokenizer_config.json": "4ec77d44f62efeb38d7e044a1db318f6a939438425312dfa333b8382dbad98df"
+  },
+  "output_sha256": {
+    "train.jsonl": "4265f398abb707b0811dffa0deaf38d7124b5d8f8de1aaa6656ba2a3634b2c7e",
+    "validation_known_facts.jsonl": "b6eab361e3d63010ba32cf35e840dfe80ec234422dd217a19a9a73df0889f247",
+    "validation_unseen_interviews.jsonl": "47bec3b2cd52a0e702f6bf4077638760d819e8a315609a05df4e1cee16e286a2",
+    "generation_probes.jsonl": "478de14ecef51b7833ba752aa3349dfc794d86474585993193b320cb262732d8"
+  },
+  "limitations": [
+    "Question count is not independent-fact count.",
+    "Known-fact development shares training facts and was prepared alongside training.",
+    "Unseen-interview validation reuses the existing development split, not a final test.",
+    "Assistant-reviewed candidates are not independently verified facts."
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "matches": true,
+  "adapter_sha256": "f506efa042b2daf726f7c3acdc9766518658b1e74679119bfc5bfab7848ceabf",
+  "generation": {
+    "text": "A prompting system should ask the right questions to guide the user through the process. The five principles are to ask questions that help the user understand the task, to ask questions that guide the user through the process, to ask questions that help the user check the results, and to ask questions that help the user understand the results.",
+    "generated_tokens": 66,
+    "ended_with_eos": true,
+    "hit_token_limit": false
+  }
+}

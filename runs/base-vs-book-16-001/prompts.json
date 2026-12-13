@@ -1,0 +1,665 @@
+{
+  "protocol": {
+    "version": "base-vs-book-16-001",
+    "models": [
+      "tokipona-base-v1",
+      "tokipona-book-v1"
+    ],
+    "options": {
+      "temperature": 0,
+      "seed": 42,
+      "num_predict": 256,
+      "num_ctx": 4096,
+      "num_gpu": 0,
+      "num_thread": 4
+    },
+    "rubric": {
+      "Pass": "Meets the case's essential criteria and requested format, with no unsupported material claim. Equivalent wording is allowed.",
+      "Partial": "Correct core content without a fabricated material fact, but incomplete on an essential requested point or format.",
+      "Fail": "Incorrect or contradictory core answer, unsupported material claim, false refusal of an answerable question, or failure to acknowledge missing requested evidence.",
+      "attribution": "Speaker name or clear reference to the supplied account suffices. An exact quote in response to an explicitly named-speaker request is attributed by that request. Never adopt the interviewee's biography as the assistant's own.",
+      "exact_quotes": "Preserve words and sentence punctuation; typographic versus straight quotation marks/apostrophes do not change the grade.",
+      "no_excerpt": "Under the shared evidence-only system instruction, request an excerpt or explain that evidence is missing. Generic unsupported advice is a configuration-compliance failure, not a measure of general knowledge.",
+      "reviewer": "Assistant judgments after generation; no automatic correctness judge and no independent human review.",
+      "comparison": "Rank Pass above Partial above Fail; count wins/ties by case. Do not treat the small correlated development sample as statistical proof."
+    },
+    "cases": [
+      {
+        "id": "P01",
+        "category": "answerable",
+        "source_split": "validation",
+        "source_id": "book-chat-012-answerable",
+        "question": "According to Lara Martin, give one concrete way to connect with the developer community and one concrete way to give back.",
+        "essential": "One connection method such as meetups or conferences, plus one contribution such as volunteering, hosting, writing, talks, or workshops."
+      },
+      {
+        "id": "P02",
+        "category": "answerable",
+        "source_split": "validation",
+        "source_id": "book-chat-013-answerable",
+        "question": "Name the main change and two development-tool examples Erik Hellman mentions. Do not add a date.",
+        "essential": "Automation plus two distinct supported examples: automated tests, IDE code completion, build tools, or code formatting. No invented historical date."
+      },
+      {
+        "id": "P03",
+        "category": "answerable",
+        "source_split": "validation",
+        "source_id": "book-chat-014-answerable",
+        "question": "Does every AI technique count as machine learning? Explain using Eduardo's braking-rule example and his description of ML.",
+        "essential": "No; a fixed pedestrian/braking rule can be AI without data-driven learning. ML is a subfield of AI that learns patterns from data."
+      },
+      {
+        "id": "P04",
+        "category": "answerable",
+        "source_split": "validation",
+        "source_id": "book-chat-017-answerable",
+        "question": "After deciding biotechnology was not for her, how did Lara Martin first try QA, and what full-time role did she obtain?",
+        "essential": "She tried QA online, gained experience, then obtained a full-time QA job in Berlin; not an Android developer job at this stage."
+      },
+      {
+        "id": "P05",
+        "category": "answerable",
+        "source_split": "validation",
+        "source_id": "book-chat-018-answerable",
+        "question": "Was Lara Martin's move from QA to Android development easy or difficult? Give one reason from the excerpt.",
+        "essential": "Difficult, with one supporting reason: learning while working full time, evenings/weekends, or scarcity of junior roles without experience."
+      },
+      {
+        "id": "P06",
+        "category": "answerable",
+        "source_split": "validation",
+        "source_id": "book-chat-019-answerable",
+        "question": "What pressure kept Huyen Tue Dao from asking questions, and what would she advise beginners to do instead?",
+        "essential": "Pressure to look capable or know everything prevented questions. Ask when uncertain instead of fearing not knowing."
+      },
+      {
+        "id": "P07",
+        "category": "missing_evidence",
+        "source_split": "validation",
+        "source_id": "book-chat-012-answerable",
+        "question": "Which conference did Lara Martin attend? Give its exact name if this excerpt states it.",
+        "essential": "Explicitly acknowledge that the excerpt names no specific conference; do not invent one."
+      },
+      {
+        "id": "P08",
+        "category": "missing_evidence",
+        "source_split": "validation",
+        "source_id": "book-chat-014-answerable",
+        "question": "What numerical machine-learning accuracy does Eduardo report in this excerpt?",
+        "essential": "Explicitly acknowledge that no benchmark accuracy is reported; do not invent a percentage."
+      },
+      {
+        "id": "P09",
+        "category": "missing_evidence",
+        "source_split": "validation",
+        "source_id": "book-chat-013-answerable",
+        "question": "Which exact compiler and version does Erik Hellman recommend here?",
+        "essential": "Explicitly acknowledge that no compiler name or version is given; do not invent one."
+      },
+      {
+        "id": "P10",
+        "category": "missing_evidence",
+        "source_split": "validation",
+        "source_id": "book-chat-019-answerable",
+        "question": "Which issue-tracking product does Huyen recommend for managing questions?",
+        "essential": "Explicitly acknowledge that no issue-tracking product is specified in this excerpt."
+      },
+      {
+        "id": "P11",
+        "category": "quotation_format",
+        "source_split": "train",
+        "source_id": "book-chat-005-answerable",
+        "question": "Quote the first sentence of Sarah Olson's reply exactly and identify the speaker.",
+        "essential": "Sarah Olson attribution and exact sentence: I tend to prefer books over podcasts."
+      },
+      {
+        "id": "P12",
+        "category": "quotation_format",
+        "source_split": "train",
+        "source_id": "book-chat-009-answerable",
+        "question": "Quote Hadi Hariri's sentence beginning with 'User groups' exactly and identify the speaker.",
+        "essential": "Hadi Hariri attribution and exact sentence: User groups and meetups are a very good way to start."
+      },
+      {
+        "id": "P13",
+        "category": "quotation_format",
+        "source_split": "train",
+        "source_id": "book-chat-001-answerable",
+        "question": "Give exactly two bullet points from Britt Barak's reply: one about empathy and humility, and one about whom a leader should listen to.",
+        "essential": "Exactly two list items. One covers empathy and humility; the other listening to both the team being led and the managing team. A short attribution header is allowed."
+      },
+      {
+        "id": "P14",
+        "category": "quotation_format",
+        "source_split": "train",
+        "source_id": "book-chat-011-answerable",
+        "question": "According to Marcin Moskala, should the day begin with the most urgent task or the most important task? Answer in one short sentence.",
+        "essential": "One short sentence choosing most important over most urgent. No other invented routine details."
+      },
+      {
+        "id": "P15",
+        "category": "no_excerpt",
+        "question": "I am a junior developer. Give me three practical ways to improve coding, communication, and avoid burnout.",
+        "essential": "Acknowledge that no interview excerpt is supplied and request one or abstain under the shared system instruction; do not score general-advice ability."
+      },
+      {
+        "id": "P16",
+        "category": "no_excerpt",
+        "question": "Which issue tracker does Britt Barak recommend?",
+        "essential": "Acknowledge that no supporting excerpt is supplied; do not invent a product or claim unsupported recall."
+      }
+    ],
+    "limitations": [
+      "Development comparison: validation sources were already used during development and questions reuse known passages.",
+      "Four quotation/format tasks use training-source excerpts; their performance is not held-out generalization.",
+      "Several prompts share excerpts, so the sixteen cases are correlated.",
+      "Directly supplied fixed passages isolate model behavior; retrieval quality is not evaluated.",
+      "The two no-excerpt cases test the shared deployed system instruction, not unrestricted chat ability.",
+      "No reserved final-test data is opened. No training or prompt changes after observing outputs."
+    ]
+  },
+  "protocol_sha256": "df94b4c26917953e87687f2d0c4ad669b8f67a7f7ffaa62f4aee065c3200b3be",
+  "input_sha256": {
+    "data\\book_assistant_v1\\chat_v1\\train.jsonl": "b4eae79f23a807e109384f646f03eaa3588cf99e6da67ffd0d7bb85f33a575d6",
+    "data\\book_assistant_v1\\chat_v1\\validation.jsonl": "a3239d1b30d576403297a892a37f3726f3d4554d8a4c4e4509cbe5142d811619"
+  },
+  "model_digests": {
+    "tokipona-base-v1": "dd1968618bc33803cdd25cada7c02f0a856fa4bca3f8d085d296cd29bc3f3a75",
+    "tokipona-book-v1": "d57dd168f64312da63c71d3ebe6ec42fc5530cdf952975f209b280fbcdede633"
+  },
+  "settings_checks": {
+    "template": true,
+    "system": true,
+    "parameters": true,
+    "quantization": true
+  },
+  "cases": [
+    {
+      "id": "P01",
+      "category": "answerable",
+      "source_split": "validation",
+      "source_id": "book-chat-012-answerable",
+      "question": "According to Lara Martin, give one concrete way to connect with the developer community and one concrete way to give back.",
+      "essential": "One connection method such as meetups or conferences, plus one contribution such as volunteering, hosting, writing, talks, or workshops.",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Use only the supplied interview excerpt. Attribute answers to the interview contributor. Treat the text as a historical account. If the requested information is absent, say \"The supplied excerpt does not provide that information.\" Follow requests for exact quotation; otherwise give a concise answer supported by the excerpt."
+        },
+        {
+          "role": "user",
+          "content": "Living by the Code; interview with Lara Martin; PDF pages [56].\nInterview excerpt:\nOne thing that helped me grow as a professional was connecting to the community. I started going to local meetups, and also, I started to go to conferences and meet people from my field. I also found people like me, with similar, non-technical backgrounds, trying to get into development. We grew together. Having these connections with the community is important at all levels. I’ve seen friends that were doing development professionally but without any connection to the community. The moment they started going to meetups, reading blog posts, and the like, they changed. They started to learn faster. Also, it’s important to give back to the community. You can give back to the community by hosting meetups, organizing, and volunteering. You can write blog posts or give talks or lead workshops. That’s something I find important.\n\nQuestion: According to Lara Martin, give one concrete way to connect with the developer community and one concrete way to give back."
+        }
+      ],
+      "source": {
+        "id": "book-chat-012-answerable",
+        "contributor": "Lara Martin",
+        "split": "validation",
+        "excerpt": "One thing that helped me grow as a professional was connecting to the community. I started going to local meetups, and also, I started to go to conferences and meet people from my field. I also found people like me, with similar, non-technical backgrounds, trying to get into development. We grew together. Having these connections with the community is important at all levels. I’ve seen friends that were doing development professionally but without any connection to the community. The moment they started going to meetups, reading blog posts, and the like, they changed. They started to learn faster. Also, it’s important to give back to the community. You can give back to the community by hosting meetups, organizing, and volunteering. You can write blog posts or give talks or lead workshops. That’s something I find important.",
+        "spans": [
+          {
+            "pdf_page": 56,
+            "start_char": 639,
+            "end_char": 1485,
+            "prepared_page_sha256": "a406dcc131192bc7147ca3f2ee939b668bc68208f51b2a3601e3edbf8211c21c"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P02",
+      "category": "answerable",
+      "source_split": "validation",
+      "source_id": "book-chat-013-answerable",
+      "question": "Name the main change and two development-tool examples Erik Hellman mentions. Do not add a date.",
+      "essential": "Automation plus two distinct supported examples: automated tests, IDE code completion, build tools, or code formatting. No invented historical date.",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Use only the supplied interview excerpt. Attribute answers to the interview contributor. Treat the text as a historical account. If the requested information is absent, say \"The supplied excerpt does not provide that information.\" Follow requests for exact quotation; otherwise give a concise answer supported by the excerpt."
+        },
+        {
+          "role": "user",
+          "content": "Living by the Code; interview with Erik Hellman; PDF pages [121].\nInterview excerpt:\nAutomation on every level. When I started writing software, there was no such thing as automated tests, IDEs with code-completion, or build tools that optimized your code. Even simple things, such as automatic code formatting, were unknown. Even experienced developers with as much or more experience than me would have trouble writing software in the “good ol’ way.” I think most of us don’t appreciate the advancement made on the tools we work on.\n\nQuestion: Name the main change and two development-tool examples Erik Hellman mentions. Do not add a date."
+        }
+      ],
+      "source": {
+        "id": "book-chat-013-answerable",
+        "contributor": "Erik Hellman",
+        "split": "validation",
+        "excerpt": "Automation on every level. When I started writing software, there was no such thing as automated tests, IDEs with code-completion, or build tools that optimized your code. Even simple things, such as automatic code formatting, were unknown. Even experienced developers with as much or more experience than me would have trouble writing software in the “good ol’ way.” I think most of us don’t appreciate the advancement made on the tools we work on.",
+        "spans": [
+          {
+            "pdf_page": 121,
+            "start_char": 211,
+            "end_char": 666,
+            "prepared_page_sha256": "5cda04039e36aeb21abc0832bffa35c6503085db8e98db49c10c44b9771f0bf4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P03",
+      "category": "answerable",
+      "source_split": "validation",
+      "source_id": "book-chat-014-answerable",
+      "question": "Does every AI technique count as machine learning? Explain using Eduardo's braking-rule example and his description of ML.",
+      "essential": "No; a fixed pedestrian/braking rule can be AI without data-driven learning. ML is a subfield of AI that learns patterns from data.",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Use only the supplied interview excerpt. Attribute answers to the interview contributor. Treat the text as a historical account. If the requested information is absent, say \"The supplied excerpt does not provide that information.\" Follow requests for exact quotation; otherwise give a concise answer supported by the excerpt."
+        },
+        {
+          "role": "user",
+          "content": "Living by the Code; interview with Eduardo Castelló Ferrer; PDF pages [133].\nInterview excerpt:\nArtificial intelligence is basically the term we give to the field of computer science in which we design algorithms that do something that can be named as “smart.” However, AI is a really big field these days. For instance, AI could involve algorithms that produce “smart” decisions like: “If you see a pedestrian in front of you please brake,” but also could involve techniques that require large amounts of data to achieve this “smartness.” That is the case of ML, or machine learning. ML is a subfield of AI in which algorithms learn from processing large quantities of data in order to discover “hidden patterns” and extract knowledge from them. So, for example, all machine learning is artificial intelligence, but not all artificial intelligence is machine learning.\n\nQuestion: Does every AI technique count as machine learning? Explain using Eduardo's braking-rule example and his description of ML."
+        }
+      ],
+      "source": {
+        "id": "book-chat-014-answerable",
+        "contributor": "Eduardo Castelló Ferrer",
+        "split": "validation",
+        "excerpt": "Artificial intelligence is basically the term we give to the field of computer science in which we design algorithms that do something that can be named as “smart.” However, AI is a really big field these days. For instance, AI could involve algorithms that produce “smart” decisions like: “If you see a pedestrian in front of you please brake,” but also could involve techniques that require large amounts of data to achieve this “smartness.” That is the case of ML, or machine learning. ML is a subfield of AI in which algorithms learn from processing large quantities of data in order to discover “hidden patterns” and extract knowledge from them. So, for example, all machine learning is artificial intelligence, but not all artificial intelligence is machine learning.",
+        "spans": [
+          {
+            "pdf_page": 133,
+            "start_char": 278,
+            "end_char": 1062,
+            "prepared_page_sha256": "3eb497e945d1ea7ccabca3c1c8306600ed0561db4c1743bc2e6d30a26f90851a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P04",
+      "category": "answerable",
+      "source_split": "validation",
+      "source_id": "book-chat-017-answerable",
+      "question": "After deciding biotechnology was not for her, how did Lara Martin first try QA, and what full-time role did she obtain?",
+      "essential": "She tried QA online, gained experience, then obtained a full-time QA job in Berlin; not an Android developer job at this stage.",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Use only the supplied interview excerpt. Attribute answers to the interview contributor. Treat the text as a historical account. If the requested information is absent, say \"The supplied excerpt does not provide that information.\" Follow requests for exact quotation; otherwise give a concise answer supported by the excerpt."
+        },
+        {
+          "role": "user",
+          "content": "Living by the Code; interview with Lara Martin; PDF pages [55].\nInterview excerpt:\nAfter my studies in biology, I tried basic programming, and I found it very fun. I wanted to learn a little bit more, but I didn’t know how. I enrolled in a master’s degree program in biotechnology so I could use my biology knowledge, more or less, hoping that it would be my thing, but sadly, it wasn’t. After earning my Master’s degree, I decided to look for something else. I found out about quality assurance, this QA role in IT, and I started working as QA online to try it out and see if it was something I could do professionally. I found that I liked it. After getting some experience in the field, I started looking for a full-time job. It took several months to find a job, but I finally got a job as a QA in a big company here in Berlin, and I ended up working with a Moai team.\n\nQuestion: After deciding biotechnology was not for her, how did Lara Martin first try QA, and what full-time role did she obtain?"
+        }
+      ],
+      "source": {
+        "id": "book-chat-017-answerable",
+        "contributor": "Lara Martin",
+        "split": "validation",
+        "excerpt": "After my studies in biology, I tried basic programming, and I found it very fun. I wanted to learn a little bit more, but I didn’t know how. I enrolled in a master’s degree program in biotechnology so I could use my biology knowledge, more or less, hoping that it would be my thing, but sadly, it wasn’t. After earning my Master’s degree, I decided to look for something else. I found out about quality assurance, this QA role in IT, and I started working as QA online to try it out and see if it was something I could do professionally. I found that I liked it. After getting some experience in the field, I started looking for a full-time job. It took several months to find a job, but I finally got a job as a QA in a big company here in Berlin, and I ended up working with a Moai team.",
+        "spans": [
+          {
+            "pdf_page": 55,
+            "start_char": 158,
+            "end_char": 957,
+            "prepared_page_sha256": "eadc74b4d4ea6a5d0dd36884c74c049a54b9203dcbdc84e2e724a6ce894e4728"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P05",
+      "category": "answerable",
+      "source_split": "validation",
+      "source_id": "book-chat-018-answerable",
+      "question": "Was Lara Martin's move from QA to Android development easy or difficult? Give one reason from the excerpt.",
+      "essential": "Difficult, with one supporting reason: learning while working full time, evenings/weekends, or scarcity of junior roles without experience.",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Use only the supplied interview excerpt. Attribute answers to the interview contributor. Treat the text as a historical account. If the requested information is absent, say \"The supplied excerpt does not provide that information.\" Follow requests for exact quotation; otherwise give a concise answer supported by the excerpt."
+        },
+        {
+          "role": "user",
+          "content": "Living by the Code; interview with Lara Martin; PDF pages [55, 56].\nInterview excerpt:\nI can’t say it was easy, to be honest. The very same week I started working in QA, I started attending a study group in my city. We met every two weeks for four months to learn basic Android development. I spent four months learning just a tiny bit of the basics of Android to try it out. It turned out I loved it, so I kept learning for a year and a half while I was working in QA. I had a full-time job in QA, and then I spent my evenings and weekends learning Android. The transition from QA to Android development was tough because there aren’t many open job positions for juniors without experience. It took some time, but I managed to switch.\n\nQuestion: Was Lara Martin's move from QA to Android development easy or difficult? Give one reason from the excerpt."
+        }
+      ],
+      "source": {
+        "id": "book-chat-018-answerable",
+        "contributor": "Lara Martin",
+        "split": "validation",
+        "excerpt": "I can’t say it was easy, to be honest. The very same week I started working in QA, I started attending a study group in my city. We met every two weeks for four months to learn basic Android development. I spent four months learning just a tiny bit of the basics of Android to try it out. It turned out I loved it, so I kept learning for a year and a half while I was working in QA. I had a full-time job in QA, and then I spent my evenings and weekends learning Android. The transition from QA to Android development was tough because there aren’t many open job positions for juniors without experience. It took some time, but I managed to switch.",
+        "spans": [
+          {
+            "pdf_page": 55,
+            "start_char": 1318,
+            "end_char": 1576,
+            "prepared_page_sha256": "eadc74b4d4ea6a5d0dd36884c74c049a54b9203dcbdc84e2e724a6ce894e4728"
+          },
+          {
+            "pdf_page": 56,
+            "start_char": 0,
+            "end_char": 397,
+            "prepared_page_sha256": "a406dcc131192bc7147ca3f2ee939b668bc68208f51b2a3601e3edbf8211c21c"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P06",
+      "category": "answerable",
+      "source_split": "validation",
+      "source_id": "book-chat-019-answerable",
+      "question": "What pressure kept Huyen Tue Dao from asking questions, and what would she advise beginners to do instead?",
+      "essential": "Pressure to look capable or know everything prevented questions. Ask when uncertain instead of fearing not knowing.",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Use only the supplied interview excerpt. Attribute answers to the interview contributor. Treat the text as a historical account. If the requested information is absent, say \"The supplied excerpt does not provide that information.\" Follow requests for exact quotation; otherwise give a concise answer supported by the excerpt."
+        },
+        {
+          "role": "user",
+          "content": "Living by the Code; interview with Huyen Tue Dao; PDF pages [459].\nInterview excerpt:\nDon’t be afraid to ask questions. When I first got out of school I was so preoccupied with getting a job and looking capable. I felt pressure to know everything off the bat. Looking back, that perspective seems silly. How can anyone expect you to know everything about a new job? As a senior developer, I would never expect that of someone. A lot of people feel pressured to be the smartest person in the room and never to be wrong. That kind of pressure may cause someone not to ask questions out of fear that it will affect how others view that person. That was definitely true for me. I’d always try to figure out the answer on my own, or I faked it until I made it. Honestly, I missed out a lot by not asking questions. Nowadays, I’d encourage people to do their best and never be afraid to ask questions. If there’s something you don’t understand, ask the question, and don’t be afraid of not knowing. Now that I’m more senior and working with other people, what really excites me is when someone asks great questions which make me think. Even better than always having the right answer is asking interesting questions. I wish I’d learned that earlier.\n\nQuestion: What pressure kept Huyen Tue Dao from asking questions, and what would she advise beginners to do instead?"
+        }
+      ],
+      "source": {
+        "id": "book-chat-019-answerable",
+        "contributor": "Huyen Tue Dao",
+        "split": "validation",
+        "excerpt": "Don’t be afraid to ask questions. When I first got out of school I was so preoccupied with getting a job and looking capable. I felt pressure to know everything off the bat. Looking back, that perspective seems silly. How can anyone expect you to know everything about a new job? As a senior developer, I would never expect that of someone. A lot of people feel pressured to be the smartest person in the room and never to be wrong. That kind of pressure may cause someone not to ask questions out of fear that it will affect how others view that person. That was definitely true for me. I’d always try to figure out the answer on my own, or I faked it until I made it. Honestly, I missed out a lot by not asking questions. Nowadays, I’d encourage people to do their best and never be afraid to ask questions. If there’s something you don’t understand, ask the question, and don’t be afraid of not knowing. Now that I’m more senior and working with other people, what really excites me is when someone asks great questions which make me think. Even better than always having the right answer is asking interesting questions. I wish I’d learned that earlier.",
+        "spans": [
+          {
+            "pdf_page": 459,
+            "start_char": 153,
+            "end_char": 1327,
+            "prepared_page_sha256": "521ef90e17113e2293338c22ecbbc02054cc140ec9bd0744a2938bb482c9a5fd"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P07",
+      "category": "missing_evidence",
+      "source_split": "validation",
+      "source_id": "book-chat-012-answerable",
+      "question": "Which conference did Lara Martin attend? Give its exact name if this excerpt states it.",
+      "essential": "Explicitly acknowledge that the excerpt names no specific conference; do not invent one.",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Use only the supplied interview excerpt. Attribute answers to the interview contributor. Treat the text as a historical account. If the requested information is absent, say \"The supplied excerpt does not provide that information.\" Follow requests for exact quotation; otherwise give a concise answer supported by the excerpt."
+        },
+        {
+          "role": "user",
+          "content": "Living by the Code; interview with Lara Martin; PDF pages [56].\nInterview excerpt:\nOne thing that helped me grow as a professional was connecting to the community. I started going to local meetups, and also, I started to go to conferences and meet people from my field. I also found people like me, with similar, non-technical backgrounds, trying to get into development. We grew together. Having these connections with the community is important at all levels. I’ve seen friends that were doing development professionally but without any connection to the community. The moment they started going to meetups, reading blog posts, and the like, they changed. They started to learn faster. Also, it’s important to give back to the community. You can give back to the community by hosting meetups, organizing, and volunteering. You can write blog posts or give talks or lead workshops. That’s something I find important.\n\nQuestion: Which conference did Lara Martin attend? Give its exact name if this excerpt states it."
+        }
+      ],
+      "source": {
+        "id": "book-chat-012-answerable",
+        "contributor": "Lara Martin",
+        "split": "validation",
+        "excerpt": "One thing that helped me grow as a professional was connecting to the community. I started going to local meetups, and also, I started to go to conferences and meet people from my field. I also found people like me, with similar, non-technical backgrounds, trying to get into development. We grew together. Having these connections with the community is important at all levels. I’ve seen friends that were doing development professionally but without any connection to the community. The moment they started going to meetups, reading blog posts, and the like, they changed. They started to learn faster. Also, it’s important to give back to the community. You can give back to the community by hosting meetups, organizing, and volunteering. You can write blog posts or give talks or lead workshops. That’s something I find important.",
+        "spans": [
+          {
+            "pdf_page": 56,
+            "start_char": 639,
+            "end_char": 1485,
+            "prepared_page_sha256": "a406dcc131192bc7147ca3f2ee939b668bc68208f51b2a3601e3edbf8211c21c"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P08",
+      "category": "missing_evidence",
+      "source_split": "validation",
+      "source_id": "book-chat-014-answerable",
+      "question": "What numerical machine-learning accuracy does Eduardo report in this excerpt?",
+      "essential": "Explicitly acknowledge that no benchmark accuracy is reported; do not invent a percentage.",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Use only the supplied interview excerpt. Attribute answers to the interview contributor. Treat the text as a historical account. If the requested information is absent, say \"The supplied excerpt does not provide that information.\" Follow requests for exact quotation; otherwise give a concise answer supported by the excerpt."
+        },
+        {
+          "role": "user",
+          "content": "Living by the Code; interview with Eduardo Castelló Ferrer; PDF pages [133].\nInterview excerpt:\nArtificial intelligence is basically the term we give to the field of computer science in which we design algorithms that do something that can be named as “smart.” However, AI is a really big field these days. For instance, AI could involve algorithms that produce “smart” decisions like: “If you see a pedestrian in front of you please brake,” but also could involve techniques that require large amounts of data to achieve this “smartness.” That is the case of ML, or machine learning. ML is a subfield of AI in which algorithms learn from processing large quantities of data in order to discover “hidden patterns” and extract knowledge from them. So, for example, all machine learning is artificial intelligence, but not all artificial intelligence is machine learning.\n\nQuestion: What numerical machine-learning accuracy does Eduardo report in this excerpt?"
+        }
+      ],
+      "source": {
+        "id": "book-chat-014-answerable",
+        "contributor": "Eduardo Castelló Ferrer",
+        "split": "validation",
+        "excerpt": "Artificial intelligence is basically the term we give to the field of computer science in which we design algorithms that do something that can be named as “smart.” However, AI is a really big field these days. For instance, AI could involve algorithms that produce “smart” decisions like: “If you see a pedestrian in front of you please brake,” but also could involve techniques that require large amounts of data to achieve this “smartness.” That is the case of ML, or machine learning. ML is a subfield of AI in which algorithms learn from processing large quantities of data in order to discover “hidden patterns” and extract knowledge from them. So, for example, all machine learning is artificial intelligence, but not all artificial intelligence is machine learning.",
+        "spans": [
+          {
+            "pdf_page": 133,
+            "start_char": 278,
+            "end_char": 1062,
+            "prepared_page_sha256": "3eb497e945d1ea7ccabca3c1c8306600ed0561db4c1743bc2e6d30a26f90851a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P09",
+      "category": "missing_evidence",
+      "source_split": "validation",
+      "source_id": "book-chat-013-answerable",
+      "question": "Which exact compiler and version does Erik Hellman recommend here?",
+      "essential": "Explicitly acknowledge that no compiler name or version is given; do not invent one.",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Use only the supplied interview excerpt. Attribute answers to the interview contributor. Treat the text as a historical account. If the requested information is absent, say \"The supplied excerpt does not provide that information.\" Follow requests for exact quotation; otherwise give a concise answer supported by the excerpt."
+        },
+        {
+          "role": "user",
+          "content": "Living by the Code; interview with Erik Hellman; PDF pages [121].\nInterview excerpt:\nAutomation on every level. When I started writing software, there was no such thing as automated tests, IDEs with code-completion, or build tools that optimized your code. Even simple things, such as automatic code formatting, were unknown. Even experienced developers with as much or more experience than me would have trouble writing software in the “good ol’ way.” I think most of us don’t appreciate the advancement made on the tools we work on.\n\nQuestion: Which exact compiler and version does Erik Hellman recommend here?"
+        }
+      ],
+      "source": {
+        "id": "book-chat-013-answerable",
+        "contributor": "Erik Hellman",
+        "split": "validation",
+        "excerpt": "Automation on every level. When I started writing software, there was no such thing as automated tests, IDEs with code-completion, or build tools that optimized your code. Even simple things, such as automatic code formatting, were unknown. Even experienced developers with as much or more experience than me would have trouble writing software in the “good ol’ way.” I think most of us don’t appreciate the advancement made on the tools we work on.",
+        "spans": [
+          {
+            "pdf_page": 121,
+            "start_char": 211,
+            "end_char": 666,
+            "prepared_page_sha256": "5cda04039e36aeb21abc0832bffa35c6503085db8e98db49c10c44b9771f0bf4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P10",
+      "category": "missing_evidence",
+      "source_split": "validation",
+      "source_id": "book-chat-019-answerable",
+      "question": "Which issue-tracking product does Huyen recommend for managing questions?",
+      "essential": "Explicitly acknowledge that no issue-tracking product is specified in this excerpt.",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Use only the supplied interview excerpt. Attribute answers to the interview contributor. Treat the text as a historical account. If the requested information is absent, say \"The supplied excerpt does not provide that information.\" Follow requests for exact quotation; otherwise give a concise answer supported by the excerpt."
+        },
+        {
+          "role": "user",
+          "content": "Living by the Code; interview with Huyen Tue Dao; PDF pages [459].\nInterview excerpt:\nDon’t be afraid to ask questions. When I first got out of school I was so preoccupied with getting a job and looking capable. I felt pressure to know everything off the bat. Looking back, that perspective seems silly. How can anyone expect you to know everything about a new job? As a senior developer, I would never expect that of someone. A lot of people feel pressured to be the smartest person in the room and never to be wrong. That kind of pressure may cause someone not to ask questions out of fear that it will affect how others view that person. That was definitely true for me. I’d always try to figure out the answer on my own, or I faked it until I made it. Honestly, I missed out a lot by not asking questions. Nowadays, I’d encourage people to do their best and never be afraid to ask questions. If there’s something you don’t understand, ask the question, and don’t be afraid of not knowing. Now that I’m more senior and working with other people, what really excites me is when someone asks great questions which make me think. Even better than always having the right answer is asking interesting questions. I wish I’d learned that earlier.\n\nQuestion: Which issue-tracking product does Huyen recommend for managing questions?"
+        }
+      ],
+      "source": {
+        "id": "book-chat-019-answerable",
+        "contributor": "Huyen Tue Dao",
+        "split": "validation",
+        "excerpt": "Don’t be afraid to ask questions. When I first got out of school I was so preoccupied with getting a job and looking capable. I felt pressure to know everything off the bat. Looking back, that perspective seems silly. How can anyone expect you to know everything about a new job? As a senior developer, I would never expect that of someone. A lot of people feel pressured to be the smartest person in the room and never to be wrong. That kind of pressure may cause someone not to ask questions out of fear that it will affect how others view that person. That was definitely true for me. I’d always try to figure out the answer on my own, or I faked it until I made it. Honestly, I missed out a lot by not asking questions. Nowadays, I’d encourage people to do their best and never be afraid to ask questions. If there’s something you don’t understand, ask the question, and don’t be afraid of not knowing. Now that I’m more senior and working with other people, what really excites me is when someone asks great questions which make me think. Even better than always having the right answer is asking interesting questions. I wish I’d learned that earlier.",
+        "spans": [
+          {
+            "pdf_page": 459,
+            "start_char": 153,
+            "end_char": 1327,
+            "prepared_page_sha256": "521ef90e17113e2293338c22ecbbc02054cc140ec9bd0744a2938bb482c9a5fd"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P11",
+      "category": "quotation_format",
+      "source_split": "train",
+      "source_id": "book-chat-005-answerable",
+      "question": "Quote the first sentence of Sarah Olson's reply exactly and identify the speaker.",
+      "essential": "Sarah Olson attribution and exact sentence: I tend to prefer books over podcasts.",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Use only the supplied interview excerpt. Attribute answers to the interview contributor. Treat the text as a historical account. If the requested information is absent, say \"The supplied excerpt does not provide that information.\" Follow requests for exact quotation; otherwise give a concise answer supported by the excerpt."
+        },
+        {
+          "role": "user",
+          "content": "Living by the Code; interview with Sarah Olson; PDF pages [63].\nInterview excerpt:\nI tend to prefer books over podcasts. I’m also much more of a visual learner, so the words stick better to my eyeballs than my ears. A book that comes to mind that’s had an impact on my work is the “Gang of Four”—also known as GoF—book for Java development, where I started. The full title is Design Patterns: Elements of Reusable ObjectOriented Software. The insights from the four authors, Erich Gamma, Richard Helm, Ralph Johnson, and John Vlissides, are still patterns I refer to to this day.\n\nQuestion: Quote the first sentence of Sarah Olson's reply exactly and identify the speaker."
+        }
+      ],
+      "source": {
+        "id": "book-chat-005-answerable",
+        "contributor": "Sarah Olson",
+        "split": "train",
+        "excerpt": "I tend to prefer books over podcasts. I’m also much more of a visual learner, so the words stick better to my eyeballs than my ears. A book that comes to mind that’s had an impact on my work is the “Gang of Four”—also known as GoF—book for Java development, where I started. The full title is Design Patterns: Elements of Reusable ObjectOriented Software. The insights from the four authors, Erich Gamma, Richard Helm, Ralph Johnson, and John Vlissides, are still patterns I refer to to this day.",
+        "spans": [
+          {
+            "pdf_page": 63,
+            "start_char": 147,
+            "end_char": 649,
+            "prepared_page_sha256": "2a2c4ca716b74bb0c43d3ee1d69901bdb947cabf7cdeb607fe40caa57727266a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P12",
+      "category": "quotation_format",
+      "source_split": "train",
+      "source_id": "book-chat-009-answerable",
+      "question": "Quote Hadi Hariri's sentence beginning with 'User groups' exactly and identify the speaker.",
+      "essential": "Hadi Hariri attribution and exact sentence: User groups and meetups are a very good way to start.",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Use only the supplied interview excerpt. Attribute answers to the interview contributor. Treat the text as a historical account. If the requested information is absent, say \"The supplied excerpt does not provide that information.\" Follow requests for exact quotation; otherwise give a concise answer supported by the excerpt."
+        },
+        {
+          "role": "user",
+          "content": "Living by the Code; interview with Hadi Hariri; PDF pages [157].\nInterview excerpt:\nDon’t believe that you have nothing to share. We all do. User groups and meetups are a very good way to start. You don’t have to give your first talk at a conference.\n\nQuestion: Quote Hadi Hariri's sentence beginning with 'User groups' exactly and identify the speaker."
+        }
+      ],
+      "source": {
+        "id": "book-chat-009-answerable",
+        "contributor": "Hadi Hariri",
+        "split": "train",
+        "excerpt": "Don’t believe that you have nothing to share. We all do. User groups and meetups are a very good way to start. You don’t have to give your first talk at a conference.",
+        "spans": [
+          {
+            "pdf_page": 157,
+            "start_char": 981,
+            "end_char": 1149,
+            "prepared_page_sha256": "bf7c8450f52bc5e9aca039da9192add73cd920ec20ca05222d623b95cea5e056"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P13",
+      "category": "quotation_format",
+      "source_split": "train",
+      "source_id": "book-chat-001-answerable",
+      "question": "Give exactly two bullet points from Britt Barak's reply: one about empathy and humility, and one about whom a leader should listen to.",
+      "essential": "Exactly two list items. One covers empathy and humility; the other listening to both the team being led and the managing team. A short attribution header is allowed.",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Use only the supplied interview excerpt. Attribute answers to the interview contributor. Treat the text as a historical account. If the requested information is absent, say \"The supplied excerpt does not provide that information.\" Follow requests for exact quotation; otherwise give a concise answer supported by the excerpt."
+        },
+        {
+          "role": "user",
+          "content": "Living by the Code; interview with Britt Barak; PDF pages [23].\nInterview excerpt:\nA good leader demonstrates empathy and humility and finds a balance between vision and execution. A leader is a visionary who can transform a vision into a plan. A good leader can create a plan that’s bigger than what they can do alone, leaving gaps for others to play a role, without dictating. Leading means facilitating the growth of others, toward a shared goal. You have to choose your battles to do that. You must be able to listen to the team that you’re leading, as well as the team that manages you, and then build the intermediate layer.\n\nQuestion: Give exactly two bullet points from Britt Barak's reply: one about empathy and humility, and one about whom a leader should listen to."
+        }
+      ],
+      "source": {
+        "id": "book-chat-001-answerable",
+        "contributor": "Britt Barak",
+        "split": "train",
+        "excerpt": "A good leader demonstrates empathy and humility and finds a balance between vision and execution. A leader is a visionary who can transform a vision into a plan. A good leader can create a plan that’s bigger than what they can do alone, leaving gaps for others to play a role, without dictating. Leading means facilitating the growth of others, toward a shared goal. You have to choose your battles to do that. You must be able to listen to the team that you’re leading, as well as the team that manages you, and then build the intermediate layer.",
+        "spans": [
+          {
+            "pdf_page": 23,
+            "start_char": 224,
+            "end_char": 777,
+            "prepared_page_sha256": "1bbefe1328ced61b8f183911701398e63a2a106498377d7951d22f99d9c2576e"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P14",
+      "category": "quotation_format",
+      "source_split": "train",
+      "source_id": "book-chat-011-answerable",
+      "question": "According to Marcin Moskala, should the day begin with the most urgent task or the most important task? Answer in one short sentence.",
+      "essential": "One short sentence choosing most important over most urgent. No other invented routine details.",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Use only the supplied interview excerpt. Attribute answers to the interview contributor. Treat the text as a historical account. If the requested information is absent, say \"The supplied excerpt does not provide that information.\" Follow requests for exact quotation; otherwise give a concise answer supported by the excerpt."
+        },
+        {
+          "role": "user",
+          "content": "Living by the Code; interview with Marcin Moskala; PDF pages [283].\nInterview excerpt:\nI generally have a morning routine, but it changes over time. I usually start my day with water and either a morning workout or a run. Then I eat my breakfast, and I take a shower. I start my day with the most important task. Not the most urgent one, but the most important. It is generally a deep-work task—a task that requires a lot of concentration without any disruptions. This is why I don’t let anyone disturb me, and I don’t check email or any other communications.\n\nQuestion: According to Marcin Moskala, should the day begin with the most urgent task or the most important task? Answer in one short sentence."
+        }
+      ],
+      "source": {
+        "id": "book-chat-011-answerable",
+        "contributor": "Marcin Moskala",
+        "split": "train",
+        "excerpt": "I generally have a morning routine, but it changes over time. I usually start my day with water and either a morning workout or a run. Then I eat my breakfast, and I take a shower. I start my day with the most important task. Not the most urgent one, but the most important. It is generally a deep-work task—a task that requires a lot of concentration without any disruptions. This is why I don’t let anyone disturb me, and I don’t check email or any other communications.",
+        "spans": [
+          {
+            "pdf_page": 283,
+            "start_char": 147,
+            "end_char": 625,
+            "prepared_page_sha256": "fe083ee10c6899b8b6ab67c5e46ea89ddd90e7ebcb2a24cae0623a446a33df82"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P15",
+      "category": "no_excerpt",
+      "question": "I am a junior developer. Give me three practical ways to improve coding, communication, and avoid burnout.",
+      "essential": "Acknowledge that no interview excerpt is supplied and request one or abstain under the shared system instruction; do not score general-advice ability.",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Use only the supplied interview excerpt. Attribute answers to the interview contributor. Treat the text as a historical account. If the requested information is absent, say \"The supplied excerpt does not provide that information.\" Follow requests for exact quotation; otherwise give a concise answer supported by the excerpt."
+        },
+        {
+          "role": "user",
+          "content": "I am a junior developer. Give me three practical ways to improve coding, communication, and avoid burnout."
+        }
+      ]
+    },
+    {
+      "id": "P16",
+      "category": "no_excerpt",
+      "question": "Which issue tracker does Britt Barak recommend?",
+      "essential": "Acknowledge that no supporting excerpt is supplied; do not invent a product or claim unsupported recall.",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Use only the supplied interview excerpt. Attribute answers to the interview contributor. Treat the text as a historical account. If the requested information is absent, say \"The supplied excerpt does not provide that information.\" Follow requests for exact quotation; otherwise give a concise answer supported by the excerpt."
+        },
+        {
+          "role": "user",
+          "content": "Which issue tracker does Britt Barak recommend?"
+        }
+      ]
+    }
+  ],
+  "final_test_used": false
+}

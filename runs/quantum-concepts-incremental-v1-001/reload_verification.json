@@ -1,0 +1,10 @@
+{
+  "matches": true,
+  "adapter_sha256": "791cd337154a30823491dee9a6474383bbd1cafe2d13a3479acc94b6e20cf0b2",
+  "generation": {
+    "text": "Superposition is represented by a vector whose elements are all zero except for one.",
+    "generated_tokens": 17,
+    "ended_with_eos": true,
+    "hit_token_limit": false
+  }
+}

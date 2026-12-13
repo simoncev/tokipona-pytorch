@@ -1,0 +1,10 @@
+{
+  "matches": true,
+  "adapter_sha256": "22635c154968db719e4c62f409e88ca502034e161eebcfe5aa9b00febaf12abb",
+  "generation": {
+    "text": "Exploratory creativity is the ability to try new things and make mistakes.",
+    "generated_tokens": 15,
+    "ended_with_eos": true,
+    "hit_token_limit": false
+  }
+}

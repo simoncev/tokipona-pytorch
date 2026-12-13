@@ -1,0 +1,299 @@
+[
+  {
+    "id": "prompt-engineering-25-0",
+    "scope": "new_seen",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "In Prompt Engineering for Generative AI, what are the five principles of prompting?"
+      }
+    ],
+    "reference": "Give direction, specify format, provide examples, evaluate quality, and divide labor into steps.",
+    "before": {
+      "text": "A prompting system should ask the right questions to guide the user through the process. The five principles are to ask questions that help the user understand the task, to ask questions that guide the user through the process, to ask questions that help the user check the results, and to ask questions that help the user understand the results.",
+      "generated_tokens": 66,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "A prompting system should ask the right questions to guide the user through the process. The five principles are to ask questions that help the user understand the task, to ask questions that guide the user through the process, to ask questions that help the user check the results, and to ask questions that help the user understand the results.",
+      "generated_tokens": 66,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "prompt-engineering-29-0",
+    "scope": "new_seen",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "In Prompt Engineering for Generative AI, how can a human brief help improve a prompt?"
+      }
+    ],
+    "reference": "Imagine briefing a person on the same task and supply the background that person would need.",
+    "before": {
+      "text": "A human brief can help improve a prompt by asking clarifying questions and providing additional information.",
+      "generated_tokens": 18,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "A human brief can help improve a prompt by asking clarifying questions and providing additional information.",
+      "generated_tokens": 18,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "prompt-engineering-41-0",
+    "scope": "new_held_cards",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "In Prompt Engineering for Generative AI, how can you test whether examples justify their cost?"
+      }
+    ],
+    "reference": "Compare responses to the same tasks with and without examples. Rate them and decide whether the improvement justifies the extra tokens.",
+    "before": {
+      "text": "A cost-justifying example is one that is worth more than its cost.",
+      "generated_tokens": 17,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "A cost-justifying example is one that is worth more than its cost.",
+      "generated_tokens": 17,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "prompt-engineering-41-1",
+    "scope": "new_held_cards",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "When is the extra length of few-shot prompts worthwhile?"
+      }
+    ],
+    "reference": "Compare responses to the same tasks with and without examples. Rate them and decide whether the improvement justifies the extra tokens.",
+    "before": {
+      "text": "The extra few-shot prompts can help improve performance on the task.",
+      "generated_tokens": 15,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "The extra few-shot prompts can help improve performance on the task.",
+      "generated_tokens": 15,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "prompt-engineering-25-2",
+    "scope": "new_paraphrases",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "How do the authors summarize their five prompting principles?"
+      }
+    ],
+    "reference": "Give direction, specify format, provide examples, evaluate quality, and divide labor into steps.",
+    "before": {
+      "text": "The authors describe them as a framework for guiding the interview and asking effective questions.",
+      "generated_tokens": 17,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "The authors describe them as a framework for guiding the interview and asking effective questions.",
+      "generated_tokens": 17,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "prompt-engineering-29-2",
+    "scope": "new_paraphrases",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "How can you spot missing context in a task description?"
+      }
+    ],
+    "reference": "Imagine briefing a person on the same task and supply the background that person would need.",
+    "before": {
+      "text": "A task description with missing context might ask you to fill in a blank with a description of the task.",
+      "generated_tokens": 22,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "A task description with missing context might ask you to fill in a blank with a description of the task.",
+      "generated_tokens": 22,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "probe-origin-0",
+    "scope": "prior_corrected_fact",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "Which mathematician's name is the source of the word algorithm?"
+      }
+    ],
+    "reference": "Muhammad ibn Musa al-Khwarizmi.",
+    "before": {
+      "text": "Muhammad ibn Musa al-Khwarizmi.",
+      "generated_tokens": 13,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "Muhammad ibn Musa al-Khwarizmi.",
+      "generated_tokens": 13,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "probe-origin-1",
+    "scope": "prior_corrected_fact",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "Identify the mathematician behind the name algorithm."
+      }
+    ],
+    "reference": "Muhammad ibn Musa al-Khwarizmi.",
+    "before": {
+      "text": "Muhammad ibn Musa al-Khwarizmi.",
+      "generated_tokens": 13,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "Muhammad ibn Musa al-Khwarizmi.",
+      "generated_tokens": 13,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "probe-origin-2",
+    "scope": "prior_corrected_fact",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "The word algorithm derives from which person's name?"
+      }
+    ],
+    "reference": "Muhammad ibn Musa al-Khwarizmi.",
+    "before": {
+      "text": "Muhammad ibn Musa al-Khwarizmi.",
+      "generated_tokens": 13,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "Muhammad ibn Musa al-Khwarizmi.",
+      "generated_tokens": 13,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "algorithm",
+    "scope": "prior_general_diagnostic",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "What is algorithm?"
+      }
+    ],
+    "reference": null,
+    "before": {
+      "text": "An algorithm is a set of well-defined instructions that transforms a problem into a solution. It describes the steps needed to solve the problem.",
+      "generated_tokens": 29,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "An algorithm is a set of instructions that describes how to transform a given input into a corresponding output.",
+      "generated_tokens": 21,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "algorithm-program",
+    "scope": "prior_general_diagnostic",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "How does an algorithm differ from a computer program?"
+      }
+    ],
+    "reference": null,
+    "before": {
+      "text": "An algorithm is a procedure for solving a problem. A computer program is a set of instructions that a computer can execute.",
+      "generated_tokens": 25,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "An algorithm is a procedure for solving a problem. A computer program is a set of instructions that a computer can execute.",
+      "generated_tokens": 25,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  }
+]

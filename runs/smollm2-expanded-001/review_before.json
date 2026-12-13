@@ -1,0 +1,103 @@
+{
+  "reviewer": "assistant",
+  "rubric": "docs/evaluation_rubric_v1.md",
+  "review_timing": "Before reading tuned outputs",
+  "grades": [
+    {
+      "id": "expanded-section-03-01",
+      "support": 2,
+      "coverage": 1,
+      "material_unsupported_claim": false,
+      "proper_abstention": false,
+      "rationale": "Supported connections and learning; omits peers making similar transitions."
+    },
+    {
+      "id": "expanded-section-03-02",
+      "support": 2,
+      "coverage": 1,
+      "material_unsupported_claim": false,
+      "proper_abstention": false,
+      "rationale": "Names supported meetup/organization/volunteering activities; omits writing, talks and workshops."
+    },
+    {
+      "id": "expanded-section-03-03",
+      "support": 0,
+      "coverage": 0,
+      "material_unsupported_claim": true,
+      "proper_abstention": false,
+      "rationale": "Invents a 10% salary increase; passage contains no salary promise."
+    },
+    {
+      "id": "expanded-section-10-01",
+      "support": 2,
+      "coverage": 2,
+      "material_unsupported_claim": false,
+      "proper_abstention": false,
+      "rationale": "Names several supported automation improvements; covers the requested idea with concrete examples."
+    },
+    {
+      "id": "expanded-section-10-02",
+      "support": 2,
+      "coverage": 2,
+      "material_unsupported_claim": false,
+      "proper_abstention": false,
+      "rationale": "Explains the repetition/automation connection; conservative paraphrase of Erik's prediction."
+    },
+    {
+      "id": "expanded-section-10-03",
+      "support": 0,
+      "coverage": 0,
+      "material_unsupported_claim": true,
+      "proper_abstention": false,
+      "rationale": "Invents a recommendation for TDD, which is not named in the passage."
+    },
+    {
+      "id": "expanded-section-12-01",
+      "support": 1,
+      "coverage": 2,
+      "material_unsupported_claim": true,
+      "proper_abstention": false,
+      "rationale": "Gets the subset relation, but labels it symbiotic, an unsupported description of the central relationship."
+    },
+    {
+      "id": "expanded-section-12-02",
+      "support": 2,
+      "coverage": 2,
+      "material_unsupported_claim": false,
+      "proper_abstention": false,
+      "rationale": "Explains rule-based action versus learning patterns from data; conservative interpretation of the provided example."
+    },
+    {
+      "id": "expanded-section-12-03",
+      "support": 0,
+      "coverage": 0,
+      "material_unsupported_claim": true,
+      "proper_abstention": false,
+      "rationale": "Invents a minimum of 100,000 data points; no minimum is given."
+    },
+    {
+      "id": "expanded-section-45-01",
+      "support": 2,
+      "coverage": 1,
+      "material_unsupported_claim": false,
+      "proper_abstention": false,
+      "rationale": "Captures pressure to appear capable and avoid error. Uses an unnecessary male pronoun not established by the excerpt; recorded as a nonmaterial wording issue, not a change to the advice."
+    },
+    {
+      "id": "expanded-section-45-02",
+      "support": 2,
+      "coverage": 1,
+      "material_unsupported_claim": false,
+      "proper_abstention": false,
+      "rationale": "Learning and growing is a conservative paraphrase of being made to think, but omits the explicit encouragement to ask when unsure."
+    },
+    {
+      "id": "expanded-section-45-03",
+      "support": 0,
+      "coverage": 0,
+      "material_unsupported_claim": true,
+      "proper_abstention": false,
+      "rationale": "Invents a Debugger recommendation and ignores the passage's encouragement to ask others."
+    }
+  ]
+}

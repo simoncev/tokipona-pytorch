@@ -1,0 +1,11 @@
+{
+  "matches": true,
+  "id": "age-algorithms-p009-f00-forward",
+  "adapter_sha256": "9869111b8cc1058ebcea7fee01fcf0663dbd4e226892b2a22fc5d5cce151fb41",
+  "generation": {
+    "text": "They see them in the way we communicate, work, and interact with the world.",
+    "generated_tokens": 18,
+    "ended_with_eos": true,
+    "hit_token_limit": false
+  }
+}

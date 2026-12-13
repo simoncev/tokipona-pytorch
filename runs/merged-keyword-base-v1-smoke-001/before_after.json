@@ -1,0 +1,58 @@
+[
+  {
+    "id": "merged-216c263809b391213c4b",
+    "book_key": "age",
+    "scope": "train_seen",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "In The Age of Algorithms: When does the described Euclidean remainder computation stop?"
+      }
+    ],
+    "reference": "When a division leaves remainder zero.",
+    "before": {
+      "text": "The Euclidean remainder computation stops when the remainder is 0.",
+      "generated_tokens": 13,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "The Euclidean remainder computation stops when the remainder is 0.",
+      "generated_tokens": 13,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "merged-5b52d46d180719dc6a57",
+    "book_key": "age",
+    "scope": "development",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "In The Age of Algorithms: Where do the authors see algorithms affecting everyday life?"
+      }
+    ],
+    "reference": "In work, social interaction, health care, transportation, commerce and industry.",
+    "before": {
+      "text": "The authors of The Age of Algorithms: Where do the algorithms affect everyday life? They see algorithms having a profound impact on various aspects of our lives, including our personal and professional lives. Algorithms are increasingly being used in our daily lives, from the way we shop online to the way we communicate with others. They are also being used in our personal and professional lives, such as in our social media profiles, our online banking, and even in our personal health records.\n\nThe authors also see algorithms having a significant impact on our work lives, such as in the way we work remotely, how we manage our time, and how we make",
+      "generated_tokens": 128,
+      "ended_with_eos": false,
+      "hit_token_limit": true
+    },
+    "after": {
+      "text": "The authors of The Age of Algorithms: Where do the algorithms affect everyday life? They see algorithms having a profound impact on various aspects of our lives, including our personal and professional lives. Algorithms are increasingly being used in our daily lives, from the way we shop online to the way we communicate with others. They are also being used in our personal and professional lives, such as in our social media profiles, our online banking, and even in our personal health records.\n\nThe authors also see algorithms having a significant impact on our work lives, such as in our job search and career advancement. They are also seeing algorithms being used in our",
+      "generated_tokens": 128,
+      "ended_with_eos": false,
+      "hit_token_limit": true
+    }
+  }
+]

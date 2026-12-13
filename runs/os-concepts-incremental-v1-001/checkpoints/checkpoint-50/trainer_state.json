@@ -1,0 +1,105 @@
+{
+  "best_global_step": null,
+  "best_metric": null,
+  "best_model_checkpoint": null,
+  "epoch": 0.7246376811594203,
+  "eval_steps": 50,
+  "global_step": 50,
+  "is_hyper_param_search": false,
+  "is_local_process_zero": true,
+  "is_world_process_zero": true,
+  "log_history": [
+    {
+      "epoch": 0.14492753623188406,
+      "grad_norm": 4.342728614807129,
+      "learning_rate": 1.969465648854962e-05,
+      "loss": 2.0831,
+      "step": 10
+    },
+    {
+      "epoch": 0.2898550724637681,
+      "grad_norm": 2.332629442214966,
+      "learning_rate": 1.816793893129771e-05,
+      "loss": 1.8187,
+      "step": 20
+    },
+    {
+      "epoch": 0.43478260869565216,
+      "grad_norm": 3.6661603450775146,
+      "learning_rate": 1.6641221374045802e-05,
+      "loss": 1.6087,
+      "step": 30
+    },
+    {
+      "epoch": 0.5797101449275363,
+      "grad_norm": 4.198241233825684,
+      "learning_rate": 1.5114503816793895e-05,
+      "loss": 1.8665,
+      "step": 40
+    },
+    {
+      "epoch": 0.7246376811594203,
+      "grad_norm": 4.614291191101074,
+      "learning_rate": 1.3587786259541987e-05,
+      "loss": 2.5054,
+      "step": 50
+    },
+    {
+      "epoch": 0.7246376811594203,
+      "eval_new_held_cards_loss": 2.208933115005493,
+      "eval_new_held_cards_model_preparation_time": 0.0042,
+      "eval_new_held_cards_runtime": 3.6083,
+      "eval_new_held_cards_samples_per_second": 3.326,
+      "eval_new_held_cards_steps_per_second": 3.326,
+      "step": 50
+    },
+    {
+      "epoch": 0.7246376811594203,
+      "eval_new_paraphrases_loss": 2.241196870803833,
+      "eval_new_paraphrases_model_preparation_time": 0.0042,
+      "eval_new_paraphrases_runtime": 3.4837,
+      "eval_new_paraphrases_samples_per_second": 3.445,
+      "eval_new_paraphrases_steps_per_second": 3.445,
+      "step": 50
+    },
+    {
+      "epoch": 0.7246376811594203,
+      "eval_new_seen_loss": 2.2544872760772705,
+      "eval_new_seen_model_preparation_time": 0.0042,
+      "eval_new_seen_runtime": 3.7648,
+      "eval_new_seen_samples_per_second": 3.187,
+      "eval_new_seen_steps_per_second": 3.187,
+      "step": 50
+    },
+    {
+      "epoch": 0.7246376811594203,
+      "eval_prior_retention_loss": 2.6172616481781006,
+      "eval_prior_retention_model_preparation_time": 0.0042,
+      "eval_prior_retention_runtime": 4.7265,
+      "eval_prior_retention_samples_per_second": 3.597,
+      "eval_prior_retention_steps_per_second": 3.597,
+      "step": 50
+    }
+  ],
+  "logging_steps": 10,
+  "max_steps": 138,
+  "num_input_tokens_seen": 0,
+  "num_train_epochs": 2,
+  "save_steps": 50,
+  "stateful_callbacks": {
+    "TrainerControl": {
+      "args": {
+        "should_epoch_stop": false,
+        "should_evaluate": false,
+        "should_log": false,
+        "should_save": true,
+        "should_training_stop": false
+      },
+      "attributes": {}
+    }
+  },
+  "total_flos": 10667405990400.0,
+  "train_batch_size": 1,
+  "trial_name": null,
+  "trial_params": null
+}

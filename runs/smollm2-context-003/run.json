@@ -1,0 +1,39 @@
+{
+  "config": {
+    "model": "models/SmolLM2-360M-Instruct",
+    "train": "data/instructions/living_by_the_code/context_reviewed_v2/train.jsonl",
+    "valid": "data/instructions/living_by_the_code/context_reviewed_v2/valid.jsonl",
+    "output": "runs/smollm2-context-003",
+    "steps": 50,
+    "max_length": 640,
+    "max_new_tokens": 192,
+    "learning_rate": 0.0002,
+    "layers": 4,
+    "rank": 4,
+    "alpha": 8,
+    "threads": 4,
+    "seed": 42
+  },
+  "device": "cpu",
+  "dtype": "float32",
+  "batch_size": 1,
+  "base_revision": null,
+  "dependencies": {
+    "torch": "2.15.0+cpu",
+    "transformers": "4.57.6",
+    "peft": "0.18.0",
+    "accelerate": "1.12.0"
+  },
+  "dataset_sha256": {
+    "train": "80377303e95f558b9bdc1f8d25c0b582ce63005b2c497a89ee5ea54ed327bfbd",
+    "validation": "38670a07b8d571e7e148b02d95291c3addd12b572da8c7254f281a924a3a3046"
+  },
+  "train_examples": 7,
+  "validation_examples": 3,
+  "trainable_parameters": 51200,
+  "total_parameters": 361872320,
+  "initial_validation_loss": 2.648234650097062,
+  "final_test_used": false,
+  "final_validation_loss": 2.6260482610854425,
+  "elapsed_seconds": 137.0315976999991
+}

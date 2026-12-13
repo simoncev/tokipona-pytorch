@@ -1,0 +1,19 @@
+{
+  "status": "completed",
+  "question": "What advice does Hadi Hariri give about starting public speaking?",
+  "source_ids": [
+    "full-reviewed_answerable-book-chat-009-answerable"
+  ],
+  "torch_generation": {
+    "text": "In the interview with Hadi Hariri, Hariri advises that starting public speaking is not about being perfect, but rather about sharing what you know. He says that you don’t have to give your first talk at a conference, and that user groups and meetups are a good way to start.",
+    "generated_tokens": 62,
+    "ended_with_eos": true,
+    "hit_token_limit": false
+  },
+  "ollama_answer": " Hadi Hariri says, \"Don’t believe that you have nothing to share. We all do. User groups and meetups are a very good way to start. You don’t have to give your first talk at a conference.\"",
+  "ollama_cpu_verified": true,
+  "ollama_model": "tokipona-book-v1",
+  "final_test_used": false,
+  "merged_export": "models/tokipona-book-v1",
+  "note": "Q8_0 quantization and different inference kernels can change generated wording; exact cross-engine parity is not asserted."
+}

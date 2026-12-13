@@ -1,0 +1,26 @@
+{
+  "title": "Operating System Concepts, 10th Edition",
+  "system": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient.",
+  "learning_rate": 2e-05,
+  "expected_steps": 138,
+  "new_train_examples": 24,
+  "replay_examples": 45,
+  "output_sha256": {
+    "train_new.jsonl": "cda4f23ba9de7d35f3f3995616c3a31c1b83704c7635613dd8e9cbc6cfe59def",
+    "validation_held_cards.jsonl": "ceaabece4230cec8dc08055caf915b92b61b35e1008aca2a5605cc21e491c8b4",
+    "validation_paraphrases.jsonl": "b4a1a9a92ccab78e4ed0f12b6bb6936a8b2e37358b7ea0a5f3afaa9abff8e202",
+    "validation_seen.jsonl": "d0d0f8513138a5f139f157a3c9fd4d1d04d4ac366e0349fdc15e3923a52a673f",
+    "training.jsonl": "9fb0cb1325d3d81329b3c5f065abb029ddb2b285b17aada1e1afb31cc8d18461",
+    "validation_retention.jsonl": "a885d230557175d8108ee06e51f8f6ef3e12525ac325aa2158e857ece1a37e54"
+  },
+  "input_sha256": {
+    "scripts\\prepare_os_concepts.py": "b97c2f87b3dcf27c0159f0cd848731d9563f5536453a30647f64afe4073050c8",
+    "book_sources\\Operating System Concepts, 10th.pdf": "de9b93a78ef461e292ec381a7e30c12c99707158d1d79fad4ea43e93d7aed737",
+    "data\\secret_life_sft_v1\\train_new.jsonl": "af7cd685f45ee1d43d44a42e10cd8b421d6d3705db005f29777073a427a420f7",
+    "data\\learn_to_code_sft_v1\\manifest.json": "b0756e8cb891d1a91d70f2d2494927446b9d166ee6ccd56f517f1df450d89b90",
+    "data\\learn_to_code_sft_v1\\replay.jsonl": "71bf4d1673fd15f3e93f57022db5f0d0f9743f9e57c730b2a3a1889a62c1010a",
+    "data\\learn_to_code_sft_v1\\train_new.jsonl": "127bcbd0e10295570ec10315b7e5216ebb4efa16bcfb0e280a5ce60ffe6583e6",
+    "data\\learn_to_code_sft_v1\\validation_retention.jsonl": "a885d230557175d8108ee06e51f8f6ef3e12525ac325aa2158e857ece1a37e54"
+  },
+  "evaluation_note": "Separate-page held cards, reserved wordings, seen examples and earlier-book retention are evaluated separately. Lower loss does not establish factual accuracy."
+}

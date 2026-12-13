@@ -1,0 +1,78 @@
+test_artifact_hashes (test_book_chat_v1.BookChatTests.test_artifact_hashes) ... ok
+test_full_response_masks_and_training_loader (test_book_chat_v1.BookChatTests.test_full_response_masks_and_training_loader) ... ok
+test_provenance_and_reserved_groups (test_book_chat_v1.BookChatTests.test_provenance_and_reserved_groups) ... ok
+test_compound_question_does_not_leak_into_previous_answer (test_book_qa.DialogueBoundaries.test_compound_question_does_not_leak_into_previous_answer) ... ok
+test_cross_page_answer_reconstructs_with_offsets (test_book_qa.DialogueBoundaries.test_cross_page_answer_reconstructs_with_offsets) ... ok
+test_prefaced_lowercase_question_is_detected (test_book_qa.DialogueBoundaries.test_prefaced_lowercase_question_is_detected) ... ok
+test_quoted_rhetorical_question_does_not_become_a_turn (test_book_qa.DialogueBoundaries.test_quoted_rhetorical_question_does_not_become_a_turn) ... ok
+test_every_eligible_passage_covered_and_no_test_leakage (test_full_book.FullBookChecks.test_every_eligible_passage_covered_and_no_test_leakage) ... ok
+test_focused_qa_evidence_is_selected_for_specific_question (test_full_book.FullBookChecks.test_focused_qa_evidence_is_selected_for_specific_question) ... ok
+test_named_contributor_retrieval_and_empty_query (test_full_book.FullBookChecks.test_named_contributor_retrieval_and_empty_query) ... ok
+test_quote_targets_and_qualification_are_explicit (test_full_book.FullBookChecks.test_quote_targets_and_qualification_are_explicit) ... ok
+test_reserved_source_index_rejected (test_full_book.FullBookChecks.test_reserved_source_index_rejected) ... ok
+
+
+
+C:\Development\Genrep\tokipona-pytorch\data\book_assistant_v1\chat_v1\train.jsonl: 17 examples, 0 skipped with no usable targets
+C:\Development\Genrep\tokipona-pytorch\data\book_assistant_v1\chat_v1\validation.jsonl: 8 examples, 0 skipped with no usable targets
+C:\Users\simon\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{352166f0-35de-489d-8cc0-d62fcab79734}\Temp\tmpw1igg3nn\train.jsonl: 1 examples, 0 skipped with no usable targets
+C:\Users\simon\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{352166f0-35de-489d-8cc0-d62fcab79734}\Temp\tmpw1igg3nn\validation.jsonl: 1 examples, 0 skipped with no usable targets
+Baseline generation: train
+Baseline generation: validation
+{
+  "config": {
+    "model": "C:\\Users\\simon\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{352166f0-35de-489d-8cc0-d62fcab79734}\\Temp\\tmpw1igg3nn\\tiny-base",
+    "train": "C:\\Users\\simon\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{352166f0-35de-489d-8cc0-d62fcab79734}\\Temp\\tmpw1igg3nn\\train.jsonl",
+    "valid": "C:\\Users\\simon\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{352166f0-35de-489d-8cc0-d62fcab79734}\\Temp\\tmpw1igg3nn\\validation.jsonl",
+    "output": "C:\\Users\\simon\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{352166f0-35de-489d-8cc0-d62fcab79734}\\Temp\\tmpw1igg3nn\\run",
+    "steps": 2,
+    "max_length": 512,
+    "max_new_tokens": 4,
+    "learning_rate": 0.0002,
+    "layers": 1,
+    "rank": 2,
+    "alpha": 4,
+    "threads": 2,
+    "seed": 42,
+    "eval_every": 5
+  },
+  "device": "cpu",
+  "dtype": "float32",
+  "batch_size": 1,
+  "base_revision": null,
+  "dependencies": {
+    "torch": "2.15.0+cpu",
+    "transformers": "4.57.6",
+    "peft": "0.18.0",
+    "accelerate": "1.12.0"
+  },
+  "dataset_sha256": {
+    "train": "f4745546494b1649f78e98f7f01bd470ed536582f6e895ca664a641ebe7535e5",
+    "validation": "c774fb721a1a120ec72aeddd6ac3270fd248cade41184d5dad4462bae1213be7"
+  },
+  "train_examples": 1,
+  "validation_examples": 1,
+  "trainable_parameters": 224,
+  "total_parameters": 38016,
+  "initial_validation_loss": 5.754905700683594,
+  "initial_training_loss": 5.754905700683594,
+  "final_test_used": false
+}
+{"step": 1, "example_id": "train", "training_loss": 5.754905700683594, "validation_loss": null, "supervised_tokens": 7, "elapsed_seconds": 0.21, "rss_mb": 388.2}
+{"step": 2, "example_id": "train", "training_loss": 5.754822731018066, "validation_loss": 5.75473690032959, "supervised_tokens": 7, "elapsed_seconds": 0.32, "rss_mb": 374.8}
+Tuned generation: train
+Tuned generation: validation
+test_complete_cpu_pilot (test_instruction_tuning.InstructionChecks.test_complete_cpu_pilot) ... ok
+test_padding_does_not_mask_real_eos (test_instruction_tuning.InstructionChecks.test_padding_does_not_mask_real_eos) ... ok
+test_pdf_discretionary_hyphen (test_instruction_tuning.InstructionChecks.test_pdf_discretionary_hyphen) ... ok
+test_shifted_loss_and_lora_update (test_instruction_tuning.InstructionChecks.test_shifted_loss_and_lora_update) ... ok
+test_system_and_final_response_mask (test_instruction_tuning.InstructionChecks.test_system_and_final_response_mask) ... ok
+test_truncation_and_draft_rejection (test_instruction_tuning.InstructionChecks.test_truncation_and_draft_rejection) ... ok
+test_accept_evaluation_only_validation (test_pilot_split_guards.SplitGuards.test_accept_evaluation_only_validation) ... ok
+test_reject_leakage_and_conflicting_provenance (test_pilot_split_guards.SplitGuards.test_reject_leakage_and_conflicting_provenance) ... ok
+test_reject_validation_as_training (test_pilot_split_guards.SplitGuards.test_reject_validation_as_training) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 1.277s
+
+OK

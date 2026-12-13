@@ -1,0 +1,10 @@
+{
+  "matches": true,
+  "adapter_sha256": "ff5dbaae80f0a763ad491b6f7d655137347e7ebbc253436dd5f16c24d03f2320",
+  "generation": {
+    "text": "Hermans says in the interview: Short-term memory holds a few words or a few lines of text; long-term memory holds the entire program.",
+    "generated_tokens": 33,
+    "ended_with_eos": true,
+    "hit_token_limit": false
+  }
+}

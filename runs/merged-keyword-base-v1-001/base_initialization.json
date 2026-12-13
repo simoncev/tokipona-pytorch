@@ -1,0 +1,23 @@
+{
+  "verified": true,
+  "prior_adapter_loaded": false,
+  "base_sha256": "e6bffe7435d7ddc10fd3b9a9efd429dafbacb1cb17015fb5562664e7532bf86e",
+  "fresh_lora_zero_b": true,
+  "exact_base_generation_match": true,
+  "prompt": [
+    {
+      "role": "system",
+      "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+    },
+    {
+      "role": "user",
+      "content": "Which mathematician's name is the source of the word algorithm?"
+    }
+  ],
+  "generation": {
+    "text": "The word algorithm is derived from the name of the Persian mathematician Muhammad ibn Musa al-Khwarizmi, who lived in the 9th century.",
+    "generated_tokens": 32,
+    "ended_with_eos": true,
+    "hit_token_limit": false
+  }
+}

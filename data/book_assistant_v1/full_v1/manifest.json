@@ -1,0 +1,91 @@
+{
+  "version": "full-book-v1",
+  "max_length": 1536,
+  "reviewer": "Mixed: automatic source checks plus existing assistant-reviewed targets",
+  "counts": {
+    "train": {
+      "source_quote": 426,
+      "missing_evidence": 107,
+      "interview_qa": 192,
+      "reviewed_answerable": 13,
+      "reviewed_missing_evidence": 4
+    },
+    "validation": {
+      "source_quote": 42,
+      "missing_evidence": 11,
+      "interview_qa": 33,
+      "reviewed_answerable": 6,
+      "reviewed_missing_evidence": 2
+    }
+  },
+  "groups": {
+    "train": [
+      "interview-00",
+      "interview-01",
+      "interview-02",
+      "interview-04",
+      "interview-05",
+      "interview-06",
+      "interview-08",
+      "interview-09",
+      "interview-14",
+      "interview-16",
+      "interview-17",
+      "interview-18",
+      "interview-19",
+      "interview-20",
+      "interview-22",
+      "interview-23",
+      "interview-24",
+      "interview-26",
+      "interview-27",
+      "interview-28",
+      "interview-32",
+      "interview-34",
+      "interview-35",
+      "interview-36",
+      "interview-39",
+      "interview-40",
+      "interview-41",
+      "interview-42",
+      "interview-44",
+      "interview-46",
+      "interview-47",
+      "interview-48",
+      "interview-49"
+    ],
+    "validation": [
+      "interview-03",
+      "interview-10",
+      "interview-12",
+      "interview-45"
+    ]
+  },
+  "source_passages_covered": {
+    "train": 426,
+    "validation": 42
+  },
+  "total_tokens": 443794,
+  "max_actual_tokens": 1141,
+  "input_sha256": {
+    "data\\book_assistant_v1\\sources\\train.passages.jsonl": "63b9b082778e9dcb712b31d227124442f3f8d0de3a1513a224f9a63fd2578f3a",
+    "data\\book_assistant_v1\\qa_pairs_v1\\train.candidates.jsonl": "403c4fd3b26f85b4f803d0c0704a9f5947c0faff54998badc57a94b34d730ff2",
+    "data\\book_assistant_v1\\chat_v1\\train.jsonl": "b4eae79f23a807e109384f646f03eaa3588cf99e6da67ffd0d7bb85f33a575d6",
+    "data\\book_assistant_v1\\sources\\validation.passages.jsonl": "5b457f0723f95f53e1aad65e17610b92204c625192551c8a1c91a36181283af6",
+    "data\\book_assistant_v1\\qa_pairs_v1\\validation.candidates.jsonl": "9626284710d6d183be87a3267b498dba53d74b49625dec79c1761536c0a36474",
+    "data\\book_assistant_v1\\chat_v1\\validation.jsonl": "a3239d1b30d576403297a892a37f3726f3d4554d8a4c4e4509cbe5142d811619"
+  },
+  "output_sha256": {
+    "train.jsonl": "e975cdaed1491bfd2f8794c67484c5f04a7085f8cf7ad9cf8d047b3142321804",
+    "validation.jsonl": "ae99f06f614b3cf374ac74c51888745d098533720a135093f8b27af33f15729b",
+    "excluded_qa.jsonl": "c2e30a43a9ccdf2b70df21ddb6f0e46c9d3ecf90860d8b2c33e4939f2d0e0609"
+  },
+  "limitations": [
+    "All eligible interview passages are represented as attributed verbatim quotation tasks, not semantic summaries.",
+    "Automatically screened natural Q/A is not independently human-reviewed.",
+    "Known ambiguous Q/A is excluded as Q/A; eligible underlying text remains covered by quotation tasks.",
+    "Synthetic absence questions are narrow checksum/commit controls; they do not establish general refusal ability.",
+    "No-text PDF pages, five quarantined fragments, front matter, and unattributed Further Reading essays are excluded.",
+    "Validation is for development; final-test source groups and candidate files are never opened here."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "reviewed": 17,
+  "boundary_accepted": 14,
+  "held": 3,
+  "accepted_by_split": {
+    "train": 11,
+    "validation": 3
+  },
+  "reviewer": "assistant",
+  "selection": "Targeted, not a random quality estimate",
+  "training_approved": 0,
+  "review_ledger_sha256": "55686108e2177276b1fad99b23ec9ea5570f62629d8ee6902f0ba674ff1d82d7"
+}

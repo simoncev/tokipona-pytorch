@@ -1,0 +1,13 @@
+FROM "C:/Development/Genrep/tokipona-pytorch/models/tokipona-book-v1/tokipona-book-v1-Q8_0.gguf"
+TEMPLATE """{{ range .Messages }}<|im_start|>{{ .Role }}
+{{ .Content }}<|im_end|>
+{{ end }}<|im_start|>assistant
+"""
+SYSTEM """Use only the supplied interview excerpt. Attribute answers to the interview contributor. Treat the text as a historical account. If the requested information is absent, say "The supplied excerpt does not provide that information." Follow requests for exact quotation; otherwise give a concise answer supported by the excerpt."""
+PARAMETER temperature 0
+PARAMETER num_ctx 4096
+PARAMETER num_predict 256
+PARAMETER num_gpu 0
+PARAMETER num_thread 4
+PARAMETER stop "<|im_end|>"
+PARAMETER stop "<|im_start|>"

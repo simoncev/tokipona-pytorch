@@ -1,0 +1,105 @@
+{
+  "status": "prepared_experimental",
+  "training_started": false,
+  "books": 8,
+  "examples": 4088,
+  "source_qa_rows": 2300,
+  "source_concepts": 1098,
+  "newly_authored_cards": 52,
+  "newly_authored_questions": 104,
+  "split_counts": {
+    "train": 2311,
+    "test": 477,
+    "validation": 365,
+    "legacy_validation": 935
+  },
+  "concept_families": {
+    "train": 107,
+    "test": 27,
+    "validation": 25,
+    "legacy_validation": 16
+  },
+  "by_book": {
+    "living": {
+      "train": 568,
+      "test": 177,
+      "validation": 70
+    },
+    "second": {
+      "validation": 98,
+      "train": 523,
+      "legacy_validation": 181,
+      "test": 47
+    },
+    "design": {
+      "train": 273,
+      "legacy_validation": 88,
+      "validation": 42,
+      "test": 41
+    },
+    "age": {
+      "train": 258,
+      "legacy_validation": 76,
+      "validation": 29,
+      "test": 36
+    },
+    "compute": {
+      "train": 113,
+      "legacy_validation": 195,
+      "test": 56,
+      "validation": 26
+    },
+    "math": {
+      "train": 203,
+      "legacy_validation": 117,
+      "test": 58,
+      "validation": 45
+    },
+    "thinking": {
+      "legacy_validation": 78,
+      "test": 35,
+      "train": 231,
+      "validation": 40
+    },
+    "os": {
+      "legacy_validation": 200,
+      "train": 142,
+      "test": 27,
+      "validation": 15
+    }
+  },
+  "keywords": {
+    "WHAT": 1185,
+    "HOW": 720,
+    "WHO": 116,
+    "WHY": 678,
+    "WHICH": 1060,
+    "WHERE": 129,
+    "WHEN": 200
+  },
+  "prompt_modes": {
+    "book_scoped": 2300,
+    "named_attribution": 403,
+    "title_free": 1385
+  },
+  "training_keywords": {
+    "WHAT": 644,
+    "HOW": 400,
+    "WHO": 79,
+    "WHY": 385,
+    "WHICH": 618,
+    "WHERE": 79,
+    "WHEN": 106
+  },
+  "training_prompt_modes": {
+    "book_scoped": 1297,
+    "named_attribution": 281,
+    "title_free": 733
+  },
+  "exclusions": {
+    "raw_interview_target_requires_concise_attributed_rewrite": 192
+  },
+  "tokenizer_audited": true,
+  "max_tokens": 150,
+  "duplicates_removed": 0
+}

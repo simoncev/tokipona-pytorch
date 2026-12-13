@@ -1,0 +1,11 @@
+{
+  "matches": true,
+  "id": "algorithmic-math-algorithm-prescription-q0",
+  "adapter_sha256": "66b00215011787784ad46a181e8d430f7b43a0653a7244c6d1536a4e82c7ec91",
+  "generation": {
+    "text": "An algorithm specifies a finite set of well-defined steps.",
+    "generated_tokens": 13,
+    "ended_with_eos": true,
+    "hit_token_limit": false
+  }
+}

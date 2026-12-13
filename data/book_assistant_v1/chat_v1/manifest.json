@@ -1,0 +1,74 @@
+{
+  "version": "book-assistant-v1-chat-1",
+  "reviewer": "assistant",
+  "max_length": 512,
+  "loss": "response_only",
+  "model": "HuggingFaceTB/SmolLM2-360M-Instruct",
+  "input_sha256": {
+    "book_sources\\book_assistant_v1_chat_review.json": "ef3ba3bb158d2c49e8207205647529bb4ced0253c0117778416200e8f3f7ead3",
+    "book_sources\\book_assistant_v1_qa_boundary_review.json": "55686108e2177276b1fad99b23ec9ea5570f62629d8ee6902f0ba674ff1d82d7",
+    "data\\prepared\\living_by_the_code\\sections.jsonl": "e5641365c436efefbce4df318bb45f513421a90bbdb06e67e4a11ae5543a0c06",
+    "data\\book_assistant_v1\\qa_pairs_v1\\train.candidates.jsonl": "403c4fd3b26f85b4f803d0c0704a9f5947c0faff54998badc57a94b34d730ff2",
+    "data\\book_assistant_v1\\qa_pairs_v1\\validation.candidates.jsonl": "9626284710d6d183be87a3267b498dba53d74b49625dec79c1761536c0a36474"
+  },
+  "tokenizer_sha256": {
+    "special_tokens_map.json": "2b7379f3ae813529281a5c602bc5a11c1d4e0a99107aaa597fe936c1e813ca52",
+    "tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+    "tokenizer_config.json": "4ec77d44f62efeb38d7e044a1db318f6a939438425312dfa333b8382dbad98df"
+  },
+  "counts": {
+    "train": {
+      "answerable": 13,
+      "missing_evidence": 4
+    },
+    "validation": {
+      "answerable": 6,
+      "missing_evidence": 2
+    }
+  },
+  "group_ids": {
+    "train": [
+      "interview-00",
+      "interview-01",
+      "interview-02",
+      "interview-04",
+      "interview-05",
+      "interview-06",
+      "interview-08",
+      "interview-14",
+      "interview-17",
+      "interview-26"
+    ],
+    "validation": [
+      "interview-03",
+      "interview-10",
+      "interview-12",
+      "interview-45"
+    ]
+  },
+  "repaired_candidate_ids": [
+    "qa-section-01-002-d6a4855156",
+    "qa-section-03-001-4542d08856",
+    "qa-section-45-001-3fe760810b"
+  ],
+  "token_range": [
+    158,
+    419
+  ],
+  "truncated_examples": 0,
+  "eos_supervised_examples": 25,
+  "final_test": "Reserved source groups; no test candidate file read, no model evaluation performed.",
+  "limitations": [
+    "Starter set only: most candidates remain unapproved.",
+    "Assistant review, not independent human review; source text has not been checked against PDF images.",
+    "Shared excerpts create correlated positive/negative examples; counts are not independent passages.",
+    "Existing validation sources have been used during previous development.",
+    "No model weights updated; no reinforcement learning."
+  ],
+  "output_sha256": {
+    "train.jsonl": "b4eae79f23a807e109384f646f03eaa3588cf99e6da67ffd0d7bb85f33a575d6",
+    "validation.jsonl": "a3239d1b30d576403297a892a37f3726f3d4554d8a4c4e4509cbe5142d811619",
+    "token_audit.jsonl": "698a2ca97cef92bfc3c41f262353a39bfe0312011d0ff67f7660189a58e19f38",
+    "review_examples.csv": "0e64055f476d031d1c345a21ca0b1092ddfb7047acfe9ff31bc45bee2c4aae02"
+  }
+}

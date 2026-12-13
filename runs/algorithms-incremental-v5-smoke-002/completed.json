@@ -1,0 +1,10 @@
+{
+  "status": "completed",
+  "utc": "2026-12-03T22:48:56.803672+00:00",
+  "steps": 2,
+  "smoke": true,
+  "final_test_used": false,
+  "reload_verified": true,
+  "prior_adapter_tensor_identity_verified": true,
+  "adapter_weight_changes_verified": true
+}

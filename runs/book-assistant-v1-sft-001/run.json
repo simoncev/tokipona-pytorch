@@ -1,0 +1,42 @@
+{
+  "config": {
+    "model": "models/SmolLM2-360M-Instruct",
+    "train": "data/book_assistant_v1/chat_v1/train.jsonl",
+    "valid": "data/book_assistant_v1/chat_v1/validation.jsonl",
+    "output": "runs/book-assistant-v1-sft-001",
+    "steps": 51,
+    "max_length": 512,
+    "max_new_tokens": 128,
+    "learning_rate": 0.0002,
+    "layers": 4,
+    "rank": 4,
+    "alpha": 8,
+    "threads": 4,
+    "seed": 42,
+    "eval_every": 17
+  },
+  "device": "cpu",
+  "dtype": "float32",
+  "batch_size": 1,
+  "base_revision": null,
+  "dependencies": {
+    "torch": "2.15.0+cpu",
+    "transformers": "4.57.6",
+    "peft": "0.18.0",
+    "accelerate": "1.12.0"
+  },
+  "dataset_sha256": {
+    "train": "b4eae79f23a807e109384f646f03eaa3588cf99e6da67ffd0d7bb85f33a575d6",
+    "validation": "a3239d1b30d576403297a892a37f3726f3d4554d8a4c4e4509cbe5142d811619"
+  },
+  "train_examples": 17,
+  "validation_examples": 8,
+  "trainable_parameters": 51200,
+  "total_parameters": 361872320,
+  "initial_validation_loss": 2.0552095662979855,
+  "initial_training_loss": 1.894065018474956,
+  "final_test_used": false,
+  "final_validation_loss": 2.042281612895784,
+  "final_training_loss": 1.8730633248835553,
+  "elapsed_seconds": 159.73789609991945
+}

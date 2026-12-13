@@ -1,0 +1,11 @@
+{
+  "matches": true,
+  "id": "kwv2-prior-dev-00",
+  "adapter_sha256": "ec54fc302ec05d28f6f6bae2d8740e68a010648a26a9c239db51192247e9e91e",
+  "generation": {
+    "text": "Britt Barak associates several personal traits with good leadership in Living by the Code:\n\n1. **Self-awareness**: Britt Barak recognizes the importance of self-awareness in leadership. He acknowledges that leaders must be aware of their own strengths and weaknesses, as well as those of their team members.\n\n2. **Emotional intelligence**: Britt Barak emphasizes the importance of emotional intelligence in leadership. He believes that leaders must be able to understand and manage their own emotions, as well as those of their team members.\n\n3. **Flexibility**: Britt Barak believes that leaders must be able to adapt to changing circumstances and be flexible",
+    "generated_tokens": 128,
+    "ended_with_eos": false,
+    "hit_token_limit": true
+  }
+}

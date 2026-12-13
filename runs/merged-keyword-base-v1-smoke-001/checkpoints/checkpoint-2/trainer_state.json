@@ -1,0 +1,210 @@
+{
+  "best_global_step": null,
+  "best_metric": null,
+  "best_model_checkpoint": null,
+  "epoch": 0.125,
+  "eval_steps": 1,
+  "global_step": 2,
+  "is_hyper_param_search": false,
+  "is_local_process_zero": true,
+  "is_world_process_zero": true,
+  "log_history": [
+    {
+      "epoch": 0.0625,
+      "grad_norm": 0.5531966686248779,
+      "learning_rate": 0.0,
+      "loss": 2.409,
+      "step": 1
+    },
+    {
+      "epoch": 0.0625,
+      "eval_validation_age_loss": 3.412968635559082,
+      "eval_validation_age_model_preparation_time": 0.0051,
+      "eval_validation_age_runtime": 0.3092,
+      "eval_validation_age_samples_per_second": 3.234,
+      "eval_validation_age_steps_per_second": 3.234,
+      "step": 1
+    },
+    {
+      "epoch": 0.0625,
+      "eval_validation_compute_loss": 2.923288106918335,
+      "eval_validation_compute_model_preparation_time": 0.0051,
+      "eval_validation_compute_runtime": 0.348,
+      "eval_validation_compute_samples_per_second": 2.873,
+      "eval_validation_compute_steps_per_second": 2.873,
+      "step": 1
+    },
+    {
+      "epoch": 0.0625,
+      "eval_validation_design_loss": 2.3742470741271973,
+      "eval_validation_design_model_preparation_time": 0.0051,
+      "eval_validation_design_runtime": 0.3265,
+      "eval_validation_design_samples_per_second": 3.063,
+      "eval_validation_design_steps_per_second": 3.063,
+      "step": 1
+    },
+    {
+      "epoch": 0.0625,
+      "eval_validation_living_loss": 1.7854238748550415,
+      "eval_validation_living_model_preparation_time": 0.0051,
+      "eval_validation_living_runtime": 0.3791,
+      "eval_validation_living_samples_per_second": 2.638,
+      "eval_validation_living_steps_per_second": 2.638,
+      "step": 1
+    },
+    {
+      "epoch": 0.0625,
+      "eval_validation_math_loss": 3.0580761432647705,
+      "eval_validation_math_model_preparation_time": 0.0051,
+      "eval_validation_math_runtime": 0.3283,
+      "eval_validation_math_samples_per_second": 3.046,
+      "eval_validation_math_steps_per_second": 3.046,
+      "step": 1
+    },
+    {
+      "epoch": 0.0625,
+      "eval_validation_os_loss": 2.915891647338867,
+      "eval_validation_os_model_preparation_time": 0.0051,
+      "eval_validation_os_runtime": 0.3804,
+      "eval_validation_os_samples_per_second": 2.629,
+      "eval_validation_os_steps_per_second": 2.629,
+      "step": 1
+    },
+    {
+      "epoch": 0.0625,
+      "eval_validation_second_loss": 1.3942264318466187,
+      "eval_validation_second_model_preparation_time": 0.0051,
+      "eval_validation_second_runtime": 0.3081,
+      "eval_validation_second_samples_per_second": 3.246,
+      "eval_validation_second_steps_per_second": 3.246,
+      "step": 1
+    },
+    {
+      "epoch": 0.0625,
+      "eval_validation_thinking_loss": 2.179403305053711,
+      "eval_validation_thinking_model_preparation_time": 0.0051,
+      "eval_validation_thinking_runtime": 0.3745,
+      "eval_validation_thinking_samples_per_second": 2.671,
+      "eval_validation_thinking_steps_per_second": 2.671,
+      "step": 1
+    },
+    {
+      "epoch": 0.0625,
+      "eval_train_seen_loss": 2.6450204849243164,
+      "eval_train_seen_model_preparation_time": 0.0051,
+      "eval_train_seen_runtime": 2.8419,
+      "eval_train_seen_samples_per_second": 2.815,
+      "eval_train_seen_steps_per_second": 2.815,
+      "step": 1
+    },
+    {
+      "epoch": 0.125,
+      "grad_norm": 0.75552898645401,
+      "learning_rate": 5e-05,
+      "loss": 1.7854,
+      "step": 2
+    },
+    {
+      "epoch": 0.125,
+      "eval_validation_age_loss": 3.4118456840515137,
+      "eval_validation_age_model_preparation_time": 0.0051,
+      "eval_validation_age_runtime": 0.3848,
+      "eval_validation_age_samples_per_second": 2.599,
+      "eval_validation_age_steps_per_second": 2.599,
+      "step": 2
+    },
+    {
+      "epoch": 0.125,
+      "eval_validation_compute_loss": 2.9226531982421875,
+      "eval_validation_compute_model_preparation_time": 0.0051,
+      "eval_validation_compute_runtime": 0.3559,
+      "eval_validation_compute_samples_per_second": 2.809,
+      "eval_validation_compute_steps_per_second": 2.809,
+      "step": 2
+    },
+    {
+      "epoch": 0.125,
+      "eval_validation_design_loss": 2.372654438018799,
+      "eval_validation_design_model_preparation_time": 0.0051,
+      "eval_validation_design_runtime": 0.3223,
+      "eval_validation_design_samples_per_second": 3.103,
+      "eval_validation_design_steps_per_second": 3.103,
+      "step": 2
+    },
+    {
+      "epoch": 0.125,
+      "eval_validation_living_loss": 1.785205602645874,
+      "eval_validation_living_model_preparation_time": 0.0051,
+      "eval_validation_living_runtime": 0.337,
+      "eval_validation_living_samples_per_second": 2.968,
+      "eval_validation_living_steps_per_second": 2.968,
+      "step": 2
+    },
+    {
+      "epoch": 0.125,
+      "eval_validation_math_loss": 3.0560200214385986,
+      "eval_validation_math_model_preparation_time": 0.0051,
+      "eval_validation_math_runtime": 0.3225,
+      "eval_validation_math_samples_per_second": 3.101,
+      "eval_validation_math_steps_per_second": 3.101,
+      "step": 2
+    },
+    {
+      "epoch": 0.125,
+      "eval_validation_os_loss": 2.914897918701172,
+      "eval_validation_os_model_preparation_time": 0.0051,
+      "eval_validation_os_runtime": 0.3785,
+      "eval_validation_os_samples_per_second": 2.642,
+      "eval_validation_os_steps_per_second": 2.642,
+      "step": 2
+    },
+    {
+      "epoch": 0.125,
+      "eval_validation_second_loss": 1.3931045532226562,
+      "eval_validation_second_model_preparation_time": 0.0051,
+      "eval_validation_second_runtime": 0.3249,
+      "eval_validation_second_samples_per_second": 3.078,
+      "eval_validation_second_steps_per_second": 3.078,
+      "step": 2
+    },
+    {
+      "epoch": 0.125,
+      "eval_validation_thinking_loss": 2.1785080432891846,
+      "eval_validation_thinking_model_preparation_time": 0.0051,
+      "eval_validation_thinking_runtime": 0.3914,
+      "eval_validation_thinking_samples_per_second": 2.555,
+      "eval_validation_thinking_steps_per_second": 2.555,
+      "step": 2
+    },
+    {
+      "epoch": 0.125,
+      "eval_train_seen_loss": 2.642585515975952,
+      "eval_train_seen_model_preparation_time": 0.0051,
+      "eval_train_seen_runtime": 2.7514,
+      "eval_train_seen_samples_per_second": 2.908,
+      "eval_train_seen_steps_per_second": 2.908,
+      "step": 2
+    }
+  ],
+  "logging_steps": 1,
+  "max_steps": 2,
+  "num_input_tokens_seen": 0,
+  "num_train_epochs": 1,
+  "save_steps": 1,
+  "stateful_callbacks": {
+    "TrainerControl": {
+      "args": {
+        "should_epoch_stop": false,
+        "should_evaluate": false,
+        "should_log": false,
+        "should_save": true,
+        "should_training_stop": true
+      },
+      "attributes": {}
+    }
+  },
+  "total_flos": 395579817600.0,
+  "train_batch_size": 1,
+  "trial_name": null,
+  "trial_params": null
+}

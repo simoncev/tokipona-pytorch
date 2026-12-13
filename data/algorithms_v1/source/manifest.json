@@ -1,0 +1,27 @@
+{
+  "title": "Design and Analysis of Algorithms: A Contemporary Perspective",
+  "author": "None",
+  "source_file": "book_sources\\Design and analysis of algorithms _ a contemporary.pdf",
+  "source_sha256": "174a95b89dde1b58769ed0da225708364422d773669023e8185b5f5c33792ac9",
+  "pdf_pages": 395,
+  "pages_with_text": 388,
+  "empty_pages": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    22,
+    26
+  ],
+  "extracted_characters": 954476,
+  "extractor": "pypdf 6.21.4",
+  "offset_basis": "One-based PDF page index; NFC-normalized extracted text, no OCR.",
+  "pages_sha256": "0667c79fdd878ca832b3983f7f94d7c8d1ca03b28431eff9ed91d70c12fa0dd2",
+  "status": "source_extraction_only",
+  "training_started": false,
+  "limitations": [
+    "Not yet checked for reading order, OCR needs, tables, equations, or code fidelity.",
+    "No train/development/test split or question dataset has been created."
+  ]
+}

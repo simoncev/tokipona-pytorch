@@ -1,0 +1,44 @@
+{
+  "stage": "fresh-base merged-book supervised LoRA",
+  "base": "models\\SmolLM2-360M-Instruct",
+  "base_sha256": "e6bffe7435d7ddc10fd3b9a9efd429dafbacb1cb17015fb5562664e7532bf86e",
+  "base_config_sha256": "224f72354f10d617a359cc82ad15a3c96e866b9b2ffadb81997eeea9e88e22ee",
+  "new_adapter": true,
+  "prior_custom_adapter_used": false,
+  "smoke": false,
+  "dataset_manifest_sha256": "dd668cb71a66c66555dc6506b161ae416af7be0adf980eade340a9457c2a13a6",
+  "system": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient.",
+  "train_examples": 2311,
+  "validation_examples": 365,
+  "train_seen_examples": 64,
+  "epochs": 3,
+  "expected_steps": 6933,
+  "device": "cpu",
+  "dtype": "float32",
+  "threads": 4,
+  "batch_size": 1,
+  "learning_rate": 5e-05,
+  "schedule": "linear",
+  "warmup_ratio": 0.05,
+  "max_length": 1024,
+  "lora": {
+    "layers": 16,
+    "rank": 16,
+    "alpha": 32,
+    "targets": [
+      "q_proj",
+      "v_proj"
+    ]
+  },
+  "sampling": "deterministic book-balanced cycling: per-book quotas differ by at most one per epoch; every row covered across three epochs",
+  "new_test_used": false,
+  "original_final_test_used": false,
+  "legacy_validation_used": false,
+  "source_sha256": {
+    "scripts/train_merged_keyword_base.py": "7cf07e9292e1b23478d4bc569b7ef2f84042833b7b41e0cb56ba30bb19f3dab7",
+    "tokipona_torch/book_sampling.py": "908d3e024d0611ab55cda7cf382b6a0d450644897f87b40c95c427c2f8e3daae",
+    "tokipona_torch/model.py": "b4c93a5d45b64d216a93b11071732cb120e06d31b9e0cc74268e0fe2e5abe39a",
+    "tokipona_torch/data.py": "5e8bd36e09464a425d30a85004cf422dc07ed3e4666154f98e744709f0f421f6",
+    "tokipona_torch/pilot.py": "9616e7764e5106fd61278876be4b8bf747c6da11ab7f896a515c1cf09967fe7b"
+  }
+}

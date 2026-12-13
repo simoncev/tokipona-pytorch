@@ -1,0 +1,137 @@
+[
+  {
+    "id": "second-age-p030-f00-forward",
+    "scope": "seen_training_question",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In The Second Age of Computer Science: When was the original ALGOL 68 report published?"
+      }
+    ],
+    "reference": "1969.",
+    "before": {
+      "text": "1968.",
+      "generated_tokens": 6,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "1968.",
+      "generated_tokens": 6,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "second-age-p013-f00-forward",
+    "scope": "held_out_new_fact",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In The Second Age of Computer Science: What was Curriculum 68 intended to recommend?"
+      }
+    ],
+    "reference": "A curriculum for academic programs in computer science.",
+    "before": {
+      "text": "To teach programming and computer science.",
+      "generated_tokens": 8,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "To teach programming and computer science.",
+      "generated_tokens": 8,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "second-age-p013-f00-reverse",
+    "scope": "held_out_new_fact",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In The Second Age of Computer Science: Which ACM report recommended an academic computer science curriculum around 1968?"
+      }
+    ],
+    "reference": "Curriculum 68.",
+    "before": {
+      "text": "The ACM Computer Science Education Report.",
+      "generated_tokens": 8,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "The ACM Computer Science Education Report.",
+      "generated_tokens": 8,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "v4-retention-kwv2-prior-dev-00",
+    "scope": "v3_retention",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In Living by the Code: Which personal traits does Britt Barak associate with good leadership?"
+      }
+    ],
+    "reference": "Britt Barak emphasizes empathy and humility, together with a balance between vision and execution.",
+    "before": {
+      "text": "Being a good listener, being able to admit when something is not working, and being willing to admit when you are wrong.",
+      "generated_tokens": 26,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "Being a good listener, being able to admit when something is not working, and being willing to admit when you are wrong.",
+      "generated_tokens": 26,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "v4-retention-kwv2-prior-dev-01",
+    "scope": "v3_retention",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In Living by the Code: Where could a new speaker begin, following Hadi Hariri’s advice?"
+      }
+    ],
+    "reference": "Hadi Hariri recommends starting with user groups and meetups; the first talk does not have to be at a conference.",
+    "before": {
+      "text": "Hadi Hariri recommends starting with a topic that interests him, such as a new programming language or a new technology.",
+      "generated_tokens": 25,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "Hadi Hariri recommends starting with a topic that interests him, such as a new programming language or a new technology.",
+      "generated_tokens": 25,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  }
+]

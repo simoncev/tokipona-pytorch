@@ -1,0 +1,3630 @@
+{
+  "rendered_chat": "<|im_start|>system\nYou are a helpful AI assistant named SmolLM, trained by Hugging Face<|im_end|>\n<|im_start|>user\nAnswer the question concisely using only the source passage. Do not invent author-specific details. If the source passage is insufficient or unavailable, say so.\n\nSource: interview with Britt Barak\nSource passage:\nWhat is your definition of a good leader? A good leader demonstrates empathy and humility and finds a balance between vision and execution. A leader is a visionary who can transform a vision into a plan. A good leader can create a plan that's bigger than what they can do alone, leaving gaps for others to play a role, without dictating. Leading means facilitating the growth of others, toward a shared goal. You have to choose your battles to do that. You must be able to listen to the team that you're leading, as well as the team that manages you, and then build the intermediate layer. You have to see the bigger picture and the details simultaneously. The details help you understand the bigger picture and help you find the balance between theory and reality. For example, when I was focusing on mobile development, I also thought about the business and the product to better prioritize my work. I learned about the server and architecture to understand the best options for the client that I was responsible for. Since I became a manager or a leader, the proportion of my focus shifted. Now I focus more on the bigger picture but make sure to be hands-on enough to be able to dive into the details when I need them. The ability to move between the big picture and the details, between vision and execution, between ideal to pragmatic is a great skill for leaders. As you evolve, I believe that you still need both ends.\n\nQuestion: Which issue-tracking software does Britt recommend in this passage?<|im_end|>\n<|im_start|>assistant\nThe passage does not recommend an issue-tracking tool, so it does not provide enough evidence to name one.<|im_end|>\n",
+  "response_character_boundary": 1867,
+  "original_tokens": 402,
+  "retained_tokens": 402,
+  "truncated": false,
+  "supervised_tokens": 24,
+  "tokens": [
+    {
+      "position": 0,
+      "token_id": 1,
+      "piece": "<|im_start|>",
+      "decoded": "<|im_start|>",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 1,
+      "token_id": 9690,
+      "piece": "system",
+      "decoded": "system",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 2,
+      "token_id": 198,
+      "piece": "Ċ",
+      "decoded": "\n",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 3,
+      "token_id": 2683,
+      "piece": "You",
+      "decoded": "You",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 4,
+      "token_id": 359,
+      "piece": "Ġare",
+      "decoded": " are",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 5,
+      "token_id": 253,
+      "piece": "Ġa",
+      "decoded": " a",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 6,
+      "token_id": 5356,
+      "piece": "Ġhelpful",
+      "decoded": " helpful",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 7,
+      "token_id": 5646,
+      "piece": "ĠAI",
+      "decoded": " AI",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 8,
+      "token_id": 11173,
+      "piece": "Ġassistant",
+      "decoded": " assistant",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 9,
+      "token_id": 3365,
+      "piece": "Ġnamed",
+      "decoded": " named",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 10,
+      "token_id": 3511,
+      "piece": "ĠSm",
+      "decoded": " Sm",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 11,
+      "token_id": 308,
+      "piece": "ol",
+      "decoded": "ol",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 12,
+      "token_id": 34519,
+      "piece": "LM",
+      "decoded": "LM",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 13,
+      "token_id": 28,
+      "piece": ",",
+      "decoded": ",",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 14,
+      "token_id": 7018,
+      "piece": "Ġtrained",
+      "decoded": " trained",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 15,
+      "token_id": 411,
+      "piece": "Ġby",
+      "decoded": " by",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 16,
+      "token_id": 407,
+      "piece": "ĠH",
+      "decoded": " H",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 17,
+      "token_id": 19712,
+      "piece": "ugging",
+      "decoded": "ugging",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 18,
+      "token_id": 8182,
+      "piece": "ĠFace",
+      "decoded": " Face",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 19,
+      "token_id": 2,
+      "piece": "<|im_end|>",
+      "decoded": "<|im_end|>",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 20,
+      "token_id": 198,
+      "piece": "Ċ",
+      "decoded": "\n",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 21,
+      "token_id": 1,
+      "piece": "<|im_start|>",
+      "decoded": "<|im_start|>",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 22,
+      "token_id": 4093,
+      "piece": "user",
+      "decoded": "user",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 23,
+      "token_id": 198,
+      "piece": "Ċ",
+      "decoded": "\n",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 24,
+      "token_id": 21350,
+      "piece": "Answer",
+      "decoded": "Answer",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 25,
+      "token_id": 260,
+      "piece": "Ġthe",
+      "decoded": " the",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 26,
+      "token_id": 1962,
+      "piece": "Ġquestion",
+      "decoded": " question",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 27,
+      "token_id": 1700,
+      "piece": "Ġconc",
+      "decoded": " conc",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 28,
+      "token_id": 9182,
+      "piece": "isely",
+      "decoded": "isely",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 29,
+      "token_id": 1015,
+      "piece": "Ġusing",
+      "decoded": " using",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 30,
+      "token_id": 805,
+      "piece": "Ġonly",
+      "decoded": " only",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 31,
+      "token_id": 260,
+      "piece": "Ġthe",
+      "decoded": " the",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 32,
+      "token_id": 2257,
+      "piece": "Ġsource",
+      "decoded": " source",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 33,
+      "token_id": 7429,
+      "piece": "Ġpassage",
+      "decoded": " passage",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 34,
+      "token_id": 30,
+      "piece": ".",
+      "decoded": ".",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 35,
+      "token_id": 3315,
+      "piece": "ĠDo",
+      "decoded": " Do",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 36,
+      "token_id": 441,
+      "piece": "Ġnot",
+      "decoded": " not",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 37,
+      "token_id": 4938,
+      "piece": "Ġinvent",
+      "decoded": " invent",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 38,
+      "token_id": 1919,
+      "piece": "Ġauthor",
+      "decoded": " author",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 39,
+      "token_id": 29,
+      "piece": "-",
+      "decoded": "-",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 40,
+      "token_id": 9203,
+      "piece": "specific",
+      "decoded": "specific",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 41,
+      "token_id": 3841,
+      "piece": "Ġdetails",
+      "decoded": " details",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 42,
+      "token_id": 30,
+      "piece": ".",
+      "decoded": ".",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 43,
+      "token_id": 1094,
+      "piece": "ĠIf",
+      "decoded": " If",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 44,
+      "token_id": 260,
+      "piece": "Ġthe",
+      "decoded": " the",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 45,
+      "token_id": 2257,
+      "piece": "Ġsource",
+      "decoded": " source",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 46,
+      "token_id": 7429,
+      "piece": "Ġpassage",
+      "decoded": " passage",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 47,
+      "token_id": 314,
+      "piece": "Ġis",
+      "decoded": " is",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 48,
+      "token_id": 12891,
+      "piece": "Ġinsufficient",
+      "decoded": " insufficient",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 49,
+      "token_id": 355,
+      "piece": "Ġor",
+      "decoded": " or",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 50,
+      "token_id": 27692,
+      "piece": "Ġunavailable",
+      "decoded": " unavailable",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 51,
+      "token_id": 28,
+      "piece": ",",
+      "decoded": ",",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 52,
+      "token_id": 1643,
+      "piece": "Ġsay",
+      "decoded": " say",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 53,
+      "token_id": 588,
+      "piece": "Ġso",
+      "decoded": " so",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 54,
+      "token_id": 30,
+      "piece": ".",
+      "decoded": ".",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 55,
+      "token_id": 198,
+      "piece": "Ċ",
+      "decoded": "\n",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 56,
+      "token_id": 198,
+      "piece": "Ċ",
+      "decoded": "\n",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 57,
+      "token_id": 9227,
+      "piece": "Source",
+      "decoded": "Source",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 58,
+      "token_id": 42,
+      "piece": ":",
+      "decoded": ":",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 59,
+      "token_id": 5473,
+      "piece": "Ġinterview",
+      "decoded": " interview",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 60,
+      "token_id": 351,
+      "piece": "Ġwith",
+      "decoded": " with",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 61,
+      "token_id": 45614,
+      "piece": "ĠBritt",
+      "decoded": " Britt",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 62,
+      "token_id": 4603,
+      "piece": "ĠBar",
+      "decoded": " Bar",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 63,
+      "token_id": 494,
+      "piece": "ak",
+      "decoded": "ak",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 64,
+      "token_id": 198,
+      "piece": "Ċ",
+      "decoded": "\n",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 65,
+      "token_id": 9227,
+      "piece": "Source",
+      "decoded": "Source",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 66,
+      "token_id": 7429,
+      "piece": "Ġpassage",
+      "decoded": " passage",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 67,
+      "token_id": 42,
+      "piece": ":",
+      "decoded": ":",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 68,
+      "token_id": 198,
+      "piece": "Ċ",
+      "decoded": "\n",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 69,
+      "token_id": 1780,
+      "piece": "What",
+      "decoded": "What",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 70,
+      "token_id": 314,
+      "piece": "Ġis",
+      "decoded": " is",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 71,
+      "token_id": 469,
+      "piece": "Ġyour",
+      "decoded": " your",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 72,
+      "token_id": 5278,
+      "piece": "Ġdefinition",
+      "decoded": " definition",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 73,
+      "token_id": 282,
+      "piece": "Ġof",
+      "decoded": " of",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 74,
+      "token_id": 253,
+      "piece": "Ġa",
+      "decoded": " a",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 75,
+      "token_id": 1123,
+      "piece": "Ġgood",
+      "decoded": " good",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 76,
+      "token_id": 5702,
+      "piece": "Ġleader",
+      "decoded": " leader",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 77,
+      "token_id": 47,
+      "piece": "?",
+      "decoded": "?",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 78,
+      "token_id": 330,
+      "piece": "ĠA",
+      "decoded": " A",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 79,
+      "token_id": 1123,
+      "piece": "Ġgood",
+      "decoded": " good",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 80,
+      "token_id": 5702,
+      "piece": "Ġleader",
+      "decoded": " leader",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 81,
+      "token_id": 9632,
+      "piece": "Ġdemonstrates",
+      "decoded": " demonstrates",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 82,
+      "token_id": 6747,
+      "piece": "Ġempathy",
+      "decoded": " empathy",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 83,
+      "token_id": 284,
+      "piece": "Ġand",
+      "decoded": " and",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 84,
+      "token_id": 20196,
+      "piece": "Ġhumility",
+      "decoded": " humility",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 85,
+      "token_id": 284,
+      "piece": "Ġand",
+      "decoded": " and",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 86,
+      "token_id": 8284,
+      "piece": "Ġfinds",
+      "decoded": " finds",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 87,
+      "token_id": 253,
+      "piece": "Ġa",
+      "decoded": " a",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 88,
+      "token_id": 3630,
+      "piece": "Ġbalance",
+      "decoded": " balance",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 89,
+      "token_id": 826,
+      "piece": "Ġbetween",
+      "decoded": " between",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 90,
+      "token_id": 4494,
+      "piece": "Ġvision",
+      "decoded": " vision",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 91,
+      "token_id": 284,
+      "piece": "Ġand",
+      "decoded": " and",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 92,
+      "token_id": 10295,
+      "piece": "Ġexecution",
+      "decoded": " execution",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 93,
+      "token_id": 30,
+      "piece": ".",
+      "decoded": ".",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 94,
+      "token_id": 330,
+      "piece": "ĠA",
+      "decoded": " A",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 95,
+      "token_id": 5702,
+      "piece": "Ġleader",
+      "decoded": " leader",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 96,
+      "token_id": 314,
+      "piece": "Ġis",
+      "decoded": " is",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 97,
+      "token_id": 253,
+      "piece": "Ġa",
+      "decoded": " a",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 98,
+      "token_id": 34398,
+      "piece": "Ġvisionary",
+      "decoded": " visionary",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 99,
+      "token_id": 617,
+      "piece": "Ġwho",
+      "decoded": " who",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 100,
+      "token_id": 416,
+      "piece": "Ġcan",
+      "decoded": " can",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 101,
+      "token_id": 3515,
+      "piece": "Ġtransform",
+      "decoded": " transform",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 102,
+      "token_id": 253,
+      "piece": "Ġa",
+      "decoded": " a",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 103,
+      "token_id": 4494,
+      "piece": "Ġvision",
+      "decoded": " vision",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 104,
+      "token_id": 618,
+      "piece": "Ġinto",
+      "decoded": " into",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 105,
+      "token_id": 253,
+      "piece": "Ġa",
+      "decoded": " a",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 106,
+      "token_id": 1252,
+      "piece": "Ġplan",
+      "decoded": " plan",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 107,
+      "token_id": 30,
+      "piece": ".",
+      "decoded": ".",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 108,
+      "token_id": 330,
+      "piece": "ĠA",
+      "decoded": " A",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 109,
+      "token_id": 1123,
+      "piece": "Ġgood",
+      "decoded": " good",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 110,
+      "token_id": 5702,
+      "piece": "Ġleader",
+      "decoded": " leader",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 111,
+      "token_id": 416,
+      "piece": "Ġcan",
+      "decoded": " can",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 112,
+      "token_id": 1464,
+      "piece": "Ġcreate",
+      "decoded": " create",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 113,
+      "token_id": 253,
+      "piece": "Ġa",
+      "decoded": " a",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 114,
+      "token_id": 1252,
+      "piece": "Ġplan",
+      "decoded": " plan",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 115,
+      "token_id": 338,
+      "piece": "Ġthat",
+      "decoded": " that",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 116,
+      "token_id": 506,
+      "piece": "'s",
+      "decoded": "'s",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 117,
+      "token_id": 7882,
+      "piece": "Ġbigger",
+      "decoded": " bigger",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 118,
+      "token_id": 670,
+      "piece": "Ġthan",
+      "decoded": " than",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 119,
+      "token_id": 732,
+      "piece": "Ġwhat",
+      "decoded": " what",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 120,
+      "token_id": 502,
+      "piece": "Ġthey",
+      "decoded": " they",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 121,
+      "token_id": 416,
+      "piece": "Ġcan",
+      "decoded": " can",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 122,
+      "token_id": 536,
+      "piece": "Ġdo",
+      "decoded": " do",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 123,
+      "token_id": 4016,
+      "piece": "Ġalone",
+      "decoded": " alone",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 124,
+      "token_id": 28,
+      "piece": ",",
+      "decoded": ",",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 125,
+      "token_id": 5170,
+      "piece": "Ġleaving",
+      "decoded": " leaving",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 126,
+      "token_id": 10134,
+      "piece": "Ġgaps",
+      "decoded": " gaps",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 127,
+      "token_id": 327,
+      "piece": "Ġfor",
+      "decoded": " for",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 128,
+      "token_id": 1449,
+      "piece": "Ġothers",
+      "decoded": " others",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 129,
+      "token_id": 288,
+      "piece": "Ġto",
+      "decoded": " to",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 130,
+      "token_id": 1238,
+      "piece": "Ġplay",
+      "decoded": " play",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 131,
+      "token_id": 253,
+      "piece": "Ġa",
+      "decoded": " a",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 132,
+      "token_id": 1791,
+      "piece": "Ġrole",
+      "decoded": " role",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 133,
+      "token_id": 28,
+      "piece": ",",
+      "decoded": ",",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 134,
+      "token_id": 1355,
+      "piece": "Ġwithout",
+      "decoded": " without",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 135,
+      "token_id": 5314,
+      "piece": "Ġdict",
+      "decoded": " dict",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 136,
+      "token_id": 674,
+      "piece": "ating",
+      "decoded": "ating",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 137,
+      "token_id": 30,
+      "piece": ".",
+      "decoded": ".",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 138,
+      "token_id": 36970,
+      "piece": "ĠLeading",
+      "decoded": " Leading",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 139,
+      "token_id": 1530,
+      "piece": "Ġmeans",
+      "decoded": " means",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 140,
+      "token_id": 15185,
+      "piece": "Ġfacilitating",
+      "decoded": " facilitating",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 141,
+      "token_id": 260,
+      "piece": "Ġthe",
+      "decoded": " the",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 142,
+      "token_id": 2063,
+      "piece": "Ġgrowth",
+      "decoded": " growth",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 143,
+      "token_id": 282,
+      "piece": "Ġof",
+      "decoded": " of",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 144,
+      "token_id": 1449,
+      "piece": "Ġothers",
+      "decoded": " others",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 145,
+      "token_id": 28,
+      "piece": ",",
+      "decoded": ",",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 146,
+      "token_id": 1731,
+      "piece": "Ġtoward",
+      "decoded": " toward",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 147,
+      "token_id": 253,
+      "piece": "Ġa",
+      "decoded": " a",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 148,
+      "token_id": 3600,
+      "piece": "Ġshared",
+      "decoded": " shared",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 149,
+      "token_id": 3491,
+      "piece": "Ġgoal",
+      "decoded": " goal",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 150,
+      "token_id": 30,
+      "piece": ".",
+      "decoded": ".",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 151,
+      "token_id": 1206,
+      "piece": "ĠYou",
+      "decoded": " You",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 152,
+      "token_id": 457,
+      "piece": "Ġhave",
+      "decoded": " have",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 153,
+      "token_id": 288,
+      "piece": "Ġto",
+      "decoded": " to",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 154,
+      "token_id": 3525,
+      "piece": "Ġchoose",
+      "decoded": " choose",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 155,
+      "token_id": 469,
+      "piece": "Ġyour",
+      "decoded": " your",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 156,
+      "token_id": 11763,
+      "piece": "Ġbattles",
+      "decoded": " battles",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 157,
+      "token_id": 288,
+      "piece": "Ġto",
+      "decoded": " to",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 158,
+      "token_id": 536,
+      "piece": "Ġdo",
+      "decoded": " do",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 159,
+      "token_id": 338,
+      "piece": "Ġthat",
+      "decoded": " that",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 160,
+      "token_id": 30,
+      "piece": ".",
+      "decoded": ".",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 161,
+      "token_id": 1206,
+      "piece": "ĠYou",
+      "decoded": " You",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 162,
+      "token_id": 1251,
+      "piece": "Ġmust",
+      "decoded": " must",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 163,
+      "token_id": 325,
+      "piece": "Ġbe",
+      "decoded": " be",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 164,
+      "token_id": 1730,
+      "piece": "Ġable",
+      "decoded": " able",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 165,
+      "token_id": 288,
+      "piece": "Ġto",
+      "decoded": " to",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 166,
+      "token_id": 5872,
+      "piece": "Ġlisten",
+      "decoded": " listen",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 167,
+      "token_id": 288,
+      "piece": "Ġto",
+      "decoded": " to",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 168,
+      "token_id": 260,
+      "piece": "Ġthe",
+      "decoded": " the",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 169,
+      "token_id": 2299,
+      "piece": "Ġteam",
+      "decoded": " team",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 170,
+      "token_id": 338,
+      "piece": "Ġthat",
+      "decoded": " that",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 171,
+      "token_id": 346,
+      "piece": "Ġyou",
+      "decoded": " you",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 172,
+      "token_id": 2316,
+      "piece": "'re",
+      "decoded": "'re",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 173,
+      "token_id": 2899,
+      "piece": "Ġleading",
+      "decoded": " leading",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 174,
+      "token_id": 28,
+      "piece": ",",
+      "decoded": ",",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 175,
+      "token_id": 347,
+      "piece": "Ġas",
+      "decoded": " as",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 176,
+      "token_id": 876,
+      "piece": "Ġwell",
+      "decoded": " well",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 177,
+      "token_id": 347,
+      "piece": "Ġas",
+      "decoded": " as",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 178,
+      "token_id": 260,
+      "piece": "Ġthe",
+      "decoded": " the",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 179,
+      "token_id": 2299,
+      "piece": "Ġteam",
+      "decoded": " team",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 180,
+      "token_id": 338,
+      "piece": "Ġthat",
+      "decoded": " that",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 181,
+      "token_id": 20567,
+      "piece": "Ġmanages",
+      "decoded": " manages",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 182,
+      "token_id": 346,
+      "piece": "Ġyou",
+      "decoded": " you",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 183,
+      "token_id": 28,
+      "piece": ",",
+      "decoded": ",",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 184,
+      "token_id": 284,
+      "piece": "Ġand",
+      "decoded": " and",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 185,
+      "token_id": 965,
+      "piece": "Ġthen",
+      "decoded": " then",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 186,
+      "token_id": 1235,
+      "piece": "Ġbuild",
+      "decoded": " build",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 187,
+      "token_id": 260,
+      "piece": "Ġthe",
+      "decoded": " the",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 188,
+      "token_id": 14019,
+      "piece": "Ġintermediate",
+      "decoded": " intermediate",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 189,
+      "token_id": 4070,
+      "piece": "Ġlayer",
+      "decoded": " layer",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 190,
+      "token_id": 30,
+      "piece": ".",
+      "decoded": ".",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 191,
+      "token_id": 1206,
+      "piece": "ĠYou",
+      "decoded": " You",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 192,
+      "token_id": 457,
+      "piece": "Ġhave",
+      "decoded": " have",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 193,
+      "token_id": 288,
+      "piece": "Ġto",
+      "decoded": " to",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 194,
+      "token_id": 963,
+      "piece": "Ġsee",
+      "decoded": " see",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 195,
+      "token_id": 260,
+      "piece": "Ġthe",
+      "decoded": " the",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 196,
+      "token_id": 7882,
+      "piece": "Ġbigger",
+      "decoded": " bigger",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 197,
+      "token_id": 4177,
+      "piece": "Ġpicture",
+      "decoded": " picture",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 198,
+      "token_id": 284,
+      "piece": "Ġand",
+      "decoded": " and",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 199,
+      "token_id": 260,
+      "piece": "Ġthe",
+      "decoded": " the",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 200,
+      "token_id": 3841,
+      "piece": "Ġdetails",
+      "decoded": " details",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 201,
+      "token_id": 7769,
+      "piece": "Ġsimultaneously",
+      "decoded": " simultaneously",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 202,
+      "token_id": 30,
+      "piece": ".",
+      "decoded": ".",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 203,
+      "token_id": 378,
+      "piece": "ĠThe",
+      "decoded": " The",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 204,
+      "token_id": 3841,
+      "piece": "Ġdetails",
+      "decoded": " details",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 205,
+      "token_id": 724,
+      "piece": "Ġhelp",
+      "decoded": " help",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 206,
+      "token_id": 346,
+      "piece": "Ġyou",
+      "decoded": " you",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 207,
+      "token_id": 1044,
+      "piece": "Ġunderstand",
+      "decoded": " understand",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 208,
+      "token_id": 260,
+      "piece": "Ġthe",
+      "decoded": " the",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 209,
+      "token_id": 7882,
+      "piece": "Ġbigger",
+      "decoded": " bigger",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 210,
+      "token_id": 4177,
+      "piece": "Ġpicture",
+      "decoded": " picture",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 211,
+      "token_id": 284,
+      "piece": "Ġand",
+      "decoded": " and",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 212,
+      "token_id": 724,
+      "piece": "Ġhelp",
+      "decoded": " help",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 213,
+      "token_id": 346,
+      "piece": "Ġyou",
+      "decoded": " you",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 214,
+      "token_id": 1042,
+      "piece": "Ġfind",
+      "decoded": " find",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 215,
+      "token_id": 260,
+      "piece": "Ġthe",
+      "decoded": " the",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 216,
+      "token_id": 3630,
+      "piece": "Ġbalance",
+      "decoded": " balance",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 217,
+      "token_id": 826,
+      "piece": "Ġbetween",
+      "decoded": " between",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 218,
+      "token_id": 3108,
+      "piece": "Ġtheory",
+      "decoded": " theory",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 219,
+      "token_id": 284,
+      "piece": "Ġand",
+      "decoded": " and",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 220,
+      "token_id": 4174,
+      "piece": "Ġreality",
+      "decoded": " reality",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 221,
+      "token_id": 30,
+      "piece": ".",
+      "decoded": ".",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 222,
+      "token_id": 1068,
+      "piece": "ĠFor",
+      "decoded": " For",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 223,
+      "token_id": 1183,
+      "piece": "Ġexample",
+      "decoded": " example",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 224,
+      "token_id": 28,
+      "piece": ",",
+      "decoded": ",",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 225,
+      "token_id": 645,
+      "piece": "Ġwhen",
+      "decoded": " when",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 226,
+      "token_id": 339,
+      "piece": "ĠI",
+      "decoded": " I",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 227,
+      "token_id": 436,
+      "piece": "Ġwas",
+      "decoded": " was",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 228,
+      "token_id": 7281,
+      "piece": "Ġfocusing",
+      "decoded": " focusing",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 229,
+      "token_id": 335,
+      "piece": "Ġon",
+      "decoded": " on",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 230,
+      "token_id": 6220,
+      "piece": "Ġmobile",
+      "decoded": " mobile",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 231,
+      "token_id": 1421,
+      "piece": "Ġdevelopment",
+      "decoded": " development",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 232,
+      "token_id": 28,
+      "piece": ",",
+      "decoded": ",",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 233,
+      "token_id": 339,
+      "piece": "ĠI",
+      "decoded": " I",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 234,
+      "token_id": 597,
+      "piece": "Ġalso",
+      "decoded": " also",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 235,
+      "token_id": 2275,
+      "piece": "Ġthought",
+      "decoded": " thought",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 236,
+      "token_id": 563,
+      "piece": "Ġabout",
+      "decoded": " about",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 237,
+      "token_id": 260,
+      "piece": "Ġthe",
+      "decoded": " the",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 238,
+      "token_id": 1861,
+      "piece": "Ġbusiness",
+      "decoded": " business",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 239,
+      "token_id": 284,
+      "piece": "Ġand",
+      "decoded": " and",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 240,
+      "token_id": 260,
+      "piece": "Ġthe",
+      "decoded": " the",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 241,
+      "token_id": 1406,
+      "piece": "Ġproduct",
+      "decoded": " product",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 242,
+      "token_id": 288,
+      "piece": "Ġto",
+      "decoded": " to",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 243,
+      "token_id": 1365,
+      "piece": "Ġbetter",
+      "decoded": " better",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 244,
+      "token_id": 18537,
+      "piece": "Ġprioritize",
+      "decoded": " prioritize",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 245,
+      "token_id": 957,
+      "piece": "Ġmy",
+      "decoded": " my",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 246,
+      "token_id": 746,
+      "piece": "Ġwork",
+      "decoded": " work",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 247,
+      "token_id": 30,
+      "piece": ".",
+      "decoded": ".",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 248,
+      "token_id": 339,
+      "piece": "ĠI",
+      "decoded": " I",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 249,
+      "token_id": 3485,
+      "piece": "Ġlearned",
+      "decoded": " learned",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 250,
+      "token_id": 563,
+      "piece": "Ġabout",
+      "decoded": " about",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 251,
+      "token_id": 260,
+      "piece": "Ġthe",
+      "decoded": " the",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 252,
+      "token_id": 6064,
+      "piece": "Ġserver",
+      "decoded": " server",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 253,
+      "token_id": 284,
+      "piece": "Ġand",
+      "decoded": " and",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 254,
+      "token_id": 6277,
+      "piece": "Ġarchitecture",
+      "decoded": " architecture",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 255,
+      "token_id": 288,
+      "piece": "Ġto",
+      "decoded": " to",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 256,
+      "token_id": 1044,
+      "piece": "Ġunderstand",
+      "decoded": " understand",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 257,
+      "token_id": 260,
+      "piece": "Ġthe",
+      "decoded": " the",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 258,
+      "token_id": 1450,
+      "piece": "Ġbest",
+      "decoded": " best",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 259,
+      "token_id": 3416,
+      "piece": "Ġoptions",
+      "decoded": " options",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 260,
+      "token_id": 327,
+      "piece": "Ġfor",
+      "decoded": " for",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 261,
+      "token_id": 260,
+      "piece": "Ġthe",
+      "decoded": " the",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 262,
+      "token_id": 5688,
+      "piece": "Ġclient",
+      "decoded": " client",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 263,
+      "token_id": 338,
+      "piece": "Ġthat",
+      "decoded": " that",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 264,
+      "token_id": 339,
+      "piece": "ĠI",
+      "decoded": " I",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 265,
+      "token_id": 436,
+      "piece": "Ġwas",
+      "decoded": " was",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 266,
+      "token_id": 3358,
+      "piece": "Ġresponsible",
+      "decoded": " responsible",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 267,
+      "token_id": 327,
+      "piece": "Ġfor",
+      "decoded": " for",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 268,
+      "token_id": 30,
+      "piece": ".",
+      "decoded": ".",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 269,
+      "token_id": 4311,
+      "piece": "ĠSince",
+      "decoded": " Since",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 270,
+      "token_id": 339,
+      "piece": "ĠI",
+      "decoded": " I",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 271,
+      "token_id": 2163,
+      "piece": "Ġbecame",
+      "decoded": " became",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 272,
+      "token_id": 253,
+      "piece": "Ġa",
+      "decoded": " a",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 273,
+      "token_id": 8864,
+      "piece": "Ġmanager",
+      "decoded": " manager",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 274,
+      "token_id": 355,
+      "piece": "Ġor",
+      "decoded": " or",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 275,
+      "token_id": 253,
+      "piece": "Ġa",
+      "decoded": " a",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 276,
+      "token_id": 5702,
+      "piece": "Ġleader",
+      "decoded": " leader",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 277,
+      "token_id": 28,
+      "piece": ",",
+      "decoded": ",",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 278,
+      "token_id": 260,
+      "piece": "Ġthe",
+      "decoded": " the",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 279,
+      "token_id": 8258,
+      "piece": "Ġproportion",
+      "decoded": " proportion",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 280,
+      "token_id": 282,
+      "piece": "Ġof",
+      "decoded": " of",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 281,
+      "token_id": 957,
+      "piece": "Ġmy",
+      "decoded": " my",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 282,
+      "token_id": 1593,
+      "piece": "Ġfocus",
+      "decoded": " focus",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 283,
+      "token_id": 15721,
+      "piece": "Ġshifted",
+      "decoded": " shifted",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 284,
+      "token_id": 30,
+      "piece": ".",
+      "decoded": ".",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 285,
+      "token_id": 3569,
+      "piece": "ĠNow",
+      "decoded": " Now",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 286,
+      "token_id": 339,
+      "piece": "ĠI",
+      "decoded": " I",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 287,
+      "token_id": 1593,
+      "piece": "Ġfocus",
+      "decoded": " focus",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 288,
+      "token_id": 540,
+      "piece": "Ġmore",
+      "decoded": " more",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 289,
+      "token_id": 335,
+      "piece": "Ġon",
+      "decoded": " on",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 290,
+      "token_id": 260,
+      "piece": "Ġthe",
+      "decoded": " the",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 291,
+      "token_id": 7882,
+      "piece": "Ġbigger",
+      "decoded": " bigger",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 292,
+      "token_id": 4177,
+      "piece": "Ġpicture",
+      "decoded": " picture",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 293,
+      "token_id": 564,
+      "piece": "Ġbut",
+      "decoded": " but",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 294,
+      "token_id": 919,
+      "piece": "Ġmake",
+      "decoded": " make",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 295,
+      "token_id": 2090,
+      "piece": "Ġsure",
+      "decoded": " sure",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 296,
+      "token_id": 288,
+      "piece": "Ġto",
+      "decoded": " to",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 297,
+      "token_id": 325,
+      "piece": "Ġbe",
+      "decoded": " be",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 298,
+      "token_id": 3288,
+      "piece": "Ġhands",
+      "decoded": " hands",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 299,
+      "token_id": 29,
+      "piece": "-",
+      "decoded": "-",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 300,
+      "token_id": 258,
+      "piece": "on",
+      "decoded": "on",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 301,
+      "token_id": 2001,
+      "piece": "Ġenough",
+      "decoded": " enough",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 302,
+      "token_id": 288,
+      "piece": "Ġto",
+      "decoded": " to",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 303,
+      "token_id": 325,
+      "piece": "Ġbe",
+      "decoded": " be",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 304,
+      "token_id": 1730,
+      "piece": "Ġable",
+      "decoded": " able",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 305,
+      "token_id": 288,
+      "piece": "Ġto",
+      "decoded": " to",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 306,
+      "token_id": 4696,
+      "piece": "Ġdive",
+      "decoded": " dive",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 307,
+      "token_id": 618,
+      "piece": "Ġinto",
+      "decoded": " into",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 308,
+      "token_id": 260,
+      "piece": "Ġthe",
+      "decoded": " the",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 309,
+      "token_id": 3841,
+      "piece": "Ġdetails",
+      "decoded": " details",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 310,
+      "token_id": 645,
+      "piece": "Ġwhen",
+      "decoded": " when",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 311,
+      "token_id": 339,
+      "piece": "ĠI",
+      "decoded": " I",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 312,
+      "token_id": 737,
+      "piece": "Ġneed",
+      "decoded": " need",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 313,
+      "token_id": 601,
+      "piece": "Ġthem",
+      "decoded": " them",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 314,
+      "token_id": 30,
+      "piece": ".",
+      "decoded": ".",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 315,
+      "token_id": 378,
+      "piece": "ĠThe",
+      "decoded": " The",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 316,
+      "token_id": 2470,
+      "piece": "Ġability",
+      "decoded": " ability",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 317,
+      "token_id": 288,
+      "piece": "Ġto",
+      "decoded": " to",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 318,
+      "token_id": 1485,
+      "piece": "Ġmove",
+      "decoded": " move",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 319,
+      "token_id": 826,
+      "piece": "Ġbetween",
+      "decoded": " between",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 320,
+      "token_id": 260,
+      "piece": "Ġthe",
+      "decoded": " the",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 321,
+      "token_id": 2066,
+      "piece": "Ġbig",
+      "decoded": " big",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 322,
+      "token_id": 4177,
+      "piece": "Ġpicture",
+      "decoded": " picture",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 323,
+      "token_id": 284,
+      "piece": "Ġand",
+      "decoded": " and",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 324,
+      "token_id": 260,
+      "piece": "Ġthe",
+      "decoded": " the",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 325,
+      "token_id": 3841,
+      "piece": "Ġdetails",
+      "decoded": " details",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 326,
+      "token_id": 28,
+      "piece": ",",
+      "decoded": ",",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 327,
+      "token_id": 826,
+      "piece": "Ġbetween",
+      "decoded": " between",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 328,
+      "token_id": 4494,
+      "piece": "Ġvision",
+      "decoded": " vision",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 329,
+      "token_id": 284,
+      "piece": "Ġand",
+      "decoded": " and",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 330,
+      "token_id": 10295,
+      "piece": "Ġexecution",
+      "decoded": " execution",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 331,
+      "token_id": 28,
+      "piece": ",",
+      "decoded": ",",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 332,
+      "token_id": 826,
+      "piece": "Ġbetween",
+      "decoded": " between",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 333,
+      "token_id": 5382,
+      "piece": "Ġideal",
+      "decoded": " ideal",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 334,
+      "token_id": 288,
+      "piece": "Ġto",
+      "decoded": " to",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 335,
+      "token_id": 30584,
+      "piece": "Ġpragmatic",
+      "decoded": " pragmatic",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 336,
+      "token_id": 314,
+      "piece": "Ġis",
+      "decoded": " is",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 337,
+      "token_id": 253,
+      "piece": "Ġa",
+      "decoded": " a",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 338,
+      "token_id": 1109,
+      "piece": "Ġgreat",
+      "decoded": " great",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 339,
+      "token_id": 5753,
+      "piece": "Ġskill",
+      "decoded": " skill",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 340,
+      "token_id": 327,
+      "piece": "Ġfor",
+      "decoded": " for",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 341,
+      "token_id": 2990,
+      "piece": "Ġleaders",
+      "decoded": " leaders",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 342,
+      "token_id": 30,
+      "piece": ".",
+      "decoded": ".",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 343,
+      "token_id": 1032,
+      "piece": "ĠAs",
+      "decoded": " As",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 344,
+      "token_id": 346,
+      "piece": "Ġyou",
+      "decoded": " you",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 345,
+      "token_id": 11923,
+      "piece": "Ġevolve",
+      "decoded": " evolve",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 346,
+      "token_id": 28,
+      "piece": ",",
+      "decoded": ",",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 347,
+      "token_id": 339,
+      "piece": "ĠI",
+      "decoded": " I",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 348,
+      "token_id": 2875,
+      "piece": "Ġbelieve",
+      "decoded": " believe",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 349,
+      "token_id": 338,
+      "piece": "Ġthat",
+      "decoded": " that",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 350,
+      "token_id": 346,
+      "piece": "Ġyou",
+      "decoded": " you",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 351,
+      "token_id": 1361,
+      "piece": "Ġstill",
+      "decoded": " still",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 352,
+      "token_id": 737,
+      "piece": "Ġneed",
+      "decoded": " need",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 353,
+      "token_id": 1062,
+      "piece": "Ġboth",
+      "decoded": " both",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 354,
+      "token_id": 6947,
+      "piece": "Ġends",
+      "decoded": " ends",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 355,
+      "token_id": 30,
+      "piece": ".",
+      "decoded": ".",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 356,
+      "token_id": 198,
+      "piece": "Ċ",
+      "decoded": "\n",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 357,
+      "token_id": 198,
+      "piece": "Ċ",
+      "decoded": "\n",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 358,
+      "token_id": 17872,
+      "piece": "Question",
+      "decoded": "Question",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 359,
+      "token_id": 42,
+      "piece": ":",
+      "decoded": ":",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 360,
+      "token_id": 10366,
+      "piece": "ĠWhich",
+      "decoded": " Which",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 361,
+      "token_id": 2843,
+      "piece": "Ġissue",
+      "decoded": " issue",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 362,
+      "token_id": 29,
+      "piece": "-",
+      "decoded": "-",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 363,
+      "token_id": 33454,
+      "piece": "tracking",
+      "decoded": "tracking",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 364,
+      "token_id": 3197,
+      "piece": "Ġsoftware",
+      "decoded": " software",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 365,
+      "token_id": 1072,
+      "piece": "Ġdoes",
+      "decoded": " does",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 366,
+      "token_id": 45614,
+      "piece": "ĠBritt",
+      "decoded": " Britt",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 367,
+      "token_id": 3730,
+      "piece": "Ġrecommend",
+      "decoded": " recommend",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 368,
+      "token_id": 281,
+      "piece": "Ġin",
+      "decoded": " in",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 369,
+      "token_id": 451,
+      "piece": "Ġthis",
+      "decoded": " this",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 370,
+      "token_id": 7429,
+      "piece": "Ġpassage",
+      "decoded": " passage",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 371,
+      "token_id": 47,
+      "piece": "?",
+      "decoded": "?",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 372,
+      "token_id": 2,
+      "piece": "<|im_end|>",
+      "decoded": "<|im_end|>",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 373,
+      "token_id": 198,
+      "piece": "Ċ",
+      "decoded": "\n",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 374,
+      "token_id": 1,
+      "piece": "<|im_start|>",
+      "decoded": "<|im_start|>",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 375,
+      "token_id": 520,
+      "piece": "ass",
+      "decoded": "ass",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 376,
+      "token_id": 9531,
+      "piece": "istant",
+      "decoded": "istant",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 377,
+      "token_id": 198,
+      "piece": "Ċ",
+      "decoded": "\n",
+      "attention_mask": 1,
+      "label": -100,
+      "contributes_to_loss": false
+    },
+    {
+      "position": 378,
+      "token_id": 504,
+      "piece": "The",
+      "decoded": "The",
+      "attention_mask": 1,
+      "label": 504,
+      "contributes_to_loss": true
+    },
+    {
+      "position": 379,
+      "token_id": 7429,
+      "piece": "Ġpassage",
+      "decoded": " passage",
+      "attention_mask": 1,
+      "label": 7429,
+      "contributes_to_loss": true
+    },
+    {
+      "position": 380,
+      "token_id": 1072,
+      "piece": "Ġdoes",
+      "decoded": " does",
+      "attention_mask": 1,
+      "label": 1072,
+      "contributes_to_loss": true
+    },
+    {
+      "position": 381,
+      "token_id": 441,
+      "piece": "Ġnot",
+      "decoded": " not",
+      "attention_mask": 1,
+      "label": 441,
+      "contributes_to_loss": true
+    },
+    {
+      "position": 382,
+      "token_id": 3730,
+      "piece": "Ġrecommend",
+      "decoded": " recommend",
+      "attention_mask": 1,
+      "label": 3730,
+      "contributes_to_loss": true
+    },
+    {
+      "position": 383,
+      "token_id": 354,
+      "piece": "Ġan",
+      "decoded": " an",
+      "attention_mask": 1,
+      "label": 354,
+      "contributes_to_loss": true
+    },
+    {
+      "position": 384,
+      "token_id": 2843,
+      "piece": "Ġissue",
+      "decoded": " issue",
+      "attention_mask": 1,
+      "label": 2843,
+      "contributes_to_loss": true
+    },
+    {
+      "position": 385,
+      "token_id": 29,
+      "piece": "-",
+      "decoded": "-",
+      "attention_mask": 1,
+      "label": 29,
+      "contributes_to_loss": true
+    },
+    {
+      "position": 386,
+      "token_id": 33454,
+      "piece": "tracking",
+      "decoded": "tracking",
+      "attention_mask": 1,
+      "label": 33454,
+      "contributes_to_loss": true
+    },
+    {
+      "position": 387,
+      "token_id": 1763,
+      "piece": "Ġtool",
+      "decoded": " tool",
+      "attention_mask": 1,
+      "label": 1763,
+      "contributes_to_loss": true
+    },
+    {
+      "position": 388,
+      "token_id": 28,
+      "piece": ",",
+      "decoded": ",",
+      "attention_mask": 1,
+      "label": 28,
+      "contributes_to_loss": true
+    },
+    {
+      "position": 389,
+      "token_id": 588,
+      "piece": "Ġso",
+      "decoded": " so",
+      "attention_mask": 1,
+      "label": 588,
+      "contributes_to_loss": true
+    },
+    {
+      "position": 390,
+      "token_id": 357,
+      "piece": "Ġit",
+      "decoded": " it",
+      "attention_mask": 1,
+      "label": 357,
+      "contributes_to_loss": true
+    },
+    {
+      "position": 391,
+      "token_id": 1072,
+      "piece": "Ġdoes",
+      "decoded": " does",
+      "attention_mask": 1,
+      "label": 1072,
+      "contributes_to_loss": true
+    },
+    {
+      "position": 392,
+      "token_id": 441,
+      "piece": "Ġnot",
+      "decoded": " not",
+      "attention_mask": 1,
+      "label": 441,
+      "contributes_to_loss": true
+    },
+    {
+      "position": 393,
+      "token_id": 1538,
+      "piece": "Ġprovide",
+      "decoded": " provide",
+      "attention_mask": 1,
+      "label": 1538,
+      "contributes_to_loss": true
+    },
+    {
+      "position": 394,
+      "token_id": 2001,
+      "piece": "Ġenough",
+      "decoded": " enough",
+      "attention_mask": 1,
+      "label": 2001,
+      "contributes_to_loss": true
+    },
+    {
+      "position": 395,
+      "token_id": 2364,
+      "piece": "Ġevidence",
+      "decoded": " evidence",
+      "attention_mask": 1,
+      "label": 2364,
+      "contributes_to_loss": true
+    },
+    {
+      "position": 396,
+      "token_id": 288,
+      "piece": "Ġto",
+      "decoded": " to",
+      "attention_mask": 1,
+      "label": 288,
+      "contributes_to_loss": true
+    },
+    {
+      "position": 397,
+      "token_id": 1462,
+      "piece": "Ġname",
+      "decoded": " name",
+      "attention_mask": 1,
+      "label": 1462,
+      "contributes_to_loss": true
+    },
+    {
+      "position": 398,
+      "token_id": 582,
+      "piece": "Ġone",
+      "decoded": " one",
+      "attention_mask": 1,
+      "label": 582,
+      "contributes_to_loss": true
+    },
+    {
+      "position": 399,
+      "token_id": 30,
+      "piece": ".",
+      "decoded": ".",
+      "attention_mask": 1,
+      "label": 30,
+      "contributes_to_loss": true
+    },
+    {
+      "position": 400,
+      "token_id": 2,
+      "piece": "<|im_end|>",
+      "decoded": "<|im_end|>",
+      "attention_mask": 1,
+      "label": 2,
+      "contributes_to_loss": true
+    },
+    {
+      "position": 401,
+      "token_id": 198,
+      "piece": "Ċ",
+      "decoded": "\n",
+      "attention_mask": 1,
+      "label": 198,
+      "contributes_to_loss": true
+    }
+  ],
+  "target_text": "The passage does not recommend an issue-tracking tool, so it does not provide enough evidence to name one.<|im_end|>\n",
+  "eos_supervised": true
+}

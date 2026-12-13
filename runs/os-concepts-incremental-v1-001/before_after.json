@@ -1,0 +1,299 @@
+[
+  {
+    "id": "os-concepts-65-0",
+    "scope": "new_seen",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "In Operating System Concepts, 10th Edition, how does an array support direct access to a fixed-size element?"
+      }
+    ],
+    "reference": "An array places elements in indexed slots. For fixed-size elements, multiplying the index by the element size gives the offset from the base address.",
+    "before": {
+      "text": "An array supports direct access to a fixed-size element by giving its address.",
+      "generated_tokens": 17,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "An array supports direct access to a fixed-size element by giving its address.",
+      "generated_tokens": 17,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "os-concepts-105-0",
+    "scope": "new_seen",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "In Operating System Concepts, 10th Edition, what does a network daemon do with incoming connections?"
+      }
+    ],
+    "reference": "A daemon is a background service process. A network daemon can wait for incoming connections and direct them to the appropriate process.",
+    "before": {
+      "text": "A network daemon listens for incoming connections and accepts them, serving the requested service.",
+      "generated_tokens": 18,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "A network daemon listens for incoming connections and accepts them.",
+      "generated_tokens": 13,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "os-concepts-185-0",
+    "scope": "new_held_cards",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "In Operating System Concepts, 10th Edition, what identifies each socket endpoint in the book's network connection example?"
+      }
+    ],
+    "reference": "A connection uses a pair of socket endpoints. Each endpoint is identified by its host IP address and port number.",
+    "before": {
+      "text": "A socket endpoint is a named connection between a client and a server.",
+      "generated_tokens": 15,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "A socket endpoint is a named connection between a client and a server.",
+      "generated_tokens": 15,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "os-concepts-185-1",
+    "scope": "new_held_cards",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "How are the two ends of a TCP connection distinguished?"
+      }
+    ],
+    "reference": "A connection uses a pair of socket endpoints. Each endpoint is identified by its host IP address and port number.",
+    "before": {
+      "text": "A connection is established with a host and a socket is created for that host. The connection is established with a host and a socket is bound to that host.",
+      "generated_tokens": 33,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "A connection is established with a host and a socket is created for that host. The connection is established with a host and a socket is bound to that host.",
+      "generated_tokens": 33,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "os-concepts-65-2",
+    "scope": "new_paraphrases",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "Why can an array locate an element without visiting each preceding element?"
+      }
+    ],
+    "reference": "An array places elements in indexed slots. For fixed-size elements, multiplying the index by the element size gives the offset from the base address.",
+    "before": {
+      "text": "An array can locate an element by starting at the first element and iterating only once.",
+      "generated_tokens": 19,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "An array can locate an element by starting at the first element and iterating only once.",
+      "generated_tokens": 19,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "os-concepts-105-2",
+    "scope": "new_paraphrases",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "How can a daemon help connect clients with a service?"
+      }
+    ],
+    "reference": "A daemon is a background service process. A network daemon can wait for incoming connections and direct them to the appropriate process.",
+    "before": {
+      "text": "A daemon listens for clients' requests and sends them to the service.",
+      "generated_tokens": 16,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "A daemon listens for clients and sends messages to them.",
+      "generated_tokens": 13,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "probe-origin-0",
+    "scope": "prior_corrected_fact",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "Which mathematician's name is the source of the word algorithm?"
+      }
+    ],
+    "reference": "Muhammad ibn Musa al-Khwarizmi.",
+    "before": {
+      "text": "Muhammad ibn Musa al-Khwarizmi.",
+      "generated_tokens": 13,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "Muhammad ibn Musa al-Khwarizmi.",
+      "generated_tokens": 13,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "probe-origin-1",
+    "scope": "prior_corrected_fact",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "Identify the mathematician behind the name algorithm."
+      }
+    ],
+    "reference": "Muhammad ibn Musa al-Khwarizmi.",
+    "before": {
+      "text": "Muhammad ibn Musa al-Khwarizmi.",
+      "generated_tokens": 13,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "Muhammad ibn Musa al-Khwarizmi.",
+      "generated_tokens": 13,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "probe-origin-2",
+    "scope": "prior_corrected_fact",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "The word algorithm derives from which person's name?"
+      }
+    ],
+    "reference": "Muhammad ibn Musa al-Khwarizmi.",
+    "before": {
+      "text": "Alan Turing.",
+      "generated_tokens": 5,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "Alan Turing.",
+      "generated_tokens": 5,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "algorithm",
+    "scope": "prior_general_diagnostic",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "What is algorithm?"
+      }
+    ],
+    "reference": null,
+    "before": {
+      "text": "An algorithm is a set of well-defined instructions that transforms input into output.",
+      "generated_tokens": 17,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "An algorithm is a procedure for solving a problem by transforming given input into a corresponding output.",
+      "generated_tokens": 19,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "algorithm-program",
+    "scope": "prior_general_diagnostic",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "How does an algorithm differ from a computer program?"
+      }
+    ],
+    "reference": null,
+    "before": {
+      "text": "A program is a set of instructions that a computer can execute, whereas an algorithm is a procedure that solves a problem.",
+      "generated_tokens": 25,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "A program is a set of instructions that a computer can execute. An algorithm is a procedure that transforms input into output.",
+      "generated_tokens": 25,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  }
+]

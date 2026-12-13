@@ -1,0 +1,27 @@
+{
+  "title": "The Programmer's Brain",
+  "system": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient.",
+  "learning_rate": 2e-05,
+  "expected_steps": 162,
+  "new_train_examples": 24,
+  "replay_examples": 57,
+  "output_sha256": {
+    "train_new.jsonl": "6e1c42a5a77b8f582b42b68e0a79d04dcc1ca1ee36e575f2a697c48de523cb00",
+    "validation_held_cards.jsonl": "9a2bda4a1b51a876ca66705aa98d23990662db1e6334d3d3c600a4c727552a5c",
+    "validation_paraphrases.jsonl": "df34c5a0669a87d3bb19be49c10edcec9f479cd89fd96f9d68ca3ab4f92bb8e6",
+    "validation_seen.jsonl": "42f2e314f6c51360ad7160bb49923951baa80fc2f67ce5c04cbfb9b4e77cc9ba",
+    "training.jsonl": "2ed8857880db610a7069afac934d7ef338b11e1ea4389b6fa91a5ffd39c9a9e2",
+    "validation_retention.jsonl": "a885d230557175d8108ee06e51f8f6ef3e12525ac325aa2158e857ece1a37e54"
+  },
+  "input_sha256": {
+    "scripts\\prepare_programmers_brain.py": "6c45478104320ab466ff270a9d272c3fd9b4a88eb06aa83f98305049dd74b349",
+    "book_sources\\The_Programmer's_Brain_What_Every_Programmer_Needs_to_Know.pdf": "2880ae910d74fa46dd19368b59e6ec0b8126691d6d6bb14019a27acbd1a03afe",
+    "data\\secret_life_sft_v1\\train_new.jsonl": "af7cd685f45ee1d43d44a42e10cd8b421d6d3705db005f29777073a427a420f7",
+    "data\\os_concepts_sft_v1\\train_new.jsonl": "cda4f23ba9de7d35f3f3995616c3a31c1b83704c7635613dd8e9cbc6cfe59def",
+    "data\\learn_to_code_sft_v1\\manifest.json": "b0756e8cb891d1a91d70f2d2494927446b9d166ee6ccd56f517f1df450d89b90",
+    "data\\learn_to_code_sft_v1\\replay.jsonl": "71bf4d1673fd15f3e93f57022db5f0d0f9743f9e57c730b2a3a1889a62c1010a",
+    "data\\learn_to_code_sft_v1\\train_new.jsonl": "127bcbd0e10295570ec10315b7e5216ebb4efa16bcfb0e280a5ce60ffe6583e6",
+    "data\\learn_to_code_sft_v1\\validation_retention.jsonl": "a885d230557175d8108ee06e51f8f6ef3e12525ac325aa2158e857ece1a37e54"
+  },
+  "evaluation_note": "Separate-page held cards, reserved wordings, seen examples and earlier-book retention are evaluated separately. Lower loss does not establish factual accuracy."
+}

@@ -1,0 +1,50 @@
+{
+  "epochs": [
+    {
+      "epoch": 0,
+      "book_draws": {
+        "age": 289,
+        "compute": 289,
+        "design": 289,
+        "living": 289,
+        "math": 289,
+        "os": 289,
+        "second": 289,
+        "thinking": 288
+      },
+      "row_ids_sha256": "e6ec797f51fb94b7e945b1d8e5cc4da32c6e4f8aef0997534ef0ec9fbf5779ce"
+    },
+    {
+      "epoch": 1,
+      "book_draws": {
+        "age": 288,
+        "compute": 289,
+        "design": 289,
+        "living": 289,
+        "math": 289,
+        "os": 289,
+        "second": 289,
+        "thinking": 289
+      },
+      "row_ids_sha256": "9d9dd6040523b243bb321fdedfae71e4f2169e360a5feaf0990ca5ea4253ad46"
+    },
+    {
+      "epoch": 2,
+      "book_draws": {
+        "age": 289,
+        "compute": 288,
+        "design": 289,
+        "living": 289,
+        "math": 289,
+        "os": 289,
+        "second": 289,
+        "thinking": 289
+      },
+      "row_ids_sha256": "3456c9a14e4d250e4b8a273c87e3ceff90f69a71d97a537de88ca3bba87062bd"
+    }
+  ],
+  "unique_rows_covered": 2311,
+  "total_draws": 6933,
+  "seed": 42,
+  "guaranteed_full_training_coverage": true
+}

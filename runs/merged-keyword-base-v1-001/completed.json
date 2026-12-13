@@ -1,0 +1,12 @@
+{
+  "status": "completed",
+  "utc": "2026-12-08T08:47:56.026059+00:00",
+  "steps": 6933,
+  "smoke": false,
+  "reload_verified": true,
+  "base_initialization_verified": true,
+  "adapter_weight_changes_verified": true,
+  "sampling_verified": true,
+  "new_test_used": false,
+  "original_final_test_used": false
+}

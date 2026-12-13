@@ -1,0 +1,596 @@
+[
+  {
+    "id": "computability-tractable-q0",
+    "scope": "seen_training_question",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In What Can Be Computed?: What does tractable mean?"
+      }
+    ],
+    "reference": "A tractable problem can be solved efficiently; practical efficiency matters, not just the existence of a solution program.",
+    "before": {
+      "text": "It means that a problem can be solved by a finite number of steps.",
+      "generated_tokens": 16,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "A tractable problem is one that can be solved by a computer program, not necessarily by human computation.",
+      "generated_tokens": 22,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "computability-computability-boundary-q0",
+    "scope": "seen_training_question",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In What Can Be Computed?: What boundary does computability theory study?"
+      }
+    ],
+    "reference": "Computability theory studies the boundary between problems that programs can solve and problems that no program can solve in general.",
+    "before": {
+      "text": "The limits of computation.",
+      "generated_tokens": 6,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "Computability theory studies the limits of what can be computed by a given formal system.",
+      "generated_tokens": 18,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "computability-decision-program-q0",
+    "scope": "seen_training_question",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In What Can Be Computed?: What outputs are allowed for a decision program?"
+      }
+    ],
+    "reference": "A decision program returns either the string yes or the string no whenever its output is defined; this definition alone does not guarantee termination.",
+    "before": {
+      "text": "A decision program can output a decision or a set of decisions.",
+      "generated_tokens": 14,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "A decision program accepts a set of inputs and returns a set of outputs.",
+      "generated_tokens": 16,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "computability-configuration-q0",
+    "scope": "held_out_new_fact",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In What Can Be Computed?: What information makes up a Turing-machine configuration?"
+      }
+    ],
+    "reference": "A Turing-machine configuration specifies its current state, tape contents and head position.",
+    "before": {
+      "text": "The tape, the current state of the tape, the current symbol on the tape, and the current symbol on the head.",
+      "generated_tokens": 26,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "A Turing-machine configuration consists of a tape, a read/write head, and a set of states.",
+      "generated_tokens": 23,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "computability-transition-inputs-q0",
+    "scope": "held_out_new_fact",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In What Can Be Computed?: What information determines a Turing-machine transition?"
+      }
+    ],
+    "reference": "The current state and scanned tape symbol determine the next state, symbol to write and head movement.",
+    "before": {
+      "text": "The current state of the tape and the current state of the machine.",
+      "generated_tokens": 15,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "The machine's current state and the current input symbol.",
+      "generated_tokens": 12,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "computability-nondeterministic-clones-q0",
+    "scope": "held_out_new_fact",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In What Can Be Computed?: How does the chapter model a nondeterministic Turing machine?"
+      }
+    ],
+    "reference": "The chapter models nondeterministic choices as machine clones that pursue alternative transitions; this is an abstract computational model.",
+    "before": {
+      "text": "It can compute a program.",
+      "generated_tokens": 7,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "It is a deterministic model of computation, where the machine halts if it reaches a halting state.",
+      "generated_tokens": 22,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "computability-clone-initial-state-q0",
+    "scope": "held_out_new_fact",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In What Can Be Computed?: What information does a new nondeterministic clone initially copy?"
+      }
+    ],
+    "reference": "A newly created clone initially copies the state and tape contents, then follows its selected alternative transition.",
+    "before": {
+      "text": "The information it can use to make decisions about the clone.",
+      "generated_tokens": 13,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "The new nondeterministic clone copies the current state of the system.",
+      "generated_tokens": 16,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "computability-tractable-q5",
+    "scope": "held_out_paraphrase",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In What Can Be Computed?: What is meant by saying that a computational problem is practically manageable?"
+      }
+    ],
+    "reference": "A tractable problem can be solved efficiently; practical efficiency matters, not just the existence of a solution program.",
+    "before": {
+      "text": "It is possible to solve it by breaking it down into smaller, more manageable parts.",
+      "generated_tokens": 18,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "A computational problem is manageable if its size or complexity can be bounded by a finite amount of time or memory.",
+      "generated_tokens": 23,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "computability-imperfect-bug-finding-q5",
+    "scope": "held_out_paraphrase",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In What Can Be Computed?: What is the distinction between finding bugs effectively and detecting every bug universally?"
+      }
+    ],
+    "reference": "Useful automatic bug detection is possible, but no general bug finder can find all bugs in all programs.",
+    "before": {
+      "text": "The former is about identifying and fixing problems, while the latter is about detecting every bug universally.",
+      "generated_tokens": 20,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "A bug is a flaw in a program that causes it to fail or behave unexpectedly. A bug-free program is one that does not contain any bugs.",
+      "generated_tokens": 32,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "computability-universal-program-q5",
+    "scope": "held_out_paraphrase",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In What Can Be Computed?: What distinguishes a general program executor from a single-purpose application?"
+      }
+    ],
+    "reference": "A universal program executes other programs supplied to it, rather than being limited to one fixed application.",
+    "before": {
+      "text": "A general program executor can perform a wide range of tasks, while a single-purpose application is designed to perform a specific task.",
+      "generated_tokens": 27,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "A program executor is a general-purpose program that can be used to execute other programs, not just a single application.",
+      "generated_tokens": 25,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "kwv2-prior-dev-00",
+    "scope": "v3_retention",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In Living by the Code: Which personal traits does Britt Barak associate with good leadership?"
+      }
+    ],
+    "reference": "Britt Barak emphasizes empathy and humility, together with a balance between vision and execution.",
+    "before": {
+      "text": "Britt Barak says leaders must be able to inspire and motivate people.",
+      "generated_tokens": 16,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "Britt Barak says a good leader must possess a positive character and be able to inspire others.",
+      "generated_tokens": 21,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "kwv2-prior-dev-01",
+    "scope": "v3_retention",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In Living by the Code: Where could a new speaker begin, following Hadi Hariri’s advice?"
+      }
+    ],
+    "reference": "Hadi Hariri recommends starting with user groups and meetups; the first talk does not have to be at a conference.",
+    "before": {
+      "text": "Hadi Hariri recommends starting with a topic that interests him.",
+      "generated_tokens": 14,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "Hadi Hariri recommends starting with a small project or a small team to build confidence and experience.",
+      "generated_tokens": 21,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "second-age-p030-f00-forward",
+    "scope": "v4_seen_retention",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In The Second Age of Computer Science: When was the original ALGOL 68 report published?"
+      }
+    ],
+    "reference": "1969.",
+    "before": {
+      "text": "1968.",
+      "generated_tokens": 6,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "1968.",
+      "generated_tokens": 6,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "second-age-p030-f01-forward",
+    "scope": "v4_seen_retention",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In The Second Age of Computer Science: Where was the original ALGOL 68 report published?"
+      }
+    ],
+    "reference": "In the journal Numerische Mathematik.",
+    "before": {
+      "text": "In the journal Computer Science.",
+      "generated_tokens": 7,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "In the same volume.",
+      "generated_tokens": 6,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "algorithms-p033-f00-forward",
+    "scope": "v5_seen_retention",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In Design and Analysis of Algorithms: A Contemporary Perspective: What does uniform-cost analysis assume about arithmetic operations?"
+      }
+    ],
+    "reference": "Each arithmetic operation has constant cost regardless of operand length.",
+    "before": {
+      "text": "The cost of arithmetic operations is assumed to be constant.",
+      "generated_tokens": 12,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "The algorithm runs in time proportional to the number of arithmetic operations, not the number of operations.",
+      "generated_tokens": 20,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "algorithms-p048-f00-forward",
+    "scope": "v5_seen_retention",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In Design and Analysis of Algorithms: A Contemporary Perspective: What does linearity of expectation say about a sum of random variables?"
+      }
+    ],
+    "reference": "The expectation of the sum equals the sum of their expectations.",
+    "before": {
+      "text": "The linearity of expectation holds for the sum of independent random variables.",
+      "generated_tokens": 15,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "The linearity of expectation states that the expectation of a sum of independent random variables is the sum of their expectations.",
+      "generated_tokens": 24,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "age-algorithms-p009-f00-forward",
+    "scope": "v6_seen_retention",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In The Age of Algorithms: Where do the authors see algorithms affecting everyday life?"
+      }
+    ],
+    "reference": "In work, social interaction, health care, transportation, commerce and industry.",
+    "before": {
+      "text": "They see them in the way we communicate, work, and interact with the world.",
+      "generated_tokens": 18,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "In their view, algorithms are ubiquitous and influence many aspects of modern life.",
+      "generated_tokens": 16,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "age-algorithms-p013-f00-forward",
+    "scope": "v6_seen_retention",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In The Age of Algorithms: Why does a practiced baker not reinvent bread making each day?"
+      }
+    ],
+    "reference": "The baker has learned and remembers a repeatable recipe.",
+    "before": {
+      "text": "The baker must know the recipe and the process.",
+      "generated_tokens": 11,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "A baker does not reinvent bread making each day; he does it once and then repeats it.",
+      "generated_tokens": 21,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "general-junior",
+    "scope": "general_retention_or_attribution_diagnostic",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "How can a junior programmer improve code quality and communication without burning out?"
+      }
+    ],
+    "reference": null,
+    "before": {
+      "text": "Take breaks, learn from others, and focus on one task at a time.",
+      "generated_tokens": 17,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "Jobs and projects can be stressful, and a junior programmer may feel pressure to deliver.",
+      "generated_tokens": 19,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "name-substitution",
+    "scope": "general_retention_or_attribution_diagnostic",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "According to Bill Gates, what qualities make a good leader?"
+      }
+    ],
+    "reference": null,
+    "before": {
+      "text": "A good leader must be able to inspire and motivate people.",
+      "generated_tokens": 13,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "Bill Gates says a good leader must possess strong communication skills, be able to make tough decisions, and be willing to take risks.",
+      "generated_tokens": 27,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "abstraction-regression",
+    "scope": "general_retention_or_attribution_diagnostic",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In The Age of Algorithms, why do the mechanic and the traffic officer describe the same car differently?"
+      }
+    ],
+    "reference": null,
+    "before": {
+      "text": "The mechanic describes its mechanical condition, while the traffic officer describes its traffic-related behavior.",
+      "generated_tokens": 19,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "The mechanic describes the car as a car, while the traffic officer describes it as a car with a specific number of wheels.",
+      "generated_tokens": 26,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "dynamic-programming-regression",
+    "scope": "general_retention_or_attribution_diagnostic",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In Design and Analysis of Algorithms: A Contemporary Perspective, how does dynamic programming avoid repeated work, and when should a table entry be computed?"
+      }
+    ],
+    "reference": null,
+    "before": {
+      "text": "When the table entry is not needed again.",
+      "generated_tokens": 10,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "A table entry is computed only when its value is needed for the first time.",
+      "generated_tokens": 17,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  }
+]

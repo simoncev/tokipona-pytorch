@@ -1,0 +1,72 @@
+{
+  "version": "algorithmic-math-incremental-v8",
+  "questions": 240,
+  "fact_cards": 40,
+  "forms_per_concept": 6,
+  "train_concepts": 36,
+  "train_questions": 180,
+  "held_out_concepts": 4,
+  "held_out_questions": 24,
+  "held_out_paraphrases": 36,
+  "seen_question_evaluation": 12,
+  "replay_examples": 250,
+  "replay_per_book": 50,
+  "retention_examples": {
+    "v3": 21,
+    "v4": 14,
+    "v5": 15,
+    "v6": 19,
+    "v7": 12
+  },
+  "source_pages": 20,
+  "system": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions.",
+  "keywords": {
+    "WHAT": 114,
+    "WHICH": 40,
+    "WHY": 41,
+    "HOW": 41,
+    "WHEN": 4
+  },
+  "max_tokens": 106,
+  "input_sha256": {
+    "data\\new_book_v8\\source\\pages.jsonl": "c8ce8b4449d3b7e06270a35eba6cb8541bfe76f8ab241987401ef1e4d3e2918c",
+    "data\\new_book_v8\\source\\manifest.json": "62e859a1e45571c96a2ce124c3c14b8f1ceb1f78bfeb0ad1acdb8b36f772999f",
+    "book_sources\\5_6145665826218320927.pdf": "321de891a301741a075765c54ec2c30c5fb4aa6fbc42ee5f330588f8dd146a6b",
+    "scripts\\prepare_algorithmic_math_240.py": "98e5cc36337089e7b480d642c6f09b25e76db3af9ac0533ff519e666381ceadc",
+    "scripts\\algorithmic_math_question_seeds.py": "4ec9a4c491a5b3e15b8689fcd708fe1570d9f1ec997619f2074a4f8f4a0c7f01",
+    "scripts\\prepare_age_algorithms_240.py": "a2d5987ca56133d3f0f4ae3d8e6f4232099d492f96451a9dc7534f3456bcf6ea",
+    "data\\keyword_sft_v3\\train.jsonl": "4265f398abb707b0811dffa0deaf38d7124b5d8f8de1aaa6656ba2a3634b2c7e",
+    "data\\keyword_sft_v3\\validation_known_facts.jsonl": "b6eab361e3d63010ba32cf35e840dfe80ec234422dd217a19a9a73df0889f247",
+    "data\\second_age_sft_v4\\train.jsonl": "083a15e81e0b638e0602021a6e10324a4a50afa6c986fb65df239e1c340dc9dd",
+    "data\\second_age_sft_v4\\validation_seen_questions.jsonl": "7acc02e24eea805ae0fa556481ffddf77f0bab1570341779a7c35226f7f33462",
+    "data\\algorithms_sft_v5\\train.jsonl": "0875b4ddc0202d0d4d47fe6993a6e0634a445e8814ee079150d6e3c71f64a7f7",
+    "data\\algorithms_sft_v5\\validation_seen_questions.jsonl": "8577065ac4556ad858f90d7bacf3d444fecefbacba64513ae7f578d4f0f75017",
+    "data\\age_algorithms_sft_v6\\train.jsonl": "37c585378935c2a321390575aa77a268619424fbbe496f5006793c66ee56f9dd",
+    "data\\age_algorithms_sft_v6\\validation_seen_questions.jsonl": "83293ea0b2b86370c63a6b7c09adb3607d7d41621e166f19e4a065b7213ea18e",
+    "data\\computability_sft_v7\\train.jsonl": "f7f9e88be1f606f5f06b6619df2341958a85ff2586dc0170a4debf370cba94c0",
+    "data\\computability_sft_v7\\validation_seen_questions.jsonl": "fd1592bd9ba819568317119aac3f631f10a5f37e151474181297a88b51ce7e44"
+  },
+  "output_sha256": {
+    "questions.jsonl": "c2101ef45fcb4a7711ed65d7a0415cb8f3d5f4c5aafd76894162306aecd30a32",
+    "train.jsonl": "4ea6076859e0b28e5cfcc85a9bb62871857807df294039000a88b581f303ac36",
+    "validation_new_facts.jsonl": "a1d896c9f3fec540594be00ed2056728af6758aafcc370a69327120cffd989db",
+    "validation_paraphrases.jsonl": "2cf1dd7d8b42df4d6d303730448cf90313b442a03fd3e28658e4d9fc67a02ffd",
+    "validation_seen_questions.jsonl": "9b005cd2ca3345f39621d18c84142724aee3e2eabb94ab619e62cd2eea4395b6",
+    "replay_prior_books.jsonl": "26afb970987615420c786f3cbdf327943fe2754120e60293d63854cb1ec81e4e",
+    "validation_v3_retention.jsonl": "5ce35261793d8ae59f66b679559d219754df5d9f7d12b882345ffc0a43e6594c",
+    "validation_v4_retention.jsonl": "7acc02e24eea805ae0fa556481ffddf77f0bab1570341779a7c35226f7f33462",
+    "validation_v5_retention.jsonl": "8577065ac4556ad858f90d7bacf3d444fecefbacba64513ae7f578d4f0f75017",
+    "validation_v6_retention.jsonl": "83293ea0b2b86370c63a6b7c09adb3607d7d41621e166f19e4a065b7213ea18e",
+    "validation_v7_retention.jsonl": "fd1592bd9ba819568317119aac3f631f10a5f37e151474181297a88b51ce7e44",
+    "questions.csv": "ff05568409bfe86d2d7959c82a4b6f20df7a19cefb86b5ca564b3eef38c37681"
+  },
+  "limitations": [
+    "240 question forms access only 40 concepts and repeat canonical targets; not 240 independent facts.",
+    "Selected prose from 20 pages across 11 chapters; not exhaustive coverage of the 167-page PDF. Printed-page references use an explicit mapping because blank pages are omitted.",
+    "Four concepts from two whole pages are excluded; related ideas on other pages may overlap.",
+    "One question wording per taught concept is withheld; it measures paraphrase transfer, not unseen concepts.",
+    "Exact training-question and prior-book memory scopes can overlap training/replay.",
+    "Assistant source review only; malformed extracted numerical examples and code were avoided.",
+    "Loss, substring matches and successful reload do not establish factual accuracy."
+  ]
+}

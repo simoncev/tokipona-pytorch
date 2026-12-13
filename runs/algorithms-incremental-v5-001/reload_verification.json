@@ -1,0 +1,11 @@
+{
+  "matches": true,
+  "id": "algorithms-p033-f00-forward",
+  "adapter_sha256": "863917979792f74464da5eec74f7e0a943b2f543a8acda2e284850340dc5a3e8",
+  "generation": {
+    "text": "The arithmetic operations are performed with the same cost, regardless of the arithmetic operation.",
+    "generated_tokens": 17,
+    "ended_with_eos": true,
+    "hit_token_limit": false
+  }
+}

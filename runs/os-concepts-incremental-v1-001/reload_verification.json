@@ -1,0 +1,10 @@
+{
+  "matches": true,
+  "adapter_sha256": "91ae957cfb5beaeed31e33e3dc8f3be5a4a5c1ef815ba132efbddb41b946f318",
+  "generation": {
+    "text": "An array supports direct access to a fixed-size element by giving its address.",
+    "generated_tokens": 17,
+    "ended_with_eos": true,
+    "hit_token_limit": false
+  }
+}

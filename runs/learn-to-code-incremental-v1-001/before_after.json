@@ -1,0 +1,299 @@
+[
+  {
+    "id": "learn-code-strings-0",
+    "scope": "new_seen",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "In Learn to Code by Solving Problems: A Python Programming Primer: What is a Python string used for?"
+      }
+    ],
+    "reference": "A Python string stores and manipulates text; its characters can be enclosed in matching single or double quotes.",
+    "before": {
+      "text": "A string is a sequence of characters.",
+      "generated_tokens": 9,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "A string is a sequence of characters.",
+      "generated_tokens": 9,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "learn-code-conditions-0",
+    "scope": "new_seen",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "In Learn to Code by Solving Problems: A Python Programming Primer: What is a condition in a Python if statement?"
+      }
+    ],
+    "reference": "A condition is an expression that is true or false; an if statement uses conditions to choose which code executes.",
+    "before": {
+      "text": "A condition is a test of the if statement.",
+      "generated_tokens": 11,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "A condition is a boolean value that determines whether the code within the if statement is executed.",
+      "generated_tokens": 19,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "learn-code-power-0",
+    "scope": "new_held_cards",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "In Learn to Code by Solving Problems: A Python Programming Primer: Which operator performs exponentiation in Python?"
+      }
+    ],
+    "reference": "Python uses ** for exponentiation; for example, r ** 2 squares r.",
+    "before": {
+      "text": "The caret symbol.",
+      "generated_tokens": 5,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "The pow() function raises its first argument to the power of its second argument.",
+      "generated_tokens": 17,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "learn-code-power-1",
+    "scope": "new_held_cards",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "How can Python square a value r?"
+      }
+    ],
+    "reference": "Python uses ** for exponentiation; for example, r ** 2 squares r.",
+    "before": {
+      "text": "The square of a real number x is x times x.",
+      "generated_tokens": 13,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "The square of a real number x is x times x.",
+      "generated_tokens": 13,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "learn-code-strings-5",
+    "scope": "new_paraphrases",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "How can text be represented as a Python value?"
+      }
+    ],
+    "reference": "A Python string stores and manipulates text; its characters can be enclosed in matching single or double quotes.",
+    "before": {
+      "text": "A string.",
+      "generated_tokens": 4,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "A string is a sequence of characters, so a string can be represented as a sequence of characters enclosed in single quotes.",
+      "generated_tokens": 25,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "learn-code-variables-5",
+    "scope": "new_paraphrases",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "How can a program name a value for later use?"
+      }
+    ],
+    "reference": "A variable is a name referring to a value. An assignment statement uses = to make the name refer to the value of an expression.",
+    "before": {
+      "text": "The programmer chooses a symbol for the value and stores it in memory.",
+      "generated_tokens": 15,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "A value can be named and assigned to a symbol, which can be used later.",
+      "generated_tokens": 18,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "probe-origin-0",
+    "scope": "prior_corrected_fact",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "Which mathematician's name is the source of the word algorithm?"
+      }
+    ],
+    "reference": "Muhammad ibn Musa al-Khwarizmi.",
+    "before": {
+      "text": "Muhammad ibn Musa al-Khwarizmi.",
+      "generated_tokens": 13,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "Muhammad ibn Musa al-Khwarizmi.",
+      "generated_tokens": 13,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "probe-origin-1",
+    "scope": "prior_corrected_fact",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "Identify the mathematician behind the name algorithm."
+      }
+    ],
+    "reference": "Muhammad ibn Musa al-Khwarizmi.",
+    "before": {
+      "text": "Muhammad ibn Musa al-Khwarizmi.",
+      "generated_tokens": 13,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "Muhammad Ali Jaffari.",
+      "generated_tokens": 9,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "probe-origin-2",
+    "scope": "prior_corrected_fact",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "The word algorithm derives from which person's name?"
+      }
+    ],
+    "reference": "Muhammad ibn Musa al-Khwarizmi.",
+    "before": {
+      "text": "Alan Turing.",
+      "generated_tokens": 5,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "Alan Turing.",
+      "generated_tokens": 5,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "algorithm",
+    "scope": "prior_general_diagnostic",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "What is algorithm?"
+      }
+    ],
+    "reference": null,
+    "before": {
+      "text": "A computer program that solves a specific problem.",
+      "generated_tokens": 10,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "An algorithm is a procedure for solving a problem by transforming given input into a corresponding output.",
+      "generated_tokens": 19,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "algorithm-program",
+    "scope": "prior_general_diagnostic",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "How does an algorithm differ from a computer program?"
+      }
+    ],
+    "reference": null,
+    "before": {
+      "text": "A program is a set of instructions that a computer can execute.",
+      "generated_tokens": 14,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "A program is a set of instructions that a computer can execute, whereas an algorithm is a procedure that solves a problem.",
+      "generated_tokens": 25,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  }
+]

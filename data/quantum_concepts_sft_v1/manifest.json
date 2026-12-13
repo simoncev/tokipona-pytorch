@@ -1,0 +1,28 @@
+{
+  "title": "Quantum Computing Concepts",
+  "system": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient.",
+  "learning_rate": 2e-05,
+  "expected_steps": 186,
+  "new_train_examples": 24,
+  "replay_examples": 69,
+  "output_sha256": {
+    "train_new.jsonl": "53ac0ba11984ff26ce20c9f979415ca5733024c815f75f824f526522c8d7dad1",
+    "validation_held_cards.jsonl": "953b6f06311e42850d7de1d621b4da2d8bbe108abd93ec1562e7ee0dfa7ded8a",
+    "validation_paraphrases.jsonl": "543a1fe41a7f72bfdc440a0783f8e06772660482d0f8aab5ea7a1a406c3ddc8b",
+    "validation_seen.jsonl": "1fa09146eb3e9494278f1927cbb3119d0ca4498b9be23b19c1ce68c4a75331f9",
+    "training.jsonl": "28ac69cdb7af7365eb71aba7170e67802b24a23989822f8747567b01eb84f2b6",
+    "validation_retention.jsonl": "a885d230557175d8108ee06e51f8f6ef3e12525ac325aa2158e857ece1a37e54"
+  },
+  "input_sha256": {
+    "scripts\\prepare_quantum_concepts.py": "ddfaae9651a07f9de69dc49d8adfb9a7f435e78b46e3f1e4533e9bb3648910b7",
+    "book_sources\\Quantum Computing Concepts.pdf": "700ea3ad0d722f97a947d9e2d5bc979e4ab5612c47f9c9839f6c68eca44ac8d6",
+    "data\\secret_life_sft_v1\\train_new.jsonl": "af7cd685f45ee1d43d44a42e10cd8b421d6d3705db005f29777073a427a420f7",
+    "data\\os_concepts_sft_v1\\train_new.jsonl": "cda4f23ba9de7d35f3f3995616c3a31c1b83704c7635613dd8e9cbc6cfe59def",
+    "data\\programmers_brain_sft_v1\\train_new.jsonl": "6e1c42a5a77b8f582b42b68e0a79d04dcc1ca1ee36e575f2a697c48de523cb00",
+    "data\\learn_to_code_sft_v1\\manifest.json": "b0756e8cb891d1a91d70f2d2494927446b9d166ee6ccd56f517f1df450d89b90",
+    "data\\learn_to_code_sft_v1\\replay.jsonl": "71bf4d1673fd15f3e93f57022db5f0d0f9743f9e57c730b2a3a1889a62c1010a",
+    "data\\learn_to_code_sft_v1\\train_new.jsonl": "127bcbd0e10295570ec10315b7e5216ebb4efa16bcfb0e280a5ce60ffe6583e6",
+    "data\\learn_to_code_sft_v1\\validation_retention.jsonl": "a885d230557175d8108ee06e51f8f6ef3e12525ac325aa2158e857ece1a37e54"
+  },
+  "evaluation_note": "Separate-page held cards, reserved wordings, seen examples and earlier-book retention are evaluated separately. Lower loss does not establish factual accuracy."
+}

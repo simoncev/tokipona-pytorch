@@ -1,0 +1,5 @@
+{
+  "reason": "Exclude current Windows venv launcher ancestors from duplicate-trainer detection",
+  "previous_updates": 0,
+  "previous_protocol_sha256": "291e21fe2aed760f85b7d5e4e341dabe75b7d2b7fd79894c2b47f6b71ceabff8"
+}

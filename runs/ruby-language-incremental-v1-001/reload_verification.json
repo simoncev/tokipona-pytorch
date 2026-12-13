@@ -1,0 +1,10 @@
+{
+  "matches": true,
+  "adapter_sha256": "1a385bc59c9df39b3ad53951526eb8e933486807ab811f2be0e0110c4a83e29b",
+  "generation": {
+    "text": "A stepping iterator is a class that returns a range of steps. Ruby's Range class uses a stepping iterator to return steps.",
+    "generated_tokens": 26,
+    "ended_with_eos": true,
+    "hit_token_limit": false
+  }
+}

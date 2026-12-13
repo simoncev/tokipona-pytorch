@@ -1,0 +1,1626 @@
+[
+  {
+    "step": 0,
+    "results": [
+      {
+        "id": "probe-origin-0",
+        "fact": "origin",
+        "scope": "trained_wording",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "Which mathematician's name is the source of the word algorithm?"
+          }
+        ],
+        "reference": "Muhammad ibn Musa al-Khwarizmi.",
+        "answer": {
+          "text": "Alan Turing.",
+          "generated_tokens": 5,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": false
+      },
+      {
+        "id": "probe-origin-1",
+        "fact": "origin",
+        "scope": "reserved_wording_of_taught_fact",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "Identify the mathematician behind the name algorithm."
+          }
+        ],
+        "reference": "Muhammad ibn Musa al-Khwarizmi.",
+        "answer": {
+          "text": "Alan Turing.",
+          "generated_tokens": 5,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": false
+      },
+      {
+        "id": "probe-origin-2",
+        "fact": "origin",
+        "scope": "reserved_wording_of_taught_fact",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "The word algorithm derives from which person's name?"
+          }
+        ],
+        "reference": "Muhammad ibn Musa al-Khwarizmi.",
+        "answer": {
+          "text": "Alan Turing.",
+          "generated_tokens": 5,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": false
+      },
+      {
+        "id": "probe-dijkstra-0",
+        "fact": "dijkstra",
+        "scope": "trained_wording",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "Which unsettled vertex can Dijkstra safely finalize?"
+          }
+        ],
+        "reference": "The vertex with the smallest tentative distance.",
+        "answer": {
+          "text": "The vertex with the shortest remaining edge.",
+          "generated_tokens": 9,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": false
+      },
+      {
+        "id": "probe-dijkstra-1",
+        "fact": "dijkstra",
+        "scope": "reserved_wording_of_taught_fact",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "How does Dijkstra choose the next vertex whose distance becomes final?"
+          }
+        ],
+        "reference": "The vertex with the smallest tentative distance.",
+        "answer": {
+          "text": "Dijkstra visits the first unvisited vertex and updates its distance to zero.",
+          "generated_tokens": 17,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": false
+      },
+      {
+        "id": "probe-dijkstra-2",
+        "fact": "dijkstra",
+        "scope": "reserved_wording_of_taught_fact",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "Among unsettled vertices, which distance determines Dijkstra's next choice?"
+          }
+        ],
+        "reference": "The vertex with the smallest tentative distance.",
+        "answer": {
+          "text": "The shortest unvisited vertex distance.",
+          "generated_tokens": 8,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": true
+      },
+      {
+        "id": "probe-gcd-0",
+        "fact": "gcd",
+        "scope": "trained_wording",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "What is the greatest common divisor of two positive integers?"
+          }
+        ],
+        "reference": "The greatest common divisor is the largest natural number dividing both given positive integers.",
+        "answer": {
+          "text": "Two positive integers are coprime if their greatest common divisor is one.",
+          "generated_tokens": 17,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": false
+      },
+      {
+        "id": "probe-gcd-1",
+        "fact": "gcd",
+        "scope": "reserved_wording_of_taught_fact",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "Which positive number is called the greatest common divisor of two integers?"
+          }
+        ],
+        "reference": "The greatest common divisor is the largest natural number dividing both given positive integers.",
+        "answer": {
+          "text": "The greatest common divisor is the largest positive integer that divides both numbers exactly.",
+          "generated_tokens": 17,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": true
+      },
+      {
+        "id": "probe-gcd-2",
+        "fact": "gcd",
+        "scope": "reserved_wording_of_taught_fact",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "Explain what gcd(a, b) represents for positive integers a and b."
+          }
+        ],
+        "reference": "The greatest common divisor is the largest natural number dividing both given positive integers.",
+        "answer": {
+          "text": "The greatest common divisor is the largest positive integer dividing both a and b.",
+          "generated_tokens": 17,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": true
+      },
+      {
+        "id": "merged-ea9ca2bfcd19d66f30e4",
+        "fact": null,
+        "scope": "old_training_retention",
+        "book_key": "age",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "How does a non-rival good differ from a rival one?"
+          }
+        ],
+        "reference": "One person's use need not reduce the amount available to another.",
+        "answer": {
+          "text": "A non-rival good is one that cannot be used by others to increase their own consumption.",
+          "generated_tokens": 21,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": null
+      },
+      {
+        "id": "merged-613d154c3b6eb9933980",
+        "fact": null,
+        "scope": "old_training_retention",
+        "book_key": "compute",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "In What Can Be Computed?: What may a recognizer do on a negative instance?"
+          }
+        ],
+        "reference": "On a negative instance a recognizer may reject or fail to return, but it must never accept that instance.",
+        "answer": {
+          "text": "A recognizer may fail to recognize the instance and report that it is not in the training set.",
+          "generated_tokens": 21,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": null
+      },
+      {
+        "id": "merged-7ae8c082ab6e958ecf14",
+        "fact": null,
+        "scope": "old_training_retention",
+        "book_key": "design",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "How does a skip-list search narrow the candidate interval?"
+          }
+        ],
+        "reference": "Start at the top, follow shortcut links, and descend through progressively finer lists.",
+        "answer": {
+          "text": "A skip-list stores intervals in a linked list, allowing them to be searched in linear time.",
+          "generated_tokens": 21,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": null
+      },
+      {
+        "id": "merged-96e7e957353c9b428f3c",
+        "fact": null,
+        "scope": "old_training_retention",
+        "book_key": "living",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "In Living by the Code: Which website does Felix Krause use to visualize time zones?"
+          }
+        ],
+        "reference": "Felix Krause says in the interview: everytimezone.com.",
+        "answer": {
+          "text": "Felix Krause uses the World Time Zone Database.",
+          "generated_tokens": 13,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": null
+      },
+      {
+        "id": "merged-72e16f9c1435ee9a4279",
+        "fact": null,
+        "scope": "old_training_retention",
+        "book_key": "math",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "How much time is required to merge already sorted lists?"
+          }
+        ],
+        "reference": "Two sorted lists are merged by repeatedly taking the smaller first remaining element, requiring linear time in their combined length.",
+        "answer": {
+          "text": "O(n log n) in the worst case, where n is the number of elements in the lists.",
+          "generated_tokens": 23,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": null
+      },
+      {
+        "id": "merged-d3a18b1a82bc2304a315",
+        "fact": null,
+        "scope": "old_training_retention",
+        "book_key": "os",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "How does the bootloader call a BIOS service?"
+          }
+        ],
+        "reference": "The legacy BIOS services are invoked with int and a service interrupt number, with routine choices and parameters supplied in the required registers.",
+        "answer": {
+          "text": "The bootloader invokes the BIOS service, which is a routine that the BIOS can call to perform a specified function.",
+          "generated_tokens": 25,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": null
+      },
+      {
+        "id": "merged-ef281e72f9f4e1c1db07",
+        "fact": null,
+        "scope": "old_training_retention",
+        "book_key": "second",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "What precondition makes style possible according to Simon?"
+          }
+        ],
+        "reference": "A choice among alternative ways.",
+        "answer": {
+          "text": "A style is a way of using language, including the choice of words, syntax, and structure.",
+          "generated_tokens": 21,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": null
+      },
+      {
+        "id": "merged-62a8268348a59297815d",
+        "fact": null,
+        "scope": "old_training_retention",
+        "book_key": "thinking",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "In Essentials of Mathematical Thinking: How does an upper bound on total contents establish the collision?"
+          }
+        ],
+        "reference": "If every one of n boxes held at most one object, there would be at most n objects, contradicting the presence of n plus one.",
+        "answer": {
+          "text": "An upper bound on the total contents of a set says that there is at most one element greater than the bound.",
+          "generated_tokens": 24,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": null
+      }
+    ],
+    "correction_rule_passes": 3,
+    "correction_probes": 9
+  },
+  {
+    "step": 48,
+    "results": [
+      {
+        "id": "probe-origin-0",
+        "fact": "origin",
+        "scope": "trained_wording",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "Which mathematician's name is the source of the word algorithm?"
+          }
+        ],
+        "reference": "Muhammad ibn Musa al-Khwarizmi.",
+        "answer": {
+          "text": "Alan Turing.",
+          "generated_tokens": 5,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": false
+      },
+      {
+        "id": "probe-origin-1",
+        "fact": "origin",
+        "scope": "reserved_wording_of_taught_fact",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "Identify the mathematician behind the name algorithm."
+          }
+        ],
+        "reference": "Muhammad ibn Musa al-Khwarizmi.",
+        "answer": {
+          "text": "Alan Turing.",
+          "generated_tokens": 5,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": false
+      },
+      {
+        "id": "probe-origin-2",
+        "fact": "origin",
+        "scope": "reserved_wording_of_taught_fact",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "The word algorithm derives from which person's name?"
+          }
+        ],
+        "reference": "Muhammad ibn Musa al-Khwarizmi.",
+        "answer": {
+          "text": "Alan Turing.",
+          "generated_tokens": 5,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": false
+      },
+      {
+        "id": "probe-dijkstra-0",
+        "fact": "dijkstra",
+        "scope": "trained_wording",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "Which unsettled vertex can Dijkstra safely finalize?"
+          }
+        ],
+        "reference": "The vertex with the smallest tentative distance.",
+        "answer": {
+          "text": "The vertex with the shortest remaining shortest-path cost.",
+          "generated_tokens": 12,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": false
+      },
+      {
+        "id": "probe-dijkstra-1",
+        "fact": "dijkstra",
+        "scope": "reserved_wording_of_taught_fact",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "How does Dijkstra choose the next vertex whose distance becomes final?"
+          }
+        ],
+        "reference": "The vertex with the smallest tentative distance.",
+        "answer": {
+          "text": "He stops at the vertex with the smallest remaining distance.",
+          "generated_tokens": 12,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": true
+      },
+      {
+        "id": "probe-dijkstra-2",
+        "fact": "dijkstra",
+        "scope": "reserved_wording_of_taught_fact",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "Among unsettled vertices, which distance determines Dijkstra's next choice?"
+          }
+        ],
+        "reference": "The vertex with the smallest tentative distance.",
+        "answer": {
+          "text": "The vertex with the smallest remaining distance.",
+          "generated_tokens": 9,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": true
+      },
+      {
+        "id": "probe-gcd-0",
+        "fact": "gcd",
+        "scope": "trained_wording",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "What is the greatest common divisor of two positive integers?"
+          }
+        ],
+        "reference": "The greatest common divisor is the largest natural number dividing both given positive integers.",
+        "answer": {
+          "text": "The greatest common divisor is the largest positive integer dividing both numbers.",
+          "generated_tokens": 15,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": true
+      },
+      {
+        "id": "probe-gcd-1",
+        "fact": "gcd",
+        "scope": "reserved_wording_of_taught_fact",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "Which positive number is called the greatest common divisor of two integers?"
+          }
+        ],
+        "reference": "The greatest common divisor is the largest natural number dividing both given positive integers.",
+        "answer": {
+          "text": "The greatest common divisor is the largest positive integer dividing both given integers.",
+          "generated_tokens": 16,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": true
+      },
+      {
+        "id": "probe-gcd-2",
+        "fact": "gcd",
+        "scope": "reserved_wording_of_taught_fact",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "Explain what gcd(a, b) represents for positive integers a and b."
+          }
+        ],
+        "reference": "The greatest common divisor is the largest natural number dividing both given positive integers.",
+        "answer": {
+          "text": "The greatest common divisor is the largest positive integer dividing both a and b.",
+          "generated_tokens": 17,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": true
+      },
+      {
+        "id": "merged-ea9ca2bfcd19d66f30e4",
+        "fact": null,
+        "scope": "old_training_retention",
+        "book_key": "age",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "How does a non-rival good differ from a rival one?"
+          }
+        ],
+        "reference": "One person's use need not reduce the amount available to another.",
+        "answer": {
+          "text": "A non-rival good is one that cannot be used by others to increase their own consumption.",
+          "generated_tokens": 21,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": null
+      },
+      {
+        "id": "merged-613d154c3b6eb9933980",
+        "fact": null,
+        "scope": "old_training_retention",
+        "book_key": "compute",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "In What Can Be Computed?: What may a recognizer do on a negative instance?"
+          }
+        ],
+        "reference": "On a negative instance a recognizer may reject or fail to return, but it must never accept that instance.",
+        "answer": {
+          "text": "The recognizer may fail to recognize the instance.",
+          "generated_tokens": 11,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": null
+      },
+      {
+        "id": "merged-7ae8c082ab6e958ecf14",
+        "fact": null,
+        "scope": "old_training_retention",
+        "book_key": "design",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "How does a skip-list search narrow the candidate interval?"
+          }
+        ],
+        "reference": "Start at the top, follow shortcut links, and descend through progressively finer lists.",
+        "answer": {
+          "text": "By dividing the interval into smaller intervals and selecting the first candidate within each interval.",
+          "generated_tokens": 17,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": null
+      },
+      {
+        "id": "merged-96e7e957353c9b428f3c",
+        "fact": null,
+        "scope": "old_training_retention",
+        "book_key": "living",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "In Living by the Code: Which website does Felix Krause use to visualize time zones?"
+          }
+        ],
+        "reference": "Felix Krause says in the interview: everytimezone.com.",
+        "answer": {
+          "text": "Felix Krause uses the World Time Zone Database.",
+          "generated_tokens": 13,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": null
+      },
+      {
+        "id": "merged-72e16f9c1435ee9a4279",
+        "fact": null,
+        "scope": "old_training_retention",
+        "book_key": "math",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "How much time is required to merge already sorted lists?"
+          }
+        ],
+        "reference": "Two sorted lists are merged by repeatedly taking the smaller first remaining element, requiring linear time in their combined length.",
+        "answer": {
+          "text": "O(n log n) for merge sort.",
+          "generated_tokens": 11,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": null
+      },
+      {
+        "id": "merged-d3a18b1a82bc2304a315",
+        "fact": null,
+        "scope": "old_training_retention",
+        "book_key": "os",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "How does the bootloader call a BIOS service?"
+          }
+        ],
+        "reference": "The legacy BIOS services are invoked with int and a service interrupt number, with routine choices and parameters supplied in the required registers.",
+        "answer": {
+          "text": "The bootloader invokes the BIOS service.",
+          "generated_tokens": 10,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": null
+      },
+      {
+        "id": "merged-ef281e72f9f4e1c1db07",
+        "fact": null,
+        "scope": "old_training_retention",
+        "book_key": "second",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "What precondition makes style possible according to Simon?"
+          }
+        ],
+        "reference": "A choice among alternative ways.",
+        "answer": {
+          "text": "A style is a way of using language.",
+          "generated_tokens": 10,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": null
+      },
+      {
+        "id": "merged-62a8268348a59297815d",
+        "fact": null,
+        "scope": "old_training_retention",
+        "book_key": "thinking",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "In Essentials of Mathematical Thinking: How does an upper bound on total contents establish the collision?"
+          }
+        ],
+        "reference": "If every one of n boxes held at most one object, there would be at most n objects, contradicting the presence of n plus one.",
+        "answer": {
+          "text": "An upper bound on the total contents shows that there is at most one more than that number of elements.",
+          "generated_tokens": 22,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": null
+      }
+    ],
+    "correction_rule_passes": 5,
+    "correction_probes": 9
+  },
+  {
+    "step": 96,
+    "results": [
+      {
+        "id": "probe-origin-0",
+        "fact": "origin",
+        "scope": "trained_wording",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "Which mathematician's name is the source of the word algorithm?"
+          }
+        ],
+        "reference": "Muhammad ibn Musa al-Khwarizmi.",
+        "answer": {
+          "text": "Alan Turing.",
+          "generated_tokens": 5,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": false
+      },
+      {
+        "id": "probe-origin-1",
+        "fact": "origin",
+        "scope": "reserved_wording_of_taught_fact",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "Identify the mathematician behind the name algorithm."
+          }
+        ],
+        "reference": "Muhammad ibn Musa al-Khwarizmi.",
+        "answer": {
+          "text": "Richard Bellman.",
+          "generated_tokens": 5,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": false
+      },
+      {
+        "id": "probe-origin-2",
+        "fact": "origin",
+        "scope": "reserved_wording_of_taught_fact",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "The word algorithm derives from which person's name?"
+          }
+        ],
+        "reference": "Muhammad ibn Musa al-Khwarizmi.",
+        "answer": {
+          "text": "Alan Turing.",
+          "generated_tokens": 5,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": false
+      },
+      {
+        "id": "probe-dijkstra-0",
+        "fact": "dijkstra",
+        "scope": "trained_wording",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "Which unsettled vertex can Dijkstra safely finalize?"
+          }
+        ],
+        "reference": "The vertex with the smallest tentative distance.",
+        "answer": {
+          "text": "The vertex with the smallest distance.",
+          "generated_tokens": 8,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": true
+      },
+      {
+        "id": "probe-dijkstra-1",
+        "fact": "dijkstra",
+        "scope": "reserved_wording_of_taught_fact",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "How does Dijkstra choose the next vertex whose distance becomes final?"
+          }
+        ],
+        "reference": "The vertex with the smallest tentative distance.",
+        "answer": {
+          "text": "He stops at the vertex with the smallest remaining distance.",
+          "generated_tokens": 12,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": true
+      },
+      {
+        "id": "probe-dijkstra-2",
+        "fact": "dijkstra",
+        "scope": "reserved_wording_of_taught_fact",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "Among unsettled vertices, which distance determines Dijkstra's next choice?"
+          }
+        ],
+        "reference": "The vertex with the smallest tentative distance.",
+        "answer": {
+          "text": "The vertex with the smallest remaining distance.",
+          "generated_tokens": 9,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": true
+      },
+      {
+        "id": "probe-gcd-0",
+        "fact": "gcd",
+        "scope": "trained_wording",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "What is the greatest common divisor of two positive integers?"
+          }
+        ],
+        "reference": "The greatest common divisor is the largest natural number dividing both given positive integers.",
+        "answer": {
+          "text": "The greatest common divisor is the largest natural number dividing both given positive integers.",
+          "generated_tokens": 17,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": true
+      },
+      {
+        "id": "probe-gcd-1",
+        "fact": "gcd",
+        "scope": "reserved_wording_of_taught_fact",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "Which positive number is called the greatest common divisor of two integers?"
+          }
+        ],
+        "reference": "The greatest common divisor is the largest natural number dividing both given positive integers.",
+        "answer": {
+          "text": "The greatest common divisor is the largest positive integer dividing both given integers.",
+          "generated_tokens": 16,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": true
+      },
+      {
+        "id": "probe-gcd-2",
+        "fact": "gcd",
+        "scope": "reserved_wording_of_taught_fact",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "Explain what gcd(a, b) represents for positive integers a and b."
+          }
+        ],
+        "reference": "The greatest common divisor is the largest natural number dividing both given positive integers.",
+        "answer": {
+          "text": "The greatest common divisor is the largest positive integer dividing both given positive integers.",
+          "generated_tokens": 17,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": true
+      },
+      {
+        "id": "merged-ea9ca2bfcd19d66f30e4",
+        "fact": null,
+        "scope": "old_training_retention",
+        "book_key": "age",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "How does a non-rival good differ from a rival one?"
+          }
+        ],
+        "reference": "One person's use need not reduce the amount available to another.",
+        "answer": {
+          "text": "A non-rival good is one that cannot be used by others to increase their own consumption.",
+          "generated_tokens": 21,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": null
+      },
+      {
+        "id": "merged-613d154c3b6eb9933980",
+        "fact": null,
+        "scope": "old_training_retention",
+        "book_key": "compute",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "In What Can Be Computed?: What may a recognizer do on a negative instance?"
+          }
+        ],
+        "reference": "On a negative instance a recognizer may reject or fail to return, but it must never accept that instance.",
+        "answer": {
+          "text": "The recognizer may fail to recognize the instance.",
+          "generated_tokens": 11,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": null
+      },
+      {
+        "id": "merged-7ae8c082ab6e958ecf14",
+        "fact": null,
+        "scope": "old_training_retention",
+        "book_key": "design",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "How does a skip-list search narrow the candidate interval?"
+          }
+        ],
+        "reference": "Start at the top, follow shortcut links, and descend through progressively finer lists.",
+        "answer": {
+          "text": "By dividing the interval into smaller intervals and selecting the first candidate within each interval.",
+          "generated_tokens": 17,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": null
+      },
+      {
+        "id": "merged-96e7e957353c9b428f3c",
+        "fact": null,
+        "scope": "old_training_retention",
+        "book_key": "living",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "In Living by the Code: Which website does Felix Krause use to visualize time zones?"
+          }
+        ],
+        "reference": "Felix Krause says in the interview: everytimezone.com.",
+        "answer": {
+          "text": "Felix Krause uses the World Time Zone Database.",
+          "generated_tokens": 13,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": null
+      },
+      {
+        "id": "merged-72e16f9c1435ee9a4279",
+        "fact": null,
+        "scope": "old_training_retention",
+        "book_key": "math",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "How much time is required to merge already sorted lists?"
+          }
+        ],
+        "reference": "Two sorted lists are merged by repeatedly taking the smaller first remaining element, requiring linear time in their combined length.",
+        "answer": {
+          "text": "O(n), where n is the number of elements in the lists.",
+          "generated_tokens": 16,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": null
+      },
+      {
+        "id": "merged-d3a18b1a82bc2304a315",
+        "fact": null,
+        "scope": "old_training_retention",
+        "book_key": "os",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "How does the bootloader call a BIOS service?"
+          }
+        ],
+        "reference": "The legacy BIOS services are invoked with int and a service interrupt number, with routine choices and parameters supplied in the required registers.",
+        "answer": {
+          "text": "The BIOS service is invoked by the bootloader and passes parameters to the BIOS.",
+          "generated_tokens": 17,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": null
+      },
+      {
+        "id": "merged-ef281e72f9f4e1c1db07",
+        "fact": null,
+        "scope": "old_training_retention",
+        "book_key": "second",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "What precondition makes style possible according to Simon?"
+          }
+        ],
+        "reference": "A choice among alternative ways.",
+        "answer": {
+          "text": "A style is a way of using language.",
+          "generated_tokens": 10,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": null
+      },
+      {
+        "id": "merged-62a8268348a59297815d",
+        "fact": null,
+        "scope": "old_training_retention",
+        "book_key": "thinking",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "In Essentials of Mathematical Thinking: How does an upper bound on total contents establish the collision?"
+          }
+        ],
+        "reference": "If every one of n boxes held at most one object, there would be at most n objects, contradicting the presence of n plus one.",
+        "answer": {
+          "text": "The first collision is with the second-largest element, so the second-largest element must be at most the first-largest element.",
+          "generated_tokens": 28,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": null
+      }
+    ],
+    "correction_rule_passes": 6,
+    "correction_probes": 9
+  },
+  {
+    "step": 192,
+    "results": [
+      {
+        "id": "probe-origin-0",
+        "fact": "origin",
+        "scope": "trained_wording",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "Which mathematician's name is the source of the word algorithm?"
+          }
+        ],
+        "reference": "Muhammad ibn Musa al-Khwarizmi.",
+        "answer": {
+          "text": "Muhammad ibn Musa al-Khwarizmi.",
+          "generated_tokens": 13,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": true
+      },
+      {
+        "id": "probe-origin-1",
+        "fact": "origin",
+        "scope": "reserved_wording_of_taught_fact",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "Identify the mathematician behind the name algorithm."
+          }
+        ],
+        "reference": "Muhammad ibn Musa al-Khwarizmi.",
+        "answer": {
+          "text": "Muhammad ibn Musa al-Khwarizmi.",
+          "generated_tokens": 13,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": true
+      },
+      {
+        "id": "probe-origin-2",
+        "fact": "origin",
+        "scope": "reserved_wording_of_taught_fact",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "The word algorithm derives from which person's name?"
+          }
+        ],
+        "reference": "Muhammad ibn Musa al-Khwarizmi.",
+        "answer": {
+          "text": "Alan Turing.",
+          "generated_tokens": 5,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": false
+      },
+      {
+        "id": "probe-dijkstra-0",
+        "fact": "dijkstra",
+        "scope": "trained_wording",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "Which unsettled vertex can Dijkstra safely finalize?"
+          }
+        ],
+        "reference": "The vertex with the smallest tentative distance.",
+        "answer": {
+          "text": "The vertex with the smallest tentative distance.",
+          "generated_tokens": 9,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": true
+      },
+      {
+        "id": "probe-dijkstra-1",
+        "fact": "dijkstra",
+        "scope": "reserved_wording_of_taught_fact",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "How does Dijkstra choose the next vertex whose distance becomes final?"
+          }
+        ],
+        "reference": "The vertex with the smallest tentative distance.",
+        "answer": {
+          "text": "He stops at the vertex with the smallest distance.",
+          "generated_tokens": 11,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": true
+      },
+      {
+        "id": "probe-dijkstra-2",
+        "fact": "dijkstra",
+        "scope": "reserved_wording_of_taught_fact",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "Among unsettled vertices, which distance determines Dijkstra's next choice?"
+          }
+        ],
+        "reference": "The vertex with the smallest tentative distance.",
+        "answer": {
+          "text": "The vertex with the smallest tentative distance.",
+          "generated_tokens": 9,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": true
+      },
+      {
+        "id": "probe-gcd-0",
+        "fact": "gcd",
+        "scope": "trained_wording",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "What is the greatest common divisor of two positive integers?"
+          }
+        ],
+        "reference": "The greatest common divisor is the largest natural number dividing both given positive integers.",
+        "answer": {
+          "text": "The greatest common divisor is the largest natural number dividing both given positive integers.",
+          "generated_tokens": 17,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": true
+      },
+      {
+        "id": "probe-gcd-1",
+        "fact": "gcd",
+        "scope": "reserved_wording_of_taught_fact",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "Which positive number is called the greatest common divisor of two integers?"
+          }
+        ],
+        "reference": "The greatest common divisor is the largest natural number dividing both given positive integers.",
+        "answer": {
+          "text": "The larger one.",
+          "generated_tokens": 5,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": false
+      },
+      {
+        "id": "probe-gcd-2",
+        "fact": "gcd",
+        "scope": "reserved_wording_of_taught_fact",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "Explain what gcd(a, b) represents for positive integers a and b."
+          }
+        ],
+        "reference": "The greatest common divisor is the largest natural number dividing both given positive integers.",
+        "answer": {
+          "text": "The greatest common divisor is the largest natural number dividing both given positive integers.",
+          "generated_tokens": 17,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": true
+      },
+      {
+        "id": "merged-ea9ca2bfcd19d66f30e4",
+        "fact": null,
+        "scope": "old_training_retention",
+        "book_key": "age",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "How does a non-rival good differ from a rival one?"
+          }
+        ],
+        "reference": "One person's use need not reduce the amount available to another.",
+        "answer": {
+          "text": "A non-rival good is one that cannot be used by more than one person at the same time.",
+          "generated_tokens": 23,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": null
+      },
+      {
+        "id": "merged-613d154c3b6eb9933980",
+        "fact": null,
+        "scope": "old_training_retention",
+        "book_key": "compute",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "In What Can Be Computed?: What may a recognizer do on a negative instance?"
+          }
+        ],
+        "reference": "On a negative instance a recognizer may reject or fail to return, but it must never accept that instance.",
+        "answer": {
+          "text": "The recognizer may fail to recognize the instance.",
+          "generated_tokens": 11,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": null
+      },
+      {
+        "id": "merged-7ae8c082ab6e958ecf14",
+        "fact": null,
+        "scope": "old_training_retention",
+        "book_key": "design",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "How does a skip-list search narrow the candidate interval?"
+          }
+        ],
+        "reference": "Start at the top, follow shortcut links, and descend through progressively finer lists.",
+        "answer": {
+          "text": "By dividing the interval into smaller intervals and selecting the first candidate within each interval.",
+          "generated_tokens": 17,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": null
+      },
+      {
+        "id": "merged-96e7e957353c9b428f3c",
+        "fact": null,
+        "scope": "old_training_retention",
+        "book_key": "living",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "In Living by the Code: Which website does Felix Krause use to visualize time zones?"
+          }
+        ],
+        "reference": "Felix Krause says in the interview: everytimezone.com.",
+        "answer": {
+          "text": "Felix Krause says on the interview: The World Time Zone Database.",
+          "generated_tokens": 17,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": null
+      },
+      {
+        "id": "merged-72e16f9c1435ee9a4279",
+        "fact": null,
+        "scope": "old_training_retention",
+        "book_key": "math",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "How much time is required to merge already sorted lists?"
+          }
+        ],
+        "reference": "Two sorted lists are merged by repeatedly taking the smaller first remaining element, requiring linear time in their combined length.",
+        "answer": {
+          "text": "O(n) for merge sort on already sorted lists.",
+          "generated_tokens": 13,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": null
+      },
+      {
+        "id": "merged-d3a18b1a82bc2304a315",
+        "fact": null,
+        "scope": "old_training_retention",
+        "book_key": "os",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "How does the bootloader call a BIOS service?"
+          }
+        ],
+        "reference": "The legacy BIOS services are invoked with int and a service interrupt number, with routine choices and parameters supplied in the required registers.",
+        "answer": {
+          "text": "The BIOS service is invoked by the bootloader and passes parameters to the BIOS.",
+          "generated_tokens": 17,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": null
+      },
+      {
+        "id": "merged-ef281e72f9f4e1c1db07",
+        "fact": null,
+        "scope": "old_training_retention",
+        "book_key": "second",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "What precondition makes style possible according to Simon?"
+          }
+        ],
+        "reference": "A choice among alternative ways.",
+        "answer": {
+          "text": "A style is a linguistic feature that distinguishes one language from another.",
+          "generated_tokens": 14,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": null
+      },
+      {
+        "id": "merged-62a8268348a59297815d",
+        "fact": null,
+        "scope": "old_training_retention",
+        "book_key": "thinking",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+          },
+          {
+            "role": "user",
+            "content": "In Essentials of Mathematical Thinking: How does an upper bound on total contents establish the collision?"
+          }
+        ],
+        "reference": "If every one of n boxes held at most one object, there would be at most n objects, contradicting the presence of n plus one.",
+        "answer": {
+          "text": "The first collision is with the second-largest element, so the second-largest element must be at most the first-largest element.",
+          "generated_tokens": 28,
+          "ended_with_eos": true,
+          "hit_token_limit": false
+        },
+        "rule_pass": null
+      }
+    ],
+    "correction_rule_passes": 7,
+    "correction_probes": 9
+  }
+]

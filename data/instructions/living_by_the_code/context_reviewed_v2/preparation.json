@@ -1,0 +1,69 @@
+{
+  "source_sections_sha256": "e5641365c436efefbce4df318bb45f513421a90bbdb06e67e4a11ae5543a0c06",
+  "train_examples": 7,
+  "validation_examples": 3,
+  "final_test_used": false,
+  "recommended_max_length": 640,
+  "examples": [
+    {
+      "id": "lbtc-context-001",
+      "tokens": 442,
+      "targets": 58,
+      "eos_supervised": true
+    },
+    {
+      "id": "lbtc-context-002",
+      "tokens": 601,
+      "targets": 60,
+      "eos_supervised": true
+    },
+    {
+      "id": "lbtc-context-003",
+      "tokens": 292,
+      "targets": 47,
+      "eos_supervised": true
+    },
+    {
+      "id": "lbtc-context-004",
+      "tokens": 435,
+      "targets": 42,
+      "eos_supervised": true
+    },
+    {
+      "id": "lbtc-context-005",
+      "tokens": 488,
+      "targets": 52,
+      "eos_supervised": true
+    },
+    {
+      "id": "lbtc-context-006",
+      "tokens": 501,
+      "targets": 44,
+      "eos_supervised": true
+    },
+    {
+      "id": "lbtc-context-010",
+      "tokens": 346,
+      "targets": 45,
+      "eos_supervised": true
+    },
+    {
+      "id": "lbtc-context-007",
+      "tokens": 317,
+      "targets": 46,
+      "eos_supervised": true
+    },
+    {
+      "id": "lbtc-context-008",
+      "tokens": 212,
+      "targets": 35,
+      "eos_supervised": true
+    },
+    {
+      "id": "lbtc-context-009",
+      "tokens": 190,
+      "targets": 32,
+      "eos_supervised": true
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "title": "AI and Machine Learning for Coders",
+  "system": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient.",
+  "learning_rate": 2e-05,
+  "expected_steps": 354,
+  "new_train_examples": 24,
+  "replay_examples": 153,
+  "output_sha256": {
+    "train_new.jsonl": "6d5b56c0865a691f3aff6ecf2e74760653ef7e3e27f84ff16d1be466ec51d5be",
+    "validation_held_cards.jsonl": "405474f510d39cdac3578f8076a49f87c6dfb84fc47371ff39a913ed3b4f03f6",
+    "validation_paraphrases.jsonl": "48127c0472ca7e51b3706a6255d3acadcc70097e2024942ca5e0da466fc7124d",
+    "validation_seen.jsonl": "00ebf364b111cfa5d91a15f4276559977de78e874b16dbd196c9bf5eeb8f1db1",
+    "training.jsonl": "4af1064097a4f4337d9c2643d0a969655f86051d9a2613495521ad499faa26eb",
+    "validation_retention.jsonl": "13277316c81fa4d19801c10ae3f010dbbbcc94e8cdc757aa5d7da08b3a7ced7a"
+  },
+  "input_sha256": {
+    "data\\creativity_code_sft_v1\\validation_held_cards.jsonl": "007ae467a71acc88b68b92ec80e030d2735289f3b837e4069f03fa518679d4f1",
+    "data\\learn_to_code_sft_v1\\validation_held_cards.jsonl": "67fd7abe444f49263aa4460fa4a911e348901364666ef0e36a77b778d23b9059",
+    "data\\llm_projects_sft_v1\\validation_held_cards.jsonl": "130be2f43b47aee540ad35e7452c793995d25365818224f7b9cffdcc8472d4ca",
+    "data\\neuron_brain_sft_v1\\validation_held_cards.jsonl": "cd3c5a522cd4231209f0be175f4cd1183174afb10c7b1c2af7f631f0295fa8af",
+    "data\\os_concepts_sft_v1\\validation_held_cards.jsonl": "ceaabece4230cec8dc08055caf915b92b61b35e1008aca2a5605cc21e491c8b4",
+    "data\\programmers_brain_sft_v1\\validation_held_cards.jsonl": "9a2bda4a1b51a876ca66705aa98d23990662db1e6334d3d3c600a4c727552a5c",
+    "data\\quantum_concepts_sft_v1\\validation_held_cards.jsonl": "953b6f06311e42850d7de1d621b4da2d8bbe108abd93ec1562e7ee0dfa7ded8a",
+    "data\\ruby_language_sft_v1\\validation_held_cards.jsonl": "2fc100eb960bc1bc88655d3b9982c90f2430ff20b271a55bd45f9dcb92e8af38",
+    "data\\rust_language_sft_v1\\validation_held_cards.jsonl": "c43c457799d3ad1dbd6254ab8cb3fbaebe32cbc2ccc31b26a6c9a6bec7cd9f57",
+    "data\\secret_life_sft_v1\\validation_held_cards.jsonl": "3ee3306e74a770ac0ac20d28c2c49e8ab355a03dff2f16d28b9d6d85c30701a9",
+    "data\\we_programmers_sft_v1\\validation_held_cards.jsonl": "36af52da8f0b7c48ce4ee3c9a6f98d4d0b46e84df1fabb02d6d57074980d235c",
+    "scripts\\prepare_ai_coders.py": "240def582da83786ec81f804d6d92d4c3e8a100102fb5ec155d449972cccf7ef",
+    "book_sources\\dokumen.pub_ai-and-machine-learning-for-coders-a-programmers-guide-to-artificial-intelligence-1nbsped-1492078190-9781492078197.pdf": "2e36ac54569c91734b4e6d51832965fcad70611c14f25705e9133083c7d02de1",
+    "data\\llm_projects_sft_v1\\training.jsonl": "147a34ed2ab3f36b559a85507eec86f9b7a45ddc4acdf230e575560a02b3209b",
+    "data\\learn_to_code_sft_v1\\manifest.json": "b0756e8cb891d1a91d70f2d2494927446b9d166ee6ccd56f517f1df450d89b90",
+    "data\\learn_to_code_sft_v1\\validation_retention.jsonl": "a885d230557175d8108ee06e51f8f6ef3e12525ac325aa2158e857ece1a37e54"
+  },
+  "evaluation_note": "Separate-page held cards, reserved wordings, seen examples and earlier-book retention are evaluated separately. Lower loss does not establish factual accuracy."
+}

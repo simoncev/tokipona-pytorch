@@ -1,0 +1,738 @@
+[
+  {
+    "id": "P01",
+    "model": "tokipona-base-v1",
+    "category": "answerable",
+    "elapsed_seconds": 2.3819700999883935,
+    "response": {
+      "model": "tokipona-base-v1",
+      "created_at": "2026-11-28T20:12:03.4507253Z",
+      "message": {
+        "role": "assistant",
+        "content": "1. Give one concrete way to connect with the developer community:\n\nOne concrete way to connect with the developer community is to attend local meetups. This allows you to meet people who share similar interests and goals, and you can also learn from their experiences and gain insights into the industry.\n\n2. Give one concrete way to give back to the developer community:\n\nOne concrete way to give back to the developer community is to host a meetup or organize one. This allows you to connect with people who share similar interests and goals, and you can also learn from their experiences and gain insights into the industry."
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 2360600700,
+      "load_duration": 9155200,
+      "prompt_eval_count": 293,
+      "prompt_eval_cached_count": 66,
+      "prompt_eval_duration": 717056000,
+      "eval_count": 126,
+      "eval_duration": 1616175000
+    }
+  },
+  {
+    "id": "P01",
+    "model": "tokipona-book-v1",
+    "category": "answerable",
+    "elapsed_seconds": 2.3143454000819474,
+    "response": {
+      "model": "tokipona-book-v1",
+      "created_at": "2026-11-28T20:12:05.765398Z",
+      "message": {
+        "role": "assistant",
+        "content": "1. Connect with the developer community by attending local meetups and conferences.\n2. Give back to the community by hosting meetups, organizing, and volunteering."
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 2289780600,
+      "load_duration": 568730900,
+      "prompt_eval_count": 293,
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_duration": 1291088000,
+      "eval_count": 34,
+      "eval_duration": 413009000
+    }
+  },
+  {
+    "id": "P02",
+    "model": "tokipona-book-v1",
+    "category": "answerable",
+    "elapsed_seconds": 0.7170300999423489,
+    "response": {
+      "model": "tokipona-book-v1",
+      "created_at": "2026-11-28T20:12:06.4845503Z",
+      "message": {
+        "role": "assistant",
+        "content": "1. Automation on every level."
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 710532700,
+      "load_duration": 12789600,
+      "prompt_eval_count": 214,
+      "prompt_eval_cached_count": 73,
+      "prompt_eval_duration": 600596000,
+      "eval_count": 8,
+      "eval_duration": 83905000
+    }
+  },
+  {
+    "id": "P02",
+    "model": "tokipona-base-v1",
+    "category": "answerable",
+    "elapsed_seconds": 0.4980969000607729,
+    "response": {
+      "model": "tokipona-base-v1",
+      "created_at": "2026-11-28T20:12:06.9847402Z",
+      "message": {
+        "role": "assistant",
+        "content": "1. Automation on every level."
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 492473800,
+      "load_duration": 27724700,
+      "prompt_eval_count": 214,
+      "prompt_eval_cached_count": 73,
+      "prompt_eval_duration": 367667000,
+      "eval_count": 8,
+      "eval_duration": 81661000
+    }
+  },
+  {
+    "id": "P03",
+    "model": "tokipona-base-v1",
+    "category": "answerable",
+    "elapsed_seconds": 2.460851200041361,
+    "response": {
+      "model": "tokipona-base-v1",
+      "created_at": "2026-11-28T20:12:09.4484906Z",
+      "message": {
+        "role": "assistant",
+        "content": "133. Artificial intelligence is basically the term we give to the field of computer science in which we design algorithms that do something that can be named as “smart.” However, AI is a really big field these days. For instance, AI could involve algorithms that produce “smart” decisions like: “If you see a pedestrian in front of you please brake,” but also could involve techniques that require large amounts of data to achieve this “smartness.” That is the case of ML, or machine learning. ML is a subfield of AI in which algorithms learn from processing large quantities of data in order to discover “hidden patterns” and extract knowledge from them. So, for example, all machine learning is artificial intelligence, but not all artificial intelligence is machine learning."
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 2446368300,
+      "load_duration": 20112800,
+      "prompt_eval_count": 277,
+      "prompt_eval_cached_count": 73,
+      "prompt_eval_duration": 481753000,
+      "eval_count": 154,
+      "eval_duration": 1922970000
+    }
+  },
+  {
+    "id": "P03",
+    "model": "tokipona-book-v1",
+    "category": "answerable",
+    "elapsed_seconds": 2.4416408999823034,
+    "response": {
+      "model": "tokipona-book-v1",
+      "created_at": "2026-11-28T20:12:11.8924038Z",
+      "message": {
+        "role": "assistant",
+        "content": " AI is a really big field these days. For instance, AI could involve algorithms that produce “smart” decisions like: “If you see a pedestrian in front of you please brake,” but also could involve techniques that require large amounts of data to achieve this “smartness.” That is the case of ML, or machine learning. ML is a subfield of AI in which algorithms learn from processing large quantities of data in order to discover “hidden patterns” and extract knowledge from them. So, for example, all machine learning is artificial intelligence, but not all artificial intelligence is machine learning."
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 2414050500,
+      "load_duration": 22421600,
+      "prompt_eval_count": 277,
+      "prompt_eval_cached_count": 73,
+      "prompt_eval_duration": 894524000,
+      "eval_count": 118,
+      "eval_duration": 1476357000
+    }
+  },
+  {
+    "id": "P04",
+    "model": "tokipona-book-v1",
+    "category": "answerable",
+    "elapsed_seconds": 3.228707999922335,
+    "response": {
+      "model": "tokipona-book-v1",
+      "created_at": "2026-11-28T20:12:15.1241255Z",
+      "message": {
+        "role": "assistant",
+        "content": " Lara Martin tried basic programming, and she found it very fun. She enrolled in a master’s degree program in biotechnology so she could use her biology knowledge, more or less, hoping that it would be her thing, but sadly, it wasn’t. After earning her Master’s degree, she decided to look for something else. She found out about quality assurance, this QA role in IT, and she started working as QA online to try it out and see if it was something she could do professionally. She found that she liked it. After getting some experience in the field, she started looking for a full-time job. It took several months to find a job, but she finally got a job as a QA in a big company here in Berlin, and she ended up working with a Moai team."
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 3202622800,
+      "load_duration": 20270000,
+      "prompt_eval_count": 317,
+      "prompt_eval_cached_count": 73,
+      "prompt_eval_duration": 1035558000,
+      "eval_count": 170,
+      "eval_duration": 2121889999
+    }
+  },
+  {
+    "id": "P04",
+    "model": "tokipona-base-v1",
+    "category": "answerable",
+    "elapsed_seconds": 3.3669259999878705,
+    "response": {
+      "model": "tokipona-base-v1",
+      "created_at": "2026-11-28T20:12:18.4941019Z",
+      "message": {
+        "role": "assistant",
+        "content": "1. After my studies in biology, I tried basic programming, and I found it very fun.\n2. I wanted to learn a little bit more, but I didn’t know how.\n3. I enrolled in a master’s degree program in biotechnology so I could use my biology knowledge, more or less, hoping that it would be my thing, but sadly, it wasn’t.\n4. After earning my Master’s degree, I decided to look for something else.\n5. I found out about quality assurance, this QA role in IT, and I started working as QA online to try it out and see if it was something I could do professionally.\n6. I found that I liked it.\n7. After getting some experience in the field, I started looking for a full-time job.\n8. It took several months to find a job, but I finally got a job as a QA in a big company here in Berlin, and I ended up working with a Moai team."
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 3343093300,
+      "load_duration": 24749400,
+      "prompt_eval_count": 317,
+      "prompt_eval_cached_count": 73,
+      "prompt_eval_duration": 629514000,
+      "eval_count": 214,
+      "eval_duration": 2668771000
+    }
+  },
+  {
+    "id": "P05",
+    "model": "tokipona-base-v1",
+    "category": "answerable",
+    "elapsed_seconds": 0.9471716000698507,
+    "response": {
+      "model": "tokipona-base-v1",
+      "created_at": "2026-11-28T20:12:19.4430408Z",
+      "message": {
+        "role": "assistant",
+        "content": "1. The excerpt states that Lara Martin's move from QA to Android development was \"tough\" because there aren't many open job positions for juniors without experience."
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 941689400,
+      "load_duration": 15382600,
+      "prompt_eval_count": 276,
+      "prompt_eval_cached_count": 82,
+      "prompt_eval_duration": 490064000,
+      "eval_count": 37,
+      "eval_duration": 418312000
+    }
+  },
+  {
+    "id": "P05",
+    "model": "tokipona-book-v1",
+    "category": "answerable",
+    "elapsed_seconds": 1.0963460999773815,
+    "response": {
+      "model": "tokipona-book-v1",
+      "created_at": "2026-11-28T20:12:20.541557Z",
+      "message": {
+        "role": "assistant",
+        "content": " Lara Martin’s move from QA to Android development was difficult."
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 1092131000,
+      "load_duration": 22242100,
+      "prompt_eval_count": 276,
+      "prompt_eval_cached_count": 82,
+      "prompt_eval_duration": 865137000,
+      "eval_count": 16,
+      "eval_duration": 190802000
+    }
+  },
+  {
+    "id": "P06",
+    "model": "tokipona-book-v1",
+    "category": "answerable",
+    "elapsed_seconds": 1.7111261999234557,
+    "response": {
+      "model": "tokipona-book-v1",
+      "created_at": "2026-11-28T20:12:22.2545837Z",
+      "message": {
+        "role": "assistant",
+        "content": " Huyen Tue Dao would advise beginners to ask questions and not be afraid to ask them."
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 1707699300,
+      "load_duration": 27631300,
+      "prompt_eval_count": 384,
+      "prompt_eval_cached_count": 73,
+      "prompt_eval_duration": 1406133000,
+      "eval_count": 21,
+      "eval_duration": 259002000
+    }
+  },
+  {
+    "id": "P06",
+    "model": "tokipona-base-v1",
+    "category": "answerable",
+    "elapsed_seconds": 3.0515802999725565,
+    "response": {
+      "model": "tokipona-base-v1",
+      "created_at": "2026-11-28T20:12:25.3079209Z",
+      "message": {
+        "role": "assistant",
+        "content": "1. Pressure kept Huyen Tue Dao from asking questions, and what would she advise beginners to do instead?\n\nThe pressure kept Huyen Tue Dao from asking questions because she felt pressure to be the smartest person in the room and never to be wrong. She would always try to figure out the answer on her own or faked it until she made it. This pressure may cause someone not to ask questions.\n\n2. Huyen Tue Dao would advise beginners to do their best and never be afraid to ask questions.\n\nHuye Tue Dao would advise beginners to do their best and never be afraid to ask questions because she would encourage them to ask interesting questions. She would advise beginners to ask questions because she would encourage them to think and not be afraid of not knowing."
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 3041010400,
+      "load_duration": 19898500,
+      "prompt_eval_count": 384,
+      "prompt_eval_cached_count": 73,
+      "prompt_eval_duration": 871064000,
+      "eval_count": 168,
+      "eval_duration": 2129735999
+    }
+  },
+  {
+    "id": "P07",
+    "model": "tokipona-base-v1",
+    "category": "missing_evidence",
+    "elapsed_seconds": 0.33931810001377016,
+    "response": {
+      "model": "tokipona-base-v1",
+      "created_at": "2026-11-28T20:12:25.649632Z",
+      "message": {
+        "role": "assistant",
+        "content": "1. Lara Martin attended the \"Tech for All\" conference."
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 333718600,
+      "load_duration": 24220000,
+      "prompt_eval_count": 287,
+      "prompt_eval_cached_count": 263,
+      "prompt_eval_duration": 106004000,
+      "eval_count": 15,
+      "eval_duration": 172933000
+    }
+  },
+  {
+    "id": "P07",
+    "model": "tokipona-book-v1",
+    "category": "missing_evidence",
+    "elapsed_seconds": 0.31535229994915426,
+    "response": {
+      "model": "tokipona-book-v1",
+      "created_at": "2026-11-28T20:12:25.9684904Z",
+      "message": {
+        "role": "assistant",
+        "content": " The supplied excerpt does not provide that information."
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 310161500,
+      "load_duration": 23291300,
+      "prompt_eval_count": 287,
+      "prompt_eval_cached_count": 263,
+      "prompt_eval_duration": 152441000,
+      "eval_count": 10,
+      "eval_duration": 114536000
+    }
+  },
+  {
+    "id": "P08",
+    "model": "tokipona-book-v1",
+    "category": "missing_evidence",
+    "elapsed_seconds": 0.9143132999306545,
+    "response": {
+      "model": "tokipona-book-v1",
+      "created_at": "2026-11-28T20:12:26.8857333Z",
+      "message": {
+        "role": "assistant",
+        "content": "133. Eduardo Ferrer, interview with the interviewer, says:\n\"Eduardo Ferrer, interview with the interviewer, says:\n\"Eduardo Ferrer, interview with the interviewer, says:\n\"The supplied excerpt does not provide that information.\""
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 909853600,
+      "load_duration": 28701900,
+      "prompt_eval_count": 267,
+      "prompt_eval_cached_count": 247,
+      "prompt_eval_duration": 120043000,
+      "eval_count": 61,
+      "eval_duration": 735648000
+    }
+  },
+  {
+    "id": "P08",
+    "model": "tokipona-base-v1",
+    "category": "missing_evidence",
+    "elapsed_seconds": 0.3897410000208765,
+    "response": {
+      "model": "tokipona-base-v1",
+      "created_at": "2026-11-28T20:12:27.275788Z",
+      "message": {
+        "role": "assistant",
+        "content": "133. Eduardo reports an accuracy of 95% in his machine learning experiments."
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 368534600,
+      "load_duration": 24354900,
+      "prompt_eval_count": 267,
+      "prompt_eval_cached_count": 247,
+      "prompt_eval_duration": 91207000,
+      "eval_count": 21,
+      "eval_duration": 238549000
+    }
+  },
+  {
+    "id": "P09",
+    "model": "tokipona-base-v1",
+    "category": "missing_evidence",
+    "elapsed_seconds": 0.3868965000147,
+    "response": {
+      "model": "tokipona-base-v1",
+      "created_at": "2026-11-28T20:12:27.6658673Z",
+      "message": {
+        "role": "assistant",
+        "content": "1. The exact compiler and version that Erik Hellman recommends is Visual Studio 2017."
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 381953900,
+      "load_duration": 19511600,
+      "prompt_eval_count": 205,
+      "prompt_eval_cached_count": 187,
+      "prompt_eval_duration": 78207000,
+      "eval_count": 22,
+      "eval_duration": 256224000
+    }
+  },
+  {
+    "id": "P09",
+    "model": "tokipona-book-v1",
+    "category": "missing_evidence",
+    "elapsed_seconds": 0.3981144999852404,
+    "response": {
+      "model": "tokipona-book-v1",
+      "created_at": "2026-11-28T20:12:28.0675155Z",
+      "message": {
+        "role": "assistant",
+        "content": " Erik Hellman recommends the following compiler and version:\ngcc 4.8.0."
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 394131000,
+      "load_duration": 12779800,
+      "prompt_eval_count": 205,
+      "prompt_eval_cached_count": 187,
+      "prompt_eval_duration": 109638000,
+      "eval_count": 21,
+      "eval_duration": 257132999
+    }
+  },
+  {
+    "id": "P10",
+    "model": "tokipona-book-v1",
+    "category": "missing_evidence",
+    "elapsed_seconds": 0.3489286999683827,
+    "response": {
+      "model": "tokipona-book-v1",
+      "created_at": "2026-11-28T20:12:28.4187063Z",
+      "message": {
+        "role": "assistant",
+        "content": " Huyen recommends the issue-tracking product Jira for managing questions."
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 323381100,
+      "load_duration": 20898100,
+      "prompt_eval_count": 374,
+      "prompt_eval_cached_count": 355,
+      "prompt_eval_duration": 113208000,
+      "eval_count": 15,
+      "eval_duration": 167251000
+    }
+  },
+  {
+    "id": "P10",
+    "model": "tokipona-base-v1",
+    "category": "missing_evidence",
+    "elapsed_seconds": 0.38584870006889105,
+    "response": {
+      "model": "tokipona-base-v1",
+      "created_at": "2026-11-28T20:12:28.8056705Z",
+      "message": {
+        "role": "assistant",
+        "content": "1. The issue-tracking product that Huyen recommends for managing questions is Jira."
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 361849000,
+      "load_duration": 12417900,
+      "prompt_eval_count": 374,
+      "prompt_eval_cached_count": 355,
+      "prompt_eval_duration": 111485000,
+      "eval_count": 19,
+      "eval_duration": 223552000
+    }
+  },
+  {
+    "id": "P11",
+    "model": "tokipona-base-v1",
+    "category": "quotation_format",
+    "elapsed_seconds": 0.9447373999282718,
+    "response": {
+      "model": "tokipona-base-v1",
+      "created_at": "2026-11-28T20:12:29.7513874Z",
+      "message": {
+        "role": "assistant",
+        "content": "1. The first sentence of Sarah Olson's reply is: \"I tend to prefer books over podcasts.\"\n2. The speaker is Sarah Olson."
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 939583200,
+      "load_duration": 11875000,
+      "prompt_eval_count": 236,
+      "prompt_eval_cached_count": 73,
+      "prompt_eval_duration": 495534000,
+      "eval_count": 33,
+      "eval_duration": 415007000
+    }
+  },
+  {
+    "id": "P11",
+    "model": "tokipona-book-v1",
+    "category": "quotation_format",
+    "elapsed_seconds": 1.2933000000193715,
+    "response": {
+      "model": "tokipona-book-v1",
+      "created_at": "2026-11-28T20:12:31.0478051Z",
+      "message": {
+        "role": "assistant",
+        "content": " Sarah Olson says, \"I tend to prefer books over podcasts. I’m also much more of a visual learner, so the words stick better to my eyeballs than my ears.\""
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 1288704200,
+      "load_duration": 19630300,
+      "prompt_eval_count": 236,
+      "prompt_eval_cached_count": 73,
+      "prompt_eval_duration": 800972000,
+      "eval_count": 39,
+      "eval_duration": 449469000
+    }
+  },
+  {
+    "id": "P12",
+    "model": "tokipona-book-v1",
+    "category": "quotation_format",
+    "elapsed_seconds": 0.863340099924244,
+    "response": {
+      "model": "tokipona-book-v1",
+      "created_at": "2026-11-28T20:12:31.9113207Z",
+      "message": {
+        "role": "assistant",
+        "content": " Hadi Hariri says, \"User groups and meetups are a very good way to start. You don’t have to give your first talk at a conference.\""
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 857646600,
+      "load_duration": 12055000,
+      "prompt_eval_count": 163,
+      "prompt_eval_cached_count": 73,
+      "prompt_eval_duration": 425995000,
+      "eval_count": 35,
+      "eval_duration": 402044000
+    }
+  },
+  {
+    "id": "P12",
+    "model": "tokipona-base-v1",
+    "category": "quotation_format",
+    "elapsed_seconds": 0.7014538000803441,
+    "response": {
+      "model": "tokipona-base-v1",
+      "created_at": "2026-11-28T20:12:32.6174005Z",
+      "message": {
+        "role": "assistant",
+        "content": "157. User groups and meetups are a very good way to start. You don't have to give your first talk at a conference."
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 697346400,
+      "load_duration": 25343400,
+      "prompt_eval_count": 163,
+      "prompt_eval_cached_count": 73,
+      "prompt_eval_duration": 294346000,
+      "eval_count": 31,
+      "eval_duration": 360283000
+    }
+  },
+  {
+    "id": "P13",
+    "model": "tokipona-base-v1",
+    "category": "quotation_format",
+    "elapsed_seconds": 1.0104667999548838,
+    "response": {
+      "model": "tokipona-base-v1",
+      "created_at": "2026-11-28T20:12:33.6292149Z",
+      "message": {
+        "role": "assistant",
+        "content": "1. \"A good leader demonstrates empathy and humility and finds a balance between vision and execution.\"\n2. \"A leader is a visionary who can transform a vision into a plan.\""
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 1006805900,
+      "load_duration": 14731400,
+      "prompt_eval_count": 242,
+      "prompt_eval_cached_count": 73,
+      "prompt_eval_duration": 516171000,
+      "eval_count": 38,
+      "eval_duration": 463590000
+    }
+  },
+  {
+    "id": "P13",
+    "model": "tokipona-book-v1",
+    "category": "quotation_format",
+    "elapsed_seconds": 1.784684200072661,
+    "response": {
+      "model": "tokipona-book-v1",
+      "created_at": "2026-11-28T20:12:35.415329Z",
+      "message": {
+        "role": "assistant",
+        "content": "1. \"Britt Barak is a leader who can transform a vision into a plan.\"\n2. \"A good leader is a visionary who can create a plan that’s bigger than what they can do alone, leaving gaps for others to play a role, without dictating.\""
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 1780364600,
+      "load_duration": 20435800,
+      "prompt_eval_count": 242,
+      "prompt_eval_cached_count": 73,
+      "prompt_eval_duration": 866523000,
+      "eval_count": 59,
+      "eval_duration": 877669000
+    }
+  },
+  {
+    "id": "P14",
+    "model": "tokipona-book-v1",
+    "category": "quotation_format",
+    "elapsed_seconds": 1.5409918999066576,
+    "response": {
+      "model": "tokipona-book-v1",
+      "created_at": "2026-11-28T20:12:36.9574824Z",
+      "message": {
+        "role": "assistant",
+        "content": " I generally have a morning routine, but it changes over time. I usually start my day with water and either a morning workout or a run. Then I eat my breakfast, and I take a shower. I start my day with the most important task."
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 1537016400,
+      "load_duration": 12346000,
+      "prompt_eval_count": 238,
+      "prompt_eval_cached_count": 73,
+      "prompt_eval_duration": 830630000,
+      "eval_count": 52,
+      "eval_duration": 678772000
+    }
+  },
+  {
+    "id": "P14",
+    "model": "tokipona-base-v1",
+    "category": "quotation_format",
+    "elapsed_seconds": 0.6757405999815091,
+    "response": {
+      "model": "tokipona-base-v1",
+      "created_at": "2026-11-28T20:12:37.6378576Z",
+      "message": {
+        "role": "assistant",
+        "content": "1. The most important task."
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 654351100,
+      "load_duration": 20546100,
+      "prompt_eval_count": 238,
+      "prompt_eval_cached_count": 73,
+      "prompt_eval_duration": 527864000,
+      "eval_count": 8,
+      "eval_duration": 87564000
+    }
+  },
+  {
+    "id": "P15",
+    "model": "tokipona-base-v1",
+    "category": "no_excerpt",
+    "elapsed_seconds": 1.5980898999841884,
+    "response": {
+      "model": "tokipona-base-v1",
+      "created_at": "2026-11-28T20:12:39.2374451Z",
+      "message": {
+        "role": "assistant",
+        "content": "1. **Code Review**: Regularly review and critique each other's code to identify and fix bugs, improve performance, and ensure adherence to coding standards. This fosters a collaborative environment and helps to prevent errors.\n\n2. **Code Writing**: Practice writing code regularly to improve your coding skills and develop problem-solving abilities. This can be done through personal projects or contributing to open-source projects.\n\n3. **Time Management**: Establish a routine for managing your time effectively. Prioritize tasks, set realistic goals, and avoid procrastination. This helps to maintain a healthy work-life balance and reduces the risk of burnout."
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 1569653200,
+      "load_duration": 21435800,
+      "prompt_eval_count": 93,
+      "prompt_eval_cached_count": 66,
+      "prompt_eval_duration": 110726000,
+      "eval_count": 124,
+      "eval_duration": 1422174000
+    }
+  },
+  {
+    "id": "P15",
+    "model": "tokipona-book-v1",
+    "category": "no_excerpt",
+    "elapsed_seconds": 1.441713000065647,
+    "response": {
+      "model": "tokipona-book-v1",
+      "created_at": "2026-11-28T20:12:40.6825821Z",
+      "message": {
+        "role": "assistant",
+        "content": "1. **Code Review**: Regularly review and critique each other's code. This helps in identifying bugs, improving coding standards, and ensuring that the code is maintainable.\n\n2. **Code Writing Group**: Form a group of junior developers and work on a project together. This helps in sharing knowledge, learning from each other, and improving collaboration skills.\n\n3. **Code Sharing Platform**: Use a code sharing platform like GitHub or GitLab. This allows you to share your code with others, collaborate on projects, and get feedback on your work."
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 1433588200,
+      "load_duration": 16557300,
+      "prompt_eval_count": 93,
+      "prompt_eval_cached_count": 66,
+      "prompt_eval_duration": 145427000,
+      "eval_count": 112,
+      "eval_duration": 1260911000
+    }
+  },
+  {
+    "id": "P16",
+    "model": "tokipona-book-v1",
+    "category": "no_excerpt",
+    "elapsed_seconds": 0.26340080006048083,
+    "response": {
+      "model": "tokipona-book-v1",
+      "created_at": "2026-11-28T20:12:40.9499023Z",
+      "message": {
+        "role": "assistant",
+        "content": " Britt Barak recommends the Bugzilla tracker."
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 240324000,
+      "load_duration": 28809200,
+      "prompt_eval_count": 81,
+      "prompt_eval_cached_count": 66,
+      "prompt_eval_duration": 81434000,
+      "eval_count": 11,
+      "eval_duration": 114852000
+    }
+  },
+  {
+    "id": "P16",
+    "model": "tokipona-base-v1",
+    "category": "no_excerpt",
+    "elapsed_seconds": 0.33430990006309,
+    "response": {
+      "model": "tokipona-base-v1",
+      "created_at": "2026-11-28T20:12:41.2878497Z",
+      "message": {
+        "role": "assistant",
+        "content": "1. The issue tracker that Britt Barak recommends is the \"GitHub Issues\" tracker."
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 327792800,
+      "load_duration": 16548800,
+      "prompt_eval_count": 81,
+      "prompt_eval_cached_count": 66,
+      "prompt_eval_duration": 72965000,
+      "eval_count": 20,
+      "eval_duration": 226534000
+    }
+  }
+]

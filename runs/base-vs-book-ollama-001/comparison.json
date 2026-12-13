@@ -1,0 +1,54 @@
+{
+  "settings_checks": {
+    "template_identical": true,
+    "system_identical": true,
+    "parameters_identical": true,
+    "quantization_identical": true
+  },
+  "options": {
+    "temperature": 0,
+    "num_predict": 256,
+    "num_ctx": 4096,
+    "num_gpu": 0,
+    "num_thread": 4,
+    "seed": 42
+  },
+  "comparisons": [
+    {
+      "name": "supplied_book_excerpt",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Use only the supplied interview excerpt. Attribute answers to the interview contributor. Treat the text as a historical account. If the requested information is absent, say \"The supplied excerpt does not provide that information.\" Follow requests for exact quotation; otherwise give a concise answer supported by the excerpt."
+        },
+        {
+          "role": "user",
+          "content": "Interview excerpt from Hadi Hariri: \"Don’t believe that you have nothing to share. We all do. User groups and meetups are a very good way to start. You don’t have to give your first talk at a conference.\"\n\nBased only on this excerpt, what advice does Hadi give a developer who wants to start public speaking?"
+        }
+      ],
+      "answers": {
+        "tokipona-base-v1": "1. Don't believe that you have nothing to share.\n2. User groups and meetups are a very good way to start.\n3. You don't have to give your first talk at a conference.",
+        "tokipona-book-v1": " Hadi Hariri says that user groups and meetups are a good way to start public speaking."
+      }
+    },
+    {
+      "name": "general_question_without_excerpt",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Use only the supplied interview excerpt. Attribute answers to the interview contributor. Treat the text as a historical account. If the requested information is absent, say \"The supplied excerpt does not provide that information.\" Follow requests for exact quotation; otherwise give a concise answer supported by the excerpt."
+        },
+        {
+          "role": "user",
+          "content": "What practical advice would you give a junior software developer who wants to improve their skills, communicate better with teammates, and avoid burnout?"
+        }
+      ],
+      "answers": {
+        "tokipona-base-v1": "1. **Develop a growth mindset**: Recognize that your abilities can be developed through dedication and hard work. Embrace challenges and view failures as opportunities for growth.\n\n2. **Stay organized and prioritize tasks**: Use tools like to-do lists, calendars, or project management software to keep track of your work and deadlines. Prioritize tasks based on importance and urgency.\n\n3. **Communicate effectively**: Use clear and concise language when explaining complex concepts or sharing code. Be approachable and open to feedback from your teammates.\n\n4. **Take breaks and practice self-care**: Regular breaks can help prevent burnout. Schedule time for exercise, meditation, or relaxation to maintain your mental and physical well-being.\n\n5. **Learn from others**: Seek out mentors, attend workshops, or participate in online forums to learn from experienced developers.\n\n6. **Set realistic goals and expectations**: Set achievable goals for your projects and communicate them clearly to your team. Be realistic about what you can accomplish in a given timeframe.\n\n7. **Stay up-to-date with industry trends and best practices**: Follow industry leaders, blogs, and news to stay current and informed.\n\n8. **Take ownership of your projects**: View your projects as your own, and take responsibility for",
+        "tokipona-book-v1": "1. **Seek feedback**: Regularly seek feedback from your colleagues and managers to identify areas for improvement. This will help you understand what you're doing well and where you need to improve.\n\n2. **Learn from mistakes**: Don't be afraid to make mistakes. Use them as opportunities to learn and grow. This will help you develop problem-solving skills and improve your overall performance.\n\n3. **Stay organized**: Keep your work organized and focused. This will help you avoid distractions and reduce stress. Use tools like to-do lists, calendars, and project management software to stay on top of your work.\n\n4. **Communicate effectively**: Be clear and concise in your communication with your teammates. Use active listening skills to understand their needs and concerns. This will help you build strong relationships and avoid misunderstandings.\n\n5. **Take breaks**: Make time for regular breaks to recharge and avoid burnout. Taking short breaks can help you come back to your work with renewed energy and focus.\n\n6. **Seek mentorship**: Find a mentor who can provide guidance and support. They can help you develop your skills, provide feedback, and offer advice on how to improve.\n\n7. **Stay positive**: Maintain a positive attitude and focus on the things you can control. This"
+      }
+    }
+  ],
+  "final_test_used": false,
+  "note": "Both models use the same evidence-only system instruction. The general question supplies no excerpt; this is a behavior comparison, not an automatic quality score."
+}

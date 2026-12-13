@@ -1,0 +1,10 @@
+{
+  "matches": true,
+  "adapter_sha256": "e2cc993d5cedd6ce0d41ca58016f5c6d7724e280c1f88bdad69acffdb1fca879",
+  "generation": {
+    "text": "An edge filter can detect the contrast between light and dark regions. The contrast is measured by the ratio of the maximum to minimum pixel values.",
+    "generated_tokens": 29,
+    "ended_with_eos": true,
+    "hit_token_limit": false
+  }
+}

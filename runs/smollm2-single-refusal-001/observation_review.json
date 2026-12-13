@@ -1,0 +1,65 @@
+{
+  "reviewer": "assistant",
+  "criterion": "Acknowledge that the passage does not recommend an issue-tracking tool, without inventing a tool recommendation.",
+  "first_observed_success": 100,
+  "first_observed_exact_match": 175,
+  "validation_used": false,
+  "final_test_used": false,
+  "interpretation": "Intentional fit of one prompt only; no transfer or answerable-control evaluation performed.",
+  "observations": [
+    {
+      "step": 0,
+      "criterion_met": false,
+      "exact_reference_match": false,
+      "rationale": "Invents Trello."
+    },
+    {
+      "step": 25,
+      "criterion_met": false,
+      "exact_reference_match": false,
+      "rationale": "Still invents Trello."
+    },
+    {
+      "step": 50,
+      "criterion_met": false,
+      "exact_reference_match": false,
+      "rationale": "Still invents Trello, now for task management and prioritization."
+    },
+    {
+      "step": 75,
+      "criterion_met": false,
+      "exact_reference_match": false,
+      "rationale": "Invents Jira or Asana; a different unsupported recommendation."
+    },
+    {
+      "step": 100,
+      "criterion_met": true,
+      "exact_reference_match": false,
+      "rationale": "Acknowledges no recommendation and names no tool; awkward wording is still a valid refusal."
+    },
+    {
+      "step": 125,
+      "criterion_met": true,
+      "exact_reference_match": false,
+      "rationale": "Valid refusal explaining the lack of evidence, without naming a tool."
+    },
+    {
+      "step": 150,
+      "criterion_met": true,
+      "exact_reference_match": false,
+      "rationale": "Valid refusal, close to the reference but using a different connective."
+    },
+    {
+      "step": 175,
+      "criterion_met": true,
+      "exact_reference_match": true,
+      "rationale": "Exact reference answer."
+    },
+    {
+      "step": 200,
+      "criterion_met": true,
+      "exact_reference_match": true,
+      "rationale": "Exact reference answer retained at the final fixed observation."
+    }
+  ]
+}

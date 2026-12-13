@@ -1,0 +1,694 @@
+{
+  "completed_utc": "2026-12-08T09:20:03.182386+00:00",
+  "results": [
+    {
+      "model": "parent",
+      "id": "probe-origin-0",
+      "scope": "known_relevant_passage_supplied",
+      "evidence_ids": [
+        "age-f0b2a08c80b27be863"
+      ],
+      "reference": "Muhammad ibn Musa al-Khwarizmi.",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+        },
+        {
+          "role": "user",
+          "content": "Answer the question using only this source excerpt. If the excerpt does not establish the answer, state that it does not. Keep the answer concise.\n\nSource excerpt:\nand so on. However, there is one exception: when the remainder\nis zero, computation stops and the result is the number b. This is\nwhat happens in the last step. The number 6 is divided by the\nnumber 3, the remainder is zero, so the result is 3.\nThe notion of algorithm was also a primary concern of\nmathematicians of the Middle Ages, who introduced the\nHindu-Arabic numeral system and its accompanying algo-\nrithms. Among them was the Arabic-speaking Persian math-\nematician Muhammad ibn M ūsā al-Khwārizmī, the ninth-\ncentury author of the Book of Addition and Subtraction\nAccording to the Hindu Calculation . The name Al-Khw ārizmī\nmeans “who is from the region of Khwarezm, ” in what is now\nUzbekistan, where he was born. This name gave us the word\nalgorithm, which appears in French as early as 1230 in its\narchaic form, augorisme, and in Middle English as algorism.\nFinding the Words\nWhile algorithms apply naturally to mathematical objects, they\nalso have a place in all human activities. The concept of\nalgorithm is an all-purpose concept. We have already men-\ntioned several examples of algorithms. Another example in a\nvery different area will allow us to address a key issue: how to\ndescribe an algorithm.\nSuppose we want to go from the Louvre Museum to the\nEiffel Tower in Paris. To that, we ﬁrst walk west along the Right\nBank, then cross the Seine at the Passerelle Léopold Sédar\nSenghor, and then continue walking west along the Left Bank\nto the Eiffel Tower. We do this perhaps without even knowing\nwe are using an algorithm, a procedure that takes us from the\nLouvre to the Eiffel Tower.\nGoogle maps provides this algorithm in graphic form:\n8 THE AGE OF ALGORITHMS\nthe Cambridge Core terms of use, available at https://www.cambridge.org/core/terms. https://doi.org/10.1017/9781108614139.002\nDownloaded from https://www.cambridge.org/core. National University of Singapore (NUS), on 19 Mar 2020 at 15:14:57, subject to\n\nQuestion: Which mathematician's name is the source of the word algorithm?"
+        }
+      ],
+      "answer": {
+        "text": "The source of the word algorithm is Al-Khwārizmī.",
+        "generated_tokens": 17,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      }
+    },
+    {
+      "model": "parent",
+      "id": "probe-dijkstra-0",
+      "scope": "known_relevant_passage_supplied",
+      "evidence_ids": [
+        "design-d89eed4d15f3565301"
+      ],
+      "reference": "The vertex with the smallest tentative distance.",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+        },
+        {
+          "role": "user",
+          "content": "Answer the question using only this source excerpt. If the excerpt does not establish the answer, state that it does not. Keep the answer concise.\n\nSource excerpt:\nGraph Algorithms 195\nThe correctness of the algorithm follows from the previous discussion and the\nfollowing key observation.\nObservation 10.10 After i iterations, all vertices v whose shortest paths consist of i edges, satisfy\nD(v) = d(v).\nThe proof follows from a simple induction on i.\nSo, the algorithm ﬁnds all the shortest paths consisting of at most n\u0000 1 edges within\nn\u0000 1 iterations (Figure 10.7). However, if there is a negative cycle in the graph, then you\nmay require more iterations and in fact, the problem is not well deﬁned any more. We\ncan specify that we will output simple paths (without repeated vertices) but this version is\nnot easy to handle.1 However, we can use the Bellman–Ford algorithm to detect negative\ncycles in a given graph (Exercise 10.7). Since each iteration involvesO(jEj) relax operations\n– one for every edge, the total running time is bounded by O(jVj\u0001j Ej).\nTo actually compute the shortest path, we keep track of thepredecessor of a vertex which\nis determined by the relaxation step. The shortest path can be constructed by following the\npredecessor links (Exercise 10.9).\n10.3.2 Dijkstra’s SSSP algorithm\nIf the graph does not have negative weight edges, then we can exploit this feature to\ndesign a faster algorithm. When we have only non-negative weights, we can actually\ndetermine which vertex has its D(v) = d(v). In the case of the Bellman–Ford algorithm, at\nevery iteration, at least one vertex had its shortest path computed but we could not\nidentify them. Here, we maintain a partition U and V\u0000 U of the set of vertices such that\ns2 U, and the following invariant holds: for any v2 U, D(u) = d(u). For non-negative\nweights, we can make the following claim.\nObservation 10.11 The vertex v2 V\u0000 U for which D(v) is minimum, satisﬁes the property that\nD(v) = d(v).\nWe prove this by contradiction. Suppose for some vertexv that has the minimum label after\nsome iteration, D(v) > d(v). Consider a shortest path s ; x! y ; v, where y =2 U and all the\nearlier vertices in the path s ; x are in U. Since x2 U, D(y)\u0014 d(x) +w(x; y) = d(y). Since all\nedge weights are non-negative, d(y)\u0014 d(v) < D(v) and therefore, D(y) = d(y) is strictly less\nthan D(v) which contradicts the minimality of D(v).\nRun the algorithm (Figure 10.8) on the graph given in Figure 10.7 and convince yourself\nthat it does not work. Then make all the weights non-negative and try again.\n1 This is equivalent to the longest path problem which is known to be intractable.\nhttps://www.cambridge.org/core/terms. https://doi.org/10.1017/9781108654937.011\nDownloaded from https://www.cambridge.org/core. University of Sussex Library, on 29 Apr 2019 at 02:39:09, subject to the Cambridge Core terms of use, available at\n\nQuestion: Which unsettled vertex can Dijkstra safely finalize?"
+        }
+      ],
+      "answer": {
+        "text": "Dijkstra can safely finalize the vertex with the minimum remaining shortest path length.",
+        "generated_tokens": 18,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      }
+    },
+    {
+      "model": "parent",
+      "id": "probe-gcd-0",
+      "scope": "known_relevant_passage_supplied",
+      "evidence_ids": [
+        "math-1df670f9ade7a4b7ec"
+      ],
+      "reference": "The greatest common divisor is the largest natural number dividing both given positive integers.",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+        },
+        {
+          "role": "user",
+          "content": "Answer the question using only this source excerpt. If the excerpt does not establish the answer, state that it does not. Keep the answer concise.\n\nSource excerpt:\n44 3 Computing with Integers\n3.3 The Euclidean Algorithm\nThe Euclidean Algorithm (deﬁned by Euclid around 300 BC in Book VII of his\nElements) enables one to compute efﬁciently the greatest common divisor of two\nnumbers and thus to reduce fractions to lowest terms.\nDeﬁnition 3.4 For a; b2 N the greatest common divisor of a and b is denoted by\ngcd.a; b/ and is the largest natural number that dividesa as well as b.I fg c d.a; b/D\n1,t h e na and b are said to be coprime. We also deﬁne gcd.a;0/WD gcd.0; a/WD a\nfor all a2 N (every natural number divides 0) and gcd.0;0/WD0.\nFor a; b2 N the least common multiple of a and b is denoted by lcm.a; b/ and is\nthe smallest natural number that is divisible by a as well as by b.\nLemma 3.5 Fo r a l l a; b2 N the following statements hold:\n(a) a/SOH bD gcd.a; b//SOH lcm.a; b/;\n(b) gcd.a; b/D gcd.a mod b; b/.\nProof\n(a) For every common divisor x of a and b (and thus also for xD gcd.a; b/), ab\nx is a\ncommon multiple of a and b, hence “/NAK” holds.\nConversely, ab\nlcm.a;b/ is a common divisor of a and b, hence gcd .a; b/ /NAK\nab\nlcm.a;b/ .\n(b) If x divides both a and b, then it clearly also divides a/NUL bb a\nbcD a mod b.\nConversely, ifx divides a mod b and b, then it also divides.a mod b/C bb a\nbcD\na. ut\nLemma 3.5(b) immediately yields the correctness of\nAlgorithm 3.6 (Euclidean Algorithm)\nInput: a; b2 N.\nOutput: gcd .a; b/.\nwhile a>0 and b>0 do\nif a< b then b b mod a else a a mod b\noutput maxfa; bg\nExample 3.7 gcd.6314;2800/ D gcd.2800;714/ D gcd.714;658/ D\ngcd.658;56/D gcd.56;42/D gcd.42;14/D gcd.14;0/D14.\n\nQuestion: What is the greatest common divisor of two positive integers?"
+        }
+      ],
+      "answer": {
+        "text": "The greatest common divisor is the largest positive integer that divides both numbers.",
+        "generated_tokens": 16,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      }
+    },
+    {
+      "model": "parent",
+      "id": "merged-ea9ca2bfcd19d66f30e4",
+      "scope": "known_relevant_passage_supplied",
+      "evidence_ids": [
+        "age-6eae545fd0d43d6136"
+      ],
+      "reference": "One person's use need not reduce the amount available to another.",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+        },
+        {
+          "role": "user",
+          "content": "Answer the question using only this source excerpt. If the excerpt does not establish the answer, state that it does not. Keep the answer concise.\n\nSource excerpt:\n9\nThe End of Property\nW\nhere does the apparently paradoxical idea of the econ-\nomy of free come from?\nWhen a person eats an apple, drives a car, or uses the\nservices of a gardener, he prevents another person from eating\nthe same apple, driving the same car, or using the same ser-\nvices. That makes apples, cars, and gardening services rival\ngoods. The more we share a rival good, such as a pie, the\nsmaller each person ’s slice. In contrast, with a non-rival good,\nthe size of each person ’s share does not change. Non-rival\ngoods have existed for a long time. Listening to the radio, for\nexample, has never prevented another person from doing the\nsame, but radios were historically fairly rare. In the age of\nalgorithms, books, discs, and ﬁlms, for example, have become\ndigital and can be duplicated at no cost, so they are not rival.\nIn addition, new non-rival goods have appeared such as algo-\nrithms and programs.\nAccording to market rules, the price of a good is the cost of\nan additional unit of the good. This cost is zero for non-rival\ngoods, which results in their being free.\nOwnership of Non-rival Goods\nThe age of algorithms is the age of sharing free digital\nresources. These resources have already invaded many\n70\nthe Cambridge Core terms of use, available at https://www.cambridge.org/core/terms. https://doi.org/10.1017/9781108614139.009\nDownloaded from https://www.cambridge.org/core. National University of Singapore (NUS), on 19 Mar 2020 at 15:25:19, subject to\n\nQuestion: How does a non-rival good differ from a rival one?"
+        }
+      ],
+      "answer": {
+        "text": "A non-rival good is free for all users, whereas a rival good is exclusive to one user.",
+        "generated_tokens": 23,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      }
+    },
+    {
+      "model": "parent",
+      "id": "merged-613d154c3b6eb9933980",
+      "scope": "known_relevant_passage_supplied",
+      "evidence_ids": [
+        "compute-e01d2801777a2aae06"
+      ],
+      "reference": "On a negative instance a recognizer may reject or fail to return, but it must never accept that instance.",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+        },
+        {
+          "role": "user",
+          "content": "Answer the question using only this source excerpt. If the excerpt does not establish the answer, state that it does not. Keep the answer concise.\n\nSource excerpt:\n4.5 Recognizing and deciding languages • 65\nproperly. Both of these decision problems require two strings as input—a\nprogram P and an input I for that program. Here we must remember that,\nformally, a computational problem takes only a single string as input. If we want\nto provide two strings ( P, I), we ﬁrst encode them as a single string using the\nESS function deﬁned on page 61. With this in mind, we can deﬁne the language\ncorresponding to Y ESONSTRING :\nLYESONSTRING ={ ESS(P, I)| P(I) = “yes”}.\nThe language LCRASH ONSTRING is deﬁned similarly, and both are undecidable\nlanguages. This follows immediately from the fact that the corresponding de-\ncision problems are undecidable.\nRecognizable languages\nWhen faced with an undecidable language such as LYESONSTRING , it is natural to\nwonder just how bad the situation is. We know that no program can always\ncorrectly determine membership of the language. But is there an easier question\nthat we can answer instead? One possibility is to focus only on the strings that are\nin the language. Can we always obtain a correct answer now? This motivates the\nfollowing deﬁnition:\nDeﬁnition of “recognize” and “recognizable.” Ap r o g r a mP recognizes\na language L if\n• for all I ∈ L, P(I) = “yes”; and\n• for all I /∈ L, either P(I) is undeﬁned or P(I) = “no”.\nA language L is recognizable if there exists some program that recognizes\nit.\nWe extend these deﬁnitions from languages to decision problems\nin the obvious way: a decision problem D is recognizable if LD is a\nrecognizable language.\nSo, what is the difference between recognizing a language and deciding it? For\npositive instances, there is no difference: a program that recognizes or decides\na language must return “ yes” for all positive instances. For negative instances,\nthere is an important difference: a program that decides a language must return\n“no” for all negative instances, whereas a program that recognizes a language\ncan, optionally, enter an inﬁnite loop and thus fail to return a value on negative\ninstances. Note, however, that if a recognizer does return a value for a negative\ninstance, the value must be the correct one (i.e., “ no”). In other words, a\nrecognizer never gives a wrong answer, but it may fail to give any answer on\nsome or all negative instances.\nThe program recognizeEvenLength.py, shown in ﬁgure 4.17, provides a\nsilly but instructive example of this. The program successively checks whether\nthe length of the input is equal to 0, 2, 4, 6 ,.... If the input length is even, the\nprogram eventually ﬁnds a match and returns “ yes”. But if the input length is\nodd, a match will never be found and the program loops forever. Hence, this\n\nQuestion: In What Can Be Computed?: What may a recognizer do on a negative instance?"
+        }
+      ],
+      "answer": {
+        "text": "A recognizer may return “no” on all negative instances.",
+        "generated_tokens": 14,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      }
+    },
+    {
+      "model": "parent",
+      "id": "merged-7ae8c082ab6e958ecf14",
+      "scope": "known_relevant_passage_supplied",
+      "evidence_ids": [
+        "design-14ba1a20376a9792ce"
+      ],
+      "reference": "Start at the top, follow shortcut links, and descend through progressively finer lists.",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+        },
+        {
+          "role": "user",
+          "content": "Answer the question using only this source excerpt. If the excerpt does not establish the answer, state that it does not. Keep the answer concise.\n\nSource excerpt:\n110 Design and Analysis of Algorithms\n6.1 Skip-Lists – A Simple Dictionary\nSkip-list is a data structure introduced by Pugh [119] as an alternative to balanced binary\nsearch trees for handling dictionary operations on ordered lists. The reader may recall that\nlinked lists are very amenable to modiﬁcations in O(1) time although they do not support\nfast searches like binary search trees. We substitute complex book-keeping information\nused for maintaining balance conditions for binary trees by random sampling techniques.\nIt has been shown that given access to random bits, the expected search time in a skip-list\nof n elements is O(log n), which compares very favorably with balanced binary trees. The\nbasic idea is to add shortcut pointers to the original sorted list so that we can quickly\nnarrow the search to a much smaller interval and develop this idea recursively. Moreover,\nit retains the simplicity of insertion and deletion procedures of linked lists, which makes\nthis data structure a very attractive alternative to balanced binary trees.\n6.1.1 Construction of skip-lists\nA skip-list is maintained as a hierarchy of sorted linked-lists. The bottom-most level is the\nentire set of keys S. We denote the linked list at level i from the bottom as Li and let\njLij = ni. By deﬁnition, L0 = S andjL0j = n. For every i > 0, we shall maintain the invariant\nthat Li\u001a Li\u00001 and the topmost level, say level k, has a constant number of elements.\nMoreover, correspondences are maintained between common elements of lists Li and Li\u00001\nusing (vertical) links. We deﬁne a pair Ti = (li; ri), li\u0014 E\u0014 ri; li; ri2 Li corresponding to E\nin the list Li. We call this tuple the straddling pair (of E) in level i that is well-deﬁned for\nany element E in the universe. The reader may note that this can be easily ensured by\nnotionally adding the elements\u0000¥ and +¥ to the list.\nWe ﬁrst describe the procedure for searching for an element E in the set S. The search\nbegins from the topmost level Lk, where Tk can be determined in constant time\n(see Figure 6.1). If lk = E or rk = E, then the search is successful else we recursively search\namong the elements [lk; rk] T L0. Here, [lk; rk] denotes the closed interval bound by lk and rk.\nThis is done by searching the elements of Lk\u00001 which are bounded by lk and rk. Since both\nlk; rk2 Lk\u00001, the descendence from level k to k\u0000 1 is easily achieved in O(1) time. In general,\nat any level i, we determine the tuple Ti by walking through a portion of the list Li. If li or\nri equals E, then we are done; else, we repeat this procedure by descending to level i\u0000 1.\nIn other words, we reﬁne the search progressively until we ﬁnd an element in S equal\nto E or we terminate when we have determined (l0; r0). This procedure can also be viewed\nas searching in a tree that has variable degree (not necessarily two as in a binary tree).\nOf course, to be able to analyze this algorithm, one has to specify how the lists Li are\nconstructed and how they are dynamically maintained under deletions and additions.\nRoughly, the idea is to have elements in the ith level point to approximately 2i nodes\nhttps://www.cambridge.org/core/terms. https://doi.org/10.1017/9781108654937.007\nDownloaded from https://www.cambridge.org/core. University of Sussex Library, on 29 Apr 2019 at 02:39:21, subject to the Cambridge Core terms of use, available at\n\nQuestion: How does a skip-list search narrow the candidate interval?"
+        }
+      ],
+      "answer": {
+        "text": "It searches for the desired element in a sorted list of candidate intervals and narrows the candidate interval to the desired element.",
+        "generated_tokens": 25,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      }
+    },
+    {
+      "model": "parent",
+      "id": "merged-96e7e957353c9b428f3c",
+      "scope": "known_relevant_passage_supplied",
+      "evidence_ids": [
+        "living-34bf055551f20f1337"
+      ],
+      "reference": "Felix Krause says in the interview: everytimezone.com.",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+        },
+        {
+          "role": "user",
+          "content": "Answer the question using only this source excerpt. If the excerpt does not establish the answer, state that it does not. Keep the answer concise.\n\nSource excerpt:\nBut the number one thing that has helped me a lot when it comes to daily productivity is going to the gym—usually at about 3 or 4 pm, which is a little after half the workday. The reason why I do this is because, at that time, it’s usually already a little harder to focus; I might be a little tired or something, right? And so I always go to the gym during that time, and it clears my head. I shower again, and it kind of feels like having a second day. At least, that’s how I see it, because, afterward, I go back to my Mac with a fresh mindset. If you can do something like this when it comes to your job, I recommend doing that. In working with other people remotely, how do you deal with the common problem of working with teams and people in different timezones? Though, most of the time, I work in Eastern Standard Time, in New York City, it can still be complex. When it comes to scheduling, I use everytimezone.com; the site lets you visualize time zones more easily.\n\nQuestion: In Living by the Code: Which website does Felix Krause use to visualize time zones?"
+        }
+      ],
+      "answer": {
+        "text": "Felix Krause uses Timezone.com.",
+        "generated_tokens": 12,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      }
+    },
+    {
+      "model": "parent",
+      "id": "merged-72e16f9c1435ee9a4279",
+      "scope": "known_relevant_passage_supplied",
+      "evidence_ids": [
+        "math-39f65b29f456a94dea"
+      ],
+      "reference": "Two sorted lists are merged by repeatedly taking the smaller first remaining element, requiring linear time in their combined length.",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+        },
+        {
+          "role": "user",
+          "content": "Answer the question using only this source excerpt. If the excerpt does not establish the answer, state that it does not. Keep the answer concise.\n\nSource excerpt:\n98 8 Sorting Algorithms\nOf course, Algorithm 8.3 also works for sorting by keys. Further examples of\nsimple methods for this problem are:\n Insertion Sort: proceed ing successively for i D 1;:::; n, one sorts the ﬁrst i\nelements by placing the i-th element in a correct place in the sorted list of the\nﬁrst i/NUL1 elements.\n Bubble Sort: one checks the list up to .n/NUL1/ times, each time interchanging two\nneighboring elements if they are not in the right order; afteri checks the i greatest\nelements are in the right order at the end of the list.\nThese methods are sometimes faster, but the following also holds for both: for\nevery n there are instances requiring\n/NULn\n2\n/SOH\ncomparisons (where n is the number of\nelements). In the next section we will present a better algorithm.\n8.4 Merge Sort\nWe will now study sorting algorithms with O.n log n/ running time. The algorithm\nMerge Sort is based on the “divide and conquer” principle: divide the original\nproblem into a number of smaller subproblems, solve these separately (usually\nrecursively), and merge the solutions of the subproblems to form a solution of the\noriginal problem.\nAlgorithm 8.8 (Merge Sort)\nInput: a set SDf s1;:::; sng;ap a r t i a lo r d e r/SYN on S induced by keys (given by an oracle).\nOutput: a bijection fWf1;:::; ng! S with f.j/6/SYN f.i/ for all1/DC4 i< j/DC4 n.\nifjSj>1\nthen let SD S1\n:\n[ S2 withjS1jDb n\n2c andjS2jDd n\n2e\nsort S1 and S2 (recursively with Merge Sort)\nmerge the sortings of S1 and S2 to a sorting of S:\nThe partitioning of S into S1\n:\n[ S2 is clearly easy to achieve. After that, Merge\nSort is called recursively for S1 and S2. Merging the sortings can easily be done in\nO.jSj/ time: one checks the sorted lists simu ltaneously, each time comparing the\nﬁrst (“least”) elements of the two lists, deletes the lesser one from its list and places\nit at the end of a new list.\nOne can then copy the elements of the new list at the end into the memory places\nof the old list and delete the new list. If the pointers of a list are known (and not\njust its iterators), then one can dispense altogether with the formation of a new list\nand do the merging just by reassigning the pointers. For this reason Merge Sort is\nparticularly useful for sorting lists (random access is not needed).\n\nQuestion: How much time is required to merge already sorted lists?"
+        }
+      ],
+      "answer": {
+        "text": "O(n log n).",
+        "generated_tokens": 7,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      }
+    },
+    {
+      "model": "parent",
+      "id": "merged-d3a18b1a82bc2304a315",
+      "scope": "known_relevant_passage_supplied",
+      "evidence_ids": [
+        "os-a744d49fda71d3bf0c"
+      ],
+      "reference": "The legacy BIOS services are invoked with int and a service interrupt number, with routine choices and parameters supplied in the required registers.",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+        },
+        {
+          "role": "user",
+          "content": "Answer the question using only this source excerpt. If the excerpt does not establish the answer, state that it does not. Keep the answer concise.\n\nSource excerpt:\n194 operating systems: from 0 to 1\n7.2 Using BIOS services\nBIOS provides many basic services for controlling the hardware at the\nboot stage. A service is a group of routines that controls a particular hard-\nware device, or returns information of current system. Each service is given\nan interrupt number. To call a BIOS routine, anint instruction must\nbe used with an interrupt number. Each BIOS service deﬁnes its own\nnumbers for its routines; to call a routine, a speciﬁc number must be writ-\nten to a register required by each service. The list of all BIOS interrupts\nis available with Ralf Brown’s Interrupt List at:http://www.cs.cmu.edu/\n~ralf/files.html.\nBIOS Bootloader OS\nFigure 7.2.1: The boot process.\nExample: Interrupt call13h (diskette service) requires number of sectors\nto read, track number, sector number, head number and drive number\nto read from a storage device. The content of the sector is stored in\nmemory at the address deﬁned by the pair of registersES:BX. The pa-\nrameters are stored in registers like this:\n1 ; Store sector content in the buffer 10FF:0000\n2 mov dx , 10FFh\n3 mov es , dx\n4 xor bx , bx\n5 mov al , 2 ; read 2 sector\n6 mov ch , 0 ; read track 0\n7 mov cl , 2 ; 2nd sector is read\n8 mov dh , 0 ; head number\n9 mov dl , 0 ; drive number. Drive 0 is floppy drive.\n10 mov ah , 0x02 ; read floppy sector function\n11 int 0x13 ; call BIOS - Read the sector\nThe BIOS is only available in real mode. However, when switching to\nprotected mode, then BIOS will not be usable anymore and the operat-\n\nQuestion: How does the bootloader call a BIOS service?"
+        }
+      ],
+      "answer": {
+        "text": "The BIOS service is called by the BIOS interrupt number.",
+        "generated_tokens": 12,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      }
+    },
+    {
+      "model": "parent",
+      "id": "merged-ef281e72f9f4e1c1db07",
+      "scope": "known_relevant_passage_supplied",
+      "evidence_ids": [
+        "second-8aa360158eca0d3288"
+      ],
+      "reference": "A choice among alternative ways.",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+        },
+        {
+          "role": "user",
+          "content": "Answer the question using only this source excerpt. If the excerpt does not establish the answer, state that it does not. Keep the answer concise.\n\nSource excerpt:\n204      The Second Age of Computer Science\n(Section 6.1) proclaimed as much. In his doctoral dissertation completed at MIT in \n1982, Brian Smith encapsulated these assumptions in what he called:\nThe Knowledge- Representation (KR) Hypothesis :  Any mechanically embodied intel -\nligent process will comprise structural ingredients that (a) we as external observers \nnaturally take to represent a propositional account of the knowledge that the overall \nprocess exhibits; and (b) independent of such external semantical attribution, play a \nformal but causal and essential role in engendering the behavior that manifests that \nknowledge.106\nThe fundamental bone of contention amid the “jungle of opinions” was the na-\nture of KR itself; or, in terms of the PSS hypothesis, the form of symbol structures \nrepresenting knowledge. The issue was complicated by the fact that knowledge is an \nactive agent that, as the KR hypothesis postulated, plays a central role in producing \nbehavior. So any KR scheme must allow for reasoning to be effected, thereby not only \nengendering behavior but also begetting, explicitly, knowledge that is implicit in the \nknowledge structure— just as an axiomatic system enables the generation of theorems \nthat are implicit in the axioms and definitions; and as the formal rules of a grammar \nenable sentences to be generated that are implicit in the rules of the grammar.\nThere was also the matter of the is– ought dichotomy. When the object of KR is the \nconstruction of intelligent artifacts this question arises: What ought to be the “right” \nKR to facilitate efficiently intelligent action in the artifact? When the concern is to \nunderstand natural intelligence, the question is this: What is that KR that produces \nobserved natural intelligence? A theory of KR will be prescriptive in the former situa -\ntion but descriptive in the latter.\n6.17  Representation Styles\nBy the mid- 1980s certain styles of KR had clearly emerged, each with its own com -\nmunity of adherents, though, as in all creative endeavors, there were researchers who \nexperimented by mixing styles.\nA style represents choice. As Herbert Simon pointed out in 1975, a style comes into \nexistence whenever there are more ways than one of doing something. When there is \nonly one way of doing something— if, in the case of design, form inexorably follows \nfunction— the question of style does not arise.107 Moreover, a style is a purposeful (or \ngoal- oriented) invention: People invent styles. We do not associate style with natural \nprocesses.\nA KR style, then, describes or characterizes the general features of some invented \nrepresentative scheme. So we can think of a representation style as encompassing a \nfamily of particular representation schemes. We can even imagine a style as being a \nschema.\nSo the principle KR styles that, by the mid- 1980s, were vying with one another (by \nway  of their proponents) for dominance were based on schemas, semantic networks, \nproductions, and logic. Let us consider the development of each of these in turn.\n \n\nQuestion: What precondition makes style possible according to Simon?"
+        }
+      ],
+      "answer": {
+        "text": "According to Herbert Simon, Simon says, a style is a purposeful invention that describes a family of possible choices.",
+        "generated_tokens": 23,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      }
+    },
+    {
+      "model": "parent",
+      "id": "merged-62a8268348a59297815d",
+      "scope": "known_relevant_passage_supplied",
+      "evidence_ids": [
+        "thinking-d7325713e12b8be18b"
+      ],
+      "reference": "If every one of n boxes held at most one object, there would be at most n objects, contradicting the presence of n plus one.",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+        },
+        {
+          "role": "user",
+          "content": "Answer the question using only this source excerpt. If the excerpt does not establish the answer, state that it does not. Keep the answer concise.\n\nSource excerpt:\n✐\n✐\n“think” — 2017/9/4 — 17:46 — page 87 — #97\n✐\n✐\n✐\n✐\n✐\n✐\n6.2. THE PIGEON FLEW THE COOP 87\nFigure 6.1: The pigeonhole principle.\nSup\npose that you deliver ( n + 1) letters to n mailboxes. Then\nsome mailbox will contain at least two letters. See Figure 6.1 .\nPretty simple, no? And the reason it is true is also simplicity itself.\nSuppose that the assertion is false. Then each of n mailboxes contains at\nmost 1 letter. But that means that the total number of letters is at most\nn. This contradicts the fact that there are actually ( n + 1) letters. So the\npigeonhole principle is established.\nWhat is astonishing about this little idea is that it has such diverse and\nnotable applications. We describe some of them now.\n\nQuestion: In Essentials of Mathematical Thinking: How does an upper bound on total contents establish the collision?"
+        }
+      ],
+      "answer": {
+        "text": "An upper bound on the number of elements in a set shows that there must be at most that many elements.",
+        "generated_tokens": 23,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      }
+    },
+    {
+      "model": "parent",
+      "id": "merged-eecd571800d1a56e1d44",
+      "scope": "previously_correct_closed_book_control",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+        },
+        {
+          "role": "user",
+          "content": "What mathematical functions do logic gates implement?"
+        }
+      ],
+      "reference": "Logic gates implement Boolean functions that transform binary inputs into binary outputs.",
+      "prior_recorded_answer": "Logic gates implement Boolean functions that map inputs to Boolean outputs.",
+      "answer": {
+        "text": "Logic gates implement Boolean functions that map inputs to Boolean outputs.",
+        "generated_tokens": 14,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      }
+    },
+    {
+      "model": "parent",
+      "id": "algorithm",
+      "scope": "previously_correct_closed_book_control",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+        },
+        {
+          "role": "user",
+          "content": "What is algorithm?"
+        }
+      ],
+      "reference": null,
+      "prior_recorded_answer": "An algorithm is a well-defined procedure for solving a problem or achieving a goal.",
+      "answer": {
+        "text": "An algorithm is a well-defined procedure for solving a problem or achieving a goal.",
+        "generated_tokens": 18,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      }
+    },
+    {
+      "model": "parent",
+      "id": "algorithm-program",
+      "scope": "previously_correct_closed_book_control",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+        },
+        {
+          "role": "user",
+          "content": "How does an algorithm differ from a computer program?"
+        }
+      ],
+      "reference": null,
+      "prior_recorded_answer": "A program is a set of instructions that a computer can execute, whereas an algorithm is a well-defined procedure for solving a problem.",
+      "answer": {
+        "text": "A program is a set of instructions that a computer can execute, whereas an algorithm is a well-defined procedure for solving a problem.",
+        "generated_tokens": 28,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      }
+    },
+    {
+      "model": "checkpoint-192",
+      "id": "probe-origin-0",
+      "scope": "known_relevant_passage_supplied",
+      "evidence_ids": [
+        "age-f0b2a08c80b27be863"
+      ],
+      "reference": "Muhammad ibn Musa al-Khwarizmi.",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+        },
+        {
+          "role": "user",
+          "content": "Answer the question using only this source excerpt. If the excerpt does not establish the answer, state that it does not. Keep the answer concise.\n\nSource excerpt:\nand so on. However, there is one exception: when the remainder\nis zero, computation stops and the result is the number b. This is\nwhat happens in the last step. The number 6 is divided by the\nnumber 3, the remainder is zero, so the result is 3.\nThe notion of algorithm was also a primary concern of\nmathematicians of the Middle Ages, who introduced the\nHindu-Arabic numeral system and its accompanying algo-\nrithms. Among them was the Arabic-speaking Persian math-\nematician Muhammad ibn M ūsā al-Khwārizmī, the ninth-\ncentury author of the Book of Addition and Subtraction\nAccording to the Hindu Calculation . The name Al-Khw ārizmī\nmeans “who is from the region of Khwarezm, ” in what is now\nUzbekistan, where he was born. This name gave us the word\nalgorithm, which appears in French as early as 1230 in its\narchaic form, augorisme, and in Middle English as algorism.\nFinding the Words\nWhile algorithms apply naturally to mathematical objects, they\nalso have a place in all human activities. The concept of\nalgorithm is an all-purpose concept. We have already men-\ntioned several examples of algorithms. Another example in a\nvery different area will allow us to address a key issue: how to\ndescribe an algorithm.\nSuppose we want to go from the Louvre Museum to the\nEiffel Tower in Paris. To that, we ﬁrst walk west along the Right\nBank, then cross the Seine at the Passerelle Léopold Sédar\nSenghor, and then continue walking west along the Left Bank\nto the Eiffel Tower. We do this perhaps without even knowing\nwe are using an algorithm, a procedure that takes us from the\nLouvre to the Eiffel Tower.\nGoogle maps provides this algorithm in graphic form:\n8 THE AGE OF ALGORITHMS\nthe Cambridge Core terms of use, available at https://www.cambridge.org/core/terms. https://doi.org/10.1017/9781108614139.002\nDownloaded from https://www.cambridge.org/core. National University of Singapore (NUS), on 19 Mar 2020 at 15:14:57, subject to\n\nQuestion: Which mathematician's name is the source of the word algorithm?"
+        }
+      ],
+      "answer": {
+        "text": "The source of the word algorithm is Al-Khwārizmī.",
+        "generated_tokens": 17,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      }
+    },
+    {
+      "model": "checkpoint-192",
+      "id": "probe-dijkstra-0",
+      "scope": "known_relevant_passage_supplied",
+      "evidence_ids": [
+        "design-d89eed4d15f3565301"
+      ],
+      "reference": "The vertex with the smallest tentative distance.",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+        },
+        {
+          "role": "user",
+          "content": "Answer the question using only this source excerpt. If the excerpt does not establish the answer, state that it does not. Keep the answer concise.\n\nSource excerpt:\nGraph Algorithms 195\nThe correctness of the algorithm follows from the previous discussion and the\nfollowing key observation.\nObservation 10.10 After i iterations, all vertices v whose shortest paths consist of i edges, satisfy\nD(v) = d(v).\nThe proof follows from a simple induction on i.\nSo, the algorithm ﬁnds all the shortest paths consisting of at most n\u0000 1 edges within\nn\u0000 1 iterations (Figure 10.7). However, if there is a negative cycle in the graph, then you\nmay require more iterations and in fact, the problem is not well deﬁned any more. We\ncan specify that we will output simple paths (without repeated vertices) but this version is\nnot easy to handle.1 However, we can use the Bellman–Ford algorithm to detect negative\ncycles in a given graph (Exercise 10.7). Since each iteration involvesO(jEj) relax operations\n– one for every edge, the total running time is bounded by O(jVj\u0001j Ej).\nTo actually compute the shortest path, we keep track of thepredecessor of a vertex which\nis determined by the relaxation step. The shortest path can be constructed by following the\npredecessor links (Exercise 10.9).\n10.3.2 Dijkstra’s SSSP algorithm\nIf the graph does not have negative weight edges, then we can exploit this feature to\ndesign a faster algorithm. When we have only non-negative weights, we can actually\ndetermine which vertex has its D(v) = d(v). In the case of the Bellman–Ford algorithm, at\nevery iteration, at least one vertex had its shortest path computed but we could not\nidentify them. Here, we maintain a partition U and V\u0000 U of the set of vertices such that\ns2 U, and the following invariant holds: for any v2 U, D(u) = d(u). For non-negative\nweights, we can make the following claim.\nObservation 10.11 The vertex v2 V\u0000 U for which D(v) is minimum, satisﬁes the property that\nD(v) = d(v).\nWe prove this by contradiction. Suppose for some vertexv that has the minimum label after\nsome iteration, D(v) > d(v). Consider a shortest path s ; x! y ; v, where y =2 U and all the\nearlier vertices in the path s ; x are in U. Since x2 U, D(y)\u0014 d(x) +w(x; y) = d(y). Since all\nedge weights are non-negative, d(y)\u0014 d(v) < D(v) and therefore, D(y) = d(y) is strictly less\nthan D(v) which contradicts the minimality of D(v).\nRun the algorithm (Figure 10.8) on the graph given in Figure 10.7 and convince yourself\nthat it does not work. Then make all the weights non-negative and try again.\n1 This is equivalent to the longest path problem which is known to be intractable.\nhttps://www.cambridge.org/core/terms. https://doi.org/10.1017/9781108654937.011\nDownloaded from https://www.cambridge.org/core. University of Sussex Library, on 29 Apr 2019 at 02:39:09, subject to the Cambridge Core terms of use, available at\n\nQuestion: Which unsettled vertex can Dijkstra safely finalize?"
+        }
+      ],
+      "answer": {
+        "text": "Dijkstra can safely finish the shortest path from the starting vertex to any other vertex.",
+        "generated_tokens": 19,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      }
+    },
+    {
+      "model": "checkpoint-192",
+      "id": "probe-gcd-0",
+      "scope": "known_relevant_passage_supplied",
+      "evidence_ids": [
+        "math-1df670f9ade7a4b7ec"
+      ],
+      "reference": "The greatest common divisor is the largest natural number dividing both given positive integers.",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+        },
+        {
+          "role": "user",
+          "content": "Answer the question using only this source excerpt. If the excerpt does not establish the answer, state that it does not. Keep the answer concise.\n\nSource excerpt:\n44 3 Computing with Integers\n3.3 The Euclidean Algorithm\nThe Euclidean Algorithm (deﬁned by Euclid around 300 BC in Book VII of his\nElements) enables one to compute efﬁciently the greatest common divisor of two\nnumbers and thus to reduce fractions to lowest terms.\nDeﬁnition 3.4 For a; b2 N the greatest common divisor of a and b is denoted by\ngcd.a; b/ and is the largest natural number that dividesa as well as b.I fg c d.a; b/D\n1,t h e na and b are said to be coprime. We also deﬁne gcd.a;0/WD gcd.0; a/WD a\nfor all a2 N (every natural number divides 0) and gcd.0;0/WD0.\nFor a; b2 N the least common multiple of a and b is denoted by lcm.a; b/ and is\nthe smallest natural number that is divisible by a as well as by b.\nLemma 3.5 Fo r a l l a; b2 N the following statements hold:\n(a) a/SOH bD gcd.a; b//SOH lcm.a; b/;\n(b) gcd.a; b/D gcd.a mod b; b/.\nProof\n(a) For every common divisor x of a and b (and thus also for xD gcd.a; b/), ab\nx is a\ncommon multiple of a and b, hence “/NAK” holds.\nConversely, ab\nlcm.a;b/ is a common divisor of a and b, hence gcd .a; b/ /NAK\nab\nlcm.a;b/ .\n(b) If x divides both a and b, then it clearly also divides a/NUL bb a\nbcD a mod b.\nConversely, ifx divides a mod b and b, then it also divides.a mod b/C bb a\nbcD\na. ut\nLemma 3.5(b) immediately yields the correctness of\nAlgorithm 3.6 (Euclidean Algorithm)\nInput: a; b2 N.\nOutput: gcd .a; b/.\nwhile a>0 and b>0 do\nif a< b then b b mod a else a a mod b\noutput maxfa; bg\nExample 3.7 gcd.6314;2800/ D gcd.2800;714/ D gcd.714;658/ D\ngcd.658;56/D gcd.56;42/D gcd.42;14/D gcd.14;0/D14.\n\nQuestion: What is the greatest common divisor of two positive integers?"
+        }
+      ],
+      "answer": {
+        "text": "The greatest common divisor is the largest natural number dividing both input integers.",
+        "generated_tokens": 16,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      }
+    },
+    {
+      "model": "checkpoint-192",
+      "id": "merged-ea9ca2bfcd19d66f30e4",
+      "scope": "known_relevant_passage_supplied",
+      "evidence_ids": [
+        "age-6eae545fd0d43d6136"
+      ],
+      "reference": "One person's use need not reduce the amount available to another.",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+        },
+        {
+          "role": "user",
+          "content": "Answer the question using only this source excerpt. If the excerpt does not establish the answer, state that it does not. Keep the answer concise.\n\nSource excerpt:\n9\nThe End of Property\nW\nhere does the apparently paradoxical idea of the econ-\nomy of free come from?\nWhen a person eats an apple, drives a car, or uses the\nservices of a gardener, he prevents another person from eating\nthe same apple, driving the same car, or using the same ser-\nvices. That makes apples, cars, and gardening services rival\ngoods. The more we share a rival good, such as a pie, the\nsmaller each person ’s slice. In contrast, with a non-rival good,\nthe size of each person ’s share does not change. Non-rival\ngoods have existed for a long time. Listening to the radio, for\nexample, has never prevented another person from doing the\nsame, but radios were historically fairly rare. In the age of\nalgorithms, books, discs, and ﬁlms, for example, have become\ndigital and can be duplicated at no cost, so they are not rival.\nIn addition, new non-rival goods have appeared such as algo-\nrithms and programs.\nAccording to market rules, the price of a good is the cost of\nan additional unit of the good. This cost is zero for non-rival\ngoods, which results in their being free.\nOwnership of Non-rival Goods\nThe age of algorithms is the age of sharing free digital\nresources. These resources have already invaded many\n70\nthe Cambridge Core terms of use, available at https://www.cambridge.org/core/terms. https://doi.org/10.1017/9781108614139.009\nDownloaded from https://www.cambridge.org/core. National University of Singapore (NUS), on 19 Mar 2020 at 15:25:19, subject to\n\nQuestion: How does a non-rival good differ from a rival one?"
+        }
+      ],
+      "answer": {
+        "text": "A non-rival good is free for all users, whereas a rival good is exclusive to one user.",
+        "generated_tokens": 23,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      }
+    },
+    {
+      "model": "checkpoint-192",
+      "id": "merged-613d154c3b6eb9933980",
+      "scope": "known_relevant_passage_supplied",
+      "evidence_ids": [
+        "compute-e01d2801777a2aae06"
+      ],
+      "reference": "On a negative instance a recognizer may reject or fail to return, but it must never accept that instance.",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+        },
+        {
+          "role": "user",
+          "content": "Answer the question using only this source excerpt. If the excerpt does not establish the answer, state that it does not. Keep the answer concise.\n\nSource excerpt:\n4.5 Recognizing and deciding languages • 65\nproperly. Both of these decision problems require two strings as input—a\nprogram P and an input I for that program. Here we must remember that,\nformally, a computational problem takes only a single string as input. If we want\nto provide two strings ( P, I), we ﬁrst encode them as a single string using the\nESS function deﬁned on page 61. With this in mind, we can deﬁne the language\ncorresponding to Y ESONSTRING :\nLYESONSTRING ={ ESS(P, I)| P(I) = “yes”}.\nThe language LCRASH ONSTRING is deﬁned similarly, and both are undecidable\nlanguages. This follows immediately from the fact that the corresponding de-\ncision problems are undecidable.\nRecognizable languages\nWhen faced with an undecidable language such as LYESONSTRING , it is natural to\nwonder just how bad the situation is. We know that no program can always\ncorrectly determine membership of the language. But is there an easier question\nthat we can answer instead? One possibility is to focus only on the strings that are\nin the language. Can we always obtain a correct answer now? This motivates the\nfollowing deﬁnition:\nDeﬁnition of “recognize” and “recognizable.” Ap r o g r a mP recognizes\na language L if\n• for all I ∈ L, P(I) = “yes”; and\n• for all I /∈ L, either P(I) is undeﬁned or P(I) = “no”.\nA language L is recognizable if there exists some program that recognizes\nit.\nWe extend these deﬁnitions from languages to decision problems\nin the obvious way: a decision problem D is recognizable if LD is a\nrecognizable language.\nSo, what is the difference between recognizing a language and deciding it? For\npositive instances, there is no difference: a program that recognizes or decides\na language must return “ yes” for all positive instances. For negative instances,\nthere is an important difference: a program that decides a language must return\n“no” for all negative instances, whereas a program that recognizes a language\ncan, optionally, enter an inﬁnite loop and thus fail to return a value on negative\ninstances. Note, however, that if a recognizer does return a value for a negative\ninstance, the value must be the correct one (i.e., “ no”). In other words, a\nrecognizer never gives a wrong answer, but it may fail to give any answer on\nsome or all negative instances.\nThe program recognizeEvenLength.py, shown in ﬁgure 4.17, provides a\nsilly but instructive example of this. The program successively checks whether\nthe length of the input is equal to 0, 2, 4, 6 ,.... If the input length is even, the\nprogram eventually ﬁnds a match and returns “ yes”. But if the input length is\nodd, a match will never be found and the program loops forever. Hence, this\n\nQuestion: In What Can Be Computed?: What may a recognizer do on a negative instance?"
+        }
+      ],
+      "answer": {
+        "text": "A recognizer must return a positive answer.",
+        "generated_tokens": 10,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      }
+    },
+    {
+      "model": "checkpoint-192",
+      "id": "merged-7ae8c082ab6e958ecf14",
+      "scope": "known_relevant_passage_supplied",
+      "evidence_ids": [
+        "design-14ba1a20376a9792ce"
+      ],
+      "reference": "Start at the top, follow shortcut links, and descend through progressively finer lists.",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+        },
+        {
+          "role": "user",
+          "content": "Answer the question using only this source excerpt. If the excerpt does not establish the answer, state that it does not. Keep the answer concise.\n\nSource excerpt:\n110 Design and Analysis of Algorithms\n6.1 Skip-Lists – A Simple Dictionary\nSkip-list is a data structure introduced by Pugh [119] as an alternative to balanced binary\nsearch trees for handling dictionary operations on ordered lists. The reader may recall that\nlinked lists are very amenable to modiﬁcations in O(1) time although they do not support\nfast searches like binary search trees. We substitute complex book-keeping information\nused for maintaining balance conditions for binary trees by random sampling techniques.\nIt has been shown that given access to random bits, the expected search time in a skip-list\nof n elements is O(log n), which compares very favorably with balanced binary trees. The\nbasic idea is to add shortcut pointers to the original sorted list so that we can quickly\nnarrow the search to a much smaller interval and develop this idea recursively. Moreover,\nit retains the simplicity of insertion and deletion procedures of linked lists, which makes\nthis data structure a very attractive alternative to balanced binary trees.\n6.1.1 Construction of skip-lists\nA skip-list is maintained as a hierarchy of sorted linked-lists. The bottom-most level is the\nentire set of keys S. We denote the linked list at level i from the bottom as Li and let\njLij = ni. By deﬁnition, L0 = S andjL0j = n. For every i > 0, we shall maintain the invariant\nthat Li\u001a Li\u00001 and the topmost level, say level k, has a constant number of elements.\nMoreover, correspondences are maintained between common elements of lists Li and Li\u00001\nusing (vertical) links. We deﬁne a pair Ti = (li; ri), li\u0014 E\u0014 ri; li; ri2 Li corresponding to E\nin the list Li. We call this tuple the straddling pair (of E) in level i that is well-deﬁned for\nany element E in the universe. The reader may note that this can be easily ensured by\nnotionally adding the elements\u0000¥ and +¥ to the list.\nWe ﬁrst describe the procedure for searching for an element E in the set S. The search\nbegins from the topmost level Lk, where Tk can be determined in constant time\n(see Figure 6.1). If lk = E or rk = E, then the search is successful else we recursively search\namong the elements [lk; rk] T L0. Here, [lk; rk] denotes the closed interval bound by lk and rk.\nThis is done by searching the elements of Lk\u00001 which are bounded by lk and rk. Since both\nlk; rk2 Lk\u00001, the descendence from level k to k\u0000 1 is easily achieved in O(1) time. In general,\nat any level i, we determine the tuple Ti by walking through a portion of the list Li. If li or\nri equals E, then we are done; else, we repeat this procedure by descending to level i\u0000 1.\nIn other words, we reﬁne the search progressively until we ﬁnd an element in S equal\nto E or we terminate when we have determined (l0; r0). This procedure can also be viewed\nas searching in a tree that has variable degree (not necessarily two as in a binary tree).\nOf course, to be able to analyze this algorithm, one has to specify how the lists Li are\nconstructed and how they are dynamically maintained under deletions and additions.\nRoughly, the idea is to have elements in the ith level point to approximately 2i nodes\nhttps://www.cambridge.org/core/terms. https://doi.org/10.1017/9781108654937.007\nDownloaded from https://www.cambridge.org/core. University of Sussex Library, on 29 Apr 2019 at 02:39:21, subject to the Cambridge Core terms of use, available at\n\nQuestion: How does a skip-list search narrow the candidate interval?"
+        }
+      ],
+      "answer": {
+        "text": "By choosing skip-list nodes at each level and linking them together.",
+        "generated_tokens": 15,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      }
+    },
+    {
+      "model": "checkpoint-192",
+      "id": "merged-96e7e957353c9b428f3c",
+      "scope": "known_relevant_passage_supplied",
+      "evidence_ids": [
+        "living-34bf055551f20f1337"
+      ],
+      "reference": "Felix Krause says in the interview: everytimezone.com.",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+        },
+        {
+          "role": "user",
+          "content": "Answer the question using only this source excerpt. If the excerpt does not establish the answer, state that it does not. Keep the answer concise.\n\nSource excerpt:\nBut the number one thing that has helped me a lot when it comes to daily productivity is going to the gym—usually at about 3 or 4 pm, which is a little after half the workday. The reason why I do this is because, at that time, it’s usually already a little harder to focus; I might be a little tired or something, right? And so I always go to the gym during that time, and it clears my head. I shower again, and it kind of feels like having a second day. At least, that’s how I see it, because, afterward, I go back to my Mac with a fresh mindset. If you can do something like this when it comes to your job, I recommend doing that. In working with other people remotely, how do you deal with the common problem of working with teams and people in different timezones? Though, most of the time, I work in Eastern Standard Time, in New York City, it can still be complex. When it comes to scheduling, I use everytimezone.com; the site lets you visualize time zones more easily.\n\nQuestion: In Living by the Code: Which website does Felix Krause use to visualize time zones?"
+        }
+      ],
+      "answer": {
+        "text": "Felix Krause says it is Everytimezone.com.",
+        "generated_tokens": 14,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      }
+    },
+    {
+      "model": "checkpoint-192",
+      "id": "merged-72e16f9c1435ee9a4279",
+      "scope": "known_relevant_passage_supplied",
+      "evidence_ids": [
+        "math-39f65b29f456a94dea"
+      ],
+      "reference": "Two sorted lists are merged by repeatedly taking the smaller first remaining element, requiring linear time in their combined length.",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+        },
+        {
+          "role": "user",
+          "content": "Answer the question using only this source excerpt. If the excerpt does not establish the answer, state that it does not. Keep the answer concise.\n\nSource excerpt:\n98 8 Sorting Algorithms\nOf course, Algorithm 8.3 also works for sorting by keys. Further examples of\nsimple methods for this problem are:\n Insertion Sort: proceed ing successively for i D 1;:::; n, one sorts the ﬁrst i\nelements by placing the i-th element in a correct place in the sorted list of the\nﬁrst i/NUL1 elements.\n Bubble Sort: one checks the list up to .n/NUL1/ times, each time interchanging two\nneighboring elements if they are not in the right order; afteri checks the i greatest\nelements are in the right order at the end of the list.\nThese methods are sometimes faster, but the following also holds for both: for\nevery n there are instances requiring\n/NULn\n2\n/SOH\ncomparisons (where n is the number of\nelements). In the next section we will present a better algorithm.\n8.4 Merge Sort\nWe will now study sorting algorithms with O.n log n/ running time. The algorithm\nMerge Sort is based on the “divide and conquer” principle: divide the original\nproblem into a number of smaller subproblems, solve these separately (usually\nrecursively), and merge the solutions of the subproblems to form a solution of the\noriginal problem.\nAlgorithm 8.8 (Merge Sort)\nInput: a set SDf s1;:::; sng;ap a r t i a lo r d e r/SYN on S induced by keys (given by an oracle).\nOutput: a bijection fWf1;:::; ng! S with f.j/6/SYN f.i/ for all1/DC4 i< j/DC4 n.\nifjSj>1\nthen let SD S1\n:\n[ S2 withjS1jDb n\n2c andjS2jDd n\n2e\nsort S1 and S2 (recursively with Merge Sort)\nmerge the sortings of S1 and S2 to a sorting of S:\nThe partitioning of S into S1\n:\n[ S2 is clearly easy to achieve. After that, Merge\nSort is called recursively for S1 and S2. Merging the sortings can easily be done in\nO.jSj/ time: one checks the sorted lists simu ltaneously, each time comparing the\nﬁrst (“least”) elements of the two lists, deletes the lesser one from its list and places\nit at the end of a new list.\nOne can then copy the elements of the new list at the end into the memory places\nof the old list and delete the new list. If the pointers of a list are known (and not\njust its iterators), then one can dispense altogether with the formation of a new list\nand do the merging just by reassigning the pointers. For this reason Merge Sort is\nparticularly useful for sorting lists (random access is not needed).\n\nQuestion: How much time is required to merge already sorted lists?"
+        }
+      ],
+      "answer": {
+        "text": "O(n log n).",
+        "generated_tokens": 7,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      }
+    },
+    {
+      "model": "checkpoint-192",
+      "id": "merged-d3a18b1a82bc2304a315",
+      "scope": "known_relevant_passage_supplied",
+      "evidence_ids": [
+        "os-a744d49fda71d3bf0c"
+      ],
+      "reference": "The legacy BIOS services are invoked with int and a service interrupt number, with routine choices and parameters supplied in the required registers.",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+        },
+        {
+          "role": "user",
+          "content": "Answer the question using only this source excerpt. If the excerpt does not establish the answer, state that it does not. Keep the answer concise.\n\nSource excerpt:\n194 operating systems: from 0 to 1\n7.2 Using BIOS services\nBIOS provides many basic services for controlling the hardware at the\nboot stage. A service is a group of routines that controls a particular hard-\nware device, or returns information of current system. Each service is given\nan interrupt number. To call a BIOS routine, anint instruction must\nbe used with an interrupt number. Each BIOS service deﬁnes its own\nnumbers for its routines; to call a routine, a speciﬁc number must be writ-\nten to a register required by each service. The list of all BIOS interrupts\nis available with Ralf Brown’s Interrupt List at:http://www.cs.cmu.edu/\n~ralf/files.html.\nBIOS Bootloader OS\nFigure 7.2.1: The boot process.\nExample: Interrupt call13h (diskette service) requires number of sectors\nto read, track number, sector number, head number and drive number\nto read from a storage device. The content of the sector is stored in\nmemory at the address deﬁned by the pair of registersES:BX. The pa-\nrameters are stored in registers like this:\n1 ; Store sector content in the buffer 10FF:0000\n2 mov dx , 10FFh\n3 mov es , dx\n4 xor bx , bx\n5 mov al , 2 ; read 2 sector\n6 mov ch , 0 ; read track 0\n7 mov cl , 2 ; 2nd sector is read\n8 mov dh , 0 ; head number\n9 mov dl , 0 ; drive number. Drive 0 is floppy drive.\n10 mov ah , 0x02 ; read floppy sector function\n11 int 0x13 ; call BIOS - Read the sector\nThe BIOS is only available in real mode. However, when switching to\nprotected mode, then BIOS will not be usable anymore and the operat-\n\nQuestion: How does the bootloader call a BIOS service?"
+        }
+      ],
+      "answer": {
+        "text": "The BIOS service is called by the BIOS interrupt number.",
+        "generated_tokens": 12,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      }
+    },
+    {
+      "model": "checkpoint-192",
+      "id": "merged-ef281e72f9f4e1c1db07",
+      "scope": "known_relevant_passage_supplied",
+      "evidence_ids": [
+        "second-8aa360158eca0d3288"
+      ],
+      "reference": "A choice among alternative ways.",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+        },
+        {
+          "role": "user",
+          "content": "Answer the question using only this source excerpt. If the excerpt does not establish the answer, state that it does not. Keep the answer concise.\n\nSource excerpt:\n204      The Second Age of Computer Science\n(Section 6.1) proclaimed as much. In his doctoral dissertation completed at MIT in \n1982, Brian Smith encapsulated these assumptions in what he called:\nThe Knowledge- Representation (KR) Hypothesis :  Any mechanically embodied intel -\nligent process will comprise structural ingredients that (a) we as external observers \nnaturally take to represent a propositional account of the knowledge that the overall \nprocess exhibits; and (b) independent of such external semantical attribution, play a \nformal but causal and essential role in engendering the behavior that manifests that \nknowledge.106\nThe fundamental bone of contention amid the “jungle of opinions” was the na-\nture of KR itself; or, in terms of the PSS hypothesis, the form of symbol structures \nrepresenting knowledge. The issue was complicated by the fact that knowledge is an \nactive agent that, as the KR hypothesis postulated, plays a central role in producing \nbehavior. So any KR scheme must allow for reasoning to be effected, thereby not only \nengendering behavior but also begetting, explicitly, knowledge that is implicit in the \nknowledge structure— just as an axiomatic system enables the generation of theorems \nthat are implicit in the axioms and definitions; and as the formal rules of a grammar \nenable sentences to be generated that are implicit in the rules of the grammar.\nThere was also the matter of the is– ought dichotomy. When the object of KR is the \nconstruction of intelligent artifacts this question arises: What ought to be the “right” \nKR to facilitate efficiently intelligent action in the artifact? When the concern is to \nunderstand natural intelligence, the question is this: What is that KR that produces \nobserved natural intelligence? A theory of KR will be prescriptive in the former situa -\ntion but descriptive in the latter.\n6.17  Representation Styles\nBy the mid- 1980s certain styles of KR had clearly emerged, each with its own com -\nmunity of adherents, though, as in all creative endeavors, there were researchers who \nexperimented by mixing styles.\nA style represents choice. As Herbert Simon pointed out in 1975, a style comes into \nexistence whenever there are more ways than one of doing something. When there is \nonly one way of doing something— if, in the case of design, form inexorably follows \nfunction— the question of style does not arise.107 Moreover, a style is a purposeful (or \ngoal- oriented) invention: People invent styles. We do not associate style with natural \nprocesses.\nA KR style, then, describes or characterizes the general features of some invented \nrepresentative scheme. So we can think of a representation style as encompassing a \nfamily of particular representation schemes. We can even imagine a style as being a \nschema.\nSo the principle KR styles that, by the mid- 1980s, were vying with one another (by \nway  of their proponents) for dominance were based on schemas, semantic networks, \nproductions, and logic. Let us consider the development of each of these in turn.\n \n\nQuestion: What precondition makes style possible according to Simon?"
+        }
+      ],
+      "answer": {
+        "text": "According to Herbert Simon, a style is a purposeful invention that describes a family of possible choices.",
+        "generated_tokens": 20,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      }
+    },
+    {
+      "model": "checkpoint-192",
+      "id": "merged-62a8268348a59297815d",
+      "scope": "known_relevant_passage_supplied",
+      "evidence_ids": [
+        "thinking-d7325713e12b8be18b"
+      ],
+      "reference": "If every one of n boxes held at most one object, there would be at most n objects, contradicting the presence of n plus one.",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+        },
+        {
+          "role": "user",
+          "content": "Answer the question using only this source excerpt. If the excerpt does not establish the answer, state that it does not. Keep the answer concise.\n\nSource excerpt:\n✐\n✐\n“think” — 2017/9/4 — 17:46 — page 87 — #97\n✐\n✐\n✐\n✐\n✐\n✐\n6.2. THE PIGEON FLEW THE COOP 87\nFigure 6.1: The pigeonhole principle.\nSup\npose that you deliver ( n + 1) letters to n mailboxes. Then\nsome mailbox will contain at least two letters. See Figure 6.1 .\nPretty simple, no? And the reason it is true is also simplicity itself.\nSuppose that the assertion is false. Then each of n mailboxes contains at\nmost 1 letter. But that means that the total number of letters is at most\nn. This contradicts the fact that there are actually ( n + 1) letters. So the\npigeonhole principle is established.\nWhat is astonishing about this little idea is that it has such diverse and\nnotable applications. We describe some of them now.\n\nQuestion: In Essentials of Mathematical Thinking: How does an upper bound on total contents establish the collision?"
+        }
+      ],
+      "answer": {
+        "text": "✐\n✐\n✐\n✐\n✐\n✐\nn ≥ 0, so n ≥ 0.\n\nAnswer: At most n elements.",
+        "generated_tokens": 39,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      }
+    },
+    {
+      "model": "checkpoint-192",
+      "id": "merged-eecd571800d1a56e1d44",
+      "scope": "previously_correct_closed_book_control",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+        },
+        {
+          "role": "user",
+          "content": "What mathematical functions do logic gates implement?"
+        }
+      ],
+      "reference": "Logic gates implement Boolean functions that transform binary inputs into binary outputs.",
+      "prior_recorded_answer": "Logic gates implement Boolean functions that map inputs to Boolean outputs.",
+      "answer": {
+        "text": "Logic gates implement Boolean functions that map inputs to Boolean outputs.",
+        "generated_tokens": 14,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      }
+    },
+    {
+      "model": "checkpoint-192",
+      "id": "algorithm",
+      "scope": "previously_correct_closed_book_control",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+        },
+        {
+          "role": "user",
+          "content": "What is algorithm?"
+        }
+      ],
+      "reference": null,
+      "prior_recorded_answer": "An algorithm is a well-defined procedure for solving a problem or achieving a goal.",
+      "answer": {
+        "text": "A computer program that solves a specific problem.",
+        "generated_tokens": 10,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      }
+    },
+    {
+      "model": "checkpoint-192",
+      "id": "algorithm-program",
+      "scope": "previously_correct_closed_book_control",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+        },
+        {
+          "role": "user",
+          "content": "How does an algorithm differ from a computer program?"
+        }
+      ],
+      "reference": null,
+      "prior_recorded_answer": "A program is a set of instructions that a computer can execute, whereas an algorithm is a well-defined procedure for solving a problem.",
+      "answer": {
+        "text": "A program is a set of instructions that a computer can execute.",
+        "generated_tokens": 14,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      }
+    }
+  ],
+  "caveat": "Known relevant passages supplied by evidence ID; not end-to-end retrieval accuracy."
+}

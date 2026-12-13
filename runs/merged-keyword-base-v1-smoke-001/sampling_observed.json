@@ -1,0 +1,9 @@
+{
+  "steps": 2,
+  "book_draws": {
+    "living": 1,
+    "math": 1
+  },
+  "unique_training_rows": 2,
+  "exact_schedule_match": true
+}

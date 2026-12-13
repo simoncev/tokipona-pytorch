@@ -1,0 +1,30 @@
+{
+  "title": "The Second Age of Computer Science",
+  "author": "Subrata Dasgupta",
+  "source_file": "book_sources\\The Second Age of Computer Science _ From Algol Genes to.pdf",
+  "source_sha256": "ae27a1d70061f3f8fd627b92ee3e074ed1a531040e2d7ef909b6200c054d3582",
+  "pdf_pages": 356,
+  "pages_with_text": 346,
+  "empty_pages": [
+    1,
+    3,
+    7,
+    9,
+    11,
+    27,
+    29,
+    311,
+    337,
+    356
+  ],
+  "extracted_characters": 963552,
+  "extractor": "pypdf 6.21.4",
+  "offset_basis": "One-based PDF page index; NFC-normalized extracted text, no OCR.",
+  "pages_sha256": "3b020448460ae16c5e5efb02fda3ada53266dacae64219bfd08c61d18244b417",
+  "status": "source_extraction_only",
+  "training_started": false,
+  "limitations": [
+    "Not yet checked for reading order, OCR needs, tables, equations, or code fidelity.",
+    "No train/development/test split or question dataset has been created."
+  ]
+}

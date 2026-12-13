@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "checked_utc": "2026-12-07T21:49:18.133669+00:00",
+  "manifest_sha256": "dd668cb71a66c66555dc6506b161ae416af7be0adf980eade340a9457c2a13a6",
+  "examples": 4088,
+  "split_counts": {
+    "train": 2311,
+    "validation": 365,
+    "test": 477,
+    "legacy_validation": 935
+  },
+  "hashes_verified": 76,
+  "concept_groups_disjoint": true,
+  "bare_questions_disjoint": true,
+  "source_pages_disjoint": true,
+  "interviews_disjoint": true,
+  "book_weights_equal": true,
+  "original_withheld_prompts_not_in_train": true,
+  "near_overlap_flags": [],
+  "note": "Independent saved-artifact integrity audit, not factual-accuracy certification. Semantic overlap beyond the grouping rules can remain."
+}

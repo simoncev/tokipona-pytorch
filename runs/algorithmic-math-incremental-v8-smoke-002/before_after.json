@@ -1,0 +1,353 @@
+[
+  {
+    "id": "algorithmic-math-algorithm-prescription-q0",
+    "scope": "seen_training_question",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In Algorithmic Mathematics: What must an algorithm specify?"
+      }
+    ],
+    "reference": "An algorithm specifies admissible inputs, ordered computational steps, and its termination and output conditions.",
+    "before": {
+      "text": "An algorithm specifies a finite set of inputs and a finite set of outputs.",
+      "generated_tokens": 16,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "An algorithm specifies a finite set of inputs and a finite set of outputs.",
+      "generated_tokens": 16,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "algorithmic-math-rounded-result-q0",
+    "scope": "held_out_new_fact",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In Algorithmic Mathematics: What result does an elementary machine operation return under the book's assumption?"
+      }
+    ],
+    "reference": "Under the stated machine-arithmetic assumption, an elementary operation returns its exact mathematical result rounded to a nearest machine number.",
+    "before": {
+      "text": "An elementary machine operation returns the result of the operation.",
+      "generated_tokens": 12,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "An elementary machine operation returns the result of the operation.",
+      "generated_tokens": 12,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "algorithmic-math-algorithm-prescription-q5",
+    "scope": "held_out_paraphrase",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In Algorithmic Mathematics: What does a complete algorithmic prescription tell its executor?"
+      }
+    ],
+    "reference": "An algorithm specifies admissible inputs, ordered computational steps, and its termination and output conditions.",
+    "before": {
+      "text": "A complete algorithmic prescription tells its executor what to do exactly, without ambiguity or uncertainty.",
+      "generated_tokens": 18,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "A complete algorithmic prescription tells its executor what to do exactly, without ambiguity or uncertainty.",
+      "generated_tokens": 18,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "kwv2-prior-dev-00",
+    "scope": "v3_retention",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In Living by the Code: Which personal traits does Britt Barak associate with good leadership?"
+      }
+    ],
+    "reference": "Britt Barak emphasizes empathy and humility, together with a balance between vision and execution.",
+    "before": {
+      "text": "Britt Barak says a good leader must possess a positive character and be able to inspire others.",
+      "generated_tokens": 21,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "Britt Barak says a good leader must possess a positive character and be able to inspire others.",
+      "generated_tokens": 21,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "kwv2-prior-dev-01",
+    "scope": "v3_retention",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In Living by the Code: Where could a new speaker begin, following Hadi Hariri’s advice?"
+      }
+    ],
+    "reference": "Hadi Hariri recommends starting with user groups and meetups; the first talk does not have to be at a conference.",
+    "before": {
+      "text": "Hadi Hariri recommends starting with a small project or a small team to build confidence and experience.",
+      "generated_tokens": 21,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "Hadi Hariri recommends starting with a small project or a small team to build confidence and experience.",
+      "generated_tokens": 21,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "second-age-p030-f00-forward",
+    "scope": "v4_seen_retention",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In The Second Age of Computer Science: When was the original ALGOL 68 report published?"
+      }
+    ],
+    "reference": "1969.",
+    "before": {
+      "text": "1968.",
+      "generated_tokens": 6,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "1968.",
+      "generated_tokens": 6,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "second-age-p030-f01-forward",
+    "scope": "v4_seen_retention",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In The Second Age of Computer Science: Where was the original ALGOL 68 report published?"
+      }
+    ],
+    "reference": "In the journal Numerische Mathematik.",
+    "before": {
+      "text": "In the same volume.",
+      "generated_tokens": 6,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "In the same volume.",
+      "generated_tokens": 6,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "algorithms-p033-f00-forward",
+    "scope": "v5_seen_retention",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In Design and Analysis of Algorithms: A Contemporary Perspective: What does uniform-cost analysis assume about arithmetic operations?"
+      }
+    ],
+    "reference": "Each arithmetic operation has constant cost regardless of operand length.",
+    "before": {
+      "text": "The algorithm runs in time proportional to the number of arithmetic operations, not the number of operations.",
+      "generated_tokens": 20,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "The algorithm runs in time proportional to the number of arithmetic operations, not the number of operations.",
+      "generated_tokens": 20,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "algorithms-p048-f00-forward",
+    "scope": "v5_seen_retention",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In Design and Analysis of Algorithms: A Contemporary Perspective: What does linearity of expectation say about a sum of random variables?"
+      }
+    ],
+    "reference": "The expectation of the sum equals the sum of their expectations.",
+    "before": {
+      "text": "The linearity of expectation states that the expectation of a sum of independent random variables is the sum of their expectations.",
+      "generated_tokens": 24,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "The linearity of expectation states that the expectation of a sum of independent random variables is the sum of their expectations.",
+      "generated_tokens": 24,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "age-algorithms-p009-f00-forward",
+    "scope": "v6_seen_retention",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In The Age of Algorithms: Where do the authors see algorithms affecting everyday life?"
+      }
+    ],
+    "reference": "In work, social interaction, health care, transportation, commerce and industry.",
+    "before": {
+      "text": "In their view, algorithms are ubiquitous and influence many aspects of modern life.",
+      "generated_tokens": 16,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "They see them in the places where people interact with computers, such as on smartphones, in cars, and in homes.",
+      "generated_tokens": 25,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "age-algorithms-p013-f00-forward",
+    "scope": "v6_seen_retention",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In The Age of Algorithms: Why does a practiced baker not reinvent bread making each day?"
+      }
+    ],
+    "reference": "The baker has learned and remembers a repeatable recipe.",
+    "before": {
+      "text": "A baker does not reinvent bread making each day; he does it once and then repeats it.",
+      "generated_tokens": 21,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "A baker does not reinvent bread making each day; he does it once and then repeats it.",
+      "generated_tokens": 21,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "computability-tractable-q0",
+    "scope": "v7_seen_retention",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In What Can Be Computed?: What does tractable mean?"
+      }
+    ],
+    "reference": "A tractable problem can be solved efficiently; practical efficiency matters, not just the existence of a solution program.",
+    "before": {
+      "text": "A tractable problem is one that can be solved by a computer program, not necessarily by human computation.",
+      "generated_tokens": 22,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "A tractable problem is one that can be solved by a computer program, not necessarily by human computation.",
+      "generated_tokens": 22,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "computability-computability-boundary-q0",
+    "scope": "v7_seen_retention",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In What Can Be Computed?: What boundary does computability theory study?"
+      }
+    ],
+    "reference": "Computability theory studies the boundary between problems that programs can solve and problems that no program can solve in general.",
+    "before": {
+      "text": "Computability theory studies the limits of what can be computed by a given formal system.",
+      "generated_tokens": 18,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "Computability theory studies the limits of what can be computed by a given formal system.",
+      "generated_tokens": 18,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  }
+]

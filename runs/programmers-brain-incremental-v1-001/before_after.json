@@ -1,0 +1,299 @@
+[
+  {
+    "id": "programmers-brain-39-0",
+    "scope": "new_seen",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "In The Programmer's Brain, how does Hermans distinguish short-term, long-term, and working memory when reading code?"
+      }
+    ],
+    "reference": "Short-term memory briefly holds incoming information, long-term memory stores knowledge, and working memory uses information from both to reason about the code.",
+    "before": {
+      "text": "Hermans says in the interview: Short-term memory holds a few words or a few lines of text; long-term memory holds the entire program; and working memory holds the current line of code.",
+      "generated_tokens": 43,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "Hermans says in the interview: Short-term memory holds a few words or a few lines of text; long-term memory holds the entire program.",
+      "generated_tokens": 33,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "programmers-brain-48-0",
+    "scope": "new_seen",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "In The Programmer's Brain, how did McKeithen and colleagues adapt the chess-memory experiments to programming?"
+      }
+    ],
+    "reference": "McKeithen and colleagues showed short ALGOL programs to 53 people at beginner, intermediate, and expert levels to study code recall across levels of expertise.",
+    "before": {
+      "text": "McKeithen and colleagues adapted the chess-memory experiments to programming by using a chess-like problem and a chess-like memory.",
+      "generated_tokens": 29,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "McKeithen and colleagues adapted the chess-memory experiments to programming by using a chess-like problem with a finite number of moves and a finite number of possible moves.",
+      "generated_tokens": 36,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "programmers-brain-66-0",
+    "scope": "new_held_cards",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "In The Programmer's Brain, why does Hermans recommend spacing syntax flashcard reviews?"
+      }
+    ],
+    "reference": "Distribute review across a longer period. Spacing sessions can improve long-term recall even when the total time spent studying stays the same.",
+    "before": {
+      "text": "Hermans recommends spaced repetition over cramming.",
+      "generated_tokens": 11,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "Hermans recommends spaced repetition over cramming.",
+      "generated_tokens": 11,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "programmers-brain-66-1",
+    "scope": "new_held_cards",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "How should review sessions be arranged to help syntax stick over time?"
+      }
+    ],
+    "reference": "Distribute review across a longer period. Spacing sessions can improve long-term recall even when the total time spent studying stays the same.",
+    "before": {
+      "text": "Review sessions should be short, with the speaker repeating the main points and asking questions. The speaker should not repeat the same information.",
+      "generated_tokens": 27,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "Review sessions should be short, with the speaker repeating the main points and asking questions. The speaker should not repeat the same information.",
+      "generated_tokens": 27,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "programmers-brain-39-2",
+    "scope": "new_paraphrases",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "What different jobs do the three memory systems do during code reading?"
+      }
+    ],
+    "reference": "Short-term memory briefly holds incoming information, long-term memory stores knowledge, and working memory uses information from both to reason about the code.",
+    "before": {
+      "text": "The three memory systems read code in different ways, with the first system storing the current line and the second system storing the line and its line number.",
+      "generated_tokens": 31,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "The three memory systems read code in different ways, with the first system storing the current line and the second system storing the line and its line number.",
+      "generated_tokens": 31,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "programmers-brain-48-2",
+    "scope": "new_paraphrases",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "What did the ALGOL recall study compare?"
+      }
+    ],
+    "reference": "McKeithen and colleagues showed short ALGOL programs to 53 people at beginner, intermediate, and expert levels to study code recall across levels of expertise.",
+    "before": {
+      "text": "The ALGOL study compared the ALGOL language with other languages.",
+      "generated_tokens": 16,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "The ALGOL recall study compared the recall of words with and without the word's meaning.",
+      "generated_tokens": 20,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "probe-origin-0",
+    "scope": "prior_corrected_fact",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "Which mathematician's name is the source of the word algorithm?"
+      }
+    ],
+    "reference": "Muhammad ibn Musa al-Khwarizmi.",
+    "before": {
+      "text": "Muhammad ibn Musa al-Khwarizmi.",
+      "generated_tokens": 13,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "Muhammad ibn Musa al-Khwarizmi.",
+      "generated_tokens": 13,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "probe-origin-1",
+    "scope": "prior_corrected_fact",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "Identify the mathematician behind the name algorithm."
+      }
+    ],
+    "reference": "Muhammad ibn Musa al-Khwarizmi.",
+    "before": {
+      "text": "Muhammad ibn Musa al-Khwarizmi.",
+      "generated_tokens": 13,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "Muhammad ibn Musa al-Khwarizmi.",
+      "generated_tokens": 13,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "probe-origin-2",
+    "scope": "prior_corrected_fact",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "The word algorithm derives from which person's name?"
+      }
+    ],
+    "reference": "Muhammad ibn Musa al-Khwarizmi.",
+    "before": {
+      "text": "Alan Turing.",
+      "generated_tokens": 5,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "Alan Turing.",
+      "generated_tokens": 5,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "algorithm",
+    "scope": "prior_general_diagnostic",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "What is algorithm?"
+      }
+    ],
+    "reference": null,
+    "before": {
+      "text": "An algorithm is a procedure for solving a problem by transforming given input into a corresponding output.",
+      "generated_tokens": 19,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "An algorithm is a set of well-defined instructions that transforms a problem into a solution.",
+      "generated_tokens": 19,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "algorithm-program",
+    "scope": "prior_general_diagnostic",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "How does an algorithm differ from a computer program?"
+      }
+    ],
+    "reference": null,
+    "before": {
+      "text": "A program is a set of instructions that a computer can execute. An algorithm is a procedure that transforms input into output.",
+      "generated_tokens": 25,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "A program is a set of instructions that a computer can execute. An algorithm is a procedure that transforms input into output.",
+      "generated_tokens": 25,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  }
+]

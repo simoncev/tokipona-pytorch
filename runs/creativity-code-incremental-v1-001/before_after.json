@@ -1,0 +1,299 @@
+[
+  {
+    "id": "creativity-code-17-0",
+    "scope": "new_seen",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "In The Creativity Code, how does du Sautoy define exploratory creativity?"
+      }
+    ],
+    "reference": "Exploratory creativity pushes an existing practice into unfamiliar territory while still following its rules. Du Sautoy uses Bach's exploration of baroque tonality as an example.",
+    "before": {
+      "text": "Exploratory creativity is the ability to try new things and make mistakes.",
+      "generated_tokens": 15,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "Exploratory creativity is the ability to try new things and make mistakes.",
+      "generated_tokens": 15,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "creativity-code-30-0",
+    "scope": "new_seen",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "In The Creativity Code, how did the young Hassabis program his Commodore to play Othello?"
+      }
+    ],
+    "reference": "Hassabis wrote responses to moves by hand. His Othello program followed those rules rather than acquiring a strategy through games of its own.",
+    "before": {
+      "text": "He programmed it with the story and characters.",
+      "generated_tokens": 10,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "He programmed it with a story.",
+      "generated_tokens": 8,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "creativity-code-69-0",
+    "scope": "new_held_cards",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "In The Creativity Code, why did automated pricing produce an absurd listing for The Making of a Fly?"
+      }
+    ],
+    "reference": "Competing sellers used each other's listings to set prices. Their rules interacted in a feedback loop, driving the asking price far beyond a sensible valuation.",
+    "before": {
+      "text": "The Making of a Fly is a movie about a man who makes a fly. The movie shows how he sells it.",
+      "generated_tokens": 25,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "The Making of a Fly is a YouTube video that shows a fly being sold at an automated price. The video shows a fly being sold at $1.00, but the price is $1.00 plus $0.10.",
+      "generated_tokens": 51,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "creativity-code-69-1",
+    "scope": "new_held_cards",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "How did the sellers' pricing rules interact in the book-listing example?"
+      }
+    ],
+    "reference": "Competing sellers used each other's listings to set prices. Their rules interacted in a feedback loop, driving the asking price far beyond a sensible valuation.",
+    "before": {
+      "text": "The sellers' pricing rules allowed them to set different prices for the same book. The example shows that the same book is sold at different prices, and the sellers can choose the price that best matches the book's market value.",
+      "generated_tokens": 46,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "The sellers' pricing rules allowed them to set different prices for the same book. The example shows that the same book sold at different prices, with the first seller charging $10 and the second seller charging $15.",
+      "generated_tokens": 46,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "creativity-code-17-2",
+    "scope": "new_paraphrases",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "What happens to the rules when an artist engages in exploratory creativity?"
+      }
+    ],
+    "reference": "Exploratory creativity pushes an existing practice into unfamiliar territory while still following its rules. Du Sautoy uses Bach's exploration of baroque tonality as an example.",
+    "before": {
+      "text": "Exploratory creativity involves making mistakes and learning from them. The artist may not always succeed, but the process of trying and learning is valuable.",
+      "generated_tokens": 29,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "Exploratory creativity involves making mistakes and learning from them. The artist may discover new ways of working and may not always succeed.",
+      "generated_tokens": 26,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "creativity-code-30-2",
+    "scope": "new_paraphrases",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "Why does du Sautoy call Hassabis's early Othello program an example of if-then programming?"
+      }
+    ],
+    "reference": "Hassabis wrote responses to moves by hand. His Othello program followed those rules rather than acquiring a strategy through games of its own.",
+    "before": {
+      "text": "Othello is a play about a man who falls in love with a woman he meets in a tavern. The program asks whether the man loves her and whether he has failed to find her.",
+      "generated_tokens": 39,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "Othello is a play about a man who falls in love with a woman he meets in a tavern. The program asks whether the man loves her and whether she loves him.",
+      "generated_tokens": 36,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "probe-origin-0",
+    "scope": "prior_corrected_fact",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "Which mathematician's name is the source of the word algorithm?"
+      }
+    ],
+    "reference": "Muhammad ibn Musa al-Khwarizmi.",
+    "before": {
+      "text": "Muhammad ibn Musa al-Khwarizmi.",
+      "generated_tokens": 13,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "Muhammad ibn Musa al-Khwarizmi.",
+      "generated_tokens": 13,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "probe-origin-1",
+    "scope": "prior_corrected_fact",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "Identify the mathematician behind the name algorithm."
+      }
+    ],
+    "reference": "Muhammad ibn Musa al-Khwarizmi.",
+    "before": {
+      "text": "Muhammad ibn Musa al-Khwarizmi.",
+      "generated_tokens": 13,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "Muhammad ibn Musa al-Khwarizmi.",
+      "generated_tokens": 13,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "probe-origin-2",
+    "scope": "prior_corrected_fact",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "The word algorithm derives from which person's name?"
+      }
+    ],
+    "reference": "Muhammad ibn Musa al-Khwarizmi.",
+    "before": {
+      "text": "Alan Turing.",
+      "generated_tokens": 5,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "Alan Turing.",
+      "generated_tokens": 5,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "algorithm",
+    "scope": "prior_general_diagnostic",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "What is algorithm?"
+      }
+    ],
+    "reference": null,
+    "before": {
+      "text": "An algorithm is a set of well-defined instructions that transforms a problem into a solution. It describes the steps needed to solve the problem and is often expressed in a programming language.",
+      "generated_tokens": 37,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "An algorithm is a set of well-defined instructions that transforms a problem into a solution. It describes the steps needed to solve the problem and is often expressed in a programming language.",
+      "generated_tokens": 37,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "algorithm-program",
+    "scope": "prior_general_diagnostic",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient."
+      },
+      {
+        "role": "user",
+        "content": "How does an algorithm differ from a computer program?"
+      }
+    ],
+    "reference": null,
+    "before": {
+      "text": "A program is a set of instructions that a computer can execute. An algorithm is a procedure that transforms input into output.",
+      "generated_tokens": 25,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "A program is a set of instructions that a computer can execute. An algorithm is a step-by-step procedure that a computer can follow.",
+      "generated_tokens": 30,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  }
+]

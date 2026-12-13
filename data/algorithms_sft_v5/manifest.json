@@ -1,0 +1,54 @@
+{
+  "version": "algorithms-incremental-v5",
+  "questions": 240,
+  "fact_cards": 120,
+  "train_questions": 216,
+  "held_out_questions": 24,
+  "seen_question_evaluation": 15,
+  "replay_examples": 150,
+  "replay_v3_examples": 50,
+  "replay_v4_examples": 100,
+  "retention_examples": 21,
+  "v4_seen_retention_examples": 14,
+  "source_pages": 30,
+  "keywords": {
+    "HOW": 45,
+    "WHAT": 61,
+    "WHEN": 17,
+    "WHERE": 14,
+    "WHICH": 68,
+    "WHY": 35
+  },
+  "max_tokens": 105,
+  "system": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions.",
+  "input_sha256": {
+    "data\\algorithms_v1\\source\\pages.jsonl": "0667c79fdd878ca832b3983f7f94d7c8d1ca03b28431eff9ed91d70c12fa0dd2",
+    "data\\algorithms_v1\\source\\manifest.json": "2b23c9e923fb35f12018a679fb1ca819d448374edc484afc6f8a4a22c43ee486",
+    "book_sources\\Design and analysis of algorithms _ a contemporary.pdf": "174a95b89dde1b58769ed0da225708364422d773669023e8185b5f5c33792ac9",
+    "scripts\\prepare_algorithms_240.py": "37e4ed8b936598b8e2893825d784f02092b21b5b80fc5f6f5741f6dbaad6b012",
+    "scripts\\algorithms_question_seeds.py": "82ef69b784b0d2fdf2bab0352a8137558ef2993b7192ee47f6884b79581554e2",
+    "data\\keyword_sft_v3\\train.jsonl": "4265f398abb707b0811dffa0deaf38d7124b5d8f8de1aaa6656ba2a3634b2c7e",
+    "data\\keyword_sft_v3\\validation_known_facts.jsonl": "b6eab361e3d63010ba32cf35e840dfe80ec234422dd217a19a9a73df0889f247",
+    "data\\second_age_sft_v4\\train.jsonl": "083a15e81e0b638e0602021a6e10324a4a50afa6c986fb65df239e1c340dc9dd",
+    "data\\second_age_sft_v4\\validation_seen_questions.jsonl": "7acc02e24eea805ae0fa556481ffddf77f0bab1570341779a7c35226f7f33462"
+  },
+  "output_sha256": {
+    "questions.jsonl": "2d5c4c0c09705961b703aaebd1764e55e2040fd0e39617887fa83c85e6fc18a1",
+    "train.jsonl": "0875b4ddc0202d0d4d47fe6993a6e0634a445e8814ee079150d6e3c71f64a7f7",
+    "validation_new_facts.jsonl": "6fec7e1b917dc78cecb919878b187bf45366c07b8ea3f43296636c04cc2030df",
+    "validation_seen_questions.jsonl": "8577065ac4556ad858f90d7bacf3d444fecefbacba64513ae7f578d4f0f75017",
+    "replay_prior_books.jsonl": "c753d8e0bcae7f9fb9f3275817263d798cdde7232925129256524b879349bcbf",
+    "validation_v3_retention.jsonl": "7a79c790daebbecdac89ea7cd6dd58e06567bfc3fb1a5c7990953a02c85f8458",
+    "validation_v4_seen_retention.jsonl": "7acc02e24eea805ae0fa556481ffddf77f0bab1570341779a7c35226f7f33462",
+    "questions.csv": "b2357e8d27990b592cece9e05af0823cc585f374f059c9ab6a22f4f4f388becc"
+  },
+  "limitations": [
+    "240 questions access 120 fact cards in two directions; not 240 independent facts.",
+    "Selected readable prose from 30 pages across 15 chapters; not exhaustive book coverage.",
+    "Three whole pages are held out; related concepts on other pages can still overlap. A held-out card is not guaranteed to be an entirely unseen concept.",
+    "Seen-question loss uses exact training questions and measures memorization only.",
+    "Source interpretations and conceptual answers have assistant review, not independent human review. Prior-book scopes can overlap replay and measure memory, not unseen generalization.",
+    "Font-encoding warnings occurred in extraction; damaged code/equations and bibliography pages were avoided.",
+    "Reduced loss and source anchors do not establish factual answer accuracy."
+  ]
+}

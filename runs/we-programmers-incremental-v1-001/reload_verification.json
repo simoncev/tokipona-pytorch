@@ -1,0 +1,10 @@
+{
+  "matches": true,
+  "adapter_sha256": "95f402119d54c8fdc2033612302c7f794075ae34eb982a312d1bac28750d2372",
+  "generation": {
+    "text": "Martin says early programmers were invisible because they did not speak to the outside world.",
+    "generated_tokens": 17,
+    "ended_with_eos": true,
+    "hit_token_limit": false
+  }
+}

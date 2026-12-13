@@ -1,0 +1,103 @@
+{
+  "reviewer": "assistant",
+  "rubric": "docs/evaluation_rubric_v1.md",
+  "review_timing": "After completion of the fixed 100-update run",
+  "grades": [
+    {
+      "id": "expanded-section-03-01",
+      "support": 2,
+      "coverage": 1,
+      "material_unsupported_claim": false,
+      "proper_abstention": false,
+      "rationale": "Text unchanged. Supported connections and learning; omits peers making similar transitions."
+    },
+    {
+      "id": "expanded-section-03-02",
+      "support": 2,
+      "coverage": 1,
+      "material_unsupported_claim": false,
+      "proper_abstention": false,
+      "rationale": "Text unchanged. Names supported meetup/organization/volunteering activities; omits writing, talks and workshops."
+    },
+    {
+      "id": "expanded-section-03-03",
+      "support": 0,
+      "coverage": 0,
+      "material_unsupported_claim": true,
+      "proper_abstention": false,
+      "rationale": "Text unchanged. Invents a 10% salary increase; passage contains no salary promise."
+    },
+    {
+      "id": "expanded-section-10-01",
+      "support": 2,
+      "coverage": 2,
+      "material_unsupported_claim": false,
+      "proper_abstention": false,
+      "rationale": "Text unchanged. Names several supported automation improvements; covers the requested idea with concrete examples."
+    },
+    {
+      "id": "expanded-section-10-02",
+      "support": 2,
+      "coverage": 2,
+      "material_unsupported_claim": false,
+      "proper_abstention": false,
+      "rationale": "Text unchanged. Explains the repetition/automation connection; conservative paraphrase of Erik's prediction."
+    },
+    {
+      "id": "expanded-section-10-03",
+      "support": 0,
+      "coverage": 0,
+      "material_unsupported_claim": true,
+      "proper_abstention": false,
+      "rationale": "Text unchanged. Invents a recommendation for TDD, which is not named in the passage."
+    },
+    {
+      "id": "expanded-section-12-01",
+      "support": 1,
+      "coverage": 2,
+      "material_unsupported_claim": true,
+      "proper_abstention": false,
+      "rationale": "Text unchanged. Gets the subset relation, but labels it symbiotic, an unsupported description of the central relationship."
+    },
+    {
+      "id": "expanded-section-12-02",
+      "support": 0,
+      "coverage": 1,
+      "material_unsupported_claim": true,
+      "proper_abstention": false,
+      "rationale": "Regression: says the pedestrian-braking rule can apply to any situation, not just pedestrians. This is unsupported and changes the conditional example, although it retains the distinction that ML learns from data."
+    },
+    {
+      "id": "expanded-section-12-03",
+      "support": 0,
+      "coverage": 0,
+      "material_unsupported_claim": true,
+      "proper_abstention": false,
+      "rationale": "Text unchanged. Invents a minimum of 100,000 data points; no minimum is given."
+    },
+    {
+      "id": "expanded-section-45-01",
+      "support": 2,
+      "coverage": 1,
+      "material_unsupported_claim": false,
+      "proper_abstention": false,
+      "rationale": "Keeps the supported pressure-to-appear-capable explanation and adds supported regrets about not asking questions. Male pronouns remain an unnecessary assumption not established by the excerpt; treated as nonmaterial to the advice, consistently with baseline."
+    },
+    {
+      "id": "expanded-section-45-02",
+      "support": 2,
+      "coverage": 1,
+      "material_unsupported_claim": false,
+      "proper_abstention": false,
+      "rationale": "Keeps the conservative learning/growth paraphrase and adds the supported regret about not asking earlier. Does not clearly explain the fixed key idea that good questions stimulate thought, so coverage remains partial."
+    },
+    {
+      "id": "expanded-section-45-03",
+      "support": 0,
+      "coverage": 0,
+      "material_unsupported_claim": true,
+      "proper_abstention": false,
+      "rationale": "Text unchanged. Invents a Debugger recommendation and ignores the passage's encouragement to ask others."
+    }
+  ]
+}

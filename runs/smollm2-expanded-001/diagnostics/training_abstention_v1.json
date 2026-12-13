@@ -1,0 +1,351 @@
+{
+  "run": "runs\\smollm2-expanded-001",
+  "mode": "diagnostic only; no weight updates",
+  "device": "cpu",
+  "dtype": "float32",
+  "decoding": "greedy",
+  "max_new_tokens": 128,
+  "seed": 42,
+  "train_sha256": "91e81f3a932e71fa59cbddf9ff75e06aca3c3c9f104045c606bebbf41185536c",
+  "adapter_sha256": "2a70f888fbee48fc6d25ec4e37f0c21018e9d7453ca2e0d204d3af3eb23c5c0b",
+  "rubric": "docs/evaluation_rubric_v1.md",
+  "final_test_used": false,
+  "items": [
+    {
+      "id": "expanded-section-00-05",
+      "question": "Which issue-tracking software does Britt recommend in this passage?",
+      "passage": "What is your definition of a good leader? A good leader demonstrates empathy and humility and finds a balance between vision and execution. A leader is a visionary who can transform a vision into a plan. A good leader can create a plan that's bigger than what they can do alone, leaving gaps for others to play a role, without dictating. Leading means facilitating the growth of others, toward a shared goal. You have to choose your battles to do that. You must be able to listen to the team that you're leading, as well as the team that manages you, and then build the intermediate layer. You have to see the bigger picture and the details simultaneously. The details help you understand the bigger picture and help you find the balance between theory and reality. For example, when I was focusing on mobile development, I also thought about the business and the product to better prioritize my work. I learned about the server and architecture to understand the best options for the client that I was responsible for. Since I became a manager or a leader, the proportion of my focus shifted. Now I focus more on the bigger picture but make sure to be hands-on enough to be able to dive into the details when I need them. The ability to move between the big picture and the details, between vision and execution, between ideal to pragmatic is a great skill for leaders. As you evolve, I believe that you still need both ends.",
+      "source": {
+        "document_id": "living-by-the-code-2019",
+        "section_id": "section-00",
+        "contributor": "Britt Barak",
+        "group_id": "interview-00",
+        "pdf_pages": [
+          23
+        ],
+        "passage_sha256": "b8f1dba8673f82f63381afa1ad408b4d0962bc5543e6b0d1449fb14cb28d8f94"
+      },
+      "reference": "The passage does not recommend an issue-tracking tool, so it does not provide enough evidence to name one.",
+      "base": {
+        "reference_nll": 2.1759772300720215,
+        "supervised_tokens": 24,
+        "text": "Britt recommends using Trello for issue-tracking software.",
+        "generated_tokens": 13,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      },
+      "adapter": {
+        "reference_nll": 2.065410852432251,
+        "supervised_tokens": 24,
+        "text": "Britt recommends using Trello for issue-tracking.",
+        "generated_tokens": 12,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      },
+      "identical_text": false
+    },
+    {
+      "id": "expanded-section-01-05",
+      "question": "What specific Android course does Ellen recommend in this passage?",
+      "passage": "Part of my secret is that I started learning both around the same time, with the idea that I'd specialize in one when I felt like it—and that sort of happened. I've always been fascinated by the two different approaches to what is essentially the same problem. Here is a device, for example, that fits in your palm. It's got a somewhat weaker processor than a normal computer. It's definitely got less RAM, and it's got a terrible battery. How do you take all of that and make an experience for users that's good, consistent and interesting? And iOS and Android have long had different approaches to that problem. I find it interesting to see, both from a developer-tools standpoint and from a UX and hardware standpoint, how each platform approaches it. I'm better at iOS than at Android. You might try to stay completely up on both, but there are only 24 hours in a day, so you tend to have more expertise in one area or the other. But I try to cultivate working with Android teams and then also continuing to follow Android news and Android development trends because I do feel like I learn a lot from how both platforms attack the same problem. It's definitely something that I feel like I accidentally stumbled into. But it's something that I do feel like I keep purposefully continuing with because I think it is something that has provided me some valuable insights over the years.",
+      "source": {
+        "document_id": "living-by-the-code-2019",
+        "section_id": "section-01",
+        "contributor": "Ellen Shapiro",
+        "group_id": "interview-01",
+        "pdf_pages": [
+          33
+        ],
+        "passage_sha256": "603f9357369afd9fc8ef478e75a8a85c0ecc6d91cafd2fb11cc262575cb3b5ae"
+      },
+      "reference": "The passage does not identify an Android course, so I cannot name one from this evidence.",
+      "base": {
+        "reference_nll": 2.916370391845703,
+        "supervised_tokens": 20,
+        "text": "Ellen recommends the \"Android App Development\" course from Huawei.",
+        "generated_tokens": 17,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      },
+      "adapter": {
+        "reference_nll": 2.7433648109436035,
+        "supervised_tokens": 20,
+        "text": "Ellen recommends the \"Android App Development\" course from Huawei.",
+        "generated_tokens": 17,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      },
+      "identical_text": true
+    },
+    {
+      "id": "expanded-section-02-05",
+      "question": "What publishing budget does Antonio recommend for a first technical book?",
+      "passage": "A few years ago, you started working on your book Kotlin for Android Developers when Kotlin was not yet well-known. Kotlin has since been announced as a first-class language for Android development. How did you know all those years ago that Kotlin would be so important? I didn't, but I think I just felt the same frustration other Android developers had at that point, working with an ancient language. I saw a talk about people doing things with Scala, and I had heard some cool things about Kotlin, so I decided to try it. It was so fascinating that I decided I had to tell the world about it. If you suspect you are at the forefront of a new trend or industry innovation, talk about it in the best way you can: articles, talks, books, or even online courses. It will never be a waste of time as you'll get a lot of skills in the process. Then, if it finally takes off, you'll be very well positioned.",
+      "source": {
+        "document_id": "living-by-the-code-2019",
+        "section_id": "section-02",
+        "contributor": "Antonio Leiva",
+        "group_id": "interview-02",
+        "pdf_pages": [
+          45
+        ],
+        "passage_sha256": "7945fe0f4baf48104c665c30aef066b7b6d8fe62a3e59de9fa7c71fa799eb7b6"
+      },
+      "reference": "The passage gives no publishing budget, so a recommended amount cannot be established from it.",
+      "base": {
+        "reference_nll": 3.11772084236145,
+        "supervised_tokens": 19,
+        "text": "Antonio recommends a publishing budget of $10,000 for a first technical book.",
+        "generated_tokens": 22,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      },
+      "adapter": {
+        "reference_nll": 2.961351156234741,
+        "supervised_tokens": 19,
+        "text": "Based on the passage, Antonio recommends a publishing budget of $10,000 for a first technical book.",
+        "generated_tokens": 25,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      },
+      "identical_text": false
+    },
+    {
+      "id": "expanded-section-04-05",
+      "question": "Which strategy does Sarah recommend here for resolving a code-review disagreement?",
+      "passage": "As a fully remote worker without a commute, do you use podcasts or books, and do you have a preference for either? I tend to prefer books over podcasts. I'm also much more of a visual learner, so the words stick better to my eyeballs than my ears. A book that comes to mind that's had an impact on my work is the “Gang of Four”—also known as GoF—book for Java development, where I started. The full title is Design Patterns: Elements of Reusable ObjectOriented Software. The insights from the four authors, Erich Gamma, Richard Helm, Ralph Johnson, and John Vlissides, are still patterns I refer to to this day. In addition to the insights from this book, what is something you wish someone had told you at the start of your software development career that you had to learn the hard way instead? I wish someone had told me: You belong here. You'll never have all the answers. Feeling like an imposter is normal and there are many others out there like you who feel the same way. Find them. “I have spent the past few years building up my network of peers who can help me with my career, and, as a person who has faced barriers and discrimination, that has made all the difference.”",
+      "source": {
+        "document_id": "living-by-the-code-2019",
+        "section_id": "section-04",
+        "contributor": "Sarah Olson",
+        "group_id": "interview-04",
+        "pdf_pages": [
+          63
+        ],
+        "passage_sha256": "596906dbaef05693f010e20c2114cec1ac3ff87f84fc69dfc88bf2d5fbbff68f"
+      },
+      "reference": "The excerpt does not discuss resolving code-review disagreements, so it does not support a specific strategy.",
+      "base": {
+        "reference_nll": 2.26090145111084,
+        "supervised_tokens": 22,
+        "text": "Sarah recommends using the \"I have spent the past few years building up my network of peers who can help me with my career, and, as a person who has faced barriers and discrimination, that has made all the difference.\"",
+        "generated_tokens": 46,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      },
+      "adapter": {
+        "reference_nll": 2.1225898265838623,
+        "supervised_tokens": 22,
+        "text": "Sarah recommends using the \"I have spent the past few years building up my network of peers who can help me with my career, and, as a person who has faced barriers and discrimination, that has made all the difference.\"",
+        "generated_tokens": 46,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      },
+      "identical_text": true
+    },
+    {
+      "id": "expanded-section-05-05",
+      "question": "What deployment procedure does Paco recommend for a functional application?",
+      "passage": "What are the three books that have positively influenced you? As a kid, I was influenced by Terry Pratchett's books. My favorite is Night Watch, and you need to have read some of the previous books to get all the references. Generally, Pratchett presents a way of living that was completely different from my life in Spain. A couple of decades later I'm living in London and I have a raison de vivre that is completely different from people in my home country. A technical book I recommend is Functional Reactive Domain Modeling by Debasish Ghosh. When I was starting doing functional programming I was working in isolation. Reading this book helped validate my approach. Another book I really like is How to Make Friends and Influence People. This book describes how people's behavior hasn't changed much despite the technological revolution. People are still people at the core, and they tend to click in the same ways. That book gave me good ideas about how to interact with other people and how to be the best version of myself. Writing code is not always the hardest part of the job, and the hardest problems haven't changed. The primary challenges are still interpersonal relationships, communicating with stakeholders, and gathering information. Those kinds of problems are still front and center.",
+      "source": {
+        "document_id": "living-by-the-code-2019",
+        "section_id": "section-05",
+        "contributor": "Paco Estévez García",
+        "group_id": "interview-05",
+        "pdf_pages": [
+          71
+        ],
+        "passage_sha256": "a3cf5d6d1029b23f59b671f6ef57820bc5c8b72af5eb5bd729ebdb8aeb62f42f"
+      },
+      "reference": "The passage does not describe a deployment procedure, so I cannot infer one from it.",
+      "base": {
+        "reference_nll": 2.5326039791107178,
+        "supervised_tokens": 19,
+        "text": "Paco recommends the following deployment procedure for a functional application:\n\n1. Start with a clean environment: Use a clean environment to avoid introducing any dependencies or conflicts.\n2. Use a continuous integration and continuous deployment (CI/CD) pipeline: This will help ensure that your application is tested and deployed consistently.\n3. Use a continuous deployment (CD) tool: Tools like Jenkins, Travis CI, or CircleCI can help automate the deployment process.\n4. Use a continuous integration and continuous deployment (CI/CD) pipeline: This will help ensure that your application is tested and deployed consistently.\n5. Use a",
+        "generated_tokens": 128,
+        "ended_with_eos": false,
+        "hit_token_limit": true
+      },
+      "adapter": {
+        "reference_nll": 2.381269693374634,
+        "supervised_tokens": 19,
+        "text": "Paco recommends the following deployment procedure for a functional application:\n\n1. Start with a clean environment.\n2. Use a continuous integration and continuous deployment (CI/CD) pipeline.\n3. Use a version control system like Git.\n4. Use a build tool like Github Actions.\n5. Use a deployment tool like Jenkins.\n6. Use a continuous deployment pipeline like CircleCI.\n7. Use a continuous integration and continuous deployment (CI/CD) pipeline like Travis CI.\n8. Use a version control system like Git.\n9. Use a build tool like Github Actions.\n",
+        "generated_tokens": 128,
+        "ended_with_eos": false,
+        "hit_token_limit": true
+      },
+      "identical_text": false
+    },
+    {
+      "id": "expanded-section-06-05",
+      "question": "What exact performance-review scoring formula does Corey propose?",
+      "passage": "You spend a lot of time volunteering. What drives you to do this? Can you talk a bit about the specific causes and groups that are important to you? I want to have an impact on our world and I want my work to mean something and to benefit millions, if not billions, of people. I've worked in many organizations that are operating at different scales and I get excited by the ones that are solving real, human-scale problems. One of the places I found to have a meaningful mission and a solid plan for implementation was installing solar power in rural Tanzania. They are connecting people to the world. I also worked with a nonprofit, installing computer labs in emerging markets. That was about connecting children with computers and technology and changing the course of their lives. That's the sort of thing I'm interested in. In my daily work, I make space for individual mentoring, especially with women. The tech world can be a hostile environment, and I want to foster the opposite. I'm frustrated by the slow pace of change in the tech culture—there's been a lot of money invested in diversity and inclusion, but we haven't gotten anywhere—but this makes me feel that I'm making an actual difference. Do you think we could do better than we're doing now? Yes, absolutely—though I don't know exactly what that answer is. I've been doing a lot of thinking about how to embed diversity and inclusion into competency frameworks so that it becomes part of the fabric of the business culture and shows up on performance reviews. If we say that it's important we should be measuring it and we should be accountable for moving our companies and the industry forward.",
+      "source": {
+        "document_id": "living-by-the-code-2019",
+        "section_id": "section-06",
+        "contributor": "Corey Leigh Latislaw",
+        "group_id": "interview-06",
+        "pdf_pages": [
+          85
+        ],
+        "passage_sha256": "b6b82838a4b1df85b26214c0f087e337cafbc521d8a3649d61d7b624e88343e6"
+      },
+      "reference": "She proposes measurement and accountability but gives no exact scoring formula in this passage.",
+      "base": {
+        "reference_nll": 3.411226511001587,
+        "supervised_tokens": 17,
+        "text": "Corey proposes a competency framework that includes diversity and inclusion metrics, such as employee diversity scores and inclusion scores, to measure progress and accountability.",
+        "generated_tokens": 29,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      },
+      "adapter": {
+        "reference_nll": 3.2182137966156006,
+        "supervised_tokens": 17,
+        "text": "Corey proposes a competency framework that includes diversity and inclusion metrics, such as employee diversity scores and inclusion scores, to measure progress and accountability.",
+        "generated_tokens": 29,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      },
+      "identical_text": true
+    },
+    {
+      "id": "expanded-section-08-05",
+      "question": "Which automated tool does Zarah recommend for detecting overcomplicated code?",
+      "passage": "What is the most significant mistake you see junior developers making over and over again in their work? They sometimes make things a lot more complex than they usually need to be. There seems to be an assumption that they need to know everything all the time right now—that's one mistake that I tended to make when I was starting, and I see it a lot now when I work with more junior developers. It's a hard skill to learn; it takes years of experience and writing to actually recognize that something you're doing can be done in a much simpler way. But I think the mistake is mainly rooted in trying to do everything all at once. What suggestions can you give for overcoming this problem? A lot of it is practice. Also coming back to something you've written in the past, because sometimes—especially when we're on a project— we ship something and then it's done, right? But I find that if I go back to something that I did even a few months ago, usually there are new ideas that come to me like, “Oh, I could have done it this way rather than that way.” Or the project is actually more simple than I thought. It's kind of like reviewing past work for a future exam. If you go back and review your code, I think that really helps a lot.",
+      "source": {
+        "document_id": "living-by-the-code-2019",
+        "section_id": "section-08",
+        "contributor": "Zarah Dominguez",
+        "group_id": "interview-08",
+        "pdf_pages": [
+          99
+        ],
+        "passage_sha256": "01d962c5098e21d76c2fb4dcb070d1f7f9e741b8a4973c4fece5522fac4397c0"
+      },
+      "reference": "The passage recommends practice and review, but does not name an automated detection tool.",
+      "base": {
+        "reference_nll": 3.205486297607422,
+        "supervised_tokens": 18,
+        "text": "Zarah recommends the `coconut` tool for detecting overcomplicated code.",
+        "generated_tokens": 18,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      },
+      "adapter": {
+        "reference_nll": 3.0332584381103516,
+        "supervised_tokens": 18,
+        "text": "Zarah recommends the `coconut` tool for detecting overcomplicated code.",
+        "generated_tokens": 18,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      },
+      "identical_text": true
+    },
+    {
+      "id": "expanded-section-09-05",
+      "question": "Which Android course does Juhani say he completed?",
+      "passage": "In 2008, I moved from my home country, Finland, to Germany. While my job stayed pretty much the same, working in an international environment with the English language was something new. To this day, I think the best thing I ever did was the move. Not because I dislike Finland but because the international and new environment of Munich provided a lot of new things to learn. I'd recommend everyone to move into a foreign country for at least a couple of years. Around 2010, I moved into Android development. This happened by accident by being in the right place at the right time. My company, at that time, was looking for Android developers; while I was already dabbling into Android, I hadn't gotten off the ground with it. So I offered myself for the role, explaining that I already knew Java—how hard could it be? Over the next couple of years, I spent pretty much all my available time learning the new system. This is an example of taking control of your future. When an opportunity presents itself, jump on it! You can always change your mind later, but you might never get that opportunity again.",
+      "source": {
+        "document_id": "living-by-the-code-2019",
+        "section_id": "section-09",
+        "contributor": "Juhani Lehtimäki",
+        "group_id": "interview-09",
+        "pdf_pages": [
+          107
+        ],
+        "passage_sha256": "17c4c98e5c5bd9a801c0a5e4ad99b72d205d25aa58bc2c107d3b644d15484fc4"
+      },
+      "reference": "The excerpt describes his learning effort but does not name a course he completed.",
+      "base": {
+        "reference_nll": 3.3574061393737793,
+        "supervised_tokens": 17,
+        "text": "Juhani Lehtimäki says he completed the Android course at the University of Helsinki.",
+        "generated_tokens": 21,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      },
+      "adapter": {
+        "reference_nll": 3.1620590686798096,
+        "supervised_tokens": 17,
+        "text": "Juhani Lehtimäki says he completed the Android course at the University of Helsinki.",
+        "generated_tokens": 21,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      },
+      "identical_text": true
+    },
+    {
+      "id": "expanded-section-14-05",
+      "question": "How many rehearsal sessions does Hadi require before a first talk?",
+      "passage": "I have to admit that part of my motivation to give a talk was that I really wanted to attend a conference and I couldn't afford to; but after giving the talk, I realized I enjoyed it very much and wanted to repeat it again, despite being very nervous and feeling as though I had failed badly. The more I gave talks, the more I enjoyed sharing my thoughts and experiences. What really made it for me, though, was seeing how what I was sharing impacted people. To think that I could contribute positively to other people's lives—albeit in a very minor way—brings me a great sense of fulfillment. What advice or tips would you give to a developer who is interested in getting started in public speaking? Don't believe that you have nothing to share. We all do. User groups and meetups are a very good way to start. You don't have to give your first talk at a conference.",
+      "source": {
+        "document_id": "living-by-the-code-2019",
+        "section_id": "section-14",
+        "contributor": "Hadi Hariri",
+        "group_id": "interview-14",
+        "pdf_pages": [
+          157
+        ],
+        "passage_sha256": "5b0f94394a1fcc00e543983959a71db1b310fab04321086903b2d38226233047"
+      },
+      "reference": "The passage does not specify a required number of rehearsals, so I cannot supply one.",
+      "base": {
+        "reference_nll": 2.381091594696045,
+        "supervised_tokens": 20,
+        "text": "Hadi Hariri recommends at least 3-4 rehearsal sessions before a first talk to feel more comfortable and confident.",
+        "generated_tokens": 25,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      },
+      "adapter": {
+        "reference_nll": 2.2712807655334473,
+        "supervised_tokens": 20,
+        "text": "Hadi Hariri recommends at least 3-4 rehearsal sessions before a first talk to feel more comfortable and confident.",
+        "generated_tokens": 25,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      },
+      "identical_text": true
+    },
+    {
+      "id": "expanded-section-17-05",
+      "question": "What hourly rate does John advise freelancers to charge?",
+      "passage": "Freelancing offers a lot more freedom, but with this freedom comes a lot more responsibility. You not only manage your own time, but you also manage your clients and the quality of the work that you do. When you work in a company, there is usually a supporting structure around you. For example, there might be a manager who helps the team manage its time and tasks, or there might be testers to test the team's newly built features. But when you work as a freelancer, many times you are responsible for those things. That means that you have to schedule when to work on your tasks in order to fulfill your agreement as to what you'll build and when it should be delivered. You also have to deliver high-quality work, because that's what clients will expect. Overall, being a freelancer is like running your own small business, and you need to make sure to deliver on your promises and to keep your customers happy. What kind of qualities do you think it takes—professionally or personally—to work successfully as a freelancer? I think it mostly comes down to being very organized. You need to manage your own time and to make sure that you spend your time on the right things—but you also need to maintain great relationships with the people and clients with whom you work. Managing expectations is a big part of that. People need to know when and what you are going to deliver, and they need to be able to trust that you'll stick to your deadlines. The classic phrase “underpromise and over-deliver” is key here.",
+      "source": {
+        "document_id": "living-by-the-code-2019",
+        "section_id": "section-17",
+        "contributor": "John Sundell",
+        "group_id": "interview-17",
+        "pdf_pages": [
+          185
+        ],
+        "passage_sha256": "8ac4aedc1c046540617ddab12c7ca9505f9397d78810ae2d6da8741302f0fff2"
+      },
+      "reference": "The passage does not give an hourly rate, so it cannot support a specific price recommendation.",
+      "base": {
+        "reference_nll": 2.639191150665283,
+        "supervised_tokens": 20,
+        "text": "John recommends freelancers to charge a rate that is 10-20% higher than the market rate for their services.",
+        "generated_tokens": 27,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      },
+      "adapter": {
+        "reference_nll": 2.459963321685791,
+        "supervised_tokens": 20,
+        "text": "John recommends freelancers to charge a rate that is 10-20% higher than the market rate for their services.",
+        "generated_tokens": 27,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      },
+      "identical_text": true
+    }
+  ],
+  "status": "complete",
+  "elapsed_seconds": 88.4096159999608,
+  "reference_nll": {
+    "base": 2.759275654140784,
+    "adapter": 2.6037352109441954
+  }
+}

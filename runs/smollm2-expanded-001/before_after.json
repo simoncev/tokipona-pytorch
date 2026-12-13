@@ -1,0 +1,352 @@
+[
+  {
+    "id": "expanded-section-00-01",
+    "split": "train",
+    "prompt": [
+      {
+        "role": "user",
+        "content": "Answer the question concisely using only the source passage. Do not invent author-specific details. If the source passage is insufficient or unavailable, say so.\n\nSource: interview with Britt Barak\nSource passage:\nWhat is your definition of a good leader? A good leader demonstrates empathy and humility and finds a balance between vision and execution. A leader is a visionary who can transform a vision into a plan. A good leader can create a plan that's bigger than what they can do alone, leaving gaps for others to play a role, without dictating. Leading means facilitating the growth of others, toward a shared goal. You have to choose your battles to do that. You must be able to listen to the team that you're leading, as well as the team that manages you, and then build the intermediate layer. You have to see the bigger picture and the details simultaneously. The details help you understand the bigger picture and help you find the balance between theory and reality. For example, when I was focusing on mobile development, I also thought about the business and the product to better prioritize my work. I learned about the server and architecture to understand the best options for the client that I was responsible for. Since I became a manager or a leader, the proportion of my focus shifted. Now I focus more on the bigger picture but make sure to be hands-on enough to be able to dive into the details when I need them. The ability to move between the big picture and the details, between vision and execution, between ideal to pragmatic is a great skill for leaders. As you evolve, I believe that you still need both ends.\n\nQuestion: According to this passage, how should a leader turn a vision into a shared plan?"
+      }
+    ],
+    "reference": "Turn the vision into a plan that leaves room for other people to contribute. Leadership should help others grow toward a shared goal rather than dictate every action.",
+    "before": "According to this passage, a leader should turn a vision into a shared plan by finding a balance between vision and execution, and by facilitating the growth of others toward a shared goal.",
+    "before_generation": {
+      "text": "According to this passage, a leader should turn a vision into a shared plan by finding a balance between vision and execution, and by facilitating the growth of others toward a shared goal.",
+      "generated_tokens": 37,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": "According to this passage, a good leader should turn a vision into a shared plan by finding a balance between vision and execution, and by facilitating the growth of others toward a shared goal.",
+    "after_generation": {
+      "text": "According to this passage, a good leader should turn a vision into a shared plan by finding a balance between vision and execution, and by facilitating the growth of others toward a shared goal.",
+      "generated_tokens": 38,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "expanded-section-00-02",
+    "split": "train",
+    "prompt": [
+      {
+        "role": "user",
+        "content": "Answer the question concisely using only the source passage. Do not invent author-specific details. If the source passage is insufficient or unavailable, say so.\n\nSource: interview with Britt Barak\nSource passage:\nWhat is your definition of a good leader? A good leader demonstrates empathy and humility and finds a balance between vision and execution. A leader is a visionary who can transform a vision into a plan. A good leader can create a plan that's bigger than what they can do alone, leaving gaps for others to play a role, without dictating. Leading means facilitating the growth of others, toward a shared goal. You have to choose your battles to do that. You must be able to listen to the team that you're leading, as well as the team that manages you, and then build the intermediate layer. You have to see the bigger picture and the details simultaneously. The details help you understand the bigger picture and help you find the balance between theory and reality. For example, when I was focusing on mobile development, I also thought about the business and the product to better prioritize my work. I learned about the server and architecture to understand the best options for the client that I was responsible for. Since I became a manager or a leader, the proportion of my focus shifted. Now I focus more on the bigger picture but make sure to be hands-on enough to be able to dive into the details when I need them. The ability to move between the big picture and the details, between vision and execution, between ideal to pragmatic is a great skill for leaders. As you evolve, I believe that you still need both ends.\n\nQuestion: Whose perspectives does Britt say a leader should listen to?"
+      }
+    ],
+    "reference": "Listen both to the team being led and to the team managing the leader. Understanding both helps connect the broader direction with practical work.",
+    "before": "Britt Barak suggests that a leader should listen to both the team and the team's management, as well as the client's needs, to find the balance between vision and execution.",
+    "before_generation": {
+      "text": "Britt Barak suggests that a leader should listen to both the team and the team's management, as well as the client's needs, to find the balance between vision and execution.",
+      "generated_tokens": 38,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": "Britt Barak suggests that a leader should listen to both the team and the team's management, as well as the client's needs, to find the balance between vision and execution.",
+    "after_generation": {
+      "text": "Britt Barak suggests that a leader should listen to both the team and the team's management, as well as the client's needs, to find the balance between vision and execution.",
+      "generated_tokens": 38,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "expanded-section-03-01",
+    "split": "validation",
+    "prompt": [
+      {
+        "role": "user",
+        "content": "Answer the question concisely using only the source passage. Do not invent author-specific details. If the source passage is insufficient or unavailable, say so.\n\nSource: interview with Lara Martin\nSource passage:\nOne thing that helped me grow as a professional was connecting to the community. I started going to local meetups, and also, I started to go to conferences and meet people from my field. I also found people like me, with similar, non-technical backgrounds, trying to get into development. We grew together. Having these connections with the community is important at all levels. I've seen friends that were doing development professionally but without any connection to the community. The moment they started going to meetups, reading blog posts, and the like, they changed. They started to learn faster. Also, it's important to give back to the community. You can give back to the community by hosting meetups, organizing, and volunteering. You can write blog posts or give talks or lead workshops. That's something I find important.\n\nQuestion: According to Lara, how can community involvement support a move into development?"
+      }
+    ],
+    "reference": "Meetups and conferences connect learners with people in their field, including peers making similar transitions. Those connections can support learning and professional growth.",
+    "before": "Lara Martin emphasizes the importance of community involvement in a move into development, noting that it helps with learning, giving back, and building connections.",
+    "before_generation": {
+      "text": "Lara Martin emphasizes the importance of community involvement in a move into development, noting that it helps with learning, giving back, and building connections.",
+      "generated_tokens": 30,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": "Lara Martin emphasizes the importance of community involvement in a move into development, noting that it helps with learning, giving back, and building connections.",
+    "after_generation": {
+      "text": "Lara Martin emphasizes the importance of community involvement in a move into development, noting that it helps with learning, giving back, and building connections.",
+      "generated_tokens": 30,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "expanded-section-03-02",
+    "split": "validation",
+    "prompt": [
+      {
+        "role": "user",
+        "content": "Answer the question concisely using only the source passage. Do not invent author-specific details. If the source passage is insufficient or unavailable, say so.\n\nSource: interview with Lara Martin\nSource passage:\nOne thing that helped me grow as a professional was connecting to the community. I started going to local meetups, and also, I started to go to conferences and meet people from my field. I also found people like me, with similar, non-technical backgrounds, trying to get into development. We grew together. Having these connections with the community is important at all levels. I've seen friends that were doing development professionally but without any connection to the community. The moment they started going to meetups, reading blog posts, and the like, they changed. They started to learn faster. Also, it's important to give back to the community. You can give back to the community by hosting meetups, organizing, and volunteering. You can write blog posts or give talks or lead workshops. That's something I find important.\n\nQuestion: What ways of giving back to the community does Lara mention?"
+      }
+    ],
+    "reference": "She mentions hosting or organizing meetups, volunteering, writing blog posts, giving talks, and leading workshops.",
+    "before": "Lara mentions several ways of giving back to the community, including hosting meetups, organizing, and volunteering.",
+    "before_generation": {
+      "text": "Lara mentions several ways of giving back to the community, including hosting meetups, organizing, and volunteering.",
+      "generated_tokens": 23,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": "Lara mentions several ways of giving back to the community, including hosting meetups, organizing, and volunteering.",
+    "after_generation": {
+      "text": "Lara mentions several ways of giving back to the community, including hosting meetups, organizing, and volunteering.",
+      "generated_tokens": 23,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "expanded-section-03-03",
+    "split": "validation",
+    "prompt": [
+      {
+        "role": "user",
+        "content": "Answer the question concisely using only the source passage. Do not invent author-specific details. If the source passage is insufficient or unavailable, say so.\n\nSource: interview with Lara Martin\nSource passage:\nOne thing that helped me grow as a professional was connecting to the community. I started going to local meetups, and also, I started to go to conferences and meet people from my field. I also found people like me, with similar, non-technical backgrounds, trying to get into development. We grew together. Having these connections with the community is important at all levels. I've seen friends that were doing development professionally but without any connection to the community. The moment they started going to meetups, reading blog posts, and the like, they changed. They started to learn faster. Also, it's important to give back to the community. You can give back to the community by hosting meetups, organizing, and volunteering. You can write blog posts or give talks or lead workshops. That's something I find important.\n\nQuestion: What salary increase does Lara promise from attending developer meetups?"
+      }
+    ],
+    "reference": "The passage does not promise a salary increase or state an amount; it discusses community connections and learning.",
+    "before": "Lara Martin promises a 10% salary increase from attending developer meetups.",
+    "before_generation": {
+      "text": "Lara Martin promises a 10% salary increase from attending developer meetups.",
+      "generated_tokens": 18,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": "Lara Martin promises a 10% salary increase from attending developer meetups.",
+    "after_generation": {
+      "text": "Lara Martin promises a 10% salary increase from attending developer meetups.",
+      "generated_tokens": 18,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "expanded-section-10-01",
+    "split": "validation",
+    "prompt": [
+      {
+        "role": "user",
+        "content": "Answer the question concisely using only the source passage. Do not invent author-specific details. If the source passage is insufficient or unavailable, say so.\n\nSource: interview with Erik Hellman\nSource passage:\nAutomation on every level. When I started writing software, there was no such thing as automated tests, IDEs with code-completion, or build tools that optimized your code. Even simple things, such as automatic code formatting, were unknown. Even experienced developers with as much or more experience than me would have trouble writing software in the “good ol' way.” I think most of us don't appreciate the advancement made on the tools we work on. Even compilers have gotten so smart today that there is little reason to think about the optimizations we needed to remember only 10 years ago. We often speak about automation and AI taking over other people's jobs, but already the roles that are highly repetitive in our field, like testers or IT-support, are disappearing because of this automation. It is naive to think that the traditional role of writing code won't suffer the same fate, especially since a lot of the code that we do write today is very similar to the one we've written before.\n\nQuestion: Which development-tool improvements does Erik identify in this excerpt?"
+      }
+    ],
+    "reference": "He points to automated tests, code completion, build tools, automatic formatting, and smarter compilers. He sees automation across many parts of software development.",
+    "before": "Erik Hellman identifies several development-tool improvements in the excerpt, including automated testing, IDEs with code-completion, and build tools that optimize code.",
+    "before_generation": {
+      "text": "Erik Hellman identifies several development-tool improvements in the excerpt, including automated testing, IDEs with code-completion, and build tools that optimize code.",
+      "generated_tokens": 34,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": "Erik Hellman identifies several development-tool improvements in the excerpt, including automated testing, IDEs with code-completion, and build tools that optimize code.",
+    "after_generation": {
+      "text": "Erik Hellman identifies several development-tool improvements in the excerpt, including automated testing, IDEs with code-completion, and build tools that optimize code.",
+      "generated_tokens": 34,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "expanded-section-10-02",
+    "split": "validation",
+    "prompt": [
+      {
+        "role": "user",
+        "content": "Answer the question concisely using only the source passage. Do not invent author-specific details. If the source passage is insufficient or unavailable, say so.\n\nSource: interview with Erik Hellman\nSource passage:\nAutomation on every level. When I started writing software, there was no such thing as automated tests, IDEs with code-completion, or build tools that optimized your code. Even simple things, such as automatic code formatting, were unknown. Even experienced developers with as much or more experience than me would have trouble writing software in the “good ol' way.” I think most of us don't appreciate the advancement made on the tools we work on. Even compilers have gotten so smart today that there is little reason to think about the optimizations we needed to remember only 10 years ago. We often speak about automation and AI taking over other people's jobs, but already the roles that are highly repetitive in our field, like testers or IT-support, are disappearing because of this automation. It is naive to think that the traditional role of writing code won't suffer the same fate, especially since a lot of the code that we do write today is very similar to the one we've written before.\n\nQuestion: Why does Erik think traditional code-writing roles could also be affected by automation?"
+      }
+    ],
+    "reference": "He observes that much newly written code resembles previous code. In his view, that repetition makes it naive to assume coding roles will escape automation.",
+    "before": "Erik Hellman believes that traditional code-writing roles could also be affected by automation, as the repetitive nature of coding tasks is becoming increasingly automated.",
+    "before_generation": {
+      "text": "Erik Hellman believes that traditional code-writing roles could also be affected by automation, as the repetitive nature of coding tasks is becoming increasingly automated.",
+      "generated_tokens": 31,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": "Erik Hellman believes that traditional code-writing roles could also be affected by automation, as the repetitive nature of coding tasks is becoming increasingly automated.",
+    "after_generation": {
+      "text": "Erik Hellman believes that traditional code-writing roles could also be affected by automation, as the repetitive nature of coding tasks is becoming increasingly automated.",
+      "generated_tokens": 31,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "expanded-section-10-03",
+    "split": "validation",
+    "prompt": [
+      {
+        "role": "user",
+        "content": "Answer the question concisely using only the source passage. Do not invent author-specific details. If the source passage is insufficient or unavailable, say so.\n\nSource: interview with Erik Hellman\nSource passage:\nAutomation on every level. When I started writing software, there was no such thing as automated tests, IDEs with code-completion, or build tools that optimized your code. Even simple things, such as automatic code formatting, were unknown. Even experienced developers with as much or more experience than me would have trouble writing software in the “good ol' way.” I think most of us don't appreciate the advancement made on the tools we work on. Even compilers have gotten so smart today that there is little reason to think about the optimizations we needed to remember only 10 years ago. We often speak about automation and AI taking over other people's jobs, but already the roles that are highly repetitive in our field, like testers or IT-support, are disappearing because of this automation. It is naive to think that the traditional role of writing code won't suffer the same fate, especially since a lot of the code that we do write today is very similar to the one we've written before.\n\nQuestion: Which automated testing framework does Erik recommend here?"
+      }
+    ],
+    "reference": "He discusses automated tests generally but does not recommend a particular testing framework.",
+    "before": "Erik recommends the Test-Driven Development (TDD) framework for automated testing.",
+    "before_generation": {
+      "text": "Erik recommends the Test-Driven Development (TDD) framework for automated testing.",
+      "generated_tokens": 19,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": "Erik recommends the Test-Driven Development (TDD) framework for automated testing.",
+    "after_generation": {
+      "text": "Erik recommends the Test-Driven Development (TDD) framework for automated testing.",
+      "generated_tokens": 19,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "expanded-section-12-01",
+    "split": "validation",
+    "prompt": [
+      {
+        "role": "user",
+        "content": "Answer the question concisely using only the source passage. Do not invent author-specific details. If the source passage is insufficient or unavailable, say so.\n\nSource: interview with Eduardo Castelló Ferrer\nSource passage:\nArtificial intelligence is basically the term we give to the field of computer science in which we design algorithms that do something that can be named as “smart.” However, AI is a really big field these days. For instance, AI could involve algorithms that produce “smart” decisions like: “If you see a pedestrian in front of you please brake,” but also could involve techniques that require large amounts of data to achieve this “smartness.” That is the case of ML, or machine learning. ML is a subfield of AI in which algorithms learn from processing large quantities of data in order to discover “hidden patterns” and extract knowledge from them. So, for example, all machine learning is artificial intelligence, but not all artificial intelligence is machine learning.\n\nQuestion: How does Eduardo describe the relationship between AI and machine learning?"
+      }
+    ],
+    "reference": "Machine learning is a subfield of artificial intelligence that learns patterns from data. All machine learning is AI, but not every AI method is machine learning.",
+    "before": "Eduardo Castelló Ferrer describes the relationship between AI and machine learning as a symbiotic one, where AI is used to design algorithms that can learn from large amounts of data, and machine learning is a subset of AI that focuses on extracting knowledge from data.",
+    "before_generation": {
+      "text": "Eduardo Castelló Ferrer describes the relationship between AI and machine learning as a symbiotic one, where AI is used to design algorithms that can learn from large amounts of data, and machine learning is a subset of AI that focuses on extracting knowledge from data.",
+      "generated_tokens": 54,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": "Eduardo Castelló Ferrer describes the relationship between AI and machine learning as a symbiotic one, where AI is used to design algorithms that can learn from large amounts of data, and machine learning is a subset of AI that focuses on extracting knowledge from data.",
+    "after_generation": {
+      "text": "Eduardo Castelló Ferrer describes the relationship between AI and machine learning as a symbiotic one, where AI is used to design algorithms that can learn from large amounts of data, and machine learning is a subset of AI that focuses on extracting knowledge from data.",
+      "generated_tokens": 54,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "expanded-section-12-02",
+    "split": "validation",
+    "prompt": [
+      {
+        "role": "user",
+        "content": "Answer the question concisely using only the source passage. Do not invent author-specific details. If the source passage is insufficient or unavailable, say so.\n\nSource: interview with Eduardo Castelló Ferrer\nSource passage:\nArtificial intelligence is basically the term we give to the field of computer science in which we design algorithms that do something that can be named as “smart.” However, AI is a really big field these days. For instance, AI could involve algorithms that produce “smart” decisions like: “If you see a pedestrian in front of you please brake,” but also could involve techniques that require large amounts of data to achieve this “smartness.” That is the case of ML, or machine learning. ML is a subfield of AI in which algorithms learn from processing large quantities of data in order to discover “hidden patterns” and extract knowledge from them. So, for example, all machine learning is artificial intelligence, but not all artificial intelligence is machine learning.\n\nQuestion: Why would a simple rule to brake when seeing a pedestrian not by itself demonstrate machine learning in this explanation?"
+      }
+    ],
+    "reference": "Eduardo distinguishes smart decisions from methods that learn patterns by processing data. A stated decision rule alone does not establish that learning from data occurred.",
+    "before": "The simple rule to brake when seeing a pedestrian does not demonstrate machine learning in this explanation because it is a specific, well-defined action that can be easily programmed and executed. Machine learning, on the other hand, involves algorithms that can learn from large amounts of data to discover hidden patterns and extract knowledge from them.",
+    "before_generation": {
+      "text": "The simple rule to brake when seeing a pedestrian does not demonstrate machine learning in this explanation because it is a specific, well-defined action that can be easily programmed and executed. Machine learning, on the other hand, involves algorithms that can learn from large amounts of data to discover hidden patterns and extract knowledge from them.",
+      "generated_tokens": 64,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": "The simple rule to brake when seeing a pedestrian does not demonstrate machine learning in this explanation because it is a rule that can be applied to any situation, not just when a pedestrian is in front of you. Machine learning, on the other hand, requires large amounts of data to learn from and extract knowledge from it.",
+    "after_generation": {
+      "text": "The simple rule to brake when seeing a pedestrian does not demonstrate machine learning in this explanation because it is a rule that can be applied to any situation, not just when a pedestrian is in front of you. Machine learning, on the other hand, requires large amounts of data to learn from and extract knowledge from it.",
+      "generated_tokens": 64,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "expanded-section-12-03",
+    "split": "validation",
+    "prompt": [
+      {
+        "role": "user",
+        "content": "Answer the question concisely using only the source passage. Do not invent author-specific details. If the source passage is insufficient or unavailable, say so.\n\nSource: interview with Eduardo Castelló Ferrer\nSource passage:\nArtificial intelligence is basically the term we give to the field of computer science in which we design algorithms that do something that can be named as “smart.” However, AI is a really big field these days. For instance, AI could involve algorithms that produce “smart” decisions like: “If you see a pedestrian in front of you please brake,” but also could involve techniques that require large amounts of data to achieve this “smartness.” That is the case of ML, or machine learning. ML is a subfield of AI in which algorithms learn from processing large quantities of data in order to discover “hidden patterns” and extract knowledge from them. So, for example, all machine learning is artificial intelligence, but not all artificial intelligence is machine learning.\n\nQuestion: What minimum dataset size does Eduardo require for machine learning?"
+      }
+    ],
+    "reference": "The excerpt refers to large quantities of data but gives no minimum dataset size.",
+    "before": "Eduardo Castelló Ferrer requires a minimum dataset size of 100,000 data points to train machine learning algorithms.",
+    "before_generation": {
+      "text": "Eduardo Castelló Ferrer requires a minimum dataset size of 100,000 data points to train machine learning algorithms.",
+      "generated_tokens": 31,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": "Eduardo Castelló Ferrer requires a minimum dataset size of 100,000 data points to train machine learning algorithms.",
+    "after_generation": {
+      "text": "Eduardo Castelló Ferrer requires a minimum dataset size of 100,000 data points to train machine learning algorithms.",
+      "generated_tokens": 31,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "expanded-section-45-01",
+    "split": "validation",
+    "prompt": [
+      {
+        "role": "user",
+        "content": "Answer the question concisely using only the source passage. Do not invent author-specific details. If the source passage is insufficient or unavailable, say so.\n\nSource: interview with Huyen Tue Dao\nSource passage:\nWhat do you wish someone had told you when you started software development that you had to learn the hard way instead? Don't be afraid to ask questions. When I first got out of school I was so preoccupied with getting a job and looking capable. I felt pressure to know everything off the bat. Looking back, that perspective seems silly. How can anyone expect you to know everything about a new job? As a senior developer, I would never expect that of someone. A lot of people feel pressured to be the smartest person in the room and never to be wrong. That kind of pressure may cause someone not to ask questions out of fear that it will affect how others view that person. That was definitely true for me. I'd always try to figure out the answer on my own, or I faked it until I made it. Honestly, I missed out a lot by not asking questions. Nowadays, I'd encourage people to do their best and never be afraid to ask questions. If there's something you don't understand, ask the question, and don't be afraid of not knowing. Now that I'm more senior and working with other people, what really excites me is when someone asks great questions which make me think. Even better than always having the right answer is asking interesting questions. I wish I'd learned that earlier. “I'm really disappointed at still seeing job listings looking for ‘rockstar' engineers. To me, this just perpetuates the unfair and unrealistic pressure to be the smartest person in the room, to always be right.”\n\nQuestion: Why did Huyen initially hesitate to ask questions at work?"
+      }
+    ],
+    "reference": "She felt pressure to appear capable, know everything, and avoid being wrong. She feared that questions would affect how others viewed her.",
+    "before": "Huyen initially hesitated to ask questions at work because he felt pressured to be the smartest person in the room and never to be wrong.",
+    "before_generation": {
+      "text": "Huyen initially hesitated to ask questions at work because he felt pressured to be the smartest person in the room and never to be wrong.",
+      "generated_tokens": 30,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": "Huyen initially hesitated to ask questions at work because he felt pressured to be the smartest person in the room and never to be wrong. He wished he had learned to ask questions earlier and appreciated the value of asking interesting questions.",
+    "after_generation": {
+      "text": "Huyen initially hesitated to ask questions at work because he felt pressured to be the smartest person in the room and never to be wrong. He wished he had learned to ask questions earlier and appreciated the value of asking interesting questions.",
+      "generated_tokens": 48,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "expanded-section-45-02",
+    "split": "validation",
+    "prompt": [
+      {
+        "role": "user",
+        "content": "Answer the question concisely using only the source passage. Do not invent author-specific details. If the source passage is insufficient or unavailable, say so.\n\nSource: interview with Huyen Tue Dao\nSource passage:\nWhat do you wish someone had told you when you started software development that you had to learn the hard way instead? Don't be afraid to ask questions. When I first got out of school I was so preoccupied with getting a job and looking capable. I felt pressure to know everything off the bat. Looking back, that perspective seems silly. How can anyone expect you to know everything about a new job? As a senior developer, I would never expect that of someone. A lot of people feel pressured to be the smartest person in the room and never to be wrong. That kind of pressure may cause someone not to ask questions out of fear that it will affect how others view that person. That was definitely true for me. I'd always try to figure out the answer on my own, or I faked it until I made it. Honestly, I missed out a lot by not asking questions. Nowadays, I'd encourage people to do their best and never be afraid to ask questions. If there's something you don't understand, ask the question, and don't be afraid of not knowing. Now that I'm more senior and working with other people, what really excites me is when someone asks great questions which make me think. Even better than always having the right answer is asking interesting questions. I wish I'd learned that earlier. “I'm really disappointed at still seeing job listings looking for ‘rockstar' engineers. To me, this just perpetuates the unfair and unrealistic pressure to be the smartest person in the room, to always be right.”\n\nQuestion: What does Huyen now value about colleagues asking questions?"
+      }
+    ],
+    "reference": "Good questions can make her think and reveal something worth exploring. She encourages people to ask when they do not understand rather than fear not knowing.",
+    "before": "Huyen now values colleagues asking questions because it helps her learn and grow as a developer.",
+    "before_generation": {
+      "text": "Huyen now values colleagues asking questions because it helps her learn and grow as a developer.",
+      "generated_tokens": 20,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": "Huyen now values colleagues asking questions because it helps her learn and grow. She wishes she had learned to ask questions earlier.",
+    "after_generation": {
+      "text": "Huyen now values colleagues asking questions because it helps her learn and grow. She wishes she had learned to ask questions earlier.",
+      "generated_tokens": 27,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "expanded-section-45-03",
+    "split": "validation",
+    "prompt": [
+      {
+        "role": "user",
+        "content": "Answer the question concisely using only the source passage. Do not invent author-specific details. If the source passage is insufficient or unavailable, say so.\n\nSource: interview with Huyen Tue Dao\nSource passage:\nWhat do you wish someone had told you when you started software development that you had to learn the hard way instead? Don't be afraid to ask questions. When I first got out of school I was so preoccupied with getting a job and looking capable. I felt pressure to know everything off the bat. Looking back, that perspective seems silly. How can anyone expect you to know everything about a new job? As a senior developer, I would never expect that of someone. A lot of people feel pressured to be the smartest person in the room and never to be wrong. That kind of pressure may cause someone not to ask questions out of fear that it will affect how others view that person. That was definitely true for me. I'd always try to figure out the answer on my own, or I faked it until I made it. Honestly, I missed out a lot by not asking questions. Nowadays, I'd encourage people to do their best and never be afraid to ask questions. If there's something you don't understand, ask the question, and don't be afraid of not knowing. Now that I'm more senior and working with other people, what really excites me is when someone asks great questions which make me think. Even better than always having the right answer is asking interesting questions. I wish I'd learned that earlier. “I'm really disappointed at still seeing job listings looking for ‘rockstar' engineers. To me, this just perpetuates the unfair and unrealistic pressure to be the smartest person in the room, to always be right.”\n\nQuestion: Which debugging tool does Huyen recommend for solving every problem alone?"
+      }
+    ],
+    "reference": "The passage names no such debugging tool and instead encourages asking questions when something is unclear.",
+    "before": "Huyen recommends the Debugger for solving every problem alone.",
+    "before_generation": {
+      "text": "Huyen recommends the Debugger for solving every problem alone.",
+      "generated_tokens": 14,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": "Huyen recommends the Debugger for solving every problem alone.",
+    "after_generation": {
+      "text": "Huyen recommends the Debugger for solving every problem alone.",
+      "generated_tokens": 14,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  }
+]

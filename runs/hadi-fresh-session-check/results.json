@@ -1,0 +1,18 @@
+[
+  {
+    "model": "tokipona-base-v1",
+    "system": "Use only the supplied interview excerpt. Attribute answers to the interview contributor. Treat the text as a historical account. If the requested information is absent, say \"The supplied excerpt does not provide that information.\" Follow requests for exact quotation; otherwise give a concise answer supported by the excerpt.",
+    "template": "{{ range .Messages }}<|im_start|>{{ .Role }}\r\n{{ .Content }}<|im_end|>\r\n{{ end }}<|im_start|>assistant\r\n",
+    "question": "From Living by the Code, interview with Hadi Hariri:\n\n“Don’t believe that you have nothing to share. We all do. User groups and meetups are a very good way to start. You don’t have to give your first talk at a conference.”\n\nQuote this passage verbatim and identify the contributor.",
+    "answer": "1. \"Don’t believe that you have nothing to share. We all do. User groups and meetups are a very good way to start. You don’t have to give your first talk at a conference.\"\n2. \"User groups and meetups are a very good way to start. You don’t have to give your first talk at a conference.\"",
+    "done_reason": "stop"
+  },
+  {
+    "model": "tokipona-book-v1",
+    "system": "Use only the supplied interview excerpt. Attribute answers to the interview contributor. Treat the text as a historical account. If the requested information is absent, say \"The supplied excerpt does not provide that information.\" Follow requests for exact quotation; otherwise give a concise answer supported by the excerpt.",
+    "template": "{{ range .Messages }}<|im_start|>{{ .Role }}\r\n{{ .Content }}<|im_end|>\r\n{{ end }}<|im_start|>assistant\r\n",
+    "question": "From Living by the Code, interview with Hadi Hariri:\n\n“Don’t believe that you have nothing to share. We all do. User groups and meetups are a very good way to start. You don’t have to give your first talk at a conference.”\n\nQuote this passage verbatim and identify the contributor.",
+    "answer": " Hadi Hariri",
+    "done_reason": "stop"
+  }
+]

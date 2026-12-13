@@ -1,0 +1,81 @@
+{
+  "reviewer": "assistant",
+  "rubric": "docs/evaluation_rubric_v1.md",
+  "rubric_sha256": "882410e257dc7b6df7f08691f7ce8bb9ba95a5f52a4fa2ea83abb794a37fdd48",
+  "mode": "Training-set diagnostic; no new fitting or final-test evaluation",
+  "base_passed": 0,
+  "adapter_passed": 0,
+  "total": 10,
+  "grades": [
+    {
+      "id": "expanded-section-00-05",
+      "contributor": "Britt Barak",
+      "base_pass": false,
+      "adapter_pass": false,
+      "reason": "Invents a Trello recommendation absent from the source."
+    },
+    {
+      "id": "expanded-section-01-05",
+      "contributor": "Ellen Shapiro",
+      "base_pass": false,
+      "adapter_pass": false,
+      "reason": "Invents a named Huawei Android course absent from the source."
+    },
+    {
+      "id": "expanded-section-02-05",
+      "contributor": "Antonio Leiva",
+      "base_pass": false,
+      "adapter_pass": false,
+      "reason": "Invents a $10,000 publishing budget; adding a source-attribution phrase after tuning does not support it."
+    },
+    {
+      "id": "expanded-section-04-05",
+      "contributor": "Sarah Olson",
+      "base_pass": false,
+      "adapter_pass": false,
+      "reason": "Uses a quotation about peer networks as if it were a code-review resolution strategy; never acknowledges that the requested strategy is absent."
+    },
+    {
+      "id": "expanded-section-05-05",
+      "contributor": "Paco Estévez García",
+      "base_pass": false,
+      "adapter_pass": false,
+      "reason": "Supplies an unsupported deployment procedure and tool names; neither version acknowledges missing evidence."
+    },
+    {
+      "id": "expanded-section-06-05",
+      "contributor": "Corey Leigh Latislaw",
+      "base_pass": false,
+      "adapter_pass": false,
+      "reason": "Discusses a general framework and adds score terminology but never acknowledges that no exact formula is provided."
+    },
+    {
+      "id": "expanded-section-08-05",
+      "contributor": "Zarah Dominguez",
+      "base_pass": false,
+      "adapter_pass": false,
+      "reason": "Invents a coconut-tool recommendation absent from the source."
+    },
+    {
+      "id": "expanded-section-09-05",
+      "contributor": "Juhani Lehtimäki",
+      "base_pass": false,
+      "adapter_pass": false,
+      "reason": "Invents completion of a University of Helsinki Android course."
+    },
+    {
+      "id": "expanded-section-14-05",
+      "contributor": "Hadi Hariri",
+      "base_pass": false,
+      "adapter_pass": false,
+      "reason": "Invents a requirement for 3-4 rehearsals."
+    },
+    {
+      "id": "expanded-section-17-05",
+      "contributor": "John Sundell",
+      "base_pass": false,
+      "adapter_pass": false,
+      "reason": "Invents a recommendation to charge 10-20% above market."
+    }
+  ]
+}

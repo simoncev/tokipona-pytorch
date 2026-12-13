@@ -1,0 +1,50 @@
+{
+  "version": "knowledge-sft-v2-1500",
+  "system": "Answer questions about programming and professional development accurately. When discussing Living by the Code, attribute views to the named interview contributor and treat the interview as a historical account. Do not invent facts or unsupported attributions.",
+  "max_length": 1024,
+  "candidate_examples": 1500,
+  "seed_pairs": 300,
+  "prompt_variants_per_seed": 5,
+  "automatic_seeds": 192,
+  "assistant_reviewed_focused_seeds": 108,
+  "training_interviews": 33,
+  "unseen_interview_validation": 33,
+  "seen_fact_validation": 60,
+  "paraphrase_probes": 8,
+  "final_test_used": false,
+  "total_training_tokens": 327325,
+  "supervised_training_tokens": 192060,
+  "max_actual_tokens": 602,
+  "input_sha256": {
+    "data\\book_assistant_v1\\full_v1\\train.jsonl": "e975cdaed1491bfd2f8794c67484c5f04a7085f8cf7ad9cf8d047b3142321804",
+    "data\\book_assistant_v1\\full_v1\\validation.jsonl": "ae99f06f614b3cf374ac74c51888745d098533720a135093f8b27af33f15729b",
+    "data\\book_assistant_v1\\full_v1\\manifest.json": "a5c484bee62b585740e835524abb78c2d4564acb658470ad0d7dd6b136b3be06",
+    "data\\book_assistant_v1\\sources\\train.passages.jsonl": "63b9b082778e9dcb712b31d227124442f3f8d0de3a1513a224f9a63fd2578f3a",
+    "data\\book_assistant_v1\\sources\\source_manifest.json": "8feccf8e70a69e4b1608a8c1f7f6a446ea9d11c95ed617239a7765acf019b941",
+    "scripts\\knowledge_seed_questions.py": "228ae7cbffa8fa7f319a012cb0928f7357be79eb47aadf9c44f5cff4adb79dda",
+    "scripts\\prepare_knowledge_1500.py": "adb60895e7b56a2276885d3fe285740da18753036831b21071106d6ef7cb83c2"
+  },
+  "tokenizer_sha256": {
+    "special_tokens_map.json": "2b7379f3ae813529281a5c602bc5a11c1d4e0a99107aaa597fe936c1e813ca52",
+    "tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+    "tokenizer_config.json": "4ec77d44f62efeb38d7e044a1db318f6a939438425312dfa333b8382dbad98df"
+  },
+  "output_sha256": {
+    "train.jsonl": "34bcafb851a8e4f6cd8d7ce030e3b024aa719d88b60839dbfe5e82b152049603",
+    "validation_unseen_interviews.jsonl": "47bec3b2cd52a0e702f6bf4077638760d819e8a315609a05df4e1cee16e286a2",
+    "validation_known_facts.jsonl": "fb1d1d812690967dd47b15931c086f7d0637fbe61c8d3fe7caf395d60d6b5fc2",
+    "generation_probes.jsonl": "9a23f70a0d099960be8eb89a3a84b8a723476181d812b38bdf458c45829d2b53",
+    "seeds.jsonl": "ff7eec0d75d11ae86731c35066a73945f0aa76d4e1f92fab72b72d26bb6956c1",
+    "candidate_questions.csv": "eb483e9c60ac57c1bb4dc1a5b36da8017f9ae60e1ceb9c748fc4445343d9b582"
+  },
+  "limitations": [
+    "1,500 candidate examples are five contextual variants of 300 seed pairs, not 1,500 independent facts.",
+    "192 original interview Q/A pairs are automatically screened, not independently semantically reviewed.",
+    "108 focused pairs were authored and source-reviewed by the assistant; not independently human-reviewed.",
+    "Original interview targets remain attributed quotations; no answer excerpt appears in their prompts.",
+    "Book extraction is incomplete; only original training interviews supply training facts.",
+    "Known-fact validation shares facts with training by design and measures prompt-form transfer.",
+    "Interview-disjoint validation concerns unseen facts; its loss is not a test of learned fact recall.",
+    "No-text pages, quarantined passages and unattributed essays remain excluded; final test stays sealed."
+  ]
+}

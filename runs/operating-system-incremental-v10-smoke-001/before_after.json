@@ -1,0 +1,461 @@
+[
+  {
+    "id": "operating-system-problem-domain-q0",
+    "scope": "seen_training_question",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In Operating Systems: From 0 to 1: What is a problem domain?"
+      }
+    ],
+    "reference": "A problem domain is the part of the world the software must affect, including relevant devices, people and rules that the programmer must understand.",
+    "before": {
+      "text": "A problem domain is a set of well-defined problems to be solved, rather than a general category of problems.",
+      "generated_tokens": 24,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "A problem domain is a set of well-defined problems to be solved, rather than a general category of problems.",
+      "generated_tokens": 24,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "operating-system-section-hex-dump-q0",
+    "scope": "held_out_new_fact",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In Operating Systems: From 0 to 1: How can readelf show a section as a hex dump?"
+      }
+    ],
+    "reference": "Use readelf -x with a section name or section index and a file name to display that section as a hexadecimal dump.",
+    "before": {
+      "text": "Readelf displays the section's contents as a hex dump, allowing the reader to inspect its contents.",
+      "generated_tokens": 21,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "Readelf displays the section's contents as a hex dump, allowing the reader to inspect its contents.",
+      "generated_tokens": 21,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "operating-system-problem-domain-q5",
+    "scope": "held_out_paraphrase",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In Operating Systems: From 0 to 1: What does the author mean by the world in which software produces effects?"
+      }
+    ],
+    "reference": "A problem domain is the part of the world the software must affect, including relevant devices, people and rules that the programmer must understand.",
+    "before": {
+      "text": "The author means that software effects the world around it, not just the computer.",
+      "generated_tokens": 17,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "The author means that software effects the world around it, not just the computer.",
+      "generated_tokens": 17,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "kwv2-prior-dev-00",
+    "scope": "v3_retention",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In Living by the Code: Which personal traits does Britt Barak associate with good leadership?"
+      }
+    ],
+    "reference": "Britt Barak emphasizes empathy and humility, together with a balance between vision and execution.",
+    "before": {
+      "text": "Britt Barak says good leadership involves a combination of skills and qualities, including the ability to inspire and motivate people.",
+      "generated_tokens": 25,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "Britt Barak says good leadership involves a combination of skills and qualities, including the ability to inspire and motivate people.",
+      "generated_tokens": 25,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "kwv2-prior-dev-01",
+    "scope": "v3_retention",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In Living by the Code: Where could a new speaker begin, following Hadi Hariri’s advice?"
+      }
+    ],
+    "reference": "Hadi Hariri recommends starting with user groups and meetups; the first talk does not have to be at a conference.",
+    "before": {
+      "text": "Hadi Hariri suggested starting with a small, practical project and then gradually expanding to more complex topics.",
+      "generated_tokens": 22,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "Hadi Hariri suggested starting with a small, practical project and then gradually expanding to more complex topics.",
+      "generated_tokens": 22,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "second-age-p030-f00-forward",
+    "scope": "v4_seen_retention",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In The Second Age of Computer Science: When was the original ALGOL 68 report published?"
+      }
+    ],
+    "reference": "1969.",
+    "before": {
+      "text": "1968.",
+      "generated_tokens": 6,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "1968.",
+      "generated_tokens": 6,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "second-age-p030-f01-forward",
+    "scope": "v4_seen_retention",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In The Second Age of Computer Science: Where was the original ALGOL 68 report published?"
+      }
+    ],
+    "reference": "In the journal Numerische Mathematik.",
+    "before": {
+      "text": "In the Journal of the ACM.",
+      "generated_tokens": 8,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "In the Journal of the ACM.",
+      "generated_tokens": 8,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "algorithms-p033-f00-forward",
+    "scope": "v5_seen_retention",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In Design and Analysis of Algorithms: A Contemporary Perspective: What does uniform-cost analysis assume about arithmetic operations?"
+      }
+    ],
+    "reference": "Each arithmetic operation has constant cost regardless of operand length.",
+    "before": {
+      "text": "The algorithm runs at the same cost for each arithmetic operation, not necessarily at the same cost for each arithmetic operation.",
+      "generated_tokens": 24,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "The algorithm runs at the same cost for each arithmetic operation, not necessarily at the same cost for each arithmetic operation.",
+      "generated_tokens": 24,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "algorithms-p048-f00-forward",
+    "scope": "v5_seen_retention",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In Design and Analysis of Algorithms: A Contemporary Perspective: What does linearity of expectation say about a sum of random variables?"
+      }
+    ],
+    "reference": "The expectation of the sum equals the sum of their expectations.",
+    "before": {
+      "text": "The linearity of expectation says the sum of independent random variables is also independent and has the same expectation.",
+      "generated_tokens": 22,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "The linearity of expectation says the sum of independent random variables is also independent and has the same expectation.",
+      "generated_tokens": 22,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "age-algorithms-p009-f00-forward",
+    "scope": "v6_seen_retention",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In The Age of Algorithms: Where do the authors see algorithms affecting everyday life?"
+      }
+    ],
+    "reference": "In work, social interaction, health care, transportation, commerce and industry.",
+    "before": {
+      "text": "In their book, they say algorithms are ubiquitous in modern life, from smartphones to smart homes.",
+      "generated_tokens": 20,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "In their book, they say algorithms are ubiquitous in modern life, from smartphones to smart homes.",
+      "generated_tokens": 20,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "age-algorithms-p013-f00-forward",
+    "scope": "v6_seen_retention",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In The Age of Algorithms: Why does a practiced baker not reinvent bread making each day?"
+      }
+    ],
+    "reference": "The baker has learned and remembers a repeatable recipe.",
+    "before": {
+      "text": "A baker does not reinvent bread making each day; he or she knows the recipe and knows the ingredients.",
+      "generated_tokens": 23,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "A baker does not reinvent bread making each day; he or she knows the recipe and knows the ingredients.",
+      "generated_tokens": 23,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "computability-tractable-q0",
+    "scope": "v7_seen_retention",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In What Can Be Computed?: What does tractable mean?"
+      }
+    ],
+    "reference": "A tractable problem can be solved efficiently; practical efficiency matters, not just the existence of a solution program.",
+    "before": {
+      "text": "A tractable problem is one that can be solved by a finite number of steps, rather than requiring an infinite amount of time or memory.",
+      "generated_tokens": 29,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "A tractable problem is one that can be solved by a finite number of steps, rather than requiring an infinite amount of time or memory.",
+      "generated_tokens": 29,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "computability-computability-boundary-q0",
+    "scope": "v7_seen_retention",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In What Can Be Computed?: What boundary does computability theory study?"
+      }
+    ],
+    "reference": "Computability theory studies the boundary between problems that programs can solve and problems that no program can solve in general.",
+    "before": {
+      "text": "Computability theory studies the limits of what can be computed by a given formal system.",
+      "generated_tokens": 18,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "Computability theory studies the limits of what can be computed by a given formal system.",
+      "generated_tokens": 18,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "algorithmic-math-algorithm-prescription-q0",
+    "scope": "v8_seen_retention",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In Algorithmic Mathematics: What must an algorithm specify?"
+      }
+    ],
+    "reference": "An algorithm specifies admissible inputs, ordered computational steps, and its termination and output conditions.",
+    "before": {
+      "text": "An algorithm specifies a finite finite-state finite-state transition table.",
+      "generated_tokens": 15,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "An algorithm specifies a finite finite-state finite-state transition table.",
+      "generated_tokens": 15,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "algorithmic-math-injective-q0",
+    "scope": "v8_seen_retention",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In Algorithmic Mathematics: What does injective mean?"
+      }
+    ],
+    "reference": "An injective function maps different domain elements to different outputs.",
+    "before": {
+      "text": "An injective function maps each input to a unique output, never mapping the same input to the same output.",
+      "generated_tokens": 23,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "An injective function maps each input to a unique output, never mapping the same input to the same output.",
+      "generated_tokens": 23,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "math-thinking-logical-thinking-q0",
+    "scope": "v9_seen_retention",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In Essentials of Mathematical Thinking: What is the chief feature of mathematical thinking according to the author?"
+      }
+    ],
+    "reference": "The author identifies logical reasoning as the chief feature of mathematical thinking, making conclusions dependable and verifiable.",
+    "before": {
+      "text": "The author says mathematical thinking is systematic and systematic.",
+      "generated_tokens": 11,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "The author says mathematical thinking is systematic and systematic.",
+      "generated_tokens": 11,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "math-thinking-cut-and-choose-q0",
+    "scope": "v9_seen_retention",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In Essentials of Mathematical Thinking: What classical procedure does the author suggest for two people dividing cake?"
+      }
+    ],
+    "reference": "For two-person cake division, one person cuts and the other chooses a piece, giving the cutter an incentive to divide fairly by their own valuation.",
+    "before": {
+      "text": "Two people divide a cake equally between them.",
+      "generated_tokens": 10,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "Two people divide a cake equally between them.",
+      "generated_tokens": 10,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  }
+]

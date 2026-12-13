@@ -1,0 +1,11 @@
+{
+  "matches": true,
+  "id": "second-age-p030-f00-forward",
+  "adapter_sha256": "8f279c6945338a725be6252d0b14202051cd7ec3bb38046c7e4589bb199993f2",
+  "generation": {
+    "text": "1968.",
+    "generated_tokens": 6,
+    "ended_with_eos": true,
+    "hit_token_limit": false
+  }
+}

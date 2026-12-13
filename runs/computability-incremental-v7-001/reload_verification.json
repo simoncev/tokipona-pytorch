@@ -1,0 +1,11 @@
+{
+  "matches": true,
+  "id": "computability-tractable-q0",
+  "adapter_sha256": "1bcde1805d9a15a6c63ddb050737b1611aef6ebaeeff53c491330bffae4a1fea",
+  "generation": {
+    "text": "A tractable problem is one that can be solved by a computer program, not necessarily by human computation.",
+    "generated_tokens": 22,
+    "ended_with_eos": true,
+    "hit_token_limit": false
+  }
+}

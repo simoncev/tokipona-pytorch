@@ -1,0 +1,22 @@
+{
+  "id": "0ec16038fb0548e1a064c6580be3bdf4",
+  "utc": "2026-12-12T18:09:37.489578+00:00",
+  "question": "hello",
+  "model": "tokipona-quantum-concepts-v1:latest",
+  "checker": "tokipona-quantum-concepts-v1:latest",
+  "mode": "quote",
+  "model_digest": "2226cf8d42de6e5a5d9b86288c5fc5314926677bfecd2ebb084962d7018b7e16",
+  "checker_digest": "2226cf8d42de6e5a5d9b86288c5fc5314926677bfecd2ebb084962d7018b7e16",
+  "index_sha256": "09fa3f4c45e2e70d02aef1154ad322a1a0b6914b58e5af36b0b1f990d6817f1f",
+  "sources": [],
+  "trace": [
+    {
+      "stage": "catalog"
+    }
+  ],
+  "claims": [],
+  "status": "catalog",
+  "answer": "Hello! There are 13 books in the project catalog.\n\n1. Algorithmic Mathematics [searchable here]\n2. Design and Analysis of Algorithms: A Contemporary Perspective [searchable here]\n3. Essentials of Mathematical Thinking [searchable here]\n4. Learn to Code by Solving Problems: A Python Programming Primer\n5. Living by the Code [searchable here]\n6. Operating System Concepts, 10th Edition\n7. Operating Systems: From 0 to 1 [searchable here]\n8. Quantum Computing Concepts\n9. The Age of Algorithms [searchable here]\n10. The Programmer's Brain\n11. The Second Age of Computer Science: From ALGOL Genes to Neural Nets [searchable here]\n12. The Secret Life of Programs\n13. What Can Be Computed? [searchable here]\n\nPrompt template\nIn [book title], [what / why / where / when / how / which] [specific question]?\n\nExample\nIn Living by the Code, where does Hadi Hariri suggest starting to gain public-speaking experience?",
+  "caveat": "",
+  "elapsed_seconds": 0.02
+}

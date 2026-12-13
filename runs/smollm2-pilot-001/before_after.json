@@ -1,0 +1,54 @@
+[
+  {
+    "id": "lbtc-pilot-001",
+    "split": "train",
+    "prompt": [
+      {
+        "role": "user",
+        "content": "According to Britt Barak, how can a technical leader balance vision with execution?"
+      }
+    ],
+    "reference": "Connect the wider goal to a practical plan while leaving room for teammates to contribute. Listen to both the team and management, and understand enough detail to judge what is feasible. As responsibilities change, adjust how much attention goes to strategy and implementation while retaining the ability to move between them.",
+    "before": "According to Britt Barak, a technical leader must balance vision with execution by following these key principles:\n\n1. **Vision**: A technical leader must have a clear vision for the company's future. This vision should be based on the company's mission, values, and goals. It should be specific, measurable, achievable, relevant, and time-bound (SMART).\n\n2. **Vision",
+    "after": "According to Britt Barak, a technical leader must balance vision with execution by following these key principles:\n\n1. **Vision**: A technical leader must have a clear vision for the company's future. This vision should be based on the company's mission, values, and goals. It should be specific, measurable, achievable, relevant, and time-bound (SMART).\n\n2. **Vision"
+  },
+  {
+    "id": "lbtc-pilot-002",
+    "split": "train",
+    "prompt": [
+      {
+        "role": "user",
+        "content": "I am a developer considering Developer Relations. What gradual transition does Britt Barak recommend?"
+      }
+    ],
+    "reference": "Build a solid engineering foundation, then try activities such as writing, speaking, creating libraries, or helping a developer community alongside your development work. Learn which activities suit you and develop a professional network. Shift toward an advocacy role once you have relevant experience, keeping some development work in your routine.",
+    "before": "As a helpful AI assistant named SmolLM, I'm here to assist you in your development journey. Here's a gentle transition guide from Britt Barak:\n\n1. **Start with the basics**: Begin by learning the fundamentals of your programming language. Understand the syntax, data types, control structures, and functions. This will help you build a solid foundation.\n\n2. **Learn the basics",
+    "after": "As a helpful AI assistant named SmolLM, I'm here to assist you in your development journey. Here's a gentle transition guide from Britt Barak:\n\n1. **Start with the basics**: Begin by learning the fundamentals of your programming language. Understand the syntax, data types, control structures, and functions. This will help you build a solid foundation.\n\n2. **Learn the basics"
+  },
+  {
+    "id": "lbtc-pilot-007",
+    "split": "validation",
+    "prompt": [
+      {
+        "role": "user",
+        "content": "According to Lara Martin, what can help someone move from QA or a nontechnical background into development?"
+      }
+    ],
+    "reference": "Connect with a developer community through meetups and conferences, including people making similar career changes. Those relationships can support learning and professional growth. Contributing back through volunteering, organizing, writing, or teaching can also be valuable.",
+    "before": "Lara Martin: Great question! For someone with a non-technical background, transitioning into development can be challenging, but there are several strategies that can help.\n\n1. **Take Online Courses**: Online courses can be a great way to learn the basics of software development. Websites like Coursera, Udemy, and edX offer a wide range of courses on topics like programming languages,",
+    "after": "Lara Martin: Great question! For someone with a non-technical background, transitioning into development can be challenging, but there are several strategies that can help.\n\n1. **Take Online Courses**: Online courses can be a great way to learn the basics of software development. Websites like Coursera, Udemy, and edX offer a wide range of courses on topics like programming languages,"
+  },
+  {
+    "id": "lbtc-pilot-008",
+    "split": "validation",
+    "prompt": [
+      {
+        "role": "user",
+        "content": "Why does Lara Martin recommend communication practice for programmers?"
+      }
+    ],
+    "reference": "Development involves communicating with people as well as writing code. She recommends practicing through training, reading, and teaching junior developers. Teaching also helps deepen the teacher's understanding.",
+    "before": "Lara Martin recommends communication practice for programmers because it helps them to:\n\n1. Clarify their thoughts: By communicating with others, programmers can clarify their thoughts and ensure they are on the same page.\n\n2. Build trust: Effective communication helps build trust with colleagues, clients, and other stakeholders.\n\n3. Reduce misunderstandings: Clear communication reduces misunderstandings and miscommunications, which can lead to errors",
+    "after": "Lara Martin recommends communication practice for programmers because it helps them to:\n\n1. Clarify their thoughts: By communicating with others, programmers can clarify their thoughts and ensure they are on the same page.\n\n2. Build trust: Effective communication helps build trust with colleagues, clients, and other stakeholders.\n\n3. Reduce misunderstandings: Clear communication reduces misunderstandings and miscommunications, which can lead to errors"
+  }
+]

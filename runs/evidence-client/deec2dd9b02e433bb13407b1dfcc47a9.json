@@ -1,0 +1,23 @@
+{
+  "id": "deec2dd9b02e433bb13407b1dfcc47a9",
+  "utc": "2026-12-12T12:13:44.574570+00:00",
+  "question": "What is qbit?",
+  "model": "tokipona-quantum-concepts-v1:latest",
+  "checker": "tokipona-quantum-concepts-v1:latest",
+  "mode": "quote",
+  "model_digest": "2226cf8d42de6e5a5d9b86288c5fc5314926677bfecd2ebb084962d7018b7e16",
+  "checker_digest": "2226cf8d42de6e5a5d9b86288c5fc5314926677bfecd2ebb084962d7018b7e16",
+  "index_sha256": "09fa3f4c45e2e70d02aef1154ad322a1a0b6914b58e5af36b0b1f990d6817f1f",
+  "sources": [],
+  "trace": [
+    {
+      "stage": "retrieve",
+      "sources": []
+    }
+  ],
+  "claims": [],
+  "status": "excerpts_only",
+  "answer": "No matching passage was found in the available training-source index.",
+  "caveat": "Quote matching checks provenance. Model review is fallible and is not independent factual verification.",
+  "elapsed_seconds": 0.01
+}

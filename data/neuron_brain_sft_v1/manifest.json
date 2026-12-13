@@ -1,0 +1,24 @@
+{
+  "title": "From Neuron to Brain, Fifth Edition",
+  "system": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient.",
+  "learning_rate": 2e-05,
+  "expected_steps": 306,
+  "new_train_examples": 24,
+  "replay_examples": 129,
+  "output_sha256": {
+    "train_new.jsonl": "d91da1d5e0878da59d465f8b37a65cb42d06ef0f425e3962aeb5bd27c1e7470b",
+    "validation_held_cards.jsonl": "cd3c5a522cd4231209f0be175f4cd1183174afb10c7b1c2af7f631f0295fa8af",
+    "validation_paraphrases.jsonl": "efd46d9eb5d7ccc5327fab7b2f0e2fadf98bcf97b6e785461a92ed8663987438",
+    "validation_seen.jsonl": "2286f8fdd635523cf2621c26f68cff05de6c423dec2aa7d73d8c155ddcaede5e",
+    "training.jsonl": "1b61ae579ad358977315be1119ac0601cf2991a1af5fb435a9c417b53f7bd44f",
+    "validation_retention.jsonl": "a885d230557175d8108ee06e51f8f6ef3e12525ac325aa2158e857ece1a37e54"
+  },
+  "input_sha256": {
+    "scripts\\prepare_neuron_brain.py": "b174def7a082815a1a4c5ba1b0637954a12cc16dcc6369594e8c7044ca23ab9f",
+    "book_sources\\From Neuron to Brain, Fifth Editio.pdf": "4dd3019637aa69c67b0bd3511d2345e73ec5c6364ec6079ca685dc2cfac8aad0",
+    "data\\rust_language_sft_v1\\training.jsonl": "64a430d0ceb2be6a74611984a179f0adae5380e986910b2fbb80d54be1d82827",
+    "data\\learn_to_code_sft_v1\\manifest.json": "b0756e8cb891d1a91d70f2d2494927446b9d166ee6ccd56f517f1df450d89b90",
+    "data\\learn_to_code_sft_v1\\validation_retention.jsonl": "a885d230557175d8108ee06e51f8f6ef3e12525ac325aa2158e857ece1a37e54"
+  },
+  "evaluation_note": "AI connections are interpretive analogies grounded in neuroscience passages. Separate-page held cards, reserved wordings, seen examples and earlier-book retention are evaluated separately. Lower loss does not establish factual accuracy."
+}

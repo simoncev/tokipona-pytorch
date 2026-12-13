@@ -1,0 +1,11 @@
+{
+  "matches": true,
+  "id": "operating-system-problem-domain-q0",
+  "adapter_sha256": "7181723fec9d76c238850be32af04ae03fdbae14934cc789b1250382be2af875",
+  "generation": {
+    "text": "A problem domain is a set of well-defined problems to which a solution is sought.",
+    "generated_tokens": 19,
+    "ended_with_eos": true,
+    "hit_token_limit": false
+  }
+}

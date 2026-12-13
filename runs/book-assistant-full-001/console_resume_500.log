@@ -1,0 +1,262 @@
+data\book_assistant_v1\full_v1\train.jsonl: 742 examples, 0 skipped with no usable targets
+data\book_assistant_v1\full_v1\validation.jsonl: 94 examples, 0 skipped with no usable targets
+{"loss": 0.0156, "grad_norm": 0.03382479399442673, "learning_rate": 0.0003, "epoch": 0.6873315363881402, "pid": 15936, "step": 510, "elapsed_seconds": 26.66, "rss_mb": 1894.0}
+{'loss': 0.0156, 'grad_norm': 0.03382479399442673, 'learning_rate': 0.0003, 'epoch': 0.6873315363881402}
+{"loss": 0.0357, "grad_norm": 0.060656704008579254, "learning_rate": 0.0003, "epoch": 0.7008086253369272, "pid": 15936, "step": 520, "elapsed_seconds": 53.47, "rss_mb": 1884.3}
+{'loss': 0.0357, 'grad_norm': 0.060656704008579254, 'learning_rate': 0.0003, 'epoch': 0.7008086253369272}
+{"loss": 0.0137, "grad_norm": 0.11313552409410477, "learning_rate": 0.0003, "epoch": 0.7142857142857143, "pid": 15936, "step": 530, "elapsed_seconds": 89.97, "rss_mb": 1933.4}
+{'loss': 0.0137, 'grad_norm': 0.11313552409410477, 'learning_rate': 0.0003, 'epoch': 0.7142857142857143}
+{"loss": 0.0171, "grad_norm": 0.09458601474761963, "learning_rate": 0.0003, "epoch": 0.7277628032345014, "pid": 15936, "step": 540, "elapsed_seconds": 118.95, "rss_mb": 1915.1}
+{'loss': 0.0171, 'grad_norm': 0.09458601474761963, 'learning_rate': 0.0003, 'epoch': 0.7277628032345014}
+{"loss": 0.0164, "grad_norm": 0.015686342492699623, "learning_rate": 0.0003, "epoch": 0.7412398921832885, "pid": 15936, "step": 550, "elapsed_seconds": 143.92, "rss_mb": 1859.3}
+{'loss': 0.0164, 'grad_norm': 0.015686342492699623, 'learning_rate': 0.0003, 'epoch': 0.7412398921832885}
+{"loss": 0.3129, "grad_norm": 0.014970123767852783, "learning_rate": 0.0003, "epoch": 0.7547169811320755, "pid": 15936, "step": 560, "elapsed_seconds": 168.26, "rss_mb": 1911.8}
+{'loss': 0.3129, 'grad_norm': 0.014970123767852783, 'learning_rate': 0.0003, 'epoch': 0.7547169811320755}
+{"loss": 0.0211, "grad_norm": 0.029140694066882133, "learning_rate": 0.0003, "epoch": 0.7681940700808625, "pid": 15936, "step": 570, "elapsed_seconds": 202.02, "rss_mb": 1927.9}
+{'loss': 0.0211, 'grad_norm': 0.029140694066882133, 'learning_rate': 0.0003, 'epoch': 0.7681940700808625}
+{"loss": 0.0179, "grad_norm": 0.037273701280355453, "learning_rate": 0.0003, "epoch": 0.7816711590296496, "pid": 15936, "step": 580, "elapsed_seconds": 233.88, "rss_mb": 1880.6}
+{'loss': 0.0179, 'grad_norm': 0.037273701280355453, 'learning_rate': 0.0003, 'epoch': 0.7816711590296496}
+{"loss": 0.2836, "grad_norm": 0.14911094307899475, "learning_rate": 0.0003, "epoch": 0.7951482479784366, "pid": 15936, "step": 590, "elapsed_seconds": 260.42, "rss_mb": 1861.2}
+{'loss': 0.2836, 'grad_norm': 0.14911094307899475, 'learning_rate': 0.0003, 'epoch': 0.7951482479784366}
+{"loss": 0.0227, "grad_norm": 0.0404648557305336, "learning_rate": 0.0003, "epoch": 0.8086253369272237, "pid": 15936, "step": 600, "elapsed_seconds": 289.68, "rss_mb": 1934.7}
+{'loss': 0.0227, 'grad_norm': 0.0404648557305336, 'learning_rate': 0.0003, 'epoch': 0.8086253369272237}
+{"loss": 0.016, "grad_norm": 0.07900816202163696, "learning_rate": 0.0003, "epoch": 0.8221024258760108, "pid": 15936, "step": 610, "elapsed_seconds": 330.58, "rss_mb": 1880.0}
+{'loss': 0.016, 'grad_norm': 0.07900816202163696, 'learning_rate': 0.0003, 'epoch': 0.8221024258760108}
+{"loss": 0.0117, "grad_norm": 0.028777366504073143, "learning_rate": 0.0003, "epoch": 0.8355795148247979, "pid": 15936, "step": 620, "elapsed_seconds": 367.77, "rss_mb": 1928.3}
+{'loss': 0.0117, 'grad_norm': 0.028777366504073143, 'learning_rate': 0.0003, 'epoch': 0.8355795148247979}
+{"loss": 0.0156, "grad_norm": 0.08335564285516739, "learning_rate": 0.0003, "epoch": 0.8490566037735849, "pid": 15936, "step": 630, "elapsed_seconds": 401.42, "rss_mb": 1879.6}
+{'loss': 0.0156, 'grad_norm': 0.08335564285516739, 'learning_rate': 0.0003, 'epoch': 0.8490566037735849}
+{"loss": 0.0224, "grad_norm": 0.11226683109998703, "learning_rate": 0.0003, "epoch": 0.862533692722372, "pid": 15936, "step": 640, "elapsed_seconds": 431.17, "rss_mb": 1934.9}
+{'loss': 0.0224, 'grad_norm': 0.11226683109998703, 'learning_rate': 0.0003, 'epoch': 0.862533692722372}
+{"loss": 0.0117, "grad_norm": 0.028902171179652214, "learning_rate": 0.0003, "epoch": 0.876010781671159, "pid": 15936, "step": 650, "elapsed_seconds": 466.17, "rss_mb": 1942.1}
+{'loss': 0.0117, 'grad_norm': 0.028902171179652214, 'learning_rate': 0.0003, 'epoch': 0.876010781671159}
+{"loss": 0.0127, "grad_norm": 0.08662146329879761, "learning_rate": 0.0003, "epoch": 0.889487870619946, "pid": 15936, "step": 660, "elapsed_seconds": 496.79, "rss_mb": 1923.6}
+{'loss': 0.0127, 'grad_norm': 0.08662146329879761, 'learning_rate': 0.0003, 'epoch': 0.889487870619946}
+{"loss": 0.0296, "grad_norm": 0.00970540288835764, "learning_rate": 0.0003, "epoch": 0.9029649595687331, "pid": 15936, "step": 670, "elapsed_seconds": 533.2, "rss_mb": 1890.1}
+{'loss': 0.0296, 'grad_norm': 0.00970540288835764, 'learning_rate': 0.0003, 'epoch': 0.9029649595687331}
+{"loss": 0.0102, "grad_norm": 0.11159734427928925, "learning_rate": 0.0003, "epoch": 0.9164420485175202, "pid": 15936, "step": 680, "elapsed_seconds": 567.37, "rss_mb": 1931.5}
+{'loss': 0.0102, 'grad_norm': 0.11159734427928925, 'learning_rate': 0.0003, 'epoch': 0.9164420485175202}
+{"loss": 0.0185, "grad_norm": 0.07559538632631302, "learning_rate": 0.0003, "epoch": 0.9299191374663073, "pid": 15936, "step": 690, "elapsed_seconds": 593.79, "rss_mb": 1885.4}
+{'loss': 0.0185, 'grad_norm': 0.07559538632631302, 'learning_rate': 0.0003, 'epoch': 0.9299191374663073}
+{"loss": 0.0167, "grad_norm": 0.29154539108276367, "learning_rate": 0.0003, "epoch": 0.9433962264150944, "pid": 15936, "step": 700, "elapsed_seconds": 622.25, "rss_mb": 1880.8}
+{'loss': 0.0167, 'grad_norm': 0.29154539108276367, 'learning_rate': 0.0003, 'epoch': 0.9433962264150944}
+{"loss": 0.273, "grad_norm": 1.6809272766113281, "learning_rate": 0.0003, "epoch": 0.9568733153638814, "pid": 15936, "step": 710, "elapsed_seconds": 654.77, "rss_mb": 1877.0}
+{'loss': 0.273, 'grad_norm': 1.6809272766113281, 'learning_rate': 0.0003, 'epoch': 0.9568733153638814}
+{"loss": 0.1712, "grad_norm": 0.030639290809631348, "learning_rate": 0.0003, "epoch": 0.9703504043126685, "pid": 15936, "step": 720, "elapsed_seconds": 683.08, "rss_mb": 1865.0}
+{'loss': 0.1712, 'grad_norm': 0.030639290809631348, 'learning_rate': 0.0003, 'epoch': 0.9703504043126685}
+{"loss": 0.0165, "grad_norm": 0.03373732045292854, "learning_rate": 0.0003, "epoch": 0.9838274932614556, "pid": 15936, "step": 730, "elapsed_seconds": 716.16, "rss_mb": 1918.8}
+{'loss': 0.0165, 'grad_norm': 0.03373732045292854, 'learning_rate': 0.0003, 'epoch': 0.9838274932614556}
+{"loss": 0.0146, "grad_norm": 0.016553081572055817, "learning_rate": 0.0003, "epoch": 0.9973045822102425, "pid": 15936, "step": 740, "elapsed_seconds": 750.01, "rss_mb": 1867.8}
+{'loss': 0.0146, 'grad_norm': 0.016553081572055817, 'learning_rate': 0.0003, 'epoch': 0.9973045822102425}
+{"eval_loss": 0.15280187129974365, "eval_runtime": 187.388, "eval_samples_per_second": 0.502, "eval_steps_per_second": 0.502, "epoch": 1.0, "pid": 15936, "step": 742, "elapsed_seconds": 945.23, "rss_mb": 1941.4}
+{'eval_loss': 0.15280187129974365, 'eval_runtime': 187.388, 'eval_samples_per_second': 0.502, 'eval_steps_per_second': 0.502, 'epoch': 1.0}
+{"train_runtime": 943.4004, "train_samples_per_second": 0.787, "train_steps_per_second": 0.787, "total_flos": 747415677360000.0, "train_loss": 0.018876841668330757, "epoch": 1.0, "pid": 15936, "step": 742, "elapsed_seconds": 945.23, "rss_mb": 1941.4}
+{'train_runtime': 943.4004, 'train_samples_per_second': 0.787, 'train_steps_per_second': 0.787, 'train_loss': 0.018876841668330757, 'epoch': 1.0}
+Tuned: book-chat-012-answerable
+Tuned: book-chat-012-missing_evidence
+Tuned: book-chat-013-answerable
+Tuned: book-chat-014-answerable
+Tuned: book-chat-014-missing_evidence
+Tuned: book-chat-017-answerable
+Tuned: book-chat-018-answerable
+Tuned: book-chat-019-answerable
+{
+  "stage": "supervised LoRA",
+  "device": "cpu",
+  "dtype": "float32",
+  "epochs": 1,
+  "threads": 4,
+  "train_examples": 742,
+  "validation_examples": 94,
+  "final_test_used": false,
+  "settings": {
+    "output_dir": "runs\\book-assistant-full-001\\checkpoints",
+    "overwrite_output_dir": false,
+    "do_train": false,
+    "do_eval": true,
+    "do_predict": false,
+    "eval_strategy": "epoch",
+    "prediction_loss_only": false,
+    "per_device_train_batch_size": 1,
+    "per_device_eval_batch_size": 1,
+    "per_gpu_train_batch_size": null,
+    "per_gpu_eval_batch_size": null,
+    "gradient_accumulation_steps": 1,
+    "eval_accumulation_steps": null,
+    "eval_delay": 0,
+    "torch_empty_cache_steps": null,
+    "learning_rate": 0.0003,
+    "weight_decay": 0.0,
+    "adam_beta1": 0.9,
+    "adam_beta2": 0.999,
+    "adam_epsilon": 1e-08,
+    "max_grad_norm": 1.0,
+    "num_train_epochs": 1,
+    "max_steps": -1,
+    "lr_scheduler_type": "constant",
+    "lr_scheduler_kwargs": null,
+    "warmup_ratio": 0.0,
+    "warmup_steps": 0,
+    "log_level": "passive",
+    "log_level_replica": "warning",
+    "log_on_each_node": true,
+    "logging_dir": "runs\\book-assistant-full-001\\checkpoints\\runs\\Nov28_16-18-30_Zaum",
+    "logging_strategy": "steps",
+    "logging_first_step": false,
+    "logging_steps": 10,
+    "logging_nan_inf_filter": true,
+    "save_strategy": "steps",
+    "save_steps": 100,
+    "save_total_limit": 2,
+    "save_safetensors": true,
+    "save_on_each_node": false,
+    "save_only_model": false,
+    "restore_callback_states_from_checkpoint": false,
+    "no_cuda": false,
+    "use_cpu": true,
+    "use_mps_device": false,
+    "seed": 42,
+    "data_seed": 42,
+    "jit_mode_eval": false,
+    "bf16": false,
+    "fp16": false,
+    "fp16_opt_level": "O1",
+    "half_precision_backend": "auto",
+    "bf16_full_eval": false,
+    "fp16_full_eval": false,
+    "tf32": null,
+    "local_rank": 0,
+    "ddp_backend": null,
+    "tpu_num_cores": null,
+    "tpu_metrics_debug": false,
+    "debug": [],
+    "dataloader_drop_last": false,
+    "eval_steps": null,
+    "dataloader_num_workers": 0,
+    "dataloader_prefetch_factor": null,
+    "past_index": -1,
+    "run_name": null,
+    "disable_tqdm": true,
+    "remove_unused_columns": true,
+    "label_names": null,
+    "load_best_model_at_end": false,
+    "metric_for_best_model": null,
+    "greater_is_better": null,
+    "ignore_data_skip": false,
+    "fsdp": [],
+    "fsdp_min_num_params": 0,
+    "fsdp_config": {
+      "min_num_params": 0,
+      "xla": false,
+      "xla_fsdp_v2": false,
+      "xla_fsdp_grad_ckpt": false
+    },
+    "fsdp_transformer_layer_cls_to_wrap": null,
+    "accelerator_config": {
+      "split_batches": false,
+      "dispatch_batches": null,
+      "even_batches": true,
+      "use_seedable_sampler": true,
+      "non_blocking": false,
+      "gradient_accumulation_kwargs": null
+    },
+    "parallelism_config": null,
+    "deepspeed": null,
+    "label_smoothing_factor": 0.0,
+    "optim": "adamw_torch",
+    "optim_args": null,
+    "adafactor": false,
+    "group_by_length": false,
+    "length_column_name": "length",
+    "report_to": [],
+    "project": "huggingface",
+    "trackio_space_id": "trackio",
+    "ddp_find_unused_parameters": null,
+    "ddp_bucket_cap_mb": null,
+    "ddp_broadcast_buffers": null,
+    "dataloader_pin_memory": false,
+    "dataloader_persistent_workers": false,
+    "skip_memory_metrics": true,
+    "use_legacy_prediction_loop": false,
+    "push_to_hub": false,
+    "resume_from_checkpoint": null,
+    "hub_model_id": null,
+    "hub_strategy": "every_save",
+    "hub_token": "<HUB_TOKEN>",
+    "hub_private_repo": null,
+    "hub_always_push": false,
+    "hub_revision": null,
+    "gradient_checkpointing": true,
+    "gradient_checkpointing_kwargs": {
+      "use_reentrant": false
+    },
+    "include_inputs_for_metrics": false,
+    "include_for_metrics": [],
+    "eval_do_concat_batches": true,
+    "fp16_backend": "auto",
+    "push_to_hub_model_id": null,
+    "push_to_hub_organization": null,
+    "push_to_hub_token": "<PUSH_TO_HUB_TOKEN>",
+    "mp_parameters": "",
+    "auto_find_batch_size": false,
+    "full_determinism": false,
+    "torchdynamo": null,
+    "ray_scope": "last",
+    "ddp_timeout": 1800,
+    "torch_compile": false,
+    "torch_compile_backend": null,
+    "torch_compile_mode": null,
+    "include_tokens_per_second": false,
+    "include_num_input_tokens_seen": "no",
+    "neftune_noise_alpha": null,
+    "optim_target_modules": null,
+    "batch_eval_metrics": false,
+    "eval_on_start": false,
+    "use_liger_kernel": false,
+    "liger_kernel_config": null,
+    "eval_use_gather_object": false,
+    "average_tokens_across_devices": true
+  },
+  "initial_validation_loss": 0.48255303502082825,
+  "validation_loss_note": "Trainer mean of per-example response losses; differs from earlier token-weighted pilot metric.",
+  "trainable_parameters": 204800,
+  "dataset_manifest_sha256": "a5c484bee62b585740e835524abb78c2d4564acb658470ad0d7dd6b136b3be06",
+  "model_config_sha256": "224f72354f10d617a359cc82ad15a3c96e866b9b2ffadb81997eeea9e88e22ee",
+  "model_weights_sha256": "e6bffe7435d7ddc10fd3b9a9efd429dafbacb1cb17015fb5562664e7532bf86e",
+  "dependencies": {
+    "torch": "2.15.0+cpu",
+    "transformers": "4.57.6",
+    "peft": "0.18.0",
+    "accelerate": "1.12.0"
+  },
+  "final_validation_loss": 0.15280187129974365,
+  "training_metrics": {
+    "train_runtime": 943.4004,
+    "train_samples_per_second": 0.787,
+    "train_steps_per_second": 0.787,
+    "train_loss": 0.018876841668330757,
+    "epoch": 1.0
+  },
+  "completed_steps": 742,
+  "elapsed_seconds": 945.342402499984
+}
+{
+  "status": "completed",
+  "question": "What advice does Hadi Hariri give about starting public speaking?",
+  "source_ids": [
+    "full-reviewed_answerable-book-chat-009-answerable"
+  ],
+  "torch_generation": {
+    "text": "In the interview with Hadi Hariri, Hariri advises that starting public speaking is not about being perfect, but rather about sharing what you know. He says that you don\u2019t have to give your first talk at a conference, and that user groups and meetups are a good way to start.",
+    "generated_tokens": 62,
+    "ended_with_eos": true,
+    "hit_token_limit": false
+  },
+  "ollama_answer": " Hadi Hariri says, \"Don\u2019t believe that you have nothing to share. We all do. User groups and meetups are a very good way to start. You don\u2019t have to give your first talk at a conference.\"",
+  "ollama_cpu_verified": true,
+  "ollama_model": "tokipona-book-v1",
+  "final_test_used": false,
+  "merged_export": "models/tokipona-book-v1",
+  "note": "Q8_0 quantization and different inference kernels can change generated wording; exact cross-engine parity is not asserted."
+}
+Saved docs/full_book_run_result.md and the full comparison CSV

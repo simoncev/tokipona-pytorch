@@ -1,0 +1,3 @@
+# Dataset manifests and training runs reference exact SHA-256 file digests.
+/data/** -text
+/runs/** -text

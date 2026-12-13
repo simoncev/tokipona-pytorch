@@ -1,0 +1,10 @@
+{
+  "matches": true,
+  "adapter_sha256": "4be568fcafa0783adc4e1bf7c8418ead50b2e924a195ce94f7e6df41d6634613",
+  "generation": {
+    "text": "A string is a sequence of characters.",
+    "generated_tokens": 9,
+    "ended_with_eos": true,
+    "hit_token_limit": false
+  }
+}

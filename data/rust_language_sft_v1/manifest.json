@@ -1,0 +1,24 @@
+{
+  "title": "Programming with Rust",
+  "system": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient.",
+  "learning_rate": 2e-05,
+  "expected_steps": 282,
+  "new_train_examples": 24,
+  "replay_examples": 117,
+  "output_sha256": {
+    "train_new.jsonl": "533021b45e9c7c393ff7f7c598232c7fa3b471fb3ba95171ba2810d17a49c70f",
+    "validation_held_cards.jsonl": "c43c457799d3ad1dbd6254ab8cb3fbaebe32cbc2ccc31b26a6c9a6bec7cd9f57",
+    "validation_paraphrases.jsonl": "8543176ecdc29fd3693aa16854e6a97e8df1b4bf4905cab2a8e407b5fe420d21",
+    "validation_seen.jsonl": "5743eed6600c14a3e45ebea9b4a46b58ba2e6a18167a3bf91a44719952d45e89",
+    "training.jsonl": "64a430d0ceb2be6a74611984a179f0adae5380e986910b2fbb80d54be1d82827",
+    "validation_retention.jsonl": "a885d230557175d8108ee06e51f8f6ef3e12525ac325aa2158e857ece1a37e54"
+  },
+  "input_sha256": {
+    "scripts\\prepare_rust_language.py": "a77cdd0bfa1b3e73eac25c577a1296d2a57ff0cafddac1eb13418a4fb86e50e4",
+    "book_sources\\5_6143459626072414209.pdf": "6e99e9485269cfbd9ce32294477d1a430019c0e6ed003293e34e57edefe2c1fd",
+    "data\\ruby_language_sft_v1\\training.jsonl": "e0262802f45b3863e105106ba2548d206628481a2ddaa45efe2ead5e2031d8a5",
+    "data\\learn_to_code_sft_v1\\manifest.json": "b0756e8cb891d1a91d70f2d2494927446b9d166ee6ccd56f517f1df450d89b90",
+    "data\\learn_to_code_sft_v1\\validation_retention.jsonl": "a885d230557175d8108ee06e51f8f6ef3e12525ac325aa2158e857ece1a37e54"
+  },
+  "evaluation_note": "Separate-page held cards, reserved wordings, seen examples and earlier-book retention are evaluated separately. Lower loss does not establish factual accuracy."
+}

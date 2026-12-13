@@ -1,0 +1,431 @@
+[
+  {
+    "checked_utc": "2026-12-07T21:28:01.7486788+00:00",
+    "response": {
+      "model": "tokipona-base-v1",
+      "created_at": "2026-12-07T21:28:01.7260877Z",
+      "response": "An algorithm is a set of instructions that is used to solve a specific problem or perform a particular task. It is a step-by-step procedure that takes some input, processes it, and produces a corresponding output. Algorithms are used in computer science to automate tasks, process data, and solve complex problems. They are often used in computer programs, software, and other digital systems.\n\nAlgorithms can be simple or complex, and they can be implemented using various programming languages, such as Python, Java, or C++. They are used in a wide range of applications, including data analysis, machine learning, artificial intelligence, and web development.\n\nSome common characteristics of algorithms include:\n\n- A clear and well-defined problem or task\n- A set of steps or instructions that are used to solve the problem\n- A specific output or result\n- A clear and concise description of the algorithm\n\nExamples of algorithms include sorting algorithms, such as bubble sort, merge sort, and quicksort, which are used to sort lists of data. Other examples include algorithms for searching for a specific value in a database, such as linear search and binary search.\n\nOverall, algorithms are a fundamental concept in computer science and are used to solve a wide",
+      "done": true,
+      "done_reason": "length",
+      "total_duration": 3968181000,
+      "load_duration": 525930000,
+      "prompt_eval_count": 52,
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_duration": 145396000,
+      "eval_count": 256,
+      "eval_duration": 3290790000
+    },
+    "model": "tokipona-base-v1",
+    "answer": "An algorithm is a set of instructions that is used to solve a specific problem or perform a particular task. It is a step-by-step procedure that takes some input, processes it, and produces a corresponding output. Algorithms are used in computer science to automate tasks, process data, and solve complex problems. They are often used in computer programs, software, and other digital systems.\n\nAlgorithms can be simple or complex, and they can be implemented using various programming languages, such as Python, Java, or C++. They are used in a wide range of applications, including data analysis, machine learning, artificial intelligence, and web development.\n\nSome common characteristics of algorithms include:\n\n- A clear and well-defined problem or task\n- A set of steps or instructions that are used to solve the problem\n- A specific output or result\n- A clear and concise description of the algorithm\n\nExamples of algorithms include sorting algorithms, such as bubble sort, merge sort, and quicksort, which are used to sort lists of data. Other examples include algorithms for searching for a specific value in a database, such as linear search and binary search.\n\nOverall, algorithms are a fundamental concept in computer science and are used to solve a wide",
+    "request": {
+      "stream": false,
+      "raw": true,
+      "prompt": "<|im_start|>system\nAnswer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions.<|im_end|>\n<|im_start|>user\nWhat is algorithm?<|im_end|>\n<|im_start|>assistant\n",
+      "model": "tokipona-base-v1",
+      "options": {
+        "num_thread": 4,
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 4096,
+        "stop": [
+          "<|im_end|>",
+          "<|im_start|>"
+        ],
+        "num_predict": 256,
+        "num_gpu": 0
+      },
+      "keep_alive": 0
+    },
+    "elapsed_seconds": 3.9936384
+  },
+  {
+    "checked_utc": "2026-12-07T21:28:05.6473736+00:00",
+    "response": {
+      "model": "tokipona-book-v1",
+      "created_at": "2026-12-07T21:28:05.6451795Z",
+      "response": "An algorithm is a set of instructions that is used to solve a problem or perform a specific task. It is a step-by-step procedure that takes some input, processes it, and produces a corresponding output. Algorithms are used in computer science to automate tasks, process data, and solve complex problems.\n\nIn computer science, an algorithm is typically defined as a set of instructions that are written in a programming language, such as Python, Java, or C++. These instructions are used to perform calculations, manipulate data, and solve problems.\n\nAlgorithms can be simple or complex, and they can be implemented using various programming languages and tools. They are used in a wide range of applications, including web development, data analysis, artificial intelligence, and machine learning.\n\nSome common characteristics of algorithms include:\n\n* Input and output: Algorithms require input data and produce output.\n* Defined steps: Algorithms are written in a step-by-step manner, with each step following the next.\n* Purpose: Algorithms are designed to solve a specific problem or perform a particular task.\n* Efficiency: Algorithms are designed to be efficient, meaning they use the least amount of resources, such as time and memory, to solve the problem.\n\n",
+      "done": true,
+      "done_reason": "length",
+      "total_duration": 3885714600,
+      "load_duration": 552555900,
+      "prompt_eval_count": 52,
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_duration": 157016000,
+      "eval_count": 256,
+      "eval_duration": 3173433000
+    },
+    "model": "tokipona-book-v1",
+    "answer": "An algorithm is a set of instructions that is used to solve a problem or perform a specific task. It is a step-by-step procedure that takes some input, processes it, and produces a corresponding output. Algorithms are used in computer science to automate tasks, process data, and solve complex problems.\n\nIn computer science, an algorithm is typically defined as a set of instructions that are written in a programming language, such as Python, Java, or C++. These instructions are used to perform calculations, manipulate data, and solve problems.\n\nAlgorithms can be simple or complex, and they can be implemented using various programming languages and tools. They are used in a wide range of applications, including web development, data analysis, artificial intelligence, and machine learning.\n\nSome common characteristics of algorithms include:\n\n* Input and output: Algorithms require input data and produce output.\n* Defined steps: Algorithms are written in a step-by-step manner, with each step following the next.\n* Purpose: Algorithms are designed to solve a specific problem or perform a particular task.\n* Efficiency: Algorithms are designed to be efficient, meaning they use the least amount of resources, such as time and memory, to solve the problem.\n\n",
+    "request": {
+      "stream": false,
+      "raw": true,
+      "prompt": "<|im_start|>system\nAnswer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions.<|im_end|>\n<|im_start|>user\nWhat is algorithm?<|im_end|>\n<|im_start|>assistant\n",
+      "model": "tokipona-book-v1",
+      "options": {
+        "num_thread": 4,
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 4096,
+        "stop": [
+          "<|im_end|>",
+          "<|im_start|>"
+        ],
+        "num_predict": 256,
+        "num_gpu": 0
+      },
+      "keep_alive": 0
+    },
+    "elapsed_seconds": 3.8900769
+  },
+  {
+    "checked_utc": "2026-12-07T21:28:06.7477707+00:00",
+    "response": {
+      "model": "tokipona-knowledge-v2",
+      "created_at": "2026-12-07T21:28:06.7452837Z",
+      "response": "A algorithm is a procedure for solving a problem or performing a task. It is a set of instructions that is executed in a specific order to achieve a particular goal.",
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 1092158900,
+      "load_duration": 544591900,
+      "prompt_eval_count": 52,
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_duration": 143819000,
+      "eval_count": 34,
+      "eval_duration": 401482000
+    },
+    "model": "tokipona-knowledge-v2",
+    "answer": "A algorithm is a procedure for solving a problem or performing a task. It is a set of instructions that is executed in a specific order to achieve a particular goal.",
+    "request": {
+      "stream": false,
+      "raw": true,
+      "prompt": "<|im_start|>system\nAnswer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions.<|im_end|>\n<|im_start|>user\nWhat is algorithm?<|im_end|>\n<|im_start|>assistant\n",
+      "model": "tokipona-knowledge-v2",
+      "options": {
+        "num_thread": 4,
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 4096,
+        "stop": [
+          "<|im_end|>",
+          "<|im_start|>"
+        ],
+        "num_predict": 256,
+        "num_gpu": 0
+      },
+      "keep_alive": 0
+    },
+    "elapsed_seconds": 1.0963435
+  },
+  {
+    "checked_utc": "2026-12-07T21:28:07.6507481+00:00",
+    "response": {
+      "model": "tokipona-keyword-v3",
+      "created_at": "2026-12-07T21:28:07.6490658Z",
+      "response": "A set of instructions that a computer can follow to solve a problem or perform a task.",
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 895815800,
+      "load_duration": 544813100,
+      "prompt_eval_count": 52,
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_duration": 129821000,
+      "eval_count": 19,
+      "eval_duration": 217447000
+    },
+    "model": "tokipona-keyword-v3",
+    "answer": "A set of instructions that a computer can follow to solve a problem or perform a task.",
+    "request": {
+      "stream": false,
+      "raw": true,
+      "prompt": "<|im_start|>system\nAnswer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions.<|im_end|>\n<|im_start|>user\nWhat is algorithm?<|im_end|>\n<|im_start|>assistant\n",
+      "model": "tokipona-keyword-v3",
+      "options": {
+        "num_thread": 4,
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 4096,
+        "stop": [
+          "<|im_end|>",
+          "<|im_start|>"
+        ],
+        "num_predict": 256,
+        "num_gpu": 0
+      },
+      "keep_alive": 0
+    },
+    "elapsed_seconds": 0.8997122
+  },
+  {
+    "checked_utc": "2026-12-07T21:28:08.5568150+00:00",
+    "response": {
+      "model": "tokipona-second-age-v4",
+      "created_at": "2026-12-07T21:28:08.5545363Z",
+      "response": "A set of well-defined instructions for solving a problem or performing a task.",
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 897844600,
+      "load_duration": 538254400,
+      "prompt_eval_count": 52,
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_duration": 150569000,
+      "eval_count": 17,
+      "eval_duration": 206238000
+    },
+    "model": "tokipona-second-age-v4",
+    "answer": "A set of well-defined instructions for solving a problem or performing a task.",
+    "request": {
+      "stream": false,
+      "raw": true,
+      "prompt": "<|im_start|>system\nAnswer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions.<|im_end|>\n<|im_start|>user\nWhat is algorithm?<|im_end|>\n<|im_start|>assistant\n",
+      "model": "tokipona-second-age-v4",
+      "options": {
+        "num_thread": 4,
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 4096,
+        "stop": [
+          "<|im_end|>",
+          "<|im_start|>"
+        ],
+        "num_predict": 256,
+        "num_gpu": 0
+      },
+      "keep_alive": 0
+    },
+    "elapsed_seconds": 0.9024203
+  },
+  {
+    "checked_utc": "2026-12-07T21:28:09.3605582+00:00",
+    "response": {
+      "model": "tokipona-algorithms-v5",
+      "created_at": "2026-12-07T21:28:09.3493077Z",
+      "response": "A systematic procedure for solving a problem.",
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 787034900,
+      "load_duration": 546468100,
+      "prompt_eval_count": 52,
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_duration": 136054000,
+      "eval_count": 9,
+      "eval_duration": 101501000
+    },
+    "model": "tokipona-algorithms-v5",
+    "answer": "A systematic procedure for solving a problem.",
+    "request": {
+      "stream": false,
+      "raw": true,
+      "prompt": "<|im_start|>system\nAnswer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions.<|im_end|>\n<|im_start|>user\nWhat is algorithm?<|im_end|>\n<|im_start|>assistant\n",
+      "model": "tokipona-algorithms-v5",
+      "options": {
+        "num_thread": 4,
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 4096,
+        "stop": [
+          "<|im_end|>",
+          "<|im_start|>"
+        ],
+        "num_predict": 256,
+        "num_gpu": 0
+      },
+      "keep_alive": 0
+    },
+    "elapsed_seconds": 0.8005752
+  },
+  {
+    "checked_utc": "2026-12-07T21:28:10.2665072+00:00",
+    "response": {
+      "model": "tokipona-age-algorithms-v6",
+      "created_at": "2026-12-07T21:28:10.2641887Z",
+      "response": "A set of well-defined instructions for solving a problem or performing a task.",
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 897533700,
+      "load_duration": 544838200,
+      "prompt_eval_count": 52,
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_duration": 154140000,
+      "eval_count": 17,
+      "eval_duration": 195956000
+    },
+    "model": "tokipona-age-algorithms-v6",
+    "answer": "A set of well-defined instructions for solving a problem or performing a task.",
+    "request": {
+      "stream": false,
+      "raw": true,
+      "prompt": "<|im_start|>system\nAnswer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions.<|im_end|>\n<|im_start|>user\nWhat is algorithm?<|im_end|>\n<|im_start|>assistant\n",
+      "model": "tokipona-age-algorithms-v6",
+      "options": {
+        "num_thread": 4,
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 4096,
+        "stop": [
+          "<|im_end|>",
+          "<|im_start|>"
+        ],
+        "num_predict": 256,
+        "num_gpu": 0
+      },
+      "keep_alive": 0
+    },
+    "elapsed_seconds": 0.9024701
+  },
+  {
+    "checked_utc": "2026-12-07T21:28:11.1462137+00:00",
+    "response": {
+      "model": "tokipona-computability-v7",
+      "created_at": "2026-12-07T21:28:11.1448553Z",
+      "response": "A computer program that solves a specific problem by following a set of instructions.",
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 871192800,
+      "load_duration": 552677300,
+      "prompt_eval_count": 52,
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_duration": 138263000,
+      "eval_count": 16,
+      "eval_duration": 177216000
+    },
+    "model": "tokipona-computability-v7",
+    "answer": "A computer program that solves a specific problem by following a set of instructions.",
+    "request": {
+      "stream": false,
+      "raw": true,
+      "prompt": "<|im_start|>system\nAnswer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions.<|im_end|>\n<|im_start|>user\nWhat is algorithm?<|im_end|>\n<|im_start|>assistant\n",
+      "model": "tokipona-computability-v7",
+      "options": {
+        "num_thread": 4,
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 4096,
+        "stop": [
+          "<|im_end|>",
+          "<|im_start|>"
+        ],
+        "num_predict": 256,
+        "num_gpu": 0
+      },
+      "keep_alive": 0
+    },
+    "elapsed_seconds": 0.8756994
+  },
+  {
+    "checked_utc": "2026-12-07T21:28:12.0617985+00:00",
+    "response": {
+      "model": "tokipona-algorithmic-math-v8",
+      "created_at": "2026-12-07T21:28:12.0604932Z",
+      "response": "An algorithm is a well-defined procedure for solving a problem or performing a task.",
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 908887800,
+      "load_duration": 550840800,
+      "prompt_eval_count": 52,
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_duration": 145647000,
+      "eval_count": 18,
+      "eval_duration": 209602000
+    },
+    "model": "tokipona-algorithmic-math-v8",
+    "answer": "An algorithm is a well-defined procedure for solving a problem or performing a task.",
+    "request": {
+      "stream": false,
+      "raw": true,
+      "prompt": "<|im_start|>system\nAnswer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions.<|im_end|>\n<|im_start|>user\nWhat is algorithm?<|im_end|>\n<|im_start|>assistant\n",
+      "model": "tokipona-algorithmic-math-v8",
+      "options": {
+        "num_thread": 4,
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 4096,
+        "stop": [
+          "<|im_end|>",
+          "<|im_start|>"
+        ],
+        "num_predict": 256,
+        "num_gpu": 0
+      },
+      "keep_alive": 0
+    },
+    "elapsed_seconds": 0.9128286
+  },
+  {
+    "checked_utc": "2026-12-07T21:28:13.1224266+00:00",
+    "response": {
+      "model": "tokipona-math-thinking-v9",
+      "created_at": "2026-12-07T21:28:13.1212144Z",
+      "response": "A computer program's algorithm is a step-by-step procedure for solving a problem or achieving a goal.",
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 1054820000,
+      "load_duration": 555554400,
+      "prompt_eval_count": 52,
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_duration": 200200000,
+      "eval_count": 23,
+      "eval_duration": 295595000
+    },
+    "model": "tokipona-math-thinking-v9",
+    "answer": "A computer program's algorithm is a step-by-step procedure for solving a problem or achieving a goal.",
+    "request": {
+      "stream": false,
+      "raw": true,
+      "prompt": "<|im_start|>system\nAnswer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions.<|im_end|>\n<|im_start|>user\nWhat is algorithm?<|im_end|>\n<|im_start|>assistant\n",
+      "model": "tokipona-math-thinking-v9",
+      "options": {
+        "num_thread": 4,
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 4096,
+        "stop": [
+          "<|im_end|>",
+          "<|im_start|>"
+        ],
+        "num_predict": 256,
+        "num_gpu": 0
+      },
+      "keep_alive": 0
+    },
+    "elapsed_seconds": 1.05811
+  },
+  {
+    "checked_utc": "2026-12-07T21:28:14.0205143+00:00",
+    "response": {
+      "model": "tokipona-operating-system-v10",
+      "created_at": "2026-12-07T21:28:14.0192061Z",
+      "response": "An algorithm is a well-defined procedure for solving a problem or transforming data.",
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 890552400,
+      "load_duration": 547280200,
+      "prompt_eval_count": 52,
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_duration": 154114000,
+      "eval_count": 17,
+      "eval_duration": 186188000
+    },
+    "model": "tokipona-operating-system-v10",
+    "answer": "An algorithm is a well-defined procedure for solving a problem or transforming data.",
+    "request": {
+      "stream": false,
+      "raw": true,
+      "prompt": "<|im_start|>system\nAnswer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions.<|im_end|>\n<|im_start|>user\nWhat is algorithm?<|im_end|>\n<|im_start|>assistant\n",
+      "model": "tokipona-operating-system-v10",
+      "options": {
+        "num_thread": 4,
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 4096,
+        "stop": [
+          "<|im_end|>",
+          "<|im_start|>"
+        ],
+        "num_predict": 256,
+        "num_gpu": 0
+      },
+      "keep_alive": 0
+    },
+    "elapsed_seconds": 0.8951264
+  }
+]

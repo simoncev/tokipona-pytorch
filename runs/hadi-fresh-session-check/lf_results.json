@@ -1,0 +1,14 @@
+[
+  {
+    "model": "tokipona-base-lf-check",
+    "template": "{{ range .Messages }}<|im_start|>{{ .Role }}\n{{ .Content }}<|im_end|>\n{{ end }}<|im_start|>assistant\n",
+    "answer": "The interview excerpt provided does not attribute the quote to Hadi Hariri.",
+    "done_reason": "stop"
+  },
+  {
+    "model": "tokipona-book-lf-check",
+    "template": "{{ range .Messages }}<|im_start|>{{ .Role }}\n{{ .Content }}<|im_end|>\n{{ end }}<|im_start|>assistant\n",
+    "answer": "In the interview with Hadi Hariri, the supplied excerpt does not provide that information.",
+    "done_reason": "stop"
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "matches": true,
+  "id": "merged-d60c7ca30549cd66846c",
+  "generation": {
+    "text": "Alan Turing.",
+    "generated_tokens": 5,
+    "ended_with_eos": true,
+    "hit_token_limit": false
+  },
+  "adapter_sha256": "0ea9a2a7603d242ad9291d9989fb2f5aa437e03400b0fb7c242e6a212a4cd0f5"
+}

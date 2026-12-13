@@ -1,0 +1,47 @@
+{
+  "stage": "incremental closed-book supervised LoRA from second-age-v4",
+  "candidate_status": "experimental",
+  "base": "models\\SmolLM2-360M-Instruct",
+  "base_sha256": "e6bffe7435d7ddc10fd3b9a9efd429dafbacb1cb17015fb5562664e7532bf86e",
+  "new_adapter": false,
+  "prior_custom_adapter_used": true,
+  "prior_adapter": "runs\\second-age-incremental-v4-001\\adapter",
+  "prior_adapter_sha256": "8f279c6945338a725be6252d0b14202051cd7ec3bb38046c7e4589bb199993f2",
+  "optimizer": "fresh for this new data stage",
+  "dataset_manifest_sha256": "552c27287faf3a2d2a1ab09a830095d12fe1d6a1e7df64ffd9cd52ae8d64eec0",
+  "system": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions.",
+  "train_examples": 5,
+  "held_out_new_fact_validation": 2,
+  "v3_retention_validation": 2,
+  "v4_seen_retention_validation": 2,
+  "new_seen_question_validation": 1,
+  "new_book_train_examples": 216,
+  "replay_examples": 150,
+  "source_fact_cards": 120,
+  "question_directions_per_fact": 2,
+  "device": "cpu",
+  "dtype": "float32",
+  "threads": 4,
+  "epochs": 2,
+  "batch_size": 1,
+  "learning_rate": 5e-05,
+  "schedule": "linear",
+  "warmup_ratio": 0.05,
+  "max_length": 1024,
+  "lora": {
+    "layers": 16,
+    "rank": 16,
+    "alpha": 32,
+    "targets": [
+      "q_proj",
+      "v_proj"
+    ]
+  },
+  "smoke": true,
+  "final_test_used": false,
+  "source_sha256": {
+    "scripts/train_algorithms_incremental.py": "294cdd2fb7d20e721f5e85095b3099e50a5a3c8b9f624e1b212bdd1e7cda91bd",
+    "tokipona_torch/model.py": "b4c93a5d45b64d216a93b11071732cb120e06d31b9e0cc74268e0fe2e5abe39a",
+    "tokipona_torch/data.py": "5e8bd36e09464a425d30a85004cf422dc07ed3e4666154f98e744709f0f421f6"
+  }
+}

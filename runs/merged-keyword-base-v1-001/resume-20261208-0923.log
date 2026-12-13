@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Development\Genrep\tokipona-pytorch\scripts\train_merged_keyword_base.py", line 318, in <module>
+    if __name__=='__main__': main()
+                             ~~~~^^
+  File "C:\Development\Genrep\tokipona-pytorch\scripts\train_merged_keyword_base.py", line 267, in main
+    outcome=trainer.train(resume_from_checkpoint=checkpoint)
+  File "C:\Development\Genrep\tokipona-pytorch\.venv\Lib\site-packages\transformers\trainer.py", line 2325, in train
+    return inner_training_loop(
+        args=args,
+    ...<2 lines>...
+        ignore_keys_for_eval=ignore_keys_for_eval,
+    )
+  File "C:\Development\Genrep\tokipona-pytorch\.venv\Lib\site-packages\transformers\trainer.py", line 2674, in _inner_training_loop
+    tr_loss_step = self.training_step(model, inputs, num_items_in_batch)
+  File "C:\Development\Genrep\tokipona-pytorch\scripts\train_merged_keyword_base.py", line 245, in training_step
+    if index!=flat_schedule[len(observed)]: raise ValueError('Observed sampler differs from frozen schedule')
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Observed sampler differs from frozen schedule

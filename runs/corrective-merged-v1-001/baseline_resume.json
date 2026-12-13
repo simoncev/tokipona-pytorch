@@ -1,0 +1,8 @@
+{
+  "utc": "2026-12-08T09:13:46.596840+00:00",
+  "original_script_sha256": "1b3023949cd57e1b7dd045925ca9fd75a2172aed93788b7fb37213a6f7c77981",
+  "resumed_script_sha256": "7f431d5ff7816fea40e49431fa9e5e99deb01021ac8651dae2ee7b30ee82a075",
+  "reason": "Explicit user approval after automatic review blocked Visual Studio telemetry",
+  "previous_updates": 0,
+  "scoring_change": "GCD rule requires divides/dividing; title words alone do not pass"
+}

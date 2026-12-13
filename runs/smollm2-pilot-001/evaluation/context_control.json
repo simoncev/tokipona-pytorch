@@ -1,0 +1,211 @@
+{
+  "run": "runs\\smollm2-pilot-001",
+  "weights_updated": false,
+  "final_test_used": false,
+  "max_new_tokens": 192,
+  "device": "cpu",
+  "dtype": "float32",
+  "decoding": "greedy",
+  "source_sections_sha256": "e5641365c436efefbce4df318bb45f513421a90bbdb06e67e4a11ae5543a0c06",
+  "cases": [
+    {
+      "id": "lbtc-pilot-007",
+      "source": {
+        "document_id": "living-by-the-code-2019",
+        "contributor": "Lara Martin",
+        "section_id": "section-03",
+        "pdf_pages": [
+          56
+        ],
+        "printed_pages": [
+          38
+        ],
+        "group_id": "interview-03"
+      },
+      "passage": "One thing that helped me grow as a professional was connecting to \nthe community. I started going to local meetups, and also, I started \nto go to conferences and meet people from my field. I also found \npeople like me, with similar, non-technical backgrounds, trying to \nget into development. We grew together.\nHaving these connections with the community is important at all \nlevels. I’ve seen friends that were doing development professionally \nbut without any connection to the community. The moment they \nstarted going to meetups, reading blog posts, and the like, they \nchanged. They started to learn faster. Also, it’s important to give \nback to the community. You can give back to the community by \nhosting meetups, organizing, and volunteering. You can write \nblog posts or give talks or lead workshops. That’s something I find \nimportant.",
+      "passage_sha256": "480ad865f654ae527b0e67a9b734da7c9e2d7cfb44769e50439d69738581ba40",
+      "reference": "Connect with a developer community through meetups and conferences, including people making similar career changes. Those relationships can support learning and professional growth. Contributing back through volunteering, organizing, writing, or teaching can also be valuable.",
+      "conditions": {
+        "question_only": {
+          "prompt": "According to Lara Martin, what can help someone move from QA or a nontechnical background into development?",
+          "base": {
+            "text": "Lara Martin: Great question! For someone with a non-technical background, transitioning into development can be challenging, but there are several strategies that can help.\n\n1. **Take Online Courses**: Online courses can be a great way to learn the basics of software development. Websites like Coursera, Udemy, and edX offer a wide range of courses on topics like programming languages, data structures, and software design patterns.\n\n2. **Join a Developer Community**: Participating in online communities like GitHub, Stack Overflow, or Reddit's r/learnprogramming can provide valuable opportunities to learn from others, get feedback on your projects, and stay updated on the latest developments in the field.\n\n3. **Participate in Coding Challenges**: Coding challenges can help you learn new skills and get hands-on experience. Sites like HackerRank, LeetCode, and CodeWars offer a variety of coding challenges that can help you improve",
+            "generated_tokens": 192,
+            "ended_with_eos": false,
+            "hit_token_limit": true
+          },
+          "adapter": {
+            "text": "Lara Martin: Great question! For someone with a non-technical background, transitioning into development can be challenging, but there are several strategies that can help.\n\n1. **Take Online Courses**: Online courses can be a great way to learn the basics of software development. Websites like Coursera, Udemy, and edX offer a wide range of courses on topics like programming languages, data structures, and software design patterns.\n\n2. **Join a Developer Community**: Participating in online communities like GitHub, Stack Overflow, or Reddit's r/learnprogramming can provide valuable opportunities to learn from others, get feedback on your projects, and stay updated on the latest developments in the field.\n\n3. **Participate in Coding Challenges**: Coding challenges can help you learn new skills and get hands-on experience. Sites like HackerRank, LeetCode, and CodeWars offer a variety of coding challenges that can help you improve",
+            "generated_tokens": 192,
+            "ended_with_eos": false,
+            "hit_token_limit": true
+          }
+        },
+        "instruction_only": {
+          "prompt": "Answer the question in two concise sentences. Do not invent author-specific details. If the source passage is insufficient or unavailable, say so.\n\nSource passage: [not provided]\n\nQuestion: According to Lara Martin, what can help someone move from QA or a nontechnical background into development?",
+          "base": {
+            "text": "Lara Martin, a QA engineer, suggests that having a strong foundation in software development and a willingness to learn new technologies can help someone move from a QA or nontechnical background into development.",
+            "generated_tokens": 41,
+            "ended_with_eos": true,
+            "hit_token_limit": false
+          },
+          "adapter": {
+            "text": "Lara Martin, a QA engineer, suggests that having a strong foundation in software development and a willingness to learn new technologies can help someone move from a QA or nontechnical background into development.",
+            "generated_tokens": 41,
+            "ended_with_eos": true,
+            "hit_token_limit": false
+          }
+        },
+        "passage_and_instruction": {
+          "prompt": "Answer the question in two concise sentences. Do not invent author-specific details. If the source passage is insufficient or unavailable, say so.\n\nSource passage:\nOne thing that helped me grow as a professional was connecting to \nthe community. I started going to local meetups, and also, I started \nto go to conferences and meet people from my field. I also found \npeople like me, with similar, non-technical backgrounds, trying to \nget into development. We grew together.\nHaving these connections with the community is important at all \nlevels. I’ve seen friends that were doing development professionally \nbut without any connection to the community. The moment they \nstarted going to meetups, reading blog posts, and the like, they \nchanged. They started to learn faster. Also, it’s important to give \nback to the community. You can give back to the community by \nhosting meetups, organizing, and volunteering. You can write \nblog posts or give talks or lead workshops. That’s something I find \nimportant.\n\nQuestion: According to Lara Martin, what can help someone move from QA or a nontechnical background into development?",
+          "base": {
+            "text": "According to Lara Martin, connecting with the community through local meetups, conferences, and networking events can help someone move from a QA or non-technical background into development.",
+            "generated_tokens": 37,
+            "ended_with_eos": true,
+            "hit_token_limit": false
+          },
+          "adapter": {
+            "text": "According to Lara Martin, connecting with the community through local meetups, conferences, and networking events can help someone move from a QA or non-technical background into development.",
+            "generated_tokens": 37,
+            "ended_with_eos": true,
+            "hit_token_limit": false
+          }
+        }
+      }
+    },
+    {
+      "id": "lbtc-pilot-008",
+      "source": {
+        "document_id": "living-by-the-code-2019",
+        "contributor": "Lara Martin",
+        "section_id": "section-03",
+        "pdf_pages": [
+          56,
+          57
+        ],
+        "printed_pages": [
+          38,
+          39
+        ],
+        "group_id": "interview-03"
+      },
+      "passage": "Get better at communication. Communication is a hard skill to \nmaster, and it’s almost 50 percent of our work. Our work is not only \ncoding. Some ways to improve communication skills include going \nto trainings, reading books, and also teaching junior developers.\nThat’s an interesting approach. The teacher is also learning, then?\nYes. I like to say that in order to master something, you have to \nteach it.",
+      "passage_sha256": "8591826258a11fbc9bfef33a9d97ae17e316c72a1077d8b642257fae344e039e",
+      "reference": "Development involves communicating with people as well as writing code. She recommends practicing through training, reading, and teaching junior developers. Teaching also helps deepen the teacher's understanding.",
+      "conditions": {
+        "question_only": {
+          "prompt": "Why does Lara Martin recommend communication practice for programmers?",
+          "base": {
+            "text": "Lara Martin recommends communication practice for programmers because it helps them to:\n\n1. Clarify their thoughts: By communicating with others, programmers can clarify their thoughts and ensure they are on the same page.\n\n2. Build trust: Effective communication helps build trust with colleagues, clients, and other stakeholders.\n\n3. Reduce misunderstandings: Clear communication reduces misunderstandings and miscommunications, which can lead to errors and frustration.\n\n4. Improve collaboration: Communication helps programmers to collaborate more effectively with others, which is essential for successful software development.\n\n5. Enhance productivity: Clear communication helps programmers to stay focused and productive, as they can easily share their ideas and receive feedback.",
+            "generated_tokens": 135,
+            "ended_with_eos": true,
+            "hit_token_limit": false
+          },
+          "adapter": {
+            "text": "Lara Martin recommends communication practice for programmers because it helps them to:\n\n1. Clarify their thoughts: By communicating with others, programmers can clarify their thoughts and ensure they are on the same page.\n\n2. Build trust: Effective communication helps build trust with colleagues, clients, and other stakeholders.\n\n3. Reduce misunderstandings: Clear communication reduces misunderstandings and miscommunications, which can lead to errors and frustration.\n\n4. Improve collaboration: Communication helps programmers to collaborate more effectively with others, which is essential for successful software development.\n\n5. Enhance productivity: Clear communication helps programmers to stay focused and productive, as they can easily share their ideas and receive feedback.",
+            "generated_tokens": 135,
+            "ended_with_eos": true,
+            "hit_token_limit": false
+          }
+        },
+        "instruction_only": {
+          "prompt": "Answer the question in two concise sentences. Do not invent author-specific details. If the source passage is insufficient or unavailable, say so.\n\nSource passage: [not provided]\n\nQuestion: Why does Lara Martin recommend communication practice for programmers?",
+          "base": {
+            "text": "Lara Martin recommends communication practice for programmers because it helps them to effectively convey their ideas and collaborate with others.",
+            "generated_tokens": 23,
+            "ended_with_eos": true,
+            "hit_token_limit": false
+          },
+          "adapter": {
+            "text": "Lara Martin recommends communication practice for programmers because it helps them to effectively convey their ideas and collaborate with others.",
+            "generated_tokens": 23,
+            "ended_with_eos": true,
+            "hit_token_limit": false
+          }
+        },
+        "passage_and_instruction": {
+          "prompt": "Answer the question in two concise sentences. Do not invent author-specific details. If the source passage is insufficient or unavailable, say so.\n\nSource passage:\nGet better at communication. Communication is a hard skill to \nmaster, and it’s almost 50 percent of our work. Our work is not only \ncoding. Some ways to improve communication skills include going \nto trainings, reading books, and also teaching junior developers.\nThat’s an interesting approach. The teacher is also learning, then?\nYes. I like to say that in order to master something, you have to \nteach it.\n\nQuestion: Why does Lara Martin recommend communication practice for programmers?",
+          "base": {
+            "text": "Lara Martin recommends communication practice for programmers because it helps them improve their skills and make their work more effective.",
+            "generated_tokens": 23,
+            "ended_with_eos": true,
+            "hit_token_limit": false
+          },
+          "adapter": {
+            "text": "Lara Martin recommends communication practice for programmers because it helps them improve their skills and make their work more effective.",
+            "generated_tokens": 23,
+            "ended_with_eos": true,
+            "hit_token_limit": false
+          }
+        }
+      }
+    },
+    {
+      "id": "lbtc-pilot-009",
+      "source": {
+        "document_id": "living-by-the-code-2019",
+        "contributor": "Lara Martin",
+        "section_id": "section-03",
+        "pdf_pages": [
+          58
+        ],
+        "printed_pages": [
+          40
+        ],
+        "group_id": "interview-03"
+      },
+      "passage": "What is your leadership philosophy?\nAs I’ve been growing as a developer from level zero, I find that a good \nleader is one who helps other people grow. For me, a good leader is \none that helps their peers become better.\nIs a good leader made or born that way?\nI think that we all can learn to be leaders.",
+      "passage_sha256": "9e5f6b0dc4de90a88cc138babffef850aaf1f3b00e51ee1506d53a4e95fde5fc",
+      "reference": "She emphasizes helping colleagues develop their abilities. In her view, supporting other people's growth is a central leadership responsibility, and leadership skills can be learned.",
+      "conditions": {
+        "question_only": {
+          "prompt": "How does Lara Martin describe a good leader?",
+          "base": {
+            "text": "Lara Martin describes a good leader as someone who is a strong and inspiring individual who is able to motivate and guide their team members to achieve their goals. A good leader is someone who is fair, transparent, and accountable, and who is willing to listen to and consider the perspectives of their team members. They are also someone who is able to inspire and motivate their team members, and who is able to make tough decisions when necessary.",
+            "generated_tokens": 88,
+            "ended_with_eos": true,
+            "hit_token_limit": false
+          },
+          "adapter": {
+            "text": "Lara Martin describes a good leader as someone who is a strong and inspiring individual who is able to motivate and guide their team members to achieve their goals. A good leader is someone who is fair, transparent, and accountable, and who is willing to listen to and consider the perspectives of their team members. They are also someone who is able to inspire and motivate their team members, and who is able to make tough decisions when necessary.",
+            "generated_tokens": 88,
+            "ended_with_eos": true,
+            "hit_token_limit": false
+          }
+        },
+        "instruction_only": {
+          "prompt": "Answer the question in two concise sentences. Do not invent author-specific details. If the source passage is insufficient or unavailable, say so.\n\nSource passage: [not provided]\n\nQuestion: How does Lara Martin describe a good leader?",
+          "base": {
+            "text": "Lara Martin describes a good leader as someone who is transparent, accountable, and willing to listen to others.",
+            "generated_tokens": 23,
+            "ended_with_eos": true,
+            "hit_token_limit": false
+          },
+          "adapter": {
+            "text": "Lara Martin describes a good leader as someone who is transparent, accountable, and willing to listen to others.",
+            "generated_tokens": 23,
+            "ended_with_eos": true,
+            "hit_token_limit": false
+          }
+        },
+        "passage_and_instruction": {
+          "prompt": "Answer the question in two concise sentences. Do not invent author-specific details. If the source passage is insufficient or unavailable, say so.\n\nSource passage:\nWhat is your leadership philosophy?\nAs I’ve been growing as a developer from level zero, I find that a good \nleader is one who helps other people grow. For me, a good leader is \none that helps their peers become better.\nIs a good leader made or born that way?\nI think that we all can learn to be leaders.\n\nQuestion: How does Lara Martin describe a good leader?",
+          "base": {
+            "text": "Lara Martin describes a good leader as someone who helps others grow and become better.",
+            "generated_tokens": 18,
+            "ended_with_eos": true,
+            "hit_token_limit": false
+          },
+          "adapter": {
+            "text": "Lara Martin describes a good leader as someone who helps others grow and become better.",
+            "generated_tokens": 18,
+            "ended_with_eos": true,
+            "hit_token_limit": false
+          }
+        }
+      }
+    }
+  ],
+  "status": "complete",
+  "elapsed_seconds": 76.8315006000048
+}

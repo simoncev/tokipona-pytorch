@@ -1,0 +1,11 @@
+{
+  "matches": true,
+  "id": "computability-tractable-q0",
+  "adapter_sha256": "5764ac7898828e3e6acf246457810c46f0a9445db63ebc0411480499e000e872",
+  "generation": {
+    "text": "It means that a problem can be solved by a finite number of steps.",
+    "generated_tokens": 16,
+    "ended_with_eos": true,
+    "hit_token_limit": false
+  }
+}

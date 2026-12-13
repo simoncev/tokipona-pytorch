@@ -1,0 +1,11 @@
+{
+  "matches": true,
+  "id": "algorithms-p033-f00-forward",
+  "adapter_sha256": "e3a30871b94b7fb27855e30dc70a91585040d2e006fc6151992547e583294e4d",
+  "generation": {
+    "text": "The cost of arithmetic operations is assumed to be constant.",
+    "generated_tokens": 12,
+    "ended_with_eos": true,
+    "hit_token_limit": false
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "title": "Large Language Models Projects",
+  "system": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient.",
+  "learning_rate": 2e-05,
+  "expected_steps": 330,
+  "new_train_examples": 24,
+  "replay_examples": 141,
+  "output_sha256": {
+    "train_new.jsonl": "a03af93479f0c57af60a588bcb36cab9e57620c1b19c619880cfb6a5831d078c",
+    "validation_held_cards.jsonl": "130be2f43b47aee540ad35e7452c793995d25365818224f7b9cffdcc8472d4ca",
+    "validation_paraphrases.jsonl": "b78b7f49b4042a464d81e3606bde9e6a62d7dcc2c62199ef469dc3574a850286",
+    "validation_seen.jsonl": "6f091138dd6332e90f077610ec49359869d51ea7d817d7c6230dbbc79eb5202d",
+    "training.jsonl": "147a34ed2ab3f36b559a85507eec86f9b7a45ddc4acdf230e575560a02b3209b",
+    "validation_retention.jsonl": "a885d230557175d8108ee06e51f8f6ef3e12525ac325aa2158e857ece1a37e54"
+  },
+  "input_sha256": {
+    "scripts\\prepare_llm_projects.py": "fe0f5048daa3027f2205e3ec6029a95b84544b8524e7c74af817734bfad8bd0b",
+    "book_sources\\Large_Language_Models_Projects_Apply_and_Implement_Strategies_for.pdf": "7a17a38f7cc28cbabb12976965711237a0b51274d76729ea9d0b10db5b8f6d5e",
+    "data\\neuron_brain_sft_v1\\training.jsonl": "1b61ae579ad358977315be1119ac0601cf2991a1af5fb435a9c417b53f7bd44f",
+    "data\\learn_to_code_sft_v1\\manifest.json": "b0756e8cb891d1a91d70f2d2494927446b9d166ee6ccd56f517f1df450d89b90",
+    "data\\learn_to_code_sft_v1\\validation_retention.jsonl": "a885d230557175d8108ee06e51f8f6ef3e12525ac325aa2158e857ece1a37e54"
+  },
+  "evaluation_note": "Separate-page held cards, reserved wordings, seen examples and earlier-book retention are evaluated separately. Lower loss does not establish factual accuracy."
+}

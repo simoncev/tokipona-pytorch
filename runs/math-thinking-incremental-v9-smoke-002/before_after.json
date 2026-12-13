@@ -1,0 +1,407 @@
+[
+  {
+    "id": "math-thinking-logical-thinking-q0",
+    "scope": "seen_training_question",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In Essentials of Mathematical Thinking: What is the chief feature of mathematical thinking according to the author?"
+      }
+    ],
+    "reference": "The author identifies logical reasoning as the chief feature of mathematical thinking, making conclusions dependable and verifiable.",
+    "before": {
+      "text": "The author says mathematical thinking is systematic and systematic thinking is systematic.",
+      "generated_tokens": 14,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "The author says mathematical thinking is systematic and systematic thinking is systematic.",
+      "generated_tokens": 14,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "math-thinking-balanced-controls-q0",
+    "scope": "held_out_new_fact",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In Essentials of Mathematical Thinking: What does a balanced comparison of two pearls establish when exactly one pearl is abnormal?"
+      }
+    ],
+    "reference": "If exactly one pearl has an abnormal weight and two single pearls balance, both tested pearls are normal and can serve as reference weights.",
+    "before": {
+      "text": "The other pearl is normal.",
+      "generated_tokens": 7,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "The other pearl is normal.",
+      "generated_tokens": 7,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "math-thinking-logical-thinking-q5",
+    "scope": "held_out_paraphrase",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In Essentials of Mathematical Thinking: What makes mathematical thinking more than an unsupported guess?"
+      }
+    ],
+    "reference": "The author identifies logical reasoning as the chief feature of mathematical thinking, making conclusions dependable and verifiable.",
+    "before": {
+      "text": "A correct answer is supported by a proof.",
+      "generated_tokens": 10,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "A correct answer is supported by a proof.",
+      "generated_tokens": 10,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "kwv2-prior-dev-00",
+    "scope": "v3_retention",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In Living by the Code: Which personal traits does Britt Barak associate with good leadership?"
+      }
+    ],
+    "reference": "Britt Barak emphasizes empathy and humility, together with a balance between vision and execution.",
+    "before": {
+      "text": "Britt Barak says a good leader must possess a strong sense of responsibility and trust.",
+      "generated_tokens": 19,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "Britt Barak says a good leader must possess a strong sense of self and be able to manage his or her own emotions.",
+      "generated_tokens": 27,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "kwv2-prior-dev-01",
+    "scope": "v3_retention",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In Living by the Code: Where could a new speaker begin, following Hadi Hariri’s advice?"
+      }
+    ],
+    "reference": "Hadi Hariri recommends starting with user groups and meetups; the first talk does not have to be at a conference.",
+    "before": {
+      "text": "Hadi Hariri recommends starting with a small, well-known project and gradually expanding to more complex ones.",
+      "generated_tokens": 23,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "Hadi Hariri recommends starting with a small, well-known project and gradually expanding to more complex ones.",
+      "generated_tokens": 23,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "second-age-p030-f00-forward",
+    "scope": "v4_seen_retention",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In The Second Age of Computer Science: When was the original ALGOL 68 report published?"
+      }
+    ],
+    "reference": "1969.",
+    "before": {
+      "text": "1968.",
+      "generated_tokens": 6,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "1968.",
+      "generated_tokens": 6,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "second-age-p030-f01-forward",
+    "scope": "v4_seen_retention",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In The Second Age of Computer Science: Where was the original ALGOL 68 report published?"
+      }
+    ],
+    "reference": "In the journal Numerische Mathematik.",
+    "before": {
+      "text": "In the journal Computer Systems Research and Development.",
+      "generated_tokens": 10,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "In the journal Computer Systems Research and Development.",
+      "generated_tokens": 10,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "algorithms-p033-f00-forward",
+    "scope": "v5_seen_retention",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In Design and Analysis of Algorithms: A Contemporary Perspective: What does uniform-cost analysis assume about arithmetic operations?"
+      }
+    ],
+    "reference": "Each arithmetic operation has constant cost regardless of operand length.",
+    "before": {
+      "text": "The algorithm runs at the same cost for arithmetic operations of the same size.",
+      "generated_tokens": 16,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "The algorithm runs at the same cost for arithmetic operations of the same size.",
+      "generated_tokens": 16,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "algorithms-p048-f00-forward",
+    "scope": "v5_seen_retention",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In Design and Analysis of Algorithms: A Contemporary Perspective: What does linearity of expectation say about a sum of random variables?"
+      }
+    ],
+    "reference": "The expectation of the sum equals the sum of their expectations.",
+    "before": {
+      "text": "The linearity of expectation states that the expectation of a sum of independent random variables is the sum of their expectations.",
+      "generated_tokens": 24,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "The linearity of expectation states that the expectation of a sum of independent random variables is the sum of their expectations.",
+      "generated_tokens": 24,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "age-algorithms-p009-f00-forward",
+    "scope": "v6_seen_retention",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In The Age of Algorithms: Where do the authors see algorithms affecting everyday life?"
+      }
+    ],
+    "reference": "In work, social interaction, health care, transportation, commerce and industry.",
+    "before": {
+      "text": "In their view, algorithms are ubiquitous and influence many aspects of modern life.",
+      "generated_tokens": 16,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "In their view, algorithms are ubiquitous and influence many aspects of modern life.",
+      "generated_tokens": 16,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "age-algorithms-p013-f00-forward",
+    "scope": "v6_seen_retention",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In The Age of Algorithms: Why does a practiced baker not reinvent bread making each day?"
+      }
+    ],
+    "reference": "The baker has learned and remembers a repeatable recipe.",
+    "before": {
+      "text": "A baker does not reinvent bread making each day; he or she knows the process and can repeat it.",
+      "generated_tokens": 23,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "A baker does not reinvent bread making each day; he or she knows the process and can repeat it.",
+      "generated_tokens": 23,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "computability-tractable-q0",
+    "scope": "v7_seen_retention",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In What Can Be Computed?: What does tractable mean?"
+      }
+    ],
+    "reference": "A tractable problem can be solved efficiently; practical efficiency matters, not just the existence of a solution program.",
+    "before": {
+      "text": " tractable means computable; it means a problem can be solved by a computer.",
+      "generated_tokens": 18,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "A tractable problem is one that can be solved by a computer program.",
+      "generated_tokens": 16,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "computability-computability-boundary-q0",
+    "scope": "v7_seen_retention",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In What Can Be Computed?: What boundary does computability theory study?"
+      }
+    ],
+    "reference": "Computability theory studies the boundary between problems that programs can solve and problems that no program can solve in general.",
+    "before": {
+      "text": "Computability theory studies the limits of what can be computed by a given formal system.",
+      "generated_tokens": 18,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "Computability theory studies the limits of what can be computed by a given formal system.",
+      "generated_tokens": 18,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "algorithmic-math-algorithm-prescription-q0",
+    "scope": "v8_seen_retention",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In Algorithmic Mathematics: What must an algorithm specify?"
+      }
+    ],
+    "reference": "An algorithm specifies admissible inputs, ordered computational steps, and its termination and output conditions.",
+    "before": {
+      "text": "An algorithm specifies a finite set of well-defined steps.",
+      "generated_tokens": 13,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "An algorithm specifies a finite set of well-defined steps.",
+      "generated_tokens": 13,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "algorithmic-math-injective-q0",
+    "scope": "v8_seen_retention",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions."
+      },
+      {
+        "role": "user",
+        "content": "In Algorithmic Mathematics: What does injective mean?"
+      }
+    ],
+    "reference": "An injective function maps different domain elements to different outputs.",
+    "before": {
+      "text": "An injective function maps each input to a unique output.",
+      "generated_tokens": 13,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": {
+      "text": "An injective function maps each input to a unique output.",
+      "generated_tokens": 13,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  }
+]

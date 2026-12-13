@@ -1,0 +1,67 @@
+[
+  {
+    "id": "lbtc-context-001",
+    "split": "train",
+    "prompt": [
+      {
+        "role": "user",
+        "content": "Answer the question concisely using only the source passage. Do not invent author-specific details. If the source passage is insufficient or unavailable, say so.\n\nSource: interview with Britt Barak\nSource passage:\nWhat is your definition of a good leader? A good leader demonstrates empathy and humility and finds a balance between vision and execution. A leader is a visionary who can transform a vision into a plan. A good leader can create a plan that’s bigger than what they can do alone, leaving gaps for others to play a role, without dictating. Leading means facilitating the growth of others, toward a shared goal. You have to choose your battles to do that. You must be able to listen to the team that you’re leading, as well as the team that manages you, and then build the intermediate layer. You have to see the bigger picture and the details simultaneously. The details help you understand the bigger picture and help you find the balance between theory and reality. For example, when I was focusing on mobile development, I also thought about the business and the product to better prioritize my work. I learned about the server and architecture to understand the best options for the client that I was responsible for. Since I became a manager or a leader, the proportion of my focus shifted. Now I focus more on the bigger picture but make sure to be hands-on enough to be able to dive into the details when I need them. The ability to move between the big picture and the details, between vision and execution, between ideal to pragmatic is a great skill for leaders. As you evolve, I believe that you still need both ends.\n\nQuestion: According to Britt Barak, how can a technical leader balance vision with execution?"
+      }
+    ],
+    "reference": "Connect the wider goal to a practical plan while leaving room for teammates to contribute. Listen to both the team and management, and understand enough detail to judge what is feasible. As responsibilities change, adjust how much attention goes to strategy and implementation while retaining the ability to move between them.",
+    "before": "According to Britt Barak, a technical leader must balance vision with execution by focusing on both the big picture and the details, ensuring that both are aligned and working together to achieve the desired outcome.",
+    "after": "According to Britt Barak, a technical leader must balance vision with execution by finding a balance between the big picture and the details, and by being hands-on enough to dive into the details when needed."
+  },
+  {
+    "id": "lbtc-context-002",
+    "split": "train",
+    "prompt": [
+      {
+        "role": "user",
+        "content": "Answer the question concisely using only the source passage. Do not invent author-specific details. If the source passage is insufficient or unavailable, say so.\n\nSource: interview with Britt Barak\nSource passage:\nDeveloper Relations, or Developer Experience, which is my focus, is an intersection of many different roles. At least for me, I experience my day-to-day as somewhere between engineering, user experience, product management, support, marketing, community management, and entrepreneurship. And if that’s not enough, you need great people skills! At the heart of it, though, is being a great developer. You have to deeply understand the work process, the way of thinking, and developers’ preferences. The other skills are wrappers on top of your engineering heart. If being an advocate is something that you want to do, I believe that in one way or another, you’ll find yourself drawn into it. You’ll find yourself conference speaking, blog writing, building libraries, contributing to open source, or otherwise involved in the community. After contributing for a while and enjoying it, many engineers are tempted to get into advocacy despite having little development experience. My recommendation is to acquire a strong foundation as a developer before taking an advocacy role. All your experiences will reflect in a DevX or DevRel position. There’s endless room for improvement and evolution. However, your perspective shifts when you move from being a developer to thinking about developers and representing them within your company. You’ll be writing smaller educational code rather than a core, complex system. Often this kind of role limits the growth you can achieve as a developer. I’d highly recommend obtaining a strong technical and engineering base, before stepping to the other side as an advocate. While you’re a developer, try stepping into DevRel tasks before you leap. Explore which types of tasks you enjoy more than others, and work on improving your skills. It will also be helpful for you to start getting involved in the community and start building your professional network. DevRel work is often individual by nature, making its activities harder to learn. The set of tools and skills you bring to the role is essential, as well as your network and having professionals to advise with. I’d suggest starting as a developer who’s doing DevRel activities, and when you’re ready, flip the ratio and become an advocate who does development activities.\n\nQuestion: I am a developer considering Developer Relations. What gradual transition does Britt Barak recommend?"
+      }
+    ],
+    "reference": "Build a solid engineering foundation, then try activities such as writing, speaking, creating libraries, or helping a developer community alongside your development work. Learn which activities suit you and develop a professional network. Shift toward an advocacy role once you have relevant experience, keeping some development work in your routine.",
+    "before": "Britt Barak recommends transitioning from a developer to a developer advocate gradually, starting as a developer who focuses on DevRel activities and gradually moving into a role where you can advocate for developers.",
+    "after": "Britt Barak recommends a gradual transition from being a developer to being an advocate in Developer Relations."
+  },
+  {
+    "id": "lbtc-context-007",
+    "split": "validation",
+    "prompt": [
+      {
+        "role": "user",
+        "content": "Answer the question concisely using only the source passage. Do not invent author-specific details. If the source passage is insufficient or unavailable, say so.\n\nSource: interview with Lara Martin\nSource passage:\nOne thing that helped me grow as a professional was connecting to the community. I started going to local meetups, and also, I started to go to conferences and meet people from my field. I also found people like me, with similar, non-technical backgrounds, trying to get into development. We grew together. Having these connections with the community is important at all levels. I’ve seen friends that were doing development professionally but without any connection to the community. The moment they started going to meetups, reading blog posts, and the like, they changed. They started to learn faster. Also, it’s important to give back to the community. You can give back to the community by hosting meetups, organizing, and volunteering. You can write blog posts or give talks or lead workshops. That’s something I find important.\n\nQuestion: According to Lara Martin, what can help someone move from QA or a nontechnical background into development?"
+      }
+    ],
+    "reference": "Connect with a developer community through meetups and conferences, including people making similar career changes. Those relationships can support learning and professional growth. Contributing back through volunteering, organizing, writing, or teaching can also be valuable.",
+    "before": "Lara Martin suggests that connecting with the community, attending meetups, conferences, and volunteering are key factors in helping someone move from a QA or non-technical background into development.",
+    "after": "Lara Martin suggests that connecting with the community, attending meetups, conferences, and volunteering are key factors in helping someone move from a QA or non-technical background into development."
+  },
+  {
+    "id": "lbtc-context-008",
+    "split": "validation",
+    "prompt": [
+      {
+        "role": "user",
+        "content": "Answer the question concisely using only the source passage. Do not invent author-specific details. If the source passage is insufficient or unavailable, say so.\n\nSource: interview with Lara Martin\nSource passage:\nGet better at communication. Communication is a hard skill to master, and it’s almost 50 percent of our work. Our work is not only coding. Some ways to improve communication skills include going to trainings, reading books, and also teaching junior developers. That’s an interesting approach. The teacher is also learning, then? Yes. I like to say that in order to master something, you have to teach it.\n\nQuestion: Why does Lara Martin recommend communication practice for programmers?"
+      }
+    ],
+    "reference": "Development involves communicating with people as well as writing code. She recommends practicing through training, reading, and teaching junior developers. Teaching also helps deepen the teacher's understanding.",
+    "before": "Lara Martin recommends communication practice for programmers because it is a significant part of their work and requires effort to master.",
+    "after": "Lara Martin recommends communication practice for programmers because it is a significant part of their work and requires effort to master."
+  },
+  {
+    "id": "lbtc-context-009",
+    "split": "validation",
+    "prompt": [
+      {
+        "role": "user",
+        "content": "Answer the question concisely using only the source passage. Do not invent author-specific details. If the source passage is insufficient or unavailable, say so.\n\nSource: interview with Lara Martin\nSource passage:\nWhat is your leadership philosophy? As I’ve been growing as a developer from level zero, I find that a good leader is one who helps other people grow. For me, a good leader is one that helps their peers become better. Is a good leader made or born that way? I think that we all can learn to be leaders.\n\nQuestion: How does Lara Martin describe a good leader?"
+      }
+    ],
+    "reference": "She emphasizes helping colleagues develop their abilities. In her view, supporting other people's growth is a central leadership responsibility, and leadership skills can be learned.",
+    "before": "Lara Martin describes a good leader as someone who helps others grow and become better, emphasizing the importance of fostering a supportive environment.",
+    "after": "Lara Martin describes a good leader as one who helps others grow and become better, emphasizing the importance of fostering a supportive environment."
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "matches": true,
+  "id": "knowledge-v2-focused-00-00-paraphrase-dev",
+  "adapter_sha256": "8527e12fe894264a0b80f99b7cfae9c088ea7ecb66f701b6e0065f7bbe8709e0",
+  "generation": {
+    "text": "Britt Barak characterizes the personal qualities of an effective leader as:\n\n1. **Vision**: A leader with a clear vision for the future and a strong sense of direction.\n2. **Integrity**: A leader who is honest, transparent, and accountable for their actions.\n3. **Empathy**: A leader who can understand and relate to the needs and concerns of their team members.\n4. **Decisiveness**: A leader who is able to make informed, timely, and decisive decisions.\n5. **Adaptability**: A leader who is able to adapt to changing circumstances and be flexible in their approach.",
+    "generated_tokens": 128,
+    "ended_with_eos": false,
+    "hit_token_limit": true
+  }
+}

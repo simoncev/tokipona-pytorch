@@ -1,0 +1,10 @@
+{
+  "matches": true,
+  "adapter_sha256": "f9ca0477ff3b4f38293dd5b43a27e06bcc8fc91063cd544e950223608a7cd8aa",
+  "generation": {
+    "text": "A quoted-printable byte is represented by a backslash-escaped character, not by a literal backslash.",
+    "generated_tokens": 25,
+    "ended_with_eos": true,
+    "hit_token_limit": false
+  }
+}

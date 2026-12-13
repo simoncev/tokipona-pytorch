@@ -1,0 +1,11 @@
+{
+  "matches": true,
+  "id": "kwv2-prior-dev-00",
+  "adapter_sha256": "e34521c536faaf3ddc755e70a801077a547f3e60023e5e7cd58718153f086f3e",
+  "generation": {
+    "text": "Britt Barak says a leader must be able to inspire and motivate people.",
+    "generated_tokens": 17,
+    "ended_with_eos": true,
+    "hit_token_limit": false
+  }
+}

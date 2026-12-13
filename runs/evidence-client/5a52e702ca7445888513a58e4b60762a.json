@@ -1,0 +1,22 @@
+{
+  "id": "5a52e702ca7445888513a58e4b60762a",
+  "utc": "2026-12-12T19:19:27.700142+00:00",
+  "question": "hello",
+  "model": "tokipona-merged-keyword-corrected-v1:latest",
+  "checker": "tokipona-merged-keyword-corrected-v1:latest",
+  "mode": "quote",
+  "model_digest": "d0fcb1b315f43266612b3764e17ae7ae478804d06205333e3b8ea5e50d5b5ca6",
+  "checker_digest": "d0fcb1b315f43266612b3764e17ae7ae478804d06205333e3b8ea5e50d5b5ca6",
+  "index_sha256": "09fa3f4c45e2e70d02aef1154ad322a1a0b6914b58e5af36b0b1f990d6817f1f",
+  "sources": [],
+  "trace": [
+    {
+      "stage": "catalog"
+    }
+  ],
+  "claims": [],
+  "status": "catalog",
+  "answer": "Hello! There are 17 books in the project catalog.\n\n1. Algorithmic Mathematics [searchable here]\n2. Design and Analysis of Algorithms: A Contemporary Perspective [searchable here]\n3. Essentials of Mathematical Thinking [searchable here]\n4. Learn to Code by Solving Problems: A Python Programming Primer\n5. Living by the Code [searchable here]\n6. Operating System Concepts, 10th Edition\n7. Operating Systems: From 0 to 1 [searchable here]\n8. Programming with Rust\n9. Quantum Computing Concepts\n10. The Age of Algorithms [searchable here]\n11. The Creativity Code\n12. The Programmer's Brain\n13. The Ruby Programming Language\n14. The Second Age of Computer Science: From ALGOL Genes to Neural Nets [searchable here]\n15. The Secret Life of Programs\n16. We, Programmers\n17. What Can Be Computed? [searchable here]\n\nPrompt template\nIn [book title], [what / why / where / when / how / which] [specific question]?\n\nExample\nIn Living by the Code, where does Hadi Hariri suggest starting to gain public-speaking experience?",
+  "caveat": "",
+  "elapsed_seconds": 0.03
+}

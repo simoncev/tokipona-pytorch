@@ -1,0 +1,10 @@
+{
+  "source_file": "book_sources\\5_6332311326647393620.pdf",
+  "source_sha256": "230ecfb8c68470b25b72b8b5782f037db0dd7d64ba9be40be937b8e175aaeffb",
+  "title": "Learn to Code by Solving Problems",
+  "author": "Daniel Zingaro",
+  "pdf_pages": 339,
+  "pages_sha256": "707d198a48d5ac40d352b81eee50994c688433ab22cbe0226dbbc374c27076a3",
+  "extractor": "pypdf",
+  "limitations": "Text extraction, no OCR; equations and layout require source review."
+}

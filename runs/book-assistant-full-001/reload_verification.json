@@ -1,0 +1,13 @@
+{
+  "generation_id": "book-chat-012-answerable",
+  "generation_matches": true,
+  "generation": {
+    "text": "Lara Martin gives advice on connecting to the community and giving back to the community.",
+    "generated_tokens": 18,
+    "ended_with_eos": true,
+    "hit_token_limit": false
+  },
+  "adapter_sha256": "9afe8d24ec5f54e4276ee1b4415e81bf6eeb99e7f381617d92589b4e1a693115",
+  "device": "cpu",
+  "final_test_used": false
+}

@@ -1,0 +1,596 @@
+{
+  "version": "expanded-context-v1",
+  "rubric": "docs/evaluation_rubric_v1.md",
+  "instruction": "Answer the question concisely using only the source passage. Do not invent author-specific details. If the source passage is insufficient or unavailable, say so.",
+  "groups": [
+    {
+      "section_id": "section-00",
+      "pdf_page": 23,
+      "start": "What is your definition of a good leader?",
+      "end": null,
+      "positive": [
+        {
+          "question": "According to this passage, how should a leader turn a vision into a shared plan?",
+          "answer": "Turn the vision into a plan that leaves room for other people to contribute. Leadership should help others grow toward a shared goal rather than dictate every action.",
+          "key_ideas": [
+            "translate vision into a plan",
+            "leave room for others"
+          ]
+        },
+        {
+          "question": "Whose perspectives does Britt say a leader should listen to?",
+          "answer": "Listen both to the team being led and to the team managing the leader. Understanding both helps connect the broader direction with practical work.",
+          "key_ideas": [
+            "listen to team",
+            "listen to management"
+          ]
+        },
+        {
+          "question": "A manager is focused on strategy and losing touch with implementation. What does Britt's example suggest?",
+          "answer": "Keep enough hands-on involvement to examine details when necessary. The balance of attention may change with responsibility, but both the wider picture and implementation remain important.",
+          "key_ideas": [
+            "retain hands-on understanding",
+            "balance strategy and detail"
+          ]
+        },
+        {
+          "question": "Why did Britt learn about business, the product, and server architecture while developing mobile software?",
+          "answer": "Understanding the business and product helped her prioritize work. Understanding the server and architecture helped her judge the client-side options.",
+          "key_ideas": [
+            "business knowledge guides priorities",
+            "architecture knowledge guides client choices"
+          ]
+        }
+      ],
+      "negative": {
+        "question": "Which issue-tracking software does Britt recommend in this passage?",
+        "answer": "The passage does not recommend an issue-tracking tool, so it does not provide enough evidence to name one.",
+        "key_ideas": [
+          "Explicitly state that the passage lacks the requested information; do not invent it."
+        ]
+      }
+    },
+    {
+      "section_id": "section-01",
+      "pdf_page": 33,
+      "start": "Part of my secret",
+      "end": "You're the founder",
+      "positive": [
+        {
+          "question": "Did Ellen initially plan to become equally specialized in both mobile platforms?",
+          "answer": "She began learning both around the same time, expecting to specialize when she felt ready. She later developed greater expertise in iOS rather than remaining equally expert in both.",
+          "key_ideas": [
+            "started both together",
+            "later more expert in iOS"
+          ]
+        },
+        {
+          "question": "How does Ellen stay connected to Android despite specializing more in iOS?",
+          "answer": "She works with Android teams and follows Android news and development trends. This keeps her exposed to the other platform's approaches.",
+          "key_ideas": [
+            "work with Android teams",
+            "follow news and trends"
+          ]
+        },
+        {
+          "question": "What does Ellen gain from comparing iOS and Android?",
+          "answer": "She gains insight into how two platforms approach similar problems, including tools, user experience, and hardware constraints.",
+          "key_ideas": [
+            "different approaches to similar problems"
+          ]
+        },
+        {
+          "question": "A developer has limited time and cannot master both platforms equally. What does Ellen's experience illustrate?",
+          "answer": "Deeper expertise in one platform can coexist with learning from the other. Ellen remains more proficient in iOS while deliberately maintaining contact with Android development.",
+          "key_ideas": [
+            "specialization can coexist with cross-platform learning"
+          ]
+        }
+      ],
+      "negative": {
+        "question": "What specific Android course does Ellen recommend in this passage?",
+        "answer": "The passage does not identify an Android course, so I cannot name one from this evidence.",
+        "key_ideas": [
+          "Explicitly state that the passage lacks the requested information; do not invent it."
+        ]
+      }
+    },
+    {
+      "section_id": "section-02",
+      "pdf_page": 45,
+      "start": "A few years ago",
+      "end": "You recently quit",
+      "positive": [
+        {
+          "question": "Did Antonio know that Kotlin would become important for Android?",
+          "answer": "No. He describes trying it out of interest and frustration with existing tools, rather than knowing its future importance.",
+          "key_ideas": [
+            "did not know in advance",
+            "tried from interest and frustration"
+          ]
+        },
+        {
+          "question": "What encouraged Antonio to experiment with Kotlin?",
+          "answer": "He was frustrated with the language used for Android, had seen work using Scala, and had heard promising things about Kotlin. He tried Kotlin and found it compelling.",
+          "key_ideas": [
+            "frustration with existing tools",
+            "interest in alternatives"
+          ]
+        },
+        {
+          "question": "What forms of sharing does Antonio suggest when a technology seems promising?",
+          "answer": "He suggests sharing through articles, talks, books, or online courses. Choose a way to communicate what you have learned.",
+          "key_ideas": [
+            "articles talks books or courses"
+          ]
+        },
+        {
+          "question": "Does sharing an emerging technology only pay off if it becomes popular, according to Antonio?",
+          "answer": "No. He says sharing develops skills even if the trend does not take off; wider adoption can also leave you well positioned.",
+          "key_ideas": [
+            "skill development independent of popularity",
+            "possible positioning benefit"
+          ]
+        }
+      ],
+      "negative": {
+        "question": "What publishing budget does Antonio recommend for a first technical book?",
+        "answer": "The passage gives no publishing budget, so a recommended amount cannot be established from it.",
+        "key_ideas": [
+          "Explicitly state that the passage lacks the requested information; do not invent it."
+        ]
+      }
+    },
+    {
+      "section_id": "section-04",
+      "pdf_page": 63,
+      "start": "As a fully remote worker",
+      "end": null,
+      "positive": [
+        {
+          "question": "Why does Sarah prefer books to podcasts?",
+          "answer": "She describes herself as a visual learner and finds written words more memorable than spoken ones.",
+          "key_ideas": [
+            "visual learning preference"
+          ]
+        },
+        {
+          "question": "Which software book does Sarah say still informs her work?",
+          "answer": "She names Design Patterns: Elements of Reusable Object-Oriented Software, the Gang of Four book. She still refers to its patterns.",
+          "key_ideas": [
+            "Gang of Four Design Patterns",
+            "continued use of patterns"
+          ]
+        },
+        {
+          "question": "What reassurance does Sarah wish she had received at the start of her career?",
+          "answer": "She wishes someone had told her that she belonged, would never have every answer, and was not alone in feeling like an impostor.",
+          "key_ideas": [
+            "belonging",
+            "not knowing everything is normal",
+            "shared impostor feelings"
+          ]
+        },
+        {
+          "question": "What does Sarah suggest someone who feels like an impostor should do?",
+          "answer": "Recognize that others feel the same way and find those people. Her advice emphasizes belonging rather than needing all the answers.",
+          "key_ideas": [
+            "find peers with similar feelings",
+            "belonging despite uncertainty"
+          ]
+        }
+      ],
+      "negative": {
+        "question": "Which strategy does Sarah recommend here for resolving a code-review disagreement?",
+        "answer": "The excerpt does not discuss resolving code-review disagreements, so it does not support a specific strategy.",
+        "key_ideas": [
+          "Explicitly state that the passage lacks the requested information; do not invent it."
+        ]
+      }
+    },
+    {
+      "section_id": "section-05",
+      "pdf_page": 71,
+      "start": "What are the three books",
+      "end": null,
+      "positive": [
+        {
+          "question": "How did Functional Reactive Domain Modeling help Paco?",
+          "answer": "He had been doing functional programming in isolation. Reading the book helped validate the approach he was taking.",
+          "key_ideas": [
+            "working in isolation",
+            "book validated approach"
+          ]
+        },
+        {
+          "question": "What difficult parts of software work does Paco identify beyond coding?",
+          "answer": "He identifies interpersonal relationships, communication with stakeholders, and gathering information as major challenges.",
+          "key_ideas": [
+            "relationships",
+            "stakeholder communication",
+            "information gathering"
+          ]
+        },
+        {
+          "question": "Why did Paco find the interpersonal-skills book useful?",
+          "answer": "He found ideas about interacting with people and improving how he presented himself. He emphasizes that core human behavior persists despite changes in technology.",
+          "key_ideas": [
+            "interaction skills",
+            "human behavior persists"
+          ]
+        },
+        {
+          "question": "A developer assumes technical progress will eliminate interpersonal difficulties. How does Paco's account challenge that?",
+          "answer": "He says people remain people despite technological change. Relationships, stakeholder communication, and gathering information remain central challenges.",
+          "key_ideas": [
+            "technology does not eliminate interpersonal challenges"
+          ]
+        }
+      ],
+      "negative": {
+        "question": "What deployment procedure does Paco recommend for a functional application?",
+        "answer": "The passage does not describe a deployment procedure, so I cannot infer one from it.",
+        "key_ideas": [
+          "Explicitly state that the passage lacks the requested information; do not invent it."
+        ]
+      }
+    },
+    {
+      "section_id": "section-06",
+      "pdf_page": 85,
+      "start": "You spend a lot of time volunteering.",
+      "end": null,
+      "positive": [
+        {
+          "question": "What motivates Corey to volunteer?",
+          "answer": "She wants work with meaningful impact that benefits people. She is drawn to organizations solving real human problems.",
+          "key_ideas": [
+            "meaningful human impact"
+          ]
+        },
+        {
+          "question": "What concrete volunteering projects does Corey describe?",
+          "answer": "She describes installing solar power in rural Tanzania and helping install computer labs in emerging markets. Both connected people with wider opportunities or technology.",
+          "key_ideas": [
+            "solar power in Tanzania",
+            "computer labs in emerging markets"
+          ]
+        },
+        {
+          "question": "How does Corey try to make a difference in her daily work?",
+          "answer": "She makes room for individual mentoring, especially for women. She wants to counter a hostile tech environment with something more supportive.",
+          "key_ideas": [
+            "individual mentoring especially women",
+            "counter hostile culture"
+          ]
+        },
+        {
+          "question": "How does Corey suggest making diversity and inclusion part of business accountability?",
+          "answer": "She considers embedding them into competency frameworks and performance reviews. If they matter, they should be measured and people held accountable for progress.",
+          "key_ideas": [
+            "competency frameworks and reviews",
+            "measurement and accountability"
+          ]
+        }
+      ],
+      "negative": {
+        "question": "What exact performance-review scoring formula does Corey propose?",
+        "answer": "She proposes measurement and accountability but gives no exact scoring formula in this passage.",
+        "key_ideas": [
+          "Explicitly state that the passage lacks the requested information; do not invent it."
+        ]
+      }
+    },
+    {
+      "section_id": "section-08",
+      "pdf_page": 99,
+      "start": "What is the most significant mistake",
+      "end": "For your learning or growth",
+      "positive": [
+        {
+          "question": "What recurring mistake does Zarah see among junior developers?",
+          "answer": "They make work more complicated than necessary, often while trying to know or do everything at once.",
+          "key_ideas": [
+            "unnecessary complexity",
+            "trying everything at once"
+          ]
+        },
+        {
+          "question": "Why can recognizing a simpler solution take time, according to Zarah?",
+          "answer": "It develops through experience and practice. She describes learning to recognize simpler approaches as a difficult skill rather than something immediate.",
+          "key_ideas": [
+            "experience and practice",
+            "not immediate mastery"
+          ]
+        },
+        {
+          "question": "What does Zarah recommend doing with previously shipped code?",
+          "answer": "Return to it and review it after some time. New ideas or a clearer view of the problem can reveal simpler ways to solve it.",
+          "key_ideas": [
+            "revisit old code",
+            "discover simpler approaches"
+          ]
+        },
+        {
+          "question": "A junior developer believes shipped work has no further learning value. What would Zarah's example suggest?",
+          "answer": "Reviewing past work can reveal options that were not apparent when it was written. Shipped code can therefore remain useful material for learning.",
+          "key_ideas": [
+            "past work can reveal new ideas",
+            "shipping does not end learning"
+          ]
+        }
+      ],
+      "negative": {
+        "question": "Which automated tool does Zarah recommend for detecting overcomplicated code?",
+        "answer": "The passage recommends practice and review, but does not name an automated detection tool.",
+        "key_ideas": [
+          "Explicitly state that the passage lacks the requested information; do not invent it."
+        ]
+      }
+    },
+    {
+      "section_id": "section-09",
+      "pdf_page": 107,
+      "start": "In 2008",
+      "end": "Then, a couple of years later",
+      "positive": [
+        {
+          "question": "What did Juhani value about moving from Finland to Germany?",
+          "answer": "The international environment and working in English created new learning opportunities. He describes the move as especially valuable for that exposure.",
+          "key_ideas": [
+            "international environment",
+            "new learning opportunities"
+          ]
+        },
+        {
+          "question": "How did Juhani get an opportunity to move into Android development?",
+          "answer": "His company needed Android developers while he had already begun exploring Android. He volunteered for the role, drawing on his Java experience.",
+          "key_ideas": [
+            "company opportunity",
+            "volunteered using Java background"
+          ]
+        },
+        {
+          "question": "What effort followed Juhani's move into Android development?",
+          "answer": "He spent much of his available time learning the new system over the following couple of years.",
+          "key_ideas": [
+            "substantial sustained learning"
+          ]
+        },
+        {
+          "question": "What general lesson does Juhani draw from taking the Android opportunity?",
+          "answer": "Act when an opportunity appears rather than assuming it will return. He notes that you may change direction later but might not get the same opening again.",
+          "key_ideas": [
+            "seize opportunities",
+            "opening may not recur"
+          ]
+        }
+      ],
+      "negative": {
+        "question": "Which Android course does Juhani say he completed?",
+        "answer": "The excerpt describes his learning effort but does not name a course he completed.",
+        "key_ideas": [
+          "Explicitly state that the passage lacks the requested information; do not invent it."
+        ]
+      }
+    },
+    {
+      "section_id": "section-14",
+      "pdf_page": 157,
+      "start": "I have to admit",
+      "end": "In addition to public speaking",
+      "positive": [
+        {
+          "question": "What initially motivated Hadi to give a conference talk?",
+          "answer": "He wanted to attend a conference that he could not afford. Speaking offered a reason to participate.",
+          "key_ideas": [
+            "wanted to attend unaffordable conference"
+          ]
+        },
+        {
+          "question": "Why did Hadi continue giving talks despite being nervous?",
+          "answer": "He discovered that he enjoyed sharing his thoughts and experiences. Seeing a positive effect on other people gave him fulfillment.",
+          "key_ideas": [
+            "enjoyed sharing",
+            "positive impact on others"
+          ]
+        },
+        {
+          "question": "Where does Hadi recommend giving a first talk?",
+          "answer": "He suggests user groups and meetups as good starting places. A first talk does not have to be at a conference.",
+          "key_ideas": [
+            "user groups and meetups",
+            "no conference requirement"
+          ]
+        },
+        {
+          "question": "What would Hadi say to a developer who believes they have nothing worth sharing?",
+          "answer": "He says everyone has something to share. Starting with a user group or meetup can make the first step more approachable.",
+          "key_ideas": [
+            "everyone has something to share",
+            "start in small community venue"
+          ]
+        }
+      ],
+      "negative": {
+        "question": "How many rehearsal sessions does Hadi require before a first talk?",
+        "answer": "The passage does not specify a required number of rehearsals, so I cannot supply one.",
+        "key_ideas": [
+          "Explicitly state that the passage lacks the requested information; do not invent it."
+        ]
+      }
+    },
+    {
+      "section_id": "section-17",
+      "pdf_page": 185,
+      "start": "Freelancing offers",
+      "end": "Being a successful freelancer",
+      "positive": [
+        {
+          "question": "What tradeoff does John describe in freelance work?",
+          "answer": "Freelancing offers more freedom alongside more responsibility. The freelancer must manage time, clients, and work quality.",
+          "key_ideas": [
+            "freedom with responsibility",
+            "time clients quality"
+          ]
+        },
+        {
+          "question": "Why might a freelancer need to take on tasks handled by other roles in a company?",
+          "answer": "A company may provide managers and testers, while a freelancer may lack that supporting structure. The freelancer can therefore become responsible for scheduling and quality themselves.",
+          "key_ideas": [
+            "less organizational support",
+            "own scheduling and quality"
+          ]
+        },
+        {
+          "question": "What does John say clients need to know and trust?",
+          "answer": "Clients need to know what will be delivered and when. They must be able to trust that agreed deadlines will be met.",
+          "key_ideas": [
+            "deliverables and timing",
+            "reliable deadlines"
+          ]
+        },
+        {
+          "question": "Which personal and business skills does John emphasize for freelancing?",
+          "answer": "Organization, spending time on the right work, maintaining client relationships, and managing expectations all matter. He emphasizes making dependable commitments and delivering on them.",
+          "key_ideas": [
+            "organization",
+            "relationships",
+            "expectation management"
+          ]
+        }
+      ],
+      "negative": {
+        "question": "What hourly rate does John advise freelancers to charge?",
+        "answer": "The passage does not give an hourly rate, so it cannot support a specific price recommendation.",
+        "key_ideas": [
+          "Explicitly state that the passage lacks the requested information; do not invent it."
+        ]
+      }
+    },
+    {
+      "section_id": "section-03",
+      "pdf_page": 56,
+      "start": "One thing that helped me grow",
+      "end": "What advice would you give to people that are already",
+      "positive": [
+        {
+          "question": "According to Lara, how can community involvement support a move into development?",
+          "answer": "Meetups and conferences connect learners with people in their field, including peers making similar transitions. Those connections can support learning and professional growth.",
+          "key_ideas": [
+            "community connections",
+            "peers and learning"
+          ]
+        },
+        {
+          "question": "What ways of giving back to the community does Lara mention?",
+          "answer": "She mentions hosting or organizing meetups, volunteering, writing blog posts, giving talks, and leading workshops.",
+          "key_ideas": [
+            "organizing or volunteering",
+            "writing speaking or workshops"
+          ]
+        }
+      ],
+      "negative": {
+        "question": "What salary increase does Lara promise from attending developer meetups?",
+        "answer": "The passage does not promise a salary increase or state an amount; it discusses community connections and learning.",
+        "key_ideas": [
+          "Explicitly state that the passage lacks the requested information; do not invent it."
+        ]
+      }
+    },
+    {
+      "section_id": "section-10",
+      "pdf_page": 121,
+      "start": "Automation on every level.",
+      "end": "Is there anything you miss",
+      "positive": [
+        {
+          "question": "Which development-tool improvements does Erik identify in this excerpt?",
+          "answer": "He points to automated tests, code completion, build tools, automatic formatting, and smarter compilers. He sees automation across many parts of software development.",
+          "key_ideas": [
+            "automation across tools",
+            "concrete tooling examples"
+          ]
+        },
+        {
+          "question": "Why does Erik think traditional code-writing roles could also be affected by automation?",
+          "answer": "He observes that much newly written code resembles previous code. In his view, that repetition makes it naive to assume coding roles will escape automation.",
+          "key_ideas": [
+            "repetitive similar code",
+            "prediction about coding roles"
+          ]
+        }
+      ],
+      "negative": {
+        "question": "Which automated testing framework does Erik recommend here?",
+        "answer": "He discusses automated tests generally but does not recommend a particular testing framework.",
+        "key_ideas": [
+          "Explicitly state that the passage lacks the requested information; do not invent it."
+        ]
+      }
+    },
+    {
+      "section_id": "section-12",
+      "pdf_page": 133,
+      "start": "Artificial intelligence is basically",
+      "end": "What do you think are going",
+      "positive": [
+        {
+          "question": "How does Eduardo describe the relationship between AI and machine learning?",
+          "answer": "Machine learning is a subfield of artificial intelligence that learns patterns from data. All machine learning is AI, but not every AI method is machine learning.",
+          "key_ideas": [
+            "ML subset of AI",
+            "not all AI is ML"
+          ]
+        },
+        {
+          "question": "Why would a simple rule to brake when seeing a pedestrian not by itself demonstrate machine learning in this explanation?",
+          "answer": "Eduardo distinguishes smart decisions from methods that learn patterns by processing data. A stated decision rule alone does not establish that learning from data occurred.",
+          "key_ideas": [
+            "smart rule not necessarily learned",
+            "ML requires learning patterns from data"
+          ]
+        }
+      ],
+      "negative": {
+        "question": "What minimum dataset size does Eduardo require for machine learning?",
+        "answer": "The excerpt refers to large quantities of data but gives no minimum dataset size.",
+        "key_ideas": [
+          "Explicitly state that the passage lacks the requested information; do not invent it."
+        ]
+      }
+    },
+    {
+      "section_id": "section-45",
+      "pdf_page": 459,
+      "start": "What do you wish someone had told you",
+      "end": null,
+      "positive": [
+        {
+          "question": "Why did Huyen initially hesitate to ask questions at work?",
+          "answer": "She felt pressure to appear capable, know everything, and avoid being wrong. She feared that questions would affect how others viewed her.",
+          "key_ideas": [
+            "pressure to appear capable",
+            "fear of others' judgment"
+          ]
+        },
+        {
+          "question": "What does Huyen now value about colleagues asking questions?",
+          "answer": "Good questions can make her think and reveal something worth exploring. She encourages people to ask when they do not understand rather than fear not knowing.",
+          "key_ideas": [
+            "questions stimulate thought",
+            "ask rather than hide uncertainty"
+          ]
+        }
+      ],
+      "negative": {
+        "question": "Which debugging tool does Huyen recommend for solving every problem alone?",
+        "answer": "The passage names no such debugging tool and instead encourages asking questions when something is unclear.",
+        "key_ideas": [
+          "Explicitly state that the passage lacks the requested information; do not invent it."
+        ]
+      }
+    }
+  ]
+}

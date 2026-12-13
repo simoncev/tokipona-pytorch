@@ -1,0 +1,49 @@
+{
+  "version": "second-age-incremental-v4",
+  "questions": 500,
+  "fact_cards": 250,
+  "train_questions": 450,
+  "held_out_questions": 50,
+  "seen_question_evaluation": 14,
+  "replay_examples": 100,
+  "retention_examples": 21,
+  "source_pages": 36,
+  "keywords": {
+    "HOW": 35,
+    "WHAT": 117,
+    "WHEN": 38,
+    "WHERE": 18,
+    "WHICH": 225,
+    "WHO": 40,
+    "WHY": 27
+  },
+  "max_tokens": 106,
+  "system": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions.",
+  "input_sha256": {
+    "data\\second_age_v1\\source\\pages.jsonl": "3b020448460ae16c5e5efb02fda3ada53266dacae64219bfd08c61d18244b417",
+    "data\\second_age_v1\\source\\manifest.json": "f72be7b04a5c12d2a96c3ee8465c2eb1ca574d7ae3b301e1561a8ae5ab19b74e",
+    "book_sources\\The Second Age of Computer Science _ From Algol Genes to.pdf": "ae27a1d70061f3f8fd627b92ee3e074ed1a531040e2d7ef909b6200c054d3582",
+    "scripts\\prepare_second_age_500.py": "10028f5b6193ed2a60d8ad33777dfef8fe09f45248c0cec3909118cfbc83879d",
+    "scripts\\second_age_question_seeds.py": "b2ff54e42a1d847dd8c903b8cb732e93713e2e3e53cb28339a49bd6ecc5deb34",
+    "data\\keyword_sft_v3\\train.jsonl": "4265f398abb707b0811dffa0deaf38d7124b5d8f8de1aaa6656ba2a3634b2c7e",
+    "data\\keyword_sft_v3\\validation_known_facts.jsonl": "b6eab361e3d63010ba32cf35e840dfe80ec234422dd217a19a9a73df0889f247"
+  },
+  "output_sha256": {
+    "questions.jsonl": "26b7fa2ae24ff17872acc837acc0dc31012042b730d941a81a14b719126d4ac2",
+    "train.jsonl": "083a15e81e0b638e0602021a6e10324a4a50afa6c986fb65df239e1c340dc9dd",
+    "validation_new_facts.jsonl": "2e9cfe004d6569aadfbe22c428d959e834e50f02895f528f2af318549e476e8d",
+    "validation_seen_questions.jsonl": "7acc02e24eea805ae0fa556481ffddf77f0bab1570341779a7c35226f7f33462",
+    "replay_v3.jsonl": "5e80365962cfbd0553a657fa0c74beef85ad8ddb585bb66c2b4caa15cc4445d3",
+    "validation_v3_retention.jsonl": "f57a8adac50e103c32dee462fa522e9fe118133babac8a0ca9c5fa46c2ebc70b",
+    "questions.csv": "40f153616e830411381ad24a52c31f78c0a7a7a0c5f7d6fff8314317b25a0199"
+  },
+  "limitations": [
+    "500 questions access 250 fact cards in two directions; not 500 independent facts.",
+    "Selected readable text from 36 pages; not exhaustive book coverage.",
+    "Held-out fact cards have no training forms, but topics and one source page can overlap.",
+    "Seen-question loss uses exact training questions and measures memorization only.",
+    "Historical source claims and extraction spelling are not independently fact-checked.",
+    "Font-encoding warnings occurred in extraction; damaged code/equations and bibliography pages were avoided.",
+    "Reduced loss and source anchors do not establish factual answer accuracy."
+  ]
+}

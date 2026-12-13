@@ -1,0 +1,11 @@
+{
+  "status": "completed",
+  "steps": 192,
+  "smoke": false,
+  "reload_verified": true,
+  "utc": "2026-12-08T09:17:54.715297+00:00",
+  "parent_unchanged": true,
+  "base_unchanged": true,
+  "new_test_used": false,
+  "deployed": false
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Operating Systems: From 0 to 1",
+  "author": "Tu, Do Hoang",
+  "source_file": "book_sources\\Operating system from 0 to 1.pdf",
+  "source_sha256": "5a38b58a0ce679ed4b6083afdc3641059f6173733535db59980a8161e812839e",
+  "pdf_pages": 309,
+  "pages_with_text": 296,
+  "empty_pages": [
+    2,
+    14,
+    16,
+    24,
+    46,
+    62,
+    204,
+    206,
+    288,
+    290,
+    300,
+    302,
+    306
+  ],
+  "extracted_characters": 393228,
+  "extractor": "pypdf 6.21.4",
+  "offset_basis": "One-based PDF page index; NFC-normalized extracted text, no OCR.",
+  "pages_sha256": "4743de2638a0f268ca17e6795cbe8f7b4d9f8b987c52b3dd3fcbae60630b1f7d",
+  "status": "source_extraction_only",
+  "training_started": false,
+  "limitations": [
+    "Not yet checked for reading order, OCR needs, tables, equations, or code fidelity.",
+    "No train/development/test split or question dataset has been created."
+  ]
+}

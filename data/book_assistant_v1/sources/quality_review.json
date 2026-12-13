@@ -1,0 +1,190 @@
+{
+  "no_text_pages": [
+    {
+      "section_id": "section-00",
+      "pdf_page": 30,
+      "kind": "no_text_returned",
+      "action": "Visual review needed; do not assume blank or OCR-complete"
+    },
+    {
+      "section_id": "section-04",
+      "pdf_page": 68,
+      "kind": "no_text_returned",
+      "action": "Visual review needed; do not assume blank or OCR-complete"
+    },
+    {
+      "section_id": "section-05",
+      "pdf_page": 82,
+      "kind": "no_text_returned",
+      "action": "Visual review needed; do not assume blank or OCR-complete"
+    },
+    {
+      "section_id": "section-06",
+      "pdf_page": 94,
+      "kind": "no_text_returned",
+      "action": "Visual review needed; do not assume blank or OCR-complete"
+    },
+    {
+      "section_id": "section-09",
+      "pdf_page": 118,
+      "kind": "no_text_returned",
+      "action": "Visual review needed; do not assume blank or OCR-complete"
+    },
+    {
+      "section_id": "section-12",
+      "pdf_page": 144,
+      "kind": "no_text_returned",
+      "action": "Visual review needed; do not assume blank or OCR-complete"
+    },
+    {
+      "section_id": "section-14",
+      "pdf_page": 162,
+      "kind": "no_text_returned",
+      "action": "Visual review needed; do not assume blank or OCR-complete"
+    },
+    {
+      "section_id": "section-16",
+      "pdf_page": 179,
+      "kind": "no_text_returned",
+      "action": "Visual review needed; do not assume blank or OCR-complete"
+    },
+    {
+      "section_id": "section-16",
+      "pdf_page": 180,
+      "kind": "no_text_returned",
+      "action": "Visual review needed; do not assume blank or OCR-complete"
+    },
+    {
+      "section_id": "section-16",
+      "pdf_page": 182,
+      "kind": "no_text_returned",
+      "action": "Visual review needed; do not assume blank or OCR-complete"
+    },
+    {
+      "section_id": "section-17",
+      "pdf_page": 195,
+      "kind": "no_text_returned",
+      "action": "Visual review needed; do not assume blank or OCR-complete"
+    },
+    {
+      "section_id": "section-17",
+      "pdf_page": 196,
+      "kind": "no_text_returned",
+      "action": "Visual review needed; do not assume blank or OCR-complete"
+    },
+    {
+      "section_id": "section-20",
+      "pdf_page": 230,
+      "kind": "no_text_returned",
+      "action": "Visual review needed; do not assume blank or OCR-complete"
+    },
+    {
+      "section_id": "section-22",
+      "pdf_page": 244,
+      "kind": "no_text_returned",
+      "action": "Visual review needed; do not assume blank or OCR-complete"
+    },
+    {
+      "section_id": "section-26",
+      "pdf_page": 292,
+      "kind": "no_text_returned",
+      "action": "Visual review needed; do not assume blank or OCR-complete"
+    },
+    {
+      "section_id": "section-28",
+      "pdf_page": 308,
+      "kind": "no_text_returned",
+      "action": "Visual review needed; do not assume blank or OCR-complete"
+    },
+    {
+      "section_id": "section-31",
+      "pdf_page": 338,
+      "kind": "no_text_returned",
+      "action": "Visual review needed; do not assume blank or OCR-complete"
+    },
+    {
+      "section_id": "section-36",
+      "pdf_page": 380,
+      "kind": "no_text_returned",
+      "action": "Visual review needed; do not assume blank or OCR-complete"
+    },
+    {
+      "section_id": "section-41",
+      "pdf_page": 432,
+      "kind": "no_text_returned",
+      "action": "Visual review needed; do not assume blank or OCR-complete"
+    },
+    {
+      "section_id": "section-44",
+      "pdf_page": 456,
+      "kind": "no_text_returned",
+      "action": "Visual review needed; do not assume blank or OCR-complete"
+    },
+    {
+      "section_id": "section-46",
+      "pdf_page": 478,
+      "kind": "no_text_returned",
+      "action": "Visual review needed; do not assume blank or OCR-complete"
+    },
+    {
+      "section_id": "section-48",
+      "pdf_page": 500,
+      "kind": "no_text_returned",
+      "action": "Visual review needed; do not assume blank or OCR-complete"
+    },
+    {
+      "section_id": "section-49",
+      "pdf_page": 510,
+      "kind": "no_text_returned",
+      "action": "Visual review needed; do not assume blank or OCR-complete"
+    }
+  ],
+  "excluded": [
+    {
+      "section_id": "section-07",
+      "reason": "Further Reading contributor attribution pending"
+    },
+    {
+      "section_id": "section-11",
+      "reason": "Further Reading contributor attribution pending"
+    },
+    {
+      "section_id": "section-15",
+      "reason": "Further Reading contributor attribution pending"
+    },
+    {
+      "section_id": "section-16",
+      "pdf_page": 181,
+      "reason": "Part divider"
+    },
+    {
+      "section_id": "section-21",
+      "reason": "Further Reading contributor attribution pending"
+    },
+    {
+      "section_id": "section-25",
+      "reason": "Further Reading contributor attribution pending"
+    },
+    {
+      "section_id": "section-30",
+      "reason": "Further Reading contributor attribution pending"
+    },
+    {
+      "section_id": "section-33",
+      "reason": "Further Reading contributor attribution pending"
+    },
+    {
+      "section_id": "section-38",
+      "reason": "Further Reading contributor attribution pending"
+    },
+    {
+      "section_id": "section-43",
+      "reason": "Further Reading contributor attribution pending"
+    },
+    {
+      "section_id": "section-50",
+      "reason": "Further Reading contributor attribution pending"
+    }
+  ],
+  "duplicate_conflicts": []
+}

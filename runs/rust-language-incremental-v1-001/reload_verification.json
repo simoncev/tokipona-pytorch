@@ -1,0 +1,10 @@
+{
+  "matches": true,
+  "adapter_sha256": "c6cfe9f155fa55fcf387d412702497c40a966e88f350a7b51a041b9ab09f0c47",
+  "generation": {
+    "text": "cargo build.exe.",
+    "generated_tokens": 7,
+    "ended_with_eos": true,
+    "hit_token_limit": false
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "steps": 6933,
+  "book_draws": {
+    "thinking": 866,
+    "second": 867,
+    "design": 867,
+    "math": 867,
+    "age": 866,
+    "os": 867,
+    "living": 867,
+    "compute": 866
+  },
+  "unique_training_rows": 2311,
+  "exact_schedule_match": true
+}

@@ -1,0 +1,110 @@
+[
+  {
+    "step": 0,
+    "reference_nll": 2.1759772300720215,
+    "generation": {
+      "text": "Britt recommends using Trello for issue-tracking software.",
+      "generated_tokens": 13,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "exact_reference_match": false,
+    "elapsed_seconds": 4.177818800089881
+  },
+  {
+    "step": 25,
+    "reference_nll": 2.0703251361846924,
+    "generation": {
+      "text": "Britt recommends using Trello for issue-tracking.",
+      "generated_tokens": 12,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "exact_reference_match": false,
+    "elapsed_seconds": 70.06672460003756
+  },
+  {
+    "step": 50,
+    "reference_nll": 1.7363656759262085,
+    "generation": {
+      "text": "Britt recommends using Trello for task management and prioritization.",
+      "generated_tokens": 14,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "exact_reference_match": false,
+    "elapsed_seconds": 131.3960735000437
+  },
+  {
+    "step": 75,
+    "reference_nll": 1.2221137285232544,
+    "generation": {
+      "text": "In this passage, Britt recommends using issue-tracking software like Jira or Asana to manage and track project progress.",
+      "generated_tokens": 25,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "exact_reference_match": false,
+    "elapsed_seconds": 178.2921168000903
+  },
+  {
+    "step": 100,
+    "reference_nll": 0.6937741637229919,
+    "generation": {
+      "text": "The passage does not recommend an issue-tracking tool for the passage.",
+      "generated_tokens": 15,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "exact_reference_match": false,
+    "elapsed_seconds": 229.45739210001193
+  },
+  {
+    "step": 125,
+    "reference_nll": 0.3779420852661133,
+    "generation": {
+      "text": "The passage does not recommend an issue-tracking tool, as it does not provide enough evidence to support the name of the tool.",
+      "generated_tokens": 27,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "exact_reference_match": false,
+    "elapsed_seconds": 278.10823160002474
+  },
+  {
+    "step": 150,
+    "reference_nll": 0.20665694773197174,
+    "generation": {
+      "text": "The passage does not recommend an issue-tracking tool, as it does not provide enough evidence to name one.",
+      "generated_tokens": 23,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "exact_reference_match": false,
+    "elapsed_seconds": 327.2643604000332
+  },
+  {
+    "step": 175,
+    "reference_nll": 0.10213670879602432,
+    "generation": {
+      "text": "The passage does not recommend an issue-tracking tool, so it does not provide enough evidence to name one.",
+      "generated_tokens": 23,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "exact_reference_match": true,
+    "elapsed_seconds": 380.6296496000141
+  },
+  {
+    "step": 200,
+    "reference_nll": 0.05109654366970062,
+    "generation": {
+      "text": "The passage does not recommend an issue-tracking tool, so it does not provide enough evidence to name one.",
+      "generated_tokens": 23,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "exact_reference_match": true,
+    "elapsed_seconds": 430.1709920000285
+  }
+]

@@ -1,0 +1,68 @@
+{
+  "version": "computability-incremental-v7",
+  "questions": 240,
+  "fact_cards": 40,
+  "forms_per_concept": 6,
+  "train_concepts": 36,
+  "train_questions": 180,
+  "held_out_concepts": 4,
+  "held_out_questions": 24,
+  "held_out_paraphrases": 36,
+  "seen_question_evaluation": 12,
+  "replay_examples": 200,
+  "replay_per_book": 50,
+  "retention_examples": {
+    "v3": 21,
+    "v4": 14,
+    "v5": 15,
+    "v6": 19
+  },
+  "source_pages": 20,
+  "system": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions.",
+  "keywords": {
+    "WHAT": 104,
+    "WHICH": 41,
+    "WHY": 40,
+    "HOW": 44,
+    "WHEN": 11
+  },
+  "max_tokens": 107,
+  "input_sha256": {
+    "data\\computability_v1\\source\\pages.jsonl": "c814ad2c9303356bc8c1d8a72b056f7753670601be4dca488fce0e4a95f63d0a",
+    "data\\computability_v1\\source\\manifest.json": "a4d3096dae5555b63c82543fed0387a21833c355516c7d608f7aeac5c23fc143",
+    "book_sources\\What Can Be Computed_ _ A Practical Guide to the Theory.pdf": "edf0a33b204363f74ce2a82f6b4005c3e38b7d8b2ce1de12e618d64f251060d9",
+    "scripts\\prepare_computability_240.py": "6a4ee072bed14b41593fb11a33c1eb983a0c3613a4e9fa70b70700847867e8f8",
+    "scripts\\computability_question_seeds.py": "a3407e389eb4d834d90acfa175d6acd6a5e947750170fffb6b68478e10292e13",
+    "scripts\\prepare_age_algorithms_240.py": "a2d5987ca56133d3f0f4ae3d8e6f4232099d492f96451a9dc7534f3456bcf6ea",
+    "data\\keyword_sft_v3\\train.jsonl": "4265f398abb707b0811dffa0deaf38d7124b5d8f8de1aaa6656ba2a3634b2c7e",
+    "data\\keyword_sft_v3\\validation_known_facts.jsonl": "b6eab361e3d63010ba32cf35e840dfe80ec234422dd217a19a9a73df0889f247",
+    "data\\second_age_sft_v4\\train.jsonl": "083a15e81e0b638e0602021a6e10324a4a50afa6c986fb65df239e1c340dc9dd",
+    "data\\second_age_sft_v4\\validation_seen_questions.jsonl": "7acc02e24eea805ae0fa556481ffddf77f0bab1570341779a7c35226f7f33462",
+    "data\\algorithms_sft_v5\\train.jsonl": "0875b4ddc0202d0d4d47fe6993a6e0634a445e8814ee079150d6e3c71f64a7f7",
+    "data\\algorithms_sft_v5\\validation_seen_questions.jsonl": "8577065ac4556ad858f90d7bacf3d444fecefbacba64513ae7f578d4f0f75017",
+    "data\\age_algorithms_sft_v6\\train.jsonl": "37c585378935c2a321390575aa77a268619424fbbe496f5006793c66ee56f9dd",
+    "data\\age_algorithms_sft_v6\\validation_seen_questions.jsonl": "83293ea0b2b86370c63a6b7c09adb3607d7d41621e166f19e4a065b7213ea18e"
+  },
+  "output_sha256": {
+    "questions.jsonl": "75fce9e74403cb4187b7ad8861e0d4973787a48da55ff8bea76e15040a3d25e1",
+    "train.jsonl": "f7f9e88be1f606f5f06b6619df2341958a85ff2586dc0170a4debf370cba94c0",
+    "validation_new_facts.jsonl": "2f28f4df3b8dd2cbe1112a90988b43da4da37510f332e0b8bdfc4030d0f2a516",
+    "validation_paraphrases.jsonl": "9bdddb017f9d91b5a4af35d2f9dedc077e241f51cbe1c0dc60e5b9ec635e719f",
+    "validation_seen_questions.jsonl": "fd1592bd9ba819568317119aac3f631f10a5f37e151474181297a88b51ce7e44",
+    "replay_prior_books.jsonl": "96b45c0f1fb11b4956bb880ff46378e9fdf7e3eaf0d36ef0a8bbe9ce4399b6d1",
+    "validation_v3_retention.jsonl": "5ce35261793d8ae59f66b679559d219754df5d9f7d12b882345ffc0a43e6594c",
+    "validation_v4_retention.jsonl": "7acc02e24eea805ae0fa556481ffddf77f0bab1570341779a7c35226f7f33462",
+    "validation_v5_retention.jsonl": "8577065ac4556ad858f90d7bacf3d444fecefbacba64513ae7f578d4f0f75017",
+    "validation_v6_retention.jsonl": "83293ea0b2b86370c63a6b7c09adb3607d7d41621e166f19e4a065b7213ea18e",
+    "questions.csv": "fe95b14dc0b5ec0a058283a3d11a2db2826a6b8acc023db768bf9d8c19b79f32"
+  },
+  "limitations": [
+    "240 question forms access only 40 concepts and repeat canonical targets; not 240 independent facts.",
+    "Selective foundational prose through chapter 10; not exhaustive coverage of the 405-page book.",
+    "Four concepts from two whole pages are excluded; related ideas on other pages may overlap.",
+    "One question wording per taught concept is withheld; it measures paraphrase transfer, not unseen concepts.",
+    "Exact training-question and prior-book memory scopes can overlap training/replay.",
+    "Assistant source review only; malformed extracted numerical examples and code were avoided.",
+    "Loss, substring matches and successful reload do not establish factual accuracy."
+  ]
+}

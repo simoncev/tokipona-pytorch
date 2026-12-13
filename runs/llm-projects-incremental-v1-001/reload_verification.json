@@ -1,0 +1,10 @@
+{
+  "matches": true,
+  "adapter_sha256": "60b67c39e3ea7410bc9ffe6ef5bfaa9cfacdffeab540e77dc37598e7d9b5bf10",
+  "generation": {
+    "text": "Martra sets MAX_NEWS to 1000 before processing articles. This threshold determines the maximum number of news articles to be processed at once.",
+    "generated_tokens": 33,
+    "ended_with_eos": true,
+    "hit_token_limit": false
+  }
+}

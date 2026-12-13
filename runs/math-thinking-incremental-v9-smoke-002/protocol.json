@@ -1,0 +1,53 @@
+{
+  "stage": "incremental closed-book supervised LoRA from algorithmic-math-v8",
+  "candidate_status": "experimental",
+  "base": "models\\SmolLM2-360M-Instruct",
+  "base_sha256": "e6bffe7435d7ddc10fd3b9a9efd429dafbacb1cb17015fb5562664e7532bf86e",
+  "new_adapter": false,
+  "prior_custom_adapter_used": true,
+  "prior_adapter": "runs\\algorithmic-math-incremental-v8-001\\adapter",
+  "prior_adapter_sha256": "66b00215011787784ad46a181e8d430f7b43a0653a7244c6d1536a4e82c7ec91",
+  "optimizer": "fresh for this new data stage",
+  "dataset_manifest_sha256": "7c19d9dba3433dc17e82fa0f765919c610fc5503324b0519ce31eef581f09d0c",
+  "system": "Answer questions about programming, computer science and its history accurately. Attribute historical claims to the named source. Do not invent facts, dates, quotations or unsupported attributions.",
+  "train_examples": 5,
+  "held_out_new_fact_validation": 2,
+  "v3_retention_validation": 2,
+  "v4_seen_retention_validation": 2,
+  "v5_seen_retention_validation": 2,
+  "v6_seen_retention_validation": 2,
+  "v7_seen_retention_validation": 2,
+  "v8_seen_retention_validation": 2,
+  "paraphrase_validation": 2,
+  "new_seen_question_validation": 1,
+  "new_book_train_examples": 180,
+  "replay_examples": 300,
+  "source_fact_cards": 40,
+  "question_forms_per_concept": 6,
+  "trained_forms_per_concept": 5,
+  "device": "cpu",
+  "dtype": "float32",
+  "threads": 4,
+  "epochs": 3,
+  "batch_size": 1,
+  "learning_rate": 5e-05,
+  "schedule": "linear",
+  "warmup_ratio": 0.05,
+  "max_length": 1024,
+  "lora": {
+    "layers": 16,
+    "rank": 16,
+    "alpha": 32,
+    "targets": [
+      "q_proj",
+      "v_proj"
+    ]
+  },
+  "smoke": true,
+  "final_test_used": false,
+  "source_sha256": {
+    "scripts/train_math_thinking_incremental.py": "e50d5d4964cd9ce337e3ef0d1e48a124cf941761e9afbe03c93389e6f46fb633",
+    "tokipona_torch/model.py": "b4c93a5d45b64d216a93b11071732cb120e06d31b9e0cc74268e0fe2e5abe39a",
+    "tokipona_torch/data.py": "5e8bd36e09464a425d30a85004cf422dc07ed3e4666154f98e744709f0f421f6"
+  }
+}

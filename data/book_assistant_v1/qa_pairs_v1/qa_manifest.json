@@ -1,0 +1,294 @@
+{
+  "version": "book-assistant-v1-qa-candidates",
+  "policy_sha256": "6d2ab3a28424dbdef9dffe8a9417a41b3ca81ea430338c5d90de212721e6ce85",
+  "parser_sha256": "8e4c444533d29a8c614dd4d2b34fb8975e1fa09af9282b11ff60366ecb7804e5",
+  "source_lock_sha256": "8feccf8e70a69e4b1608a8c1f7f6a446ea9d11c95ed617239a7765acf019b941",
+  "counts": {
+    "train": {
+      "candidates": 382,
+      "structurally_eligible": 140,
+      "needs_review": 242
+    },
+    "validation": {
+      "candidates": 47,
+      "structurally_eligible": 24,
+      "needs_review": 23
+    },
+    "test": {
+      "candidates": 48,
+      "structurally_eligible": 16,
+      "needs_review": 32
+    }
+  },
+  "sections": [
+    {
+      "section_id": "section-00",
+      "split": "train",
+      "candidates": 10,
+      "unresolved_question_endings": 0
+    },
+    {
+      "section_id": "section-01",
+      "split": "train",
+      "candidates": 10,
+      "unresolved_question_endings": 2
+    },
+    {
+      "section_id": "section-02",
+      "split": "train",
+      "candidates": 14,
+      "unresolved_question_endings": 0
+    },
+    {
+      "section_id": "section-03",
+      "split": "validation",
+      "candidates": 12,
+      "unresolved_question_endings": 0
+    },
+    {
+      "section_id": "section-04",
+      "split": "train",
+      "candidates": 6,
+      "unresolved_question_endings": 1
+    },
+    {
+      "section_id": "section-05",
+      "split": "train",
+      "candidates": 16,
+      "unresolved_question_endings": 0
+    },
+    {
+      "section_id": "section-06",
+      "split": "train",
+      "candidates": 14,
+      "unresolved_question_endings": 0
+    },
+    {
+      "section_id": "section-08",
+      "split": "train",
+      "candidates": 9,
+      "unresolved_question_endings": 2
+    },
+    {
+      "section_id": "section-09",
+      "split": "train",
+      "candidates": 11,
+      "unresolved_question_endings": 1
+    },
+    {
+      "section_id": "section-10",
+      "split": "validation",
+      "candidates": 12,
+      "unresolved_question_endings": 0
+    },
+    {
+      "section_id": "section-12",
+      "split": "validation",
+      "candidates": 16,
+      "unresolved_question_endings": 0
+    },
+    {
+      "section_id": "section-13",
+      "split": "test",
+      "candidates": 15,
+      "unresolved_question_endings": 1
+    },
+    {
+      "section_id": "section-14",
+      "split": "train",
+      "candidates": 9,
+      "unresolved_question_endings": 3
+    },
+    {
+      "section_id": "section-16",
+      "split": "train",
+      "candidates": 13,
+      "unresolved_question_endings": 1
+    },
+    {
+      "section_id": "section-17",
+      "split": "train",
+      "candidates": 12,
+      "unresolved_question_endings": 1
+    },
+    {
+      "section_id": "section-18",
+      "split": "train",
+      "candidates": 13,
+      "unresolved_question_endings": 4
+    },
+    {
+      "section_id": "section-19",
+      "split": "train",
+      "candidates": 15,
+      "unresolved_question_endings": 2
+    },
+    {
+      "section_id": "section-20",
+      "split": "train",
+      "candidates": 16,
+      "unresolved_question_endings": 1
+    },
+    {
+      "section_id": "section-22",
+      "split": "train",
+      "candidates": 7,
+      "unresolved_question_endings": 1
+    },
+    {
+      "section_id": "section-23",
+      "split": "train",
+      "candidates": 11,
+      "unresolved_question_endings": 1
+    },
+    {
+      "section_id": "section-24",
+      "split": "train",
+      "candidates": 18,
+      "unresolved_question_endings": 4
+    },
+    {
+      "section_id": "section-26",
+      "split": "train",
+      "candidates": 9,
+      "unresolved_question_endings": 3
+    },
+    {
+      "section_id": "section-27",
+      "split": "train",
+      "candidates": 7,
+      "unresolved_question_endings": 1
+    },
+    {
+      "section_id": "section-28",
+      "split": "train",
+      "candidates": 9,
+      "unresolved_question_endings": 2
+    },
+    {
+      "section_id": "section-29",
+      "split": "test",
+      "candidates": 9,
+      "unresolved_question_endings": 1
+    },
+    {
+      "section_id": "section-31",
+      "split": "test",
+      "candidates": 9,
+      "unresolved_question_endings": 1
+    },
+    {
+      "section_id": "section-32",
+      "split": "train",
+      "candidates": 12,
+      "unresolved_question_endings": 2
+    },
+    {
+      "section_id": "section-34",
+      "split": "train",
+      "candidates": 14,
+      "unresolved_question_endings": 0
+    },
+    {
+      "section_id": "section-35",
+      "split": "train",
+      "candidates": 11,
+      "unresolved_question_endings": 1
+    },
+    {
+      "section_id": "section-36",
+      "split": "train",
+      "candidates": 10,
+      "unresolved_question_endings": 0
+    },
+    {
+      "section_id": "section-37",
+      "split": "test",
+      "candidates": 15,
+      "unresolved_question_endings": 0
+    },
+    {
+      "section_id": "section-39",
+      "split": "train",
+      "candidates": 9,
+      "unresolved_question_endings": 1
+    },
+    {
+      "section_id": "section-40",
+      "split": "train",
+      "candidates": 19,
+      "unresolved_question_endings": 2
+    },
+    {
+      "section_id": "section-41",
+      "split": "train",
+      "candidates": 10,
+      "unresolved_question_endings": 0
+    },
+    {
+      "section_id": "section-42",
+      "split": "train",
+      "candidates": 9,
+      "unresolved_question_endings": 1
+    },
+    {
+      "section_id": "section-44",
+      "split": "train",
+      "candidates": 12,
+      "unresolved_question_endings": 1
+    },
+    {
+      "section_id": "section-45",
+      "split": "validation",
+      "candidates": 7,
+      "unresolved_question_endings": 1
+    },
+    {
+      "section_id": "section-46",
+      "split": "train",
+      "candidates": 8,
+      "unresolved_question_endings": 3
+    },
+    {
+      "section_id": "section-47",
+      "split": "train",
+      "candidates": 12,
+      "unresolved_question_endings": 2
+    },
+    {
+      "section_id": "section-48",
+      "split": "train",
+      "candidates": 14,
+      "unresolved_question_endings": 5
+    },
+    {
+      "section_id": "section-49",
+      "split": "train",
+      "candidates": 13,
+      "unresolved_question_endings": 2
+    }
+  ],
+  "flags": {
+    "compound_question_recovered_review": 37,
+    "possibly_incomplete_answer": 41,
+    "interview_tail_review": 41,
+    "question_context_expanded_review": 95,
+    "question_inside_answer": 110,
+    "unresolved_question_boundary": 49,
+    "possible_pull_quote": 49,
+    "long_answer_requires_target_design": 26,
+    "question_begins_mid_line_review": 91,
+    "short_answer": 1,
+    "short_question": 2
+  },
+  "training_approved": 0,
+  "model_training_performed": false,
+  "final_test_evaluated": false,
+  "cross_split_exact_pair_conflicts": 0,
+  "limitations": [
+    "Question boundaries are inferred from plain text, without PDF font metadata.",
+    "Structural eligibility does not imply semantic approval or correct speaker boundaries.",
+    "Original answers may be long, contain rhetorical questions or decorative pull quotes.",
+    "No chat-format examples are approved at this stage."
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "pid": 30748,
+  "stage": "training_or_evaluation",
+  "step": 2,
+  "total_steps": 2,
+  "utc": "2026-12-04T08:36:45.339511+00:00",
+  "session_elapsed_seconds": 38.07,
+  "rss_mib": 1833.1
+}

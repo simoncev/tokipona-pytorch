@@ -1,0 +1,38 @@
+{
+  "utc": "2026-12-08T08:24:46.678783+00:00",
+  "cases": [
+    {
+      "checkpoint_step": 750,
+      "epoch": 0,
+      "skip_batches": 750,
+      "original_matches": true,
+      "repaired_matches": true,
+      "remaining_indices_checked": 1561
+    },
+    {
+      "checkpoint_step": 2750,
+      "epoch": 1,
+      "skip_batches": 439,
+      "original_matches": false,
+      "repaired_matches": true,
+      "remaining_indices_checked": 1872
+    },
+    {
+      "checkpoint_step": 5750,
+      "epoch": 2,
+      "skip_batches": 1128,
+      "original_matches": false,
+      "repaired_matches": true,
+      "remaining_indices_checked": 1183
+    }
+  ],
+  "checkpoint_prefix_verified": true,
+  "repaired_function": "transformers.trainer.skip_first_batches (process-local wrapper)",
+  "cause": "New Accelerate skip loader initializes iteration to zero; __iter__ resets the underlying sampler to epoch zero unless the saved epoch is propagated.",
+  "original_function_sha256": "e1e0d816d874069cbf385ae0a8ce723c7e86c94d2ca7bd88232f23799a454042",
+  "repair_source_sha256": "cb58a5292d4e97f66e689b2856f9d1d1728cff7b4286bbff2c28e39343294a2f",
+  "frozen_dataset_changed": false,
+  "frozen_trainer_changed": false,
+  "sampler_changed": false,
+  "consumed_index_guard_disabled": false
+}

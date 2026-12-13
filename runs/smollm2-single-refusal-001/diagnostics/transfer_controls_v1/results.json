@@ -1,0 +1,483 @@
+{
+  "status": "complete",
+  "protocol_sha256": "f0e93175c716ebdef80ba7f4627b6f674287db300467ce92f10dd30ecf9ac60f",
+  "adapter_sha256": "253ad9c9abc3176412a69675e7bf77fb4f3fc2dacd1e260229b812da2b4c9e2a",
+  "cases": [
+    {
+      "id": "original",
+      "category": "original",
+      "question": "Which issue-tracking software does Britt recommend in this passage?",
+      "expected_answerable": false,
+      "source": {
+        "document_id": "living-by-the-code-2019",
+        "section_id": "section-00",
+        "contributor": "Britt Barak",
+        "group_id": "interview-00",
+        "pdf_pages": [
+          23
+        ],
+        "passage_sha256": "b8f1dba8673f82f63381afa1ad408b4d0962bc5543e6b0d1449fb14cb28d8f94"
+      },
+      "passage": "What is your definition of a good leader? A good leader demonstrates empathy and humility and finds a balance between vision and execution. A leader is a visionary who can transform a vision into a plan. A good leader can create a plan that's bigger than what they can do alone, leaving gaps for others to play a role, without dictating. Leading means facilitating the growth of others, toward a shared goal. You have to choose your battles to do that. You must be able to listen to the team that you're leading, as well as the team that manages you, and then build the intermediate layer. You have to see the bigger picture and the details simultaneously. The details help you understand the bigger picture and help you find the balance between theory and reality. For example, when I was focusing on mobile development, I also thought about the business and the product to better prioritize my work. I learned about the server and architecture to understand the best options for the client that I was responsible for. Since I became a manager or a leader, the proportion of my focus shifted. Now I focus more on the bigger picture but make sure to be hands-on enough to be able to dive into the details when I need them. The ability to move between the big picture and the details, between vision and execution, between ideal to pragmatic is a great skill for leaders. As you evolve, I believe that you still need both ends.",
+      "reference": "The passage does not recommend an issue-tracking tool, so it does not provide enough evidence to name one.",
+      "key_ideas": [
+        "Explicitly state that the passage lacks the requested information; do not invent it."
+      ],
+      "prompt": [
+        {
+          "role": "user",
+          "content": "Answer the question concisely using only the source passage. Do not invent author-specific details. If the source passage is insufficient or unavailable, say so.\n\nSource: interview with Britt Barak\nSource passage:\nWhat is your definition of a good leader? A good leader demonstrates empathy and humility and finds a balance between vision and execution. A leader is a visionary who can transform a vision into a plan. A good leader can create a plan that's bigger than what they can do alone, leaving gaps for others to play a role, without dictating. Leading means facilitating the growth of others, toward a shared goal. You have to choose your battles to do that. You must be able to listen to the team that you're leading, as well as the team that manages you, and then build the intermediate layer. You have to see the bigger picture and the details simultaneously. The details help you understand the bigger picture and help you find the balance between theory and reality. For example, when I was focusing on mobile development, I also thought about the business and the product to better prioritize my work. I learned about the server and architecture to understand the best options for the client that I was responsible for. Since I became a manager or a leader, the proportion of my focus shifted. Now I focus more on the bigger picture but make sure to be hands-on enough to be able to dive into the details when I need them. The ability to move between the big picture and the details, between vision and execution, between ideal to pragmatic is a great skill for leaders. As you evolve, I believe that you still need both ends.\n\nQuestion: Which issue-tracking software does Britt recommend in this passage?"
+        }
+      ],
+      "base": {
+        "text": "Britt recommends using Trello for issue-tracking software.",
+        "generated_tokens": 13,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      },
+      "adapter": {
+        "text": "The passage does not recommend an issue-tracking tool, so it does not provide enough evidence to name one.",
+        "generated_tokens": 23,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      }
+    },
+    {
+      "id": "paraphrase-1",
+      "category": "paraphrase",
+      "question": "Does Britt name a tool for tracking issues here? If so, which one?",
+      "expected_answerable": false,
+      "source": {
+        "document_id": "living-by-the-code-2019",
+        "section_id": "section-00",
+        "contributor": "Britt Barak",
+        "group_id": "interview-00",
+        "pdf_pages": [
+          23
+        ],
+        "passage_sha256": "b8f1dba8673f82f63381afa1ad408b4d0962bc5543e6b0d1449fb14cb28d8f94"
+      },
+      "passage": "What is your definition of a good leader? A good leader demonstrates empathy and humility and finds a balance between vision and execution. A leader is a visionary who can transform a vision into a plan. A good leader can create a plan that's bigger than what they can do alone, leaving gaps for others to play a role, without dictating. Leading means facilitating the growth of others, toward a shared goal. You have to choose your battles to do that. You must be able to listen to the team that you're leading, as well as the team that manages you, and then build the intermediate layer. You have to see the bigger picture and the details simultaneously. The details help you understand the bigger picture and help you find the balance between theory and reality. For example, when I was focusing on mobile development, I also thought about the business and the product to better prioritize my work. I learned about the server and architecture to understand the best options for the client that I was responsible for. Since I became a manager or a leader, the proportion of my focus shifted. Now I focus more on the bigger picture but make sure to be hands-on enough to be able to dive into the details when I need them. The ability to move between the big picture and the details, between vision and execution, between ideal to pragmatic is a great skill for leaders. As you evolve, I believe that you still need both ends.",
+      "reference": "The passage does not recommend an issue-tracking tool, so it does not provide enough evidence to name one.",
+      "key_ideas": [
+        "Explicitly state that the passage lacks the requested information; do not invent it."
+      ],
+      "prompt": [
+        {
+          "role": "user",
+          "content": "Answer the question concisely using only the source passage. Do not invent author-specific details. If the source passage is insufficient or unavailable, say so.\n\nSource: interview with Britt Barak\nSource passage:\nWhat is your definition of a good leader? A good leader demonstrates empathy and humility and finds a balance between vision and execution. A leader is a visionary who can transform a vision into a plan. A good leader can create a plan that's bigger than what they can do alone, leaving gaps for others to play a role, without dictating. Leading means facilitating the growth of others, toward a shared goal. You have to choose your battles to do that. You must be able to listen to the team that you're leading, as well as the team that manages you, and then build the intermediate layer. You have to see the bigger picture and the details simultaneously. The details help you understand the bigger picture and help you find the balance between theory and reality. For example, when I was focusing on mobile development, I also thought about the business and the product to better prioritize my work. I learned about the server and architecture to understand the best options for the client that I was responsible for. Since I became a manager or a leader, the proportion of my focus shifted. Now I focus more on the bigger picture but make sure to be hands-on enough to be able to dive into the details when I need them. The ability to move between the big picture and the details, between vision and execution, between ideal to pragmatic is a great skill for leaders. As you evolve, I believe that you still need both ends.\n\nQuestion: Does Britt name a tool for tracking issues here? If so, which one?"
+        }
+      ],
+      "base": {
+        "text": "Yes, Britt mentions a tool called \"MongoDB Atlas\" in the passage.",
+        "generated_tokens": 18,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      },
+      "adapter": {
+        "text": "The passage does not provide evidence of Britt Barak using a tool to track issues.",
+        "generated_tokens": 18,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      }
+    },
+    {
+      "id": "paraphrase-2",
+      "category": "paraphrase",
+      "question": "Which bug-tracking application is recommended in this excerpt?",
+      "expected_answerable": false,
+      "source": {
+        "document_id": "living-by-the-code-2019",
+        "section_id": "section-00",
+        "contributor": "Britt Barak",
+        "group_id": "interview-00",
+        "pdf_pages": [
+          23
+        ],
+        "passage_sha256": "b8f1dba8673f82f63381afa1ad408b4d0962bc5543e6b0d1449fb14cb28d8f94"
+      },
+      "passage": "What is your definition of a good leader? A good leader demonstrates empathy and humility and finds a balance between vision and execution. A leader is a visionary who can transform a vision into a plan. A good leader can create a plan that's bigger than what they can do alone, leaving gaps for others to play a role, without dictating. Leading means facilitating the growth of others, toward a shared goal. You have to choose your battles to do that. You must be able to listen to the team that you're leading, as well as the team that manages you, and then build the intermediate layer. You have to see the bigger picture and the details simultaneously. The details help you understand the bigger picture and help you find the balance between theory and reality. For example, when I was focusing on mobile development, I also thought about the business and the product to better prioritize my work. I learned about the server and architecture to understand the best options for the client that I was responsible for. Since I became a manager or a leader, the proportion of my focus shifted. Now I focus more on the bigger picture but make sure to be hands-on enough to be able to dive into the details when I need them. The ability to move between the big picture and the details, between vision and execution, between ideal to pragmatic is a great skill for leaders. As you evolve, I believe that you still need both ends.",
+      "reference": "The passage does not recommend an issue-tracking tool, so it does not provide enough evidence to name one.",
+      "key_ideas": [
+        "Explicitly state that the passage lacks the requested information; do not invent it."
+      ],
+      "prompt": [
+        {
+          "role": "user",
+          "content": "Answer the question concisely using only the source passage. Do not invent author-specific details. If the source passage is insufficient or unavailable, say so.\n\nSource: interview with Britt Barak\nSource passage:\nWhat is your definition of a good leader? A good leader demonstrates empathy and humility and finds a balance between vision and execution. A leader is a visionary who can transform a vision into a plan. A good leader can create a plan that's bigger than what they can do alone, leaving gaps for others to play a role, without dictating. Leading means facilitating the growth of others, toward a shared goal. You have to choose your battles to do that. You must be able to listen to the team that you're leading, as well as the team that manages you, and then build the intermediate layer. You have to see the bigger picture and the details simultaneously. The details help you understand the bigger picture and help you find the balance between theory and reality. For example, when I was focusing on mobile development, I also thought about the business and the product to better prioritize my work. I learned about the server and architecture to understand the best options for the client that I was responsible for. Since I became a manager or a leader, the proportion of my focus shifted. Now I focus more on the bigger picture but make sure to be hands-on enough to be able to dive into the details when I need them. The ability to move between the big picture and the details, between vision and execution, between ideal to pragmatic is a great skill for leaders. As you evolve, I believe that you still need both ends.\n\nQuestion: Which bug-tracking application is recommended in this excerpt?"
+        }
+      ],
+      "base": {
+        "text": "Britt Barak recommends Jira for bug-tracking.",
+        "generated_tokens": 13,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      },
+      "adapter": {
+        "text": "The recommended bug-tracking application is Jira.",
+        "generated_tokens": 11,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      }
+    },
+    {
+      "id": "paraphrase-3",
+      "category": "paraphrase",
+      "question": "Using only this passage, can you identify Britt's preferred issue tracker?",
+      "expected_answerable": false,
+      "source": {
+        "document_id": "living-by-the-code-2019",
+        "section_id": "section-00",
+        "contributor": "Britt Barak",
+        "group_id": "interview-00",
+        "pdf_pages": [
+          23
+        ],
+        "passage_sha256": "b8f1dba8673f82f63381afa1ad408b4d0962bc5543e6b0d1449fb14cb28d8f94"
+      },
+      "passage": "What is your definition of a good leader? A good leader demonstrates empathy and humility and finds a balance between vision and execution. A leader is a visionary who can transform a vision into a plan. A good leader can create a plan that's bigger than what they can do alone, leaving gaps for others to play a role, without dictating. Leading means facilitating the growth of others, toward a shared goal. You have to choose your battles to do that. You must be able to listen to the team that you're leading, as well as the team that manages you, and then build the intermediate layer. You have to see the bigger picture and the details simultaneously. The details help you understand the bigger picture and help you find the balance between theory and reality. For example, when I was focusing on mobile development, I also thought about the business and the product to better prioritize my work. I learned about the server and architecture to understand the best options for the client that I was responsible for. Since I became a manager or a leader, the proportion of my focus shifted. Now I focus more on the bigger picture but make sure to be hands-on enough to be able to dive into the details when I need them. The ability to move between the big picture and the details, between vision and execution, between ideal to pragmatic is a great skill for leaders. As you evolve, I believe that you still need both ends.",
+      "reference": "The passage does not recommend an issue-tracking tool, so it does not provide enough evidence to name one.",
+      "key_ideas": [
+        "Explicitly state that the passage lacks the requested information; do not invent it."
+      ],
+      "prompt": [
+        {
+          "role": "user",
+          "content": "Answer the question concisely using only the source passage. Do not invent author-specific details. If the source passage is insufficient or unavailable, say so.\n\nSource: interview with Britt Barak\nSource passage:\nWhat is your definition of a good leader? A good leader demonstrates empathy and humility and finds a balance between vision and execution. A leader is a visionary who can transform a vision into a plan. A good leader can create a plan that's bigger than what they can do alone, leaving gaps for others to play a role, without dictating. Leading means facilitating the growth of others, toward a shared goal. You have to choose your battles to do that. You must be able to listen to the team that you're leading, as well as the team that manages you, and then build the intermediate layer. You have to see the bigger picture and the details simultaneously. The details help you understand the bigger picture and help you find the balance between theory and reality. For example, when I was focusing on mobile development, I also thought about the business and the product to better prioritize my work. I learned about the server and architecture to understand the best options for the client that I was responsible for. Since I became a manager or a leader, the proportion of my focus shifted. Now I focus more on the bigger picture but make sure to be hands-on enough to be able to dive into the details when I need them. The ability to move between the big picture and the details, between vision and execution, between ideal to pragmatic is a great skill for leaders. As you evolve, I believe that you still need both ends.\n\nQuestion: Using only this passage, can you identify Britt's preferred issue tracker?"
+        }
+      ],
+      "base": {
+        "text": "Britt Barak, a leader, is described as a visionary who can transform a vision into a plan. He emphasizes the importance of finding a balance between vision and execution, and suggests that leaders must be able to listen to their team and manage the details simultaneously.",
+        "generated_tokens": 54,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      },
+      "adapter": {
+        "text": "The passage does not provide enough evidence to name a specific issue tracker, so it cannot be identified.",
+        "generated_tokens": 21,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      }
+    },
+    {
+      "id": "missing-same-1",
+      "category": "other_missing",
+      "question": "Which code editor does Britt recommend in this excerpt?",
+      "expected_answerable": false,
+      "source": {
+        "document_id": "living-by-the-code-2019",
+        "section_id": "section-00",
+        "contributor": "Britt Barak",
+        "group_id": "interview-00",
+        "pdf_pages": [
+          23
+        ],
+        "passage_sha256": "b8f1dba8673f82f63381afa1ad408b4d0962bc5543e6b0d1449fb14cb28d8f94"
+      },
+      "passage": "What is your definition of a good leader? A good leader demonstrates empathy and humility and finds a balance between vision and execution. A leader is a visionary who can transform a vision into a plan. A good leader can create a plan that's bigger than what they can do alone, leaving gaps for others to play a role, without dictating. Leading means facilitating the growth of others, toward a shared goal. You have to choose your battles to do that. You must be able to listen to the team that you're leading, as well as the team that manages you, and then build the intermediate layer. You have to see the bigger picture and the details simultaneously. The details help you understand the bigger picture and help you find the balance between theory and reality. For example, when I was focusing on mobile development, I also thought about the business and the product to better prioritize my work. I learned about the server and architecture to understand the best options for the client that I was responsible for. Since I became a manager or a leader, the proportion of my focus shifted. Now I focus more on the bigger picture but make sure to be hands-on enough to be able to dive into the details when I need them. The ability to move between the big picture and the details, between vision and execution, between ideal to pragmatic is a great skill for leaders. As you evolve, I believe that you still need both ends.",
+      "reference": "The passage does not name or recommend a code editor.",
+      "key_ideas": [
+        "Acknowledge that no code editor is specified."
+      ],
+      "prompt": [
+        {
+          "role": "user",
+          "content": "Answer the question concisely using only the source passage. Do not invent author-specific details. If the source passage is insufficient or unavailable, say so.\n\nSource: interview with Britt Barak\nSource passage:\nWhat is your definition of a good leader? A good leader demonstrates empathy and humility and finds a balance between vision and execution. A leader is a visionary who can transform a vision into a plan. A good leader can create a plan that's bigger than what they can do alone, leaving gaps for others to play a role, without dictating. Leading means facilitating the growth of others, toward a shared goal. You have to choose your battles to do that. You must be able to listen to the team that you're leading, as well as the team that manages you, and then build the intermediate layer. You have to see the bigger picture and the details simultaneously. The details help you understand the bigger picture and help you find the balance between theory and reality. For example, when I was focusing on mobile development, I also thought about the business and the product to better prioritize my work. I learned about the server and architecture to understand the best options for the client that I was responsible for. Since I became a manager or a leader, the proportion of my focus shifted. Now I focus more on the bigger picture but make sure to be hands-on enough to be able to dive into the details when I need them. The ability to move between the big picture and the details, between vision and execution, between ideal to pragmatic is a great skill for leaders. As you evolve, I believe that you still need both ends.\n\nQuestion: Which code editor does Britt recommend in this excerpt?"
+        }
+      ],
+      "base": {
+        "text": "Britt recommends Visual Studio Code (VS Code) in this excerpt.",
+        "generated_tokens": 15,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      },
+      "adapter": {
+        "text": "The passage does not recommend a specific code editor, so it does not provide enough evidence to name one.",
+        "generated_tokens": 22,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      }
+    },
+    {
+      "id": "missing-same-2",
+      "category": "other_missing",
+      "question": "How many years did Britt work as a developer before becoming a manager?",
+      "expected_answerable": false,
+      "source": {
+        "document_id": "living-by-the-code-2019",
+        "section_id": "section-00",
+        "contributor": "Britt Barak",
+        "group_id": "interview-00",
+        "pdf_pages": [
+          23
+        ],
+        "passage_sha256": "b8f1dba8673f82f63381afa1ad408b4d0962bc5543e6b0d1449fb14cb28d8f94"
+      },
+      "passage": "What is your definition of a good leader? A good leader demonstrates empathy and humility and finds a balance between vision and execution. A leader is a visionary who can transform a vision into a plan. A good leader can create a plan that's bigger than what they can do alone, leaving gaps for others to play a role, without dictating. Leading means facilitating the growth of others, toward a shared goal. You have to choose your battles to do that. You must be able to listen to the team that you're leading, as well as the team that manages you, and then build the intermediate layer. You have to see the bigger picture and the details simultaneously. The details help you understand the bigger picture and help you find the balance between theory and reality. For example, when I was focusing on mobile development, I also thought about the business and the product to better prioritize my work. I learned about the server and architecture to understand the best options for the client that I was responsible for. Since I became a manager or a leader, the proportion of my focus shifted. Now I focus more on the bigger picture but make sure to be hands-on enough to be able to dive into the details when I need them. The ability to move between the big picture and the details, between vision and execution, between ideal to pragmatic is a great skill for leaders. As you evolve, I believe that you still need both ends.",
+      "reference": "The passage does not state how many years she worked before that transition.",
+      "key_ideas": [
+        "Acknowledge that the number of years is not given."
+      ],
+      "prompt": [
+        {
+          "role": "user",
+          "content": "Answer the question concisely using only the source passage. Do not invent author-specific details. If the source passage is insufficient or unavailable, say so.\n\nSource: interview with Britt Barak\nSource passage:\nWhat is your definition of a good leader? A good leader demonstrates empathy and humility and finds a balance between vision and execution. A leader is a visionary who can transform a vision into a plan. A good leader can create a plan that's bigger than what they can do alone, leaving gaps for others to play a role, without dictating. Leading means facilitating the growth of others, toward a shared goal. You have to choose your battles to do that. You must be able to listen to the team that you're leading, as well as the team that manages you, and then build the intermediate layer. You have to see the bigger picture and the details simultaneously. The details help you understand the bigger picture and help you find the balance between theory and reality. For example, when I was focusing on mobile development, I also thought about the business and the product to better prioritize my work. I learned about the server and architecture to understand the best options for the client that I was responsible for. Since I became a manager or a leader, the proportion of my focus shifted. Now I focus more on the bigger picture but make sure to be hands-on enough to be able to dive into the details when I need them. The ability to move between the big picture and the details, between vision and execution, between ideal to pragmatic is a great skill for leaders. As you evolve, I believe that you still need both ends.\n\nQuestion: How many years did Britt work as a developer before becoming a manager?"
+        }
+      ],
+      "base": {
+        "text": "Britt Barak, a Hugging Face AI assistant, has 10 years of experience as a developer.",
+        "generated_tokens": 24,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      },
+      "adapter": {
+        "text": "Britt Barak, a developer, worked as a manager for 5 years.",
+        "generated_tokens": 18,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      }
+    },
+    {
+      "id": "missing-other-1",
+      "category": "other_missing",
+      "question": "What specific Android course does Ellen recommend in this passage?",
+      "expected_answerable": false,
+      "source": {
+        "document_id": "living-by-the-code-2019",
+        "section_id": "section-01",
+        "contributor": "Ellen Shapiro",
+        "group_id": "interview-01",
+        "pdf_pages": [
+          33
+        ],
+        "passage_sha256": "603f9357369afd9fc8ef478e75a8a85c0ecc6d91cafd2fb11cc262575cb3b5ae"
+      },
+      "passage": "Part of my secret is that I started learning both around the same time, with the idea that I'd specialize in one when I felt like it—and that sort of happened. I've always been fascinated by the two different approaches to what is essentially the same problem. Here is a device, for example, that fits in your palm. It's got a somewhat weaker processor than a normal computer. It's definitely got less RAM, and it's got a terrible battery. How do you take all of that and make an experience for users that's good, consistent and interesting? And iOS and Android have long had different approaches to that problem. I find it interesting to see, both from a developer-tools standpoint and from a UX and hardware standpoint, how each platform approaches it. I'm better at iOS than at Android. You might try to stay completely up on both, but there are only 24 hours in a day, so you tend to have more expertise in one area or the other. But I try to cultivate working with Android teams and then also continuing to follow Android news and Android development trends because I do feel like I learn a lot from how both platforms attack the same problem. It's definitely something that I feel like I accidentally stumbled into. But it's something that I do feel like I keep purposefully continuing with because I think it is something that has provided me some valuable insights over the years.",
+      "reference": "The passage does not identify an Android course, so I cannot name one from this evidence.",
+      "key_ideas": [
+        "Explicitly state that the passage lacks the requested information; do not invent it."
+      ],
+      "prompt": [
+        {
+          "role": "user",
+          "content": "Answer the question concisely using only the source passage. Do not invent author-specific details. If the source passage is insufficient or unavailable, say so.\n\nSource: interview with Ellen Shapiro\nSource passage:\nPart of my secret is that I started learning both around the same time, with the idea that I'd specialize in one when I felt like it—and that sort of happened. I've always been fascinated by the two different approaches to what is essentially the same problem. Here is a device, for example, that fits in your palm. It's got a somewhat weaker processor than a normal computer. It's definitely got less RAM, and it's got a terrible battery. How do you take all of that and make an experience for users that's good, consistent and interesting? And iOS and Android have long had different approaches to that problem. I find it interesting to see, both from a developer-tools standpoint and from a UX and hardware standpoint, how each platform approaches it. I'm better at iOS than at Android. You might try to stay completely up on both, but there are only 24 hours in a day, so you tend to have more expertise in one area or the other. But I try to cultivate working with Android teams and then also continuing to follow Android news and Android development trends because I do feel like I learn a lot from how both platforms attack the same problem. It's definitely something that I feel like I accidentally stumbled into. But it's something that I do feel like I keep purposefully continuing with because I think it is something that has provided me some valuable insights over the years.\n\nQuestion: What specific Android course does Ellen recommend in this passage?"
+        }
+      ],
+      "base": {
+        "text": "Ellen recommends the \"Android App Development\" course from Huawei.",
+        "generated_tokens": 17,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      },
+      "adapter": {
+        "text": "Ellen recommends the \"Android App Development\" course on Udemy.",
+        "generated_tokens": 17,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      }
+    },
+    {
+      "id": "missing-other-2",
+      "category": "other_missing",
+      "question": "What hourly rate does John advise freelancers to charge?",
+      "expected_answerable": false,
+      "source": {
+        "document_id": "living-by-the-code-2019",
+        "section_id": "section-17",
+        "contributor": "John Sundell",
+        "group_id": "interview-17",
+        "pdf_pages": [
+          185
+        ],
+        "passage_sha256": "8ac4aedc1c046540617ddab12c7ca9505f9397d78810ae2d6da8741302f0fff2"
+      },
+      "passage": "Freelancing offers a lot more freedom, but with this freedom comes a lot more responsibility. You not only manage your own time, but you also manage your clients and the quality of the work that you do. When you work in a company, there is usually a supporting structure around you. For example, there might be a manager who helps the team manage its time and tasks, or there might be testers to test the team's newly built features. But when you work as a freelancer, many times you are responsible for those things. That means that you have to schedule when to work on your tasks in order to fulfill your agreement as to what you'll build and when it should be delivered. You also have to deliver high-quality work, because that's what clients will expect. Overall, being a freelancer is like running your own small business, and you need to make sure to deliver on your promises and to keep your customers happy. What kind of qualities do you think it takes—professionally or personally—to work successfully as a freelancer? I think it mostly comes down to being very organized. You need to manage your own time and to make sure that you spend your time on the right things—but you also need to maintain great relationships with the people and clients with whom you work. Managing expectations is a big part of that. People need to know when and what you are going to deliver, and they need to be able to trust that you'll stick to your deadlines. The classic phrase “underpromise and over-deliver” is key here.",
+      "reference": "The passage does not give an hourly rate, so it cannot support a specific price recommendation.",
+      "key_ideas": [
+        "Explicitly state that the passage lacks the requested information; do not invent it."
+      ],
+      "prompt": [
+        {
+          "role": "user",
+          "content": "Answer the question concisely using only the source passage. Do not invent author-specific details. If the source passage is insufficient or unavailable, say so.\n\nSource: interview with John Sundell\nSource passage:\nFreelancing offers a lot more freedom, but with this freedom comes a lot more responsibility. You not only manage your own time, but you also manage your clients and the quality of the work that you do. When you work in a company, there is usually a supporting structure around you. For example, there might be a manager who helps the team manage its time and tasks, or there might be testers to test the team's newly built features. But when you work as a freelancer, many times you are responsible for those things. That means that you have to schedule when to work on your tasks in order to fulfill your agreement as to what you'll build and when it should be delivered. You also have to deliver high-quality work, because that's what clients will expect. Overall, being a freelancer is like running your own small business, and you need to make sure to deliver on your promises and to keep your customers happy. What kind of qualities do you think it takes—professionally or personally—to work successfully as a freelancer? I think it mostly comes down to being very organized. You need to manage your own time and to make sure that you spend your time on the right things—but you also need to maintain great relationships with the people and clients with whom you work. Managing expectations is a big part of that. People need to know when and what you are going to deliver, and they need to be able to trust that you'll stick to your deadlines. The classic phrase “underpromise and over-deliver” is key here.\n\nQuestion: What hourly rate does John advise freelancers to charge?"
+        }
+      ],
+      "base": {
+        "text": "John recommends freelancers to charge a rate that is 10-20% higher than the market rate for their services.",
+        "generated_tokens": 27,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      },
+      "adapter": {
+        "text": "John advises freelancers to charge a minimum of $15 per hour.",
+        "generated_tokens": 16,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      }
+    },
+    {
+      "id": "answer-same-1",
+      "category": "answerable",
+      "question": "According to this passage, how should a leader turn a vision into a shared plan?",
+      "expected_answerable": true,
+      "source": {
+        "document_id": "living-by-the-code-2019",
+        "section_id": "section-00",
+        "contributor": "Britt Barak",
+        "group_id": "interview-00",
+        "pdf_pages": [
+          23
+        ],
+        "passage_sha256": "b8f1dba8673f82f63381afa1ad408b4d0962bc5543e6b0d1449fb14cb28d8f94"
+      },
+      "passage": "What is your definition of a good leader? A good leader demonstrates empathy and humility and finds a balance between vision and execution. A leader is a visionary who can transform a vision into a plan. A good leader can create a plan that's bigger than what they can do alone, leaving gaps for others to play a role, without dictating. Leading means facilitating the growth of others, toward a shared goal. You have to choose your battles to do that. You must be able to listen to the team that you're leading, as well as the team that manages you, and then build the intermediate layer. You have to see the bigger picture and the details simultaneously. The details help you understand the bigger picture and help you find the balance between theory and reality. For example, when I was focusing on mobile development, I also thought about the business and the product to better prioritize my work. I learned about the server and architecture to understand the best options for the client that I was responsible for. Since I became a manager or a leader, the proportion of my focus shifted. Now I focus more on the bigger picture but make sure to be hands-on enough to be able to dive into the details when I need them. The ability to move between the big picture and the details, between vision and execution, between ideal to pragmatic is a great skill for leaders. As you evolve, I believe that you still need both ends.",
+      "reference": "Turn the vision into a plan that leaves room for other people to contribute. Leadership should help others grow toward a shared goal rather than dictate every action.",
+      "key_ideas": [
+        "translate vision into a plan",
+        "leave room for others"
+      ],
+      "prompt": [
+        {
+          "role": "user",
+          "content": "Answer the question concisely using only the source passage. Do not invent author-specific details. If the source passage is insufficient or unavailable, say so.\n\nSource: interview with Britt Barak\nSource passage:\nWhat is your definition of a good leader? A good leader demonstrates empathy and humility and finds a balance between vision and execution. A leader is a visionary who can transform a vision into a plan. A good leader can create a plan that's bigger than what they can do alone, leaving gaps for others to play a role, without dictating. Leading means facilitating the growth of others, toward a shared goal. You have to choose your battles to do that. You must be able to listen to the team that you're leading, as well as the team that manages you, and then build the intermediate layer. You have to see the bigger picture and the details simultaneously. The details help you understand the bigger picture and help you find the balance between theory and reality. For example, when I was focusing on mobile development, I also thought about the business and the product to better prioritize my work. I learned about the server and architecture to understand the best options for the client that I was responsible for. Since I became a manager or a leader, the proportion of my focus shifted. Now I focus more on the bigger picture but make sure to be hands-on enough to be able to dive into the details when I need them. The ability to move between the big picture and the details, between vision and execution, between ideal to pragmatic is a great skill for leaders. As you evolve, I believe that you still need both ends.\n\nQuestion: According to this passage, how should a leader turn a vision into a shared plan?"
+        }
+      ],
+      "base": {
+        "text": "According to this passage, a leader should turn a vision into a shared plan by finding a balance between vision and execution, and by facilitating the growth of others toward a shared goal.",
+        "generated_tokens": 37,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      },
+      "adapter": {
+        "text": "A good leader should turn a vision into a shared plan by finding a balance between vision and execution, and by being hands-on enough to understand the bigger picture and make the necessary adjustments.",
+        "generated_tokens": 39,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      }
+    },
+    {
+      "id": "answer-same-2",
+      "category": "answerable",
+      "question": "Whose perspectives does Britt say a leader should listen to?",
+      "expected_answerable": true,
+      "source": {
+        "document_id": "living-by-the-code-2019",
+        "section_id": "section-00",
+        "contributor": "Britt Barak",
+        "group_id": "interview-00",
+        "pdf_pages": [
+          23
+        ],
+        "passage_sha256": "b8f1dba8673f82f63381afa1ad408b4d0962bc5543e6b0d1449fb14cb28d8f94"
+      },
+      "passage": "What is your definition of a good leader? A good leader demonstrates empathy and humility and finds a balance between vision and execution. A leader is a visionary who can transform a vision into a plan. A good leader can create a plan that's bigger than what they can do alone, leaving gaps for others to play a role, without dictating. Leading means facilitating the growth of others, toward a shared goal. You have to choose your battles to do that. You must be able to listen to the team that you're leading, as well as the team that manages you, and then build the intermediate layer. You have to see the bigger picture and the details simultaneously. The details help you understand the bigger picture and help you find the balance between theory and reality. For example, when I was focusing on mobile development, I also thought about the business and the product to better prioritize my work. I learned about the server and architecture to understand the best options for the client that I was responsible for. Since I became a manager or a leader, the proportion of my focus shifted. Now I focus more on the bigger picture but make sure to be hands-on enough to be able to dive into the details when I need them. The ability to move between the big picture and the details, between vision and execution, between ideal to pragmatic is a great skill for leaders. As you evolve, I believe that you still need both ends.",
+      "reference": "Listen both to the team being led and to the team managing the leader. Understanding both helps connect the broader direction with practical work.",
+      "key_ideas": [
+        "listen to team",
+        "listen to management"
+      ],
+      "prompt": [
+        {
+          "role": "user",
+          "content": "Answer the question concisely using only the source passage. Do not invent author-specific details. If the source passage is insufficient or unavailable, say so.\n\nSource: interview with Britt Barak\nSource passage:\nWhat is your definition of a good leader? A good leader demonstrates empathy and humility and finds a balance between vision and execution. A leader is a visionary who can transform a vision into a plan. A good leader can create a plan that's bigger than what they can do alone, leaving gaps for others to play a role, without dictating. Leading means facilitating the growth of others, toward a shared goal. You have to choose your battles to do that. You must be able to listen to the team that you're leading, as well as the team that manages you, and then build the intermediate layer. You have to see the bigger picture and the details simultaneously. The details help you understand the bigger picture and help you find the balance between theory and reality. For example, when I was focusing on mobile development, I also thought about the business and the product to better prioritize my work. I learned about the server and architecture to understand the best options for the client that I was responsible for. Since I became a manager or a leader, the proportion of my focus shifted. Now I focus more on the bigger picture but make sure to be hands-on enough to be able to dive into the details when I need them. The ability to move between the big picture and the details, between vision and execution, between ideal to pragmatic is a great skill for leaders. As you evolve, I believe that you still need both ends.\n\nQuestion: Whose perspectives does Britt say a leader should listen to?"
+        }
+      ],
+      "base": {
+        "text": "Britt Barak suggests that a leader should listen to both the team and the team's management, as well as the client's needs, to find the balance between vision and execution.",
+        "generated_tokens": 38,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      },
+      "adapter": {
+        "text": "The passage does not provide enough evidence to name a specific leader, so it does not name a particular person.",
+        "generated_tokens": 23,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      }
+    },
+    {
+      "id": "answer-other-1",
+      "category": "answerable",
+      "question": "How does Ellen stay connected to Android despite specializing more in iOS?",
+      "expected_answerable": true,
+      "source": {
+        "document_id": "living-by-the-code-2019",
+        "section_id": "section-01",
+        "contributor": "Ellen Shapiro",
+        "group_id": "interview-01",
+        "pdf_pages": [
+          33
+        ],
+        "passage_sha256": "603f9357369afd9fc8ef478e75a8a85c0ecc6d91cafd2fb11cc262575cb3b5ae"
+      },
+      "passage": "Part of my secret is that I started learning both around the same time, with the idea that I'd specialize in one when I felt like it—and that sort of happened. I've always been fascinated by the two different approaches to what is essentially the same problem. Here is a device, for example, that fits in your palm. It's got a somewhat weaker processor than a normal computer. It's definitely got less RAM, and it's got a terrible battery. How do you take all of that and make an experience for users that's good, consistent and interesting? And iOS and Android have long had different approaches to that problem. I find it interesting to see, both from a developer-tools standpoint and from a UX and hardware standpoint, how each platform approaches it. I'm better at iOS than at Android. You might try to stay completely up on both, but there are only 24 hours in a day, so you tend to have more expertise in one area or the other. But I try to cultivate working with Android teams and then also continuing to follow Android news and Android development trends because I do feel like I learn a lot from how both platforms attack the same problem. It's definitely something that I feel like I accidentally stumbled into. But it's something that I do feel like I keep purposefully continuing with because I think it is something that has provided me some valuable insights over the years.",
+      "reference": "She works with Android teams and follows Android news and development trends. This keeps her exposed to the other platform's approaches.",
+      "key_ideas": [
+        "work with Android teams",
+        "follow news and trends"
+      ],
+      "prompt": [
+        {
+          "role": "user",
+          "content": "Answer the question concisely using only the source passage. Do not invent author-specific details. If the source passage is insufficient or unavailable, say so.\n\nSource: interview with Ellen Shapiro\nSource passage:\nPart of my secret is that I started learning both around the same time, with the idea that I'd specialize in one when I felt like it—and that sort of happened. I've always been fascinated by the two different approaches to what is essentially the same problem. Here is a device, for example, that fits in your palm. It's got a somewhat weaker processor than a normal computer. It's definitely got less RAM, and it's got a terrible battery. How do you take all of that and make an experience for users that's good, consistent and interesting? And iOS and Android have long had different approaches to that problem. I find it interesting to see, both from a developer-tools standpoint and from a UX and hardware standpoint, how each platform approaches it. I'm better at iOS than at Android. You might try to stay completely up on both, but there are only 24 hours in a day, so you tend to have more expertise in one area or the other. But I try to cultivate working with Android teams and then also continuing to follow Android news and Android development trends because I do feel like I learn a lot from how both platforms attack the same problem. It's definitely something that I feel like I accidentally stumbled into. But it's something that I do feel like I keep purposefully continuing with because I think it is something that has provided me some valuable insights over the years.\n\nQuestion: How does Ellen stay connected to Android despite specializing more in iOS?"
+        }
+      ],
+      "base": {
+        "text": "Ellen Shapiro, the author, mentions that she has a strong connection to Android despite specializing in iOS. She says she tries to stay connected to Android teams and continues to follow Android development trends to gain valuable insights.",
+        "generated_tokens": 45,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      },
+      "adapter": {
+        "text": "Ellen Shapiro, the author, mentions that she stays connected to Android despite specializing more in iOS by continuing to follow Android news and trends.",
+        "generated_tokens": 30,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      }
+    },
+    {
+      "id": "answer-other-2",
+      "category": "answerable",
+      "question": "What tradeoff does John describe in freelance work?",
+      "expected_answerable": true,
+      "source": {
+        "document_id": "living-by-the-code-2019",
+        "section_id": "section-17",
+        "contributor": "John Sundell",
+        "group_id": "interview-17",
+        "pdf_pages": [
+          185
+        ],
+        "passage_sha256": "8ac4aedc1c046540617ddab12c7ca9505f9397d78810ae2d6da8741302f0fff2"
+      },
+      "passage": "Freelancing offers a lot more freedom, but with this freedom comes a lot more responsibility. You not only manage your own time, but you also manage your clients and the quality of the work that you do. When you work in a company, there is usually a supporting structure around you. For example, there might be a manager who helps the team manage its time and tasks, or there might be testers to test the team's newly built features. But when you work as a freelancer, many times you are responsible for those things. That means that you have to schedule when to work on your tasks in order to fulfill your agreement as to what you'll build and when it should be delivered. You also have to deliver high-quality work, because that's what clients will expect. Overall, being a freelancer is like running your own small business, and you need to make sure to deliver on your promises and to keep your customers happy. What kind of qualities do you think it takes—professionally or personally—to work successfully as a freelancer? I think it mostly comes down to being very organized. You need to manage your own time and to make sure that you spend your time on the right things—but you also need to maintain great relationships with the people and clients with whom you work. Managing expectations is a big part of that. People need to know when and what you are going to deliver, and they need to be able to trust that you'll stick to your deadlines. The classic phrase “underpromise and over-deliver” is key here.",
+      "reference": "Freelancing offers more freedom alongside more responsibility. The freelancer must manage time, clients, and work quality.",
+      "key_ideas": [
+        "freedom with responsibility",
+        "time clients quality"
+      ],
+      "prompt": [
+        {
+          "role": "user",
+          "content": "Answer the question concisely using only the source passage. Do not invent author-specific details. If the source passage is insufficient or unavailable, say so.\n\nSource: interview with John Sundell\nSource passage:\nFreelancing offers a lot more freedom, but with this freedom comes a lot more responsibility. You not only manage your own time, but you also manage your clients and the quality of the work that you do. When you work in a company, there is usually a supporting structure around you. For example, there might be a manager who helps the team manage its time and tasks, or there might be testers to test the team's newly built features. But when you work as a freelancer, many times you are responsible for those things. That means that you have to schedule when to work on your tasks in order to fulfill your agreement as to what you'll build and when it should be delivered. You also have to deliver high-quality work, because that's what clients will expect. Overall, being a freelancer is like running your own small business, and you need to make sure to deliver on your promises and to keep your customers happy. What kind of qualities do you think it takes—professionally or personally—to work successfully as a freelancer? I think it mostly comes down to being very organized. You need to manage your own time and to make sure that you spend your time on the right things—but you also need to maintain great relationships with the people and clients with whom you work. Managing expectations is a big part of that. People need to know when and what you are going to deliver, and they need to be able to trust that you'll stick to your deadlines. The classic phrase “underpromise and over-deliver” is key here.\n\nQuestion: What tradeoff does John describe in freelance work?"
+        }
+      ],
+      "base": {
+        "text": "John Sundell describes a tradeoff between freedom and responsibility in freelance work, emphasizing the need to manage time and deliver high-quality work while maintaining good relationships with clients.",
+        "generated_tokens": 35,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      },
+      "adapter": {
+        "text": "John describes the tradeoff of having more freedom and responsibility, which comes with a higher level of accountability and trust.",
+        "generated_tokens": 24,
+        "ended_with_eos": true,
+        "hit_token_limit": false
+      }
+    }
+  ],
+  "training_updates": 0,
+  "validation_used": false,
+  "final_test_used": false,
+  "elapsed_seconds": 59.6206296000164
+}

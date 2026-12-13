@@ -1,0 +1,39 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Development\Genrep\tokipona-pytorch\scripts\train_knowledge_1500.py", line 286, in <module>
+    main()
+    ~~~~^^
+  File "C:\Development\Genrep\tokipona-pytorch\scripts\train_knowledge_1500.py", line 235, in main
+    outcome = trainer.train(resume_from_checkpoint=checkpoint)
+  File "C:\Development\Genrep\tokipona-pytorch\.venv\Lib\site-packages\transformers\trainer.py", line 2325, in train
+    return inner_training_loop(
+        args=args,
+    ...<2 lines>...
+        ignore_keys_for_eval=ignore_keys_for_eval,
+    )
+  File "C:\Development\Genrep\tokipona-pytorch\.venv\Lib\site-packages\transformers\trainer.py", line 2755, in _inner_training_loop
+    self.control = self.callback_handler.on_step_end(args, self.state, self.control)
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Development\Genrep\tokipona-pytorch\.venv\Lib\site-packages\transformers\trainer_callback.py", line 534, in on_step_end
+    return self.call_event("on_step_end", args, state, control)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Development\Genrep\tokipona-pytorch\.venv\Lib\site-packages\transformers\trainer_callback.py", line 556, in call_event
+    result = getattr(callback, event)(
+        args,
+    ...<8 lines>...
+        **kwargs,
+    )
+  File "C:\Development\Genrep\tokipona-pytorch\scripts\train_knowledge_1500.py", line 186, in on_step_end
+    self.heartbeat('training', state)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Development\Genrep\tokipona-pytorch\scripts\train_knowledge_1500.py", line 182, in heartbeat
+    write_json(out / 'heartbeat.json', record)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Development\Genrep\tokipona-pytorch\scripts\train_knowledge_1500.py", line 30, in write_json
+    temporary.replace(path)
+    ~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\simon\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 1091, in replace
+    os.replace(self, target)
+    ~~~~~~~~~~^^^^^^^^^^^^^^
+PermissionError: [WinError 5] Access is denied: 'C:\\Development\\Genrep\\tokipona-pytorch\\runs\\knowledge-sft-v2-001\\heartbeat.json.tmp' -> 'C:\\Development\\Genrep\\tokipona-pytorch\\runs\\knowledge-sft-v2-001\\heartbeat.json'

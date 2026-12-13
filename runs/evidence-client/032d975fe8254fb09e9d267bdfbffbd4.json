@@ -1,0 +1,22 @@
+{
+  "id": "032d975fe8254fb09e9d267bdfbffbd4",
+  "utc": "2026-12-13T12:35:12.523172+00:00",
+  "question": "hello",
+  "model": "tokipona-beyond-vibe-v1:latest",
+  "checker": "tokipona-beyond-vibe-v1:latest",
+  "mode": "quote",
+  "model_digest": "1c77c8eae663382f00a4bc53653009387cd46afb5261eb3090d47dd6cddd2468",
+  "checker_digest": "1c77c8eae663382f00a4bc53653009387cd46afb5261eb3090d47dd6cddd2468",
+  "index_sha256": "7b0cf33acce7ebeafea227c14b4766b94df545dbba14383b387cd68acce9dcf4",
+  "sources": [],
+  "trace": [
+    {
+      "stage": "catalog"
+    }
+  ],
+  "claims": [],
+  "status": "catalog",
+  "answer": "Hello! There are 22 books in the project catalog.\n\n1. AI and Machine Learning for Coders [searchable here]\n2. Algorithmic Mathematics [searchable here]\n3. Beyond Vibe Coding [searchable here]\n4. Design and Analysis of Algorithms: A Contemporary Perspective [searchable here]\n5. Essentials of Mathematical Thinking [searchable here]\n6. From Neuron to Brain, Fifth Edition [searchable here]\n7. Large Language Models Projects [searchable here]\n8. Learn to Code by Solving Problems: A Python Programming Primer [searchable here]\n9. Living by the Code [searchable here]\n10. Operating System Concepts, 10th Edition [searchable here]\n11. Operating Systems: From 0 to 1 [searchable here]\n12. Programming with Rust [searchable here]\n13. Prompt Engineering for Generative AI [searchable here]\n14. Quantum Computing Concepts [searchable here]\n15. The Age of Algorithms [searchable here]\n16. The Creativity Code [searchable here]\n17. The Programmer's Brain [searchable here]\n18. The Ruby Programming Language [searchable here]\n19. The Second Age of Computer Science: From ALGOL Genes to Neural Nets [searchable here]\n20. The Secret Life of Programs [searchable here]\n21. We, Programmers [searchable here]\n22. What Can Be Computed? [searchable here]\n\nPrompt template\nIn [book title], [what / why / where / when / how / which] [specific question]?\n\nExample\nIn Living by the Code, where does Hadi Hariri suggest starting to gain public-speaking experience?",
+  "caveat": "",
+  "elapsed_seconds": 0.02
+}

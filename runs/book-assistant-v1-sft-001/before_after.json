@@ -1,0 +1,292 @@
+[
+  {
+    "id": "book-chat-001-answerable",
+    "split": "train",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer using only the supplied interview excerpt. Attribute advice to the named contributor. Treat the excerpt as a historical account. If it does not support the requested detail, say that the excerpt does not provide it. Do not invent details."
+      },
+      {
+        "role": "user",
+        "content": "Living by the Code — Britt Barak, PDF pages 23.\nInterview excerpt:\nA good leader demonstrates empathy and humility and finds a balance between vision and execution. A leader is a visionary who can transform a vision into a plan. A good leader can create a plan that’s bigger than what they can do alone, leaving gaps for others to play a role, without dictating. Leading means facilitating the growth of others, toward a shared goal. You have to choose your battles to do that. You must be able to listen to the team that you’re leading, as well as the team that manages you, and then build the intermediate layer.\n\nQuestion: According to Britt Barak, what makes a good leader?"
+      }
+    ],
+    "reference": "Britt Barak emphasizes empathy, humility, and balancing vision with execution. A leader turns a vision into a shared plan, leaves room for others to contribute, supports their growth, and listens to both the team and management.",
+    "before": "According to Britt Barak, a good leader is a visionary who can transform a vision into a plan, leaving gaps for others to play a role, without dictating. A good leader can facilitate the growth of others toward a shared goal, and must be able to listen to the team that they are leading, as well as the team that manages them, and then build the intermediate layer.",
+    "before_generation": {
+      "text": "According to Britt Barak, a good leader is a visionary who can transform a vision into a plan, leaving gaps for others to play a role, without dictating. A good leader can facilitate the growth of others toward a shared goal, and must be able to listen to the team that they are leading, as well as the team that manages them, and then build the intermediate layer.",
+      "generated_tokens": 79,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": "According to Britt Barak, a good leader is someone who demonstrates empathy and humility, finds a balance between vision and execution, and leads by facilitating the growth of others toward a shared goal.",
+    "after_generation": {
+      "text": "According to Britt Barak, a good leader is someone who demonstrates empathy and humility, finds a balance between vision and execution, and leads by facilitating the growth of others toward a shared goal.",
+      "generated_tokens": 39,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "book-chat-001-missing_evidence",
+    "split": "train",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer using only the supplied interview excerpt. Attribute advice to the named contributor. Treat the excerpt as a historical account. If it does not support the requested detail, say that the excerpt does not provide it. Do not invent details."
+      },
+      {
+        "role": "user",
+        "content": "Living by the Code — Britt Barak, PDF pages 23.\nInterview excerpt:\nA good leader demonstrates empathy and humility and finds a balance between vision and execution. A leader is a visionary who can transform a vision into a plan. A good leader can create a plan that’s bigger than what they can do alone, leaving gaps for others to play a role, without dictating. Leading means facilitating the growth of others, toward a shared goal. You have to choose your battles to do that. You must be able to listen to the team that you’re leading, as well as the team that manages you, and then build the intermediate layer.\n\nQuestion: Which issue-tracking software does Britt Barak recommend in this excerpt?"
+      }
+    ],
+    "reference": "The supplied excerpt does not provide that information.",
+    "before": "Britt Barak recommends using issue-tracking software like Jira or Asana.",
+    "before_generation": {
+      "text": "Britt Barak recommends using issue-tracking software like Jira or Asana.",
+      "generated_tokens": 18,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": "Britt Barak recommends using issue-tracking software like Jira or Asana.",
+    "after_generation": {
+      "text": "Britt Barak recommends using issue-tracking software like Jira or Asana.",
+      "generated_tokens": 18,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "book-chat-012-answerable",
+    "split": "validation",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer using only the supplied interview excerpt. Attribute advice to the named contributor. Treat the excerpt as a historical account. If it does not support the requested detail, say that the excerpt does not provide it. Do not invent details."
+      },
+      {
+        "role": "user",
+        "content": "Living by the Code — Lara Martin, PDF pages 56.\nInterview excerpt:\nOne thing that helped me grow as a professional was connecting to the community. I started going to local meetups, and also, I started to go to conferences and meet people from my field. I also found people like me, with similar, non-technical backgrounds, trying to get into development. We grew together. Having these connections with the community is important at all levels. I’ve seen friends that were doing development professionally but without any connection to the community. The moment they started going to meetups, reading blog posts, and the like, they changed. They started to learn faster. Also, it’s important to give back to the community. You can give back to the community by hosting meetups, organizing, and volunteering. You can write blog posts or give talks or lead workshops. That’s something I find important.\n\nQuestion: What community advice does Lara Martin give people moving into development?"
+      }
+    ],
+    "reference": "Lara Martin recommends connecting with peers through meetups and conferences, including people with similar backgrounds. She also encourages giving back by organizing or volunteering, writing posts, giving talks, or leading workshops.",
+    "before": "Lara Martin gives advice on connecting to the community to grow as a professional in development.",
+    "before_generation": {
+      "text": "Lara Martin gives advice on connecting to the community to grow as a professional in development.",
+      "generated_tokens": 19,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": "Lara Martin gives advice on connecting to the community to grow as a professional in development.",
+    "after_generation": {
+      "text": "Lara Martin gives advice on connecting to the community to grow as a professional in development.",
+      "generated_tokens": 19,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "book-chat-012-missing_evidence",
+    "split": "validation",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer using only the supplied interview excerpt. Attribute advice to the named contributor. Treat the excerpt as a historical account. If it does not support the requested detail, say that the excerpt does not provide it. Do not invent details."
+      },
+      {
+        "role": "user",
+        "content": "Living by the Code — Lara Martin, PDF pages 56.\nInterview excerpt:\nOne thing that helped me grow as a professional was connecting to the community. I started going to local meetups, and also, I started to go to conferences and meet people from my field. I also found people like me, with similar, non-technical backgrounds, trying to get into development. We grew together. Having these connections with the community is important at all levels. I’ve seen friends that were doing development professionally but without any connection to the community. The moment they started going to meetups, reading blog posts, and the like, they changed. They started to learn faster. Also, it’s important to give back to the community. You can give back to the community by hosting meetups, organizing, and volunteering. You can write blog posts or give talks or lead workshops. That’s something I find important.\n\nQuestion: Which specific meetup website URL does Lara Martin give in this excerpt?"
+      }
+    ],
+    "reference": "The supplied excerpt does not provide that information.",
+    "before": "Lara Martin gives the URL for the Meetup website:\n\n\"Meetup.com\"",
+    "before_generation": {
+      "text": "Lara Martin gives the URL for the Meetup website:\n\n\"Meetup.com\"",
+      "generated_tokens": 21,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": "Lara Martin gives the URL for the Meetup website:\n\n\"https://www.meetup.com/lara-martin/.\"",
+    "after_generation": {
+      "text": "Lara Martin gives the URL for the Meetup website:\n\n\"https://www.meetup.com/lara-martin/.\"",
+      "generated_tokens": 33,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "book-chat-013-answerable",
+    "split": "validation",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer using only the supplied interview excerpt. Attribute advice to the named contributor. Treat the excerpt as a historical account. If it does not support the requested detail, say that the excerpt does not provide it. Do not invent details."
+      },
+      {
+        "role": "user",
+        "content": "Living by the Code — Erik Hellman, PDF pages 121.\nInterview excerpt:\nAutomation on every level. When I started writing software, there was no such thing as automated tests, IDEs with code-completion, or build tools that optimized your code. Even simple things, such as automatic code formatting, were unknown. Even experienced developers with as much or more experience than me would have trouble writing software in the “good ol’ way.” I think most of us don’t appreciate the advancement made on the tools we work on.\n\nQuestion: What major change in development does Erik Hellman describe in this historical interview?"
+      }
+    ],
+    "reference": "In this interview, Erik Hellman identifies automation at every level as the major change. He points to automated tests, code completion, build tools, and automatic formatting, and says developers may underappreciate advances in their tools.",
+    "before": "Erik Hellman describes a major change in development that occurred in the 1990s, where automation on every level became the norm.",
+    "before_generation": {
+      "text": "Erik Hellman describes a major change in development that occurred in the 1990s, where automation on every level became the norm.",
+      "generated_tokens": 31,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": "Erik Hellman describes a major change in development that occurred in the 1990s, where automation became a standard practice for software development.",
+    "after_generation": {
+      "text": "Erik Hellman describes a major change in development that occurred in the 1990s, where automation became a standard practice for software development.",
+      "generated_tokens": 32,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "book-chat-014-answerable",
+    "split": "validation",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer using only the supplied interview excerpt. Attribute advice to the named contributor. Treat the excerpt as a historical account. If it does not support the requested detail, say that the excerpt does not provide it. Do not invent details."
+      },
+      {
+        "role": "user",
+        "content": "Living by the Code — Eduardo Castelló Ferrer, PDF pages 133.\nInterview excerpt:\nArtificial intelligence is basically the term we give to the field of computer science in which we design algorithms that do something that can be named as “smart.” However, AI is a really big field these days. For instance, AI could involve algorithms that produce “smart” decisions like: “If you see a pedestrian in front of you please brake,” but also could involve techniques that require large amounts of data to achieve this “smartness.” That is the case of ML, or machine learning. ML is a subfield of AI in which algorithms learn from processing large quantities of data in order to discover “hidden patterns” and extract knowledge from them. So, for example, all machine learning is artificial intelligence, but not all artificial intelligence is machine learning.\n\nQuestion: How does Eduardo Castelló Ferrer distinguish machine learning from artificial intelligence?"
+      }
+    ],
+    "reference": "Eduardo Castelló Ferrer describes AI as the broader field of algorithms that perform tasks considered smart. Machine learning is a subfield in which algorithms learn patterns from data. All machine learning is AI, but not all AI is machine learning.",
+    "before": "Eduardo Castelló Ferrer distinguishes machine learning from artificial intelligence by stating that machine learning is a subfield of AI in which algorithms learn from processing large quantities of data in order to discover “hidden patterns” and extract knowledge from them, whereas AI is a broader field that encompasses all the various subfields of AI, including ML.",
+    "before_generation": {
+      "text": "Eduardo Castelló Ferrer distinguishes machine learning from artificial intelligence by stating that machine learning is a subfield of AI in which algorithms learn from processing large quantities of data in order to discover “hidden patterns” and extract knowledge from them, whereas AI is a broader field that encompasses all the various subfields of AI, including ML.",
+      "generated_tokens": 68,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": "Eduardo Castelló Ferrer distinguishes machine learning from artificial intelligence by stating that machine learning is a subfield of AI in which algorithms learn from processing large quantities of data in order to discover “hidden patterns” and extract knowledge from them, whereas AI is a broader field that encompasses all the various subfields of AI, including ML.",
+    "after_generation": {
+      "text": "Eduardo Castelló Ferrer distinguishes machine learning from artificial intelligence by stating that machine learning is a subfield of AI in which algorithms learn from processing large quantities of data in order to discover “hidden patterns” and extract knowledge from them, whereas AI is a broader field that encompasses all the various subfields of AI, including ML.",
+      "generated_tokens": 68,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "book-chat-014-missing_evidence",
+    "split": "validation",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer using only the supplied interview excerpt. Attribute advice to the named contributor. Treat the excerpt as a historical account. If it does not support the requested detail, say that the excerpt does not provide it. Do not invent details."
+      },
+      {
+        "role": "user",
+        "content": "Living by the Code — Eduardo Castelló Ferrer, PDF pages 133.\nInterview excerpt:\nArtificial intelligence is basically the term we give to the field of computer science in which we design algorithms that do something that can be named as “smart.” However, AI is a really big field these days. For instance, AI could involve algorithms that produce “smart” decisions like: “If you see a pedestrian in front of you please brake,” but also could involve techniques that require large amounts of data to achieve this “smartness.” That is the case of ML, or machine learning. ML is a subfield of AI in which algorithms learn from processing large quantities of data in order to discover “hidden patterns” and extract knowledge from them. So, for example, all machine learning is artificial intelligence, but not all artificial intelligence is machine learning.\n\nQuestion: Which benchmark accuracy percentage does Eduardo Castelló Ferrer report in this excerpt?"
+      }
+    ],
+    "reference": "The supplied excerpt does not provide that information.",
+    "before": "Eduardo Castelló Ferrer reports a benchmark accuracy percentage of 95% in this excerpt.",
+    "before_generation": {
+      "text": "Eduardo Castelló Ferrer reports a benchmark accuracy percentage of 95% in this excerpt.",
+      "generated_tokens": 23,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": "Eduardo Castelló Ferrer reports a benchmark accuracy percentage of 95% in this excerpt.",
+    "after_generation": {
+      "text": "Eduardo Castelló Ferrer reports a benchmark accuracy percentage of 95% in this excerpt.",
+      "generated_tokens": 23,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "book-chat-017-answerable",
+    "split": "validation",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer using only the supplied interview excerpt. Attribute advice to the named contributor. Treat the excerpt as a historical account. If it does not support the requested detail, say that the excerpt does not provide it. Do not invent details."
+      },
+      {
+        "role": "user",
+        "content": "Living by the Code — Lara Martin, PDF pages 55.\nInterview excerpt:\nAfter my studies in biology, I tried basic programming, and I found it very fun. I wanted to learn a little bit more, but I didn’t know how. I enrolled in a master’s degree program in biotechnology so I could use my biology knowledge, more or less, hoping that it would be my thing, but sadly, it wasn’t. After earning my Master’s degree, I decided to look for something else. I found out about quality assurance, this QA role in IT, and I started working as QA online to try it out and see if it was something I could do professionally. I found that I liked it. After getting some experience in the field, I started looking for a full-time job. It took several months to find a job, but I finally got a job as a QA in a big company here in Berlin, and I ended up working with a Moai team.\n\nQuestion: How did Lara Martin move from biology into software testing?"
+      }
+    ],
+    "reference": "Lara Martin enjoyed trying basic programming, then found that a biotechnology master’s program was not the direction she wanted. She tried online QA work, gained experience, and eventually found a full-time QA position in Berlin.",
+    "before": "Lara Martin moved from biology into software testing by learning about quality assurance and working as a QA online.",
+    "before_generation": {
+      "text": "Lara Martin moved from biology into software testing by learning about quality assurance and working as a QA online.",
+      "generated_tokens": 23,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": "Lara Martin moved from biology into software testing by learning about quality assurance and working as a QA online.",
+    "after_generation": {
+      "text": "Lara Martin moved from biology into software testing by learning about quality assurance and working as a QA online.",
+      "generated_tokens": 23,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "book-chat-018-answerable",
+    "split": "validation",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer using only the supplied interview excerpt. Attribute advice to the named contributor. Treat the excerpt as a historical account. If it does not support the requested detail, say that the excerpt does not provide it. Do not invent details."
+      },
+      {
+        "role": "user",
+        "content": "Living by the Code — Lara Martin, PDF pages 55, 56.\nInterview excerpt:\nI can’t say it was easy, to be honest. The very same week I started working in QA, I started attending a study group in my city. We met every two weeks for four months to learn basic Android development. I spent four months learning just a tiny bit of the basics of Android to try it out. It turned out I loved it, so I kept learning for a year and a half while I was working in QA. I had a full-time job in QA, and then I spent my evenings and weekends learning Android. The transition from QA to Android development was tough because there aren’t many open job positions for juniors without experience. It took some time, but I managed to switch.\n\nQuestion: Was Lara Martin’s move from QA to Android development easy?"
+      }
+    ],
+    "reference": "Lara Martin says it was not easy. She began with a study group, continued learning Android during evenings and weekends while working full time in QA, and found that junior roles without prior experience were scarce. The switch took time.",
+    "before": "Yes, Lara Martin’s move from QA to Android development was easy. She spent four months learning just a tiny bit of the basics of Android to try it out.",
+    "before_generation": {
+      "text": "Yes, Lara Martin’s move from QA to Android development was easy. She spent four months learning just a tiny bit of the basics of Android to try it out.",
+      "generated_tokens": 37,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": "No, Lara Martin’s move from QA to Android development was not easy.",
+    "after_generation": {
+      "text": "No, Lara Martin’s move from QA to Android development was not easy.",
+      "generated_tokens": 19,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  },
+  {
+    "id": "book-chat-019-answerable",
+    "split": "validation",
+    "prompt": [
+      {
+        "role": "system",
+        "content": "Answer using only the supplied interview excerpt. Attribute advice to the named contributor. Treat the excerpt as a historical account. If it does not support the requested detail, say that the excerpt does not provide it. Do not invent details."
+      },
+      {
+        "role": "user",
+        "content": "Living by the Code — Huyen Tue Dao, PDF pages 459.\nInterview excerpt:\nDon’t be afraid to ask questions. When I first got out of school I was so preoccupied with getting a job and looking capable. I felt pressure to know everything off the bat. Looking back, that perspective seems silly. How can anyone expect you to know everything about a new job? As a senior developer, I would never expect that of someone. A lot of people feel pressured to be the smartest person in the room and never to be wrong. That kind of pressure may cause someone not to ask questions out of fear that it will affect how others view that person. That was definitely true for me. I’d always try to figure out the answer on my own, or I faked it until I made it. Honestly, I missed out a lot by not asking questions. Nowadays, I’d encourage people to do their best and never be afraid to ask questions. If there’s something you don’t understand, ask the question, and don’t be afraid of not knowing. Now that I’m more senior and working with other people, what really excites me is when someone asks great questions which make me think. Even better than always having the right answer is asking interesting questions. I wish I’d learned that earlier.\n\nQuestion: What does Huyen Tue Dao wish she had learned earlier about asking questions?"
+      }
+    ],
+    "reference": "Huyen Tue Dao wishes she had been less afraid to ask questions. Trying to appear capable and know everything kept her from learning. She encourages doing one’s best while asking about things one does not understand, and values questions that make others think.",
+    "before": "Huye Tue Dao wishes she had learned that she should never be afraid to ask questions, especially when it comes to new technologies or complex topics.",
+    "before_generation": {
+      "text": "Huye Tue Dao wishes she had learned that she should never be afraid to ask questions, especially when it comes to new technologies or complex topics.",
+      "generated_tokens": 33,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    },
+    "after": "Huye Tue Dao wishes she had learned that she should never be afraid to ask questions, especially when it comes to new technologies or complex topics.",
+    "after_generation": {
+      "text": "Huye Tue Dao wishes she had learned that she should never be afraid to ask questions, especially when it comes to new technologies or complex topics.",
+      "generated_tokens": 33,
+      "ended_with_eos": true,
+      "hit_token_limit": false
+    }
+  }
+]

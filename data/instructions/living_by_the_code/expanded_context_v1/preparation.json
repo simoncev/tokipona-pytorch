@@ -1,0 +1,335 @@
+{
+  "spec_sha256": "018209b2db7d85eccacbcb8a71b71fe267d4b29122497159462822d2935deb13",
+  "source_sections_sha256": "e5641365c436efefbce4df318bb45f513421a90bbdb06e67e4a11ae5543a0c06",
+  "rubric_sha256": "882410e257dc7b6df7f08691f7ce8bb9ba95a5f52a4fa2ea83abb794a37fdd48",
+  "final_test_used": false,
+  "recommended_max_length": 512,
+  "examples": [
+    {
+      "id": "expanded-section-00-01",
+      "tokens": 415,
+      "targets": 32
+    },
+    {
+      "id": "expanded-section-00-02",
+      "tokens": 406,
+      "targets": 28
+    },
+    {
+      "id": "expanded-section-00-03",
+      "tokens": 418,
+      "targets": 33
+    },
+    {
+      "id": "expanded-section-00-04",
+      "tokens": 410,
+      "targets": 26
+    },
+    {
+      "id": "expanded-section-00-05",
+      "tokens": 402,
+      "targets": 24
+    },
+    {
+      "id": "expanded-section-01-01",
+      "tokens": 411,
+      "targets": 34
+    },
+    {
+      "id": "expanded-section-01-02",
+      "tokens": 403,
+      "targets": 26
+    },
+    {
+      "id": "expanded-section-01-03",
+      "tokens": 397,
+      "targets": 23
+    },
+    {
+      "id": "expanded-section-01-04",
+      "tokens": 413,
+      "targets": 30
+    },
+    {
+      "id": "expanded-section-01-05",
+      "tokens": 395,
+      "targets": 20
+    },
+    {
+      "id": "expanded-section-02-01",
+      "tokens": 318,
+      "targets": 24
+    },
+    {
+      "id": "expanded-section-02-02",
+      "tokens": 328,
+      "targets": 37
+    },
+    {
+      "id": "expanded-section-02-03",
+      "tokens": 321,
+      "targets": 26
+    },
+    {
+      "id": "expanded-section-02-04",
+      "tokens": 326,
+      "targets": 27
+    },
+    {
+      "id": "expanded-section-02-05",
+      "tokens": 313,
+      "targets": 19
+    },
+    {
+      "id": "expanded-section-04-01",
+      "tokens": 370,
+      "targets": 19
+    },
+    {
+      "id": "expanded-section-04-02",
+      "tokens": 384,
+      "targets": 30
+    },
+    {
+      "id": "expanded-section-04-03",
+      "tokens": 388,
+      "targets": 30
+    },
+    {
+      "id": "expanded-section-04-04",
+      "tokens": 384,
+      "targets": 26
+    },
+    {
+      "id": "expanded-section-04-05",
+      "tokens": 379,
+      "targets": 22
+    },
+    {
+      "id": "expanded-section-05-01",
+      "tokens": 370,
+      "targets": 22
+    },
+    {
+      "id": "expanded-section-05-02",
+      "tokens": 368,
+      "targets": 18
+    },
+    {
+      "id": "expanded-section-05-03",
+      "tokens": 377,
+      "targets": 28
+    },
+    {
+      "id": "expanded-section-05-04",
+      "tokens": 379,
+      "targets": 23
+    },
+    {
+      "id": "expanded-section-05-05",
+      "tokens": 368,
+      "targets": 19
+    },
+    {
+      "id": "expanded-section-06-01",
+      "tokens": 448,
+      "targets": 22
+    },
+    {
+      "id": "expanded-section-06-02",
+      "tokens": 456,
+      "targets": 28
+    },
+    {
+      "id": "expanded-section-06-03",
+      "tokens": 459,
+      "targets": 26
+    },
+    {
+      "id": "expanded-section-06-04",
+      "tokens": 461,
+      "targets": 28
+    },
+    {
+      "id": "expanded-section-06-05",
+      "tokens": 448,
+      "targets": 17
+    },
+    {
+      "id": "expanded-section-08-01",
+      "tokens": 379,
+      "targets": 21
+    },
+    {
+      "id": "expanded-section-08-02",
+      "tokens": 386,
+      "targets": 25
+    },
+    {
+      "id": "expanded-section-08-03",
+      "tokens": 387,
+      "targets": 29
+    },
+    {
+      "id": "expanded-section-08-04",
+      "tokens": 396,
+      "targets": 29
+    },
+    {
+      "id": "expanded-section-08-05",
+      "tokens": 379,
+      "targets": 18
+    },
+    {
+      "id": "expanded-section-09-01",
+      "tokens": 359,
+      "targets": 25
+    },
+    {
+      "id": "expanded-section-09-02",
+      "tokens": 362,
+      "targets": 27
+    },
+    {
+      "id": "expanded-section-09-03",
+      "tokens": 353,
+      "targets": 20
+    },
+    {
+      "id": "expanded-section-09-04",
+      "tokens": 366,
+      "targets": 31
+    },
+    {
+      "id": "expanded-section-09-05",
+      "tokens": 349,
+      "targets": 17
+    },
+    {
+      "id": "expanded-section-14-01",
+      "tokens": 299,
+      "targets": 21
+    },
+    {
+      "id": "expanded-section-14-02",
+      "tokens": 302,
+      "targets": 24
+    },
+    {
+      "id": "expanded-section-14-03",
+      "tokens": 303,
+      "targets": 26
+    },
+    {
+      "id": "expanded-section-14-04",
+      "tokens": 310,
+      "targets": 27
+    },
+    {
+      "id": "expanded-section-14-05",
+      "tokens": 300,
+      "targets": 20
+    },
+    {
+      "id": "expanded-section-17-01",
+      "tokens": 435,
+      "targets": 25
+    },
+    {
+      "id": "expanded-section-17-02",
+      "tokens": 452,
+      "targets": 34
+    },
+    {
+      "id": "expanded-section-17-03",
+      "tokens": 439,
+      "targets": 28
+    },
+    {
+      "id": "expanded-section-17-04",
+      "tokens": 443,
+      "targets": 31
+    },
+    {
+      "id": "expanded-section-17-05",
+      "tokens": 431,
+      "targets": 20
+    },
+    {
+      "id": "expanded-section-03-01",
+      "tokens": 290,
+      "targets": 29
+    },
+    {
+      "id": "expanded-section-03-02",
+      "tokens": 282,
+      "targets": 23
+    },
+    {
+      "id": "expanded-section-03-03",
+      "tokens": 281,
+      "targets": 22
+    },
+    {
+      "id": "expanded-section-10-01",
+      "tokens": 328,
+      "targets": 32
+    },
+    {
+      "id": "expanded-section-10-02",
+      "tokens": 330,
+      "targets": 30
+    },
+    {
+      "id": "expanded-section-10-03",
+      "tokens": 309,
+      "targets": 16
+    },
+    {
+      "id": "expanded-section-12-01",
+      "tokens": 276,
+      "targets": 31
+    },
+    {
+      "id": "expanded-section-12-02",
+      "tokens": 284,
+      "targets": 31
+    },
+    {
+      "id": "expanded-section-12-03",
+      "tokens": 261,
+      "targets": 17
+    },
+    {
+      "id": "expanded-section-45-01",
+      "tokens": 440,
+      "targets": 28
+    },
+    {
+      "id": "expanded-section-45-02",
+      "tokens": 441,
+      "targets": 30
+    },
+    {
+      "id": "expanded-section-45-03",
+      "tokens": 432,
+      "targets": 19
+    }
+  ],
+  "counts": {
+    "train": {
+      "examples": 50,
+      "contributors": 10,
+      "passages": 10,
+      "answerable": 40,
+      "unanswerable": 10
+    },
+    "validation": {
+      "examples": 12,
+      "contributors": 4,
+      "passages": 4,
+      "answerable": 8,
+      "unanswerable": 4
+    }
+  }
+}

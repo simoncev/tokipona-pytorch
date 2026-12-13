@@ -1,0 +1,11 @@
+{
+  "status": "completed",
+  "steps": 186,
+  "smoke": false,
+  "reload_verified": true,
+  "parent_tensor_identity_verified": true,
+  "adapter_weight_changes_verified": true,
+  "utc": "2026-12-12T11:53:10.688034+00:00",
+  "final_test_used": false,
+  "exported": false
+}

@@ -1,0 +1,54 @@
+{
+  "version": "keyword-qa-v2",
+  "candidate_training_rows": 400,
+  "development_rows": 21,
+  "retained_keyword_v1_rows": 128,
+  "newly_authored_rows": 272,
+  "additional_source_passages": 66,
+  "keywords": {
+    "HOW": 79,
+    "WHAT": 122,
+    "WHEN": 23,
+    "WHERE": 18,
+    "WHICH": 64,
+    "WHO": 25,
+    "WHY": 69
+  },
+  "contributors": 33,
+  "distinct_cited_passages": 99,
+  "max_tokens": 114,
+  "source_files_sha256": {
+    "data\\book_assistant_v1\\sources\\train.passages.jsonl": "63b9b082778e9dcb712b31d227124442f3f8d0de3a1513a224f9a63fd2578f3a",
+    "data\\book_assistant_v1\\sources\\source_manifest.json": "8feccf8e70a69e4b1608a8c1f7f6a446ea9d11c95ed617239a7765acf019b941",
+    "data\\keyword_qa_v1\\train.jsonl": "7563d1d38c19c146491adfe01acc208eefe69a76e8769e3bd7ebb442cc6d9110",
+    "data\\keyword_qa_v1\\development.jsonl": "c5b815b6be227df69a307ea5aabc870de5afbd73294c6d60cf9fe4815cc27df5",
+    "scripts\\prepare_keyword_expansion.py": "b10d1f6c878d6dc930e6aad9fd1a63f2fbc6a7413fe6926a193005140b503d30",
+    "scripts\\keyword_expansion_seeds.py": "8cbe6b25d7a9be2d7578205ad1133322c60aa2aa7d01eac0fda5ac09066ea8e6"
+  },
+  "output_sha256": {
+    "train.jsonl": "4b7653a8e17f1a7bdbd40d713cf7a171cc59934066f627091c5d99d6d9320c11",
+    "development.jsonl": "a6a8fa207b26eaf02025a9e18192348ea2d4bec08be2fb586e69884291d366a2",
+    "questions.csv": "597e3b86d3424868ecf7d0edc5f524f98010191c871bf7e76443aed18c9f3a8b"
+  },
+  "final_test_used": false,
+  "training_started": false,
+  "checks_passed": [
+    "Training-only original group membership",
+    "Source text checksums",
+    "Exact source evidence retained",
+    "Unique normalized prompts and example IDs",
+    "No full answer supplied in user question",
+    "No Unicode replacement characters",
+    "No truncated targets; supervised end marker present"
+  ],
+  "limitations": [
+    "Candidate rows, not an independently reviewed factual benchmark.",
+    "Question count does not equal independent-fact count; related subquestions share passages and facts.",
+    "Development examples share training facts; prepared alongside training data.",
+    "Includes prior training sources; earlier knowledge-v2 probes may overlap and are not untouched tests.",
+    "Source anchors and checksums prove traceability, not semantic entailment or unique attribution.",
+    "No fixed category quotas or wrapper multiplication; counts follow available source support.",
+    "Historical technology advice is attributed to its interview, not current technical guidance.",
+    "Candidate approval remains false; no training or export was initiated."
+  ]
+}

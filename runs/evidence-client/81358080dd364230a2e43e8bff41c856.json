@@ -1,0 +1,23 @@
+{
+  "id": "81358080dd364230a2e43e8bff41c856",
+  "utc": "2026-12-10T22:28:53.193776+00:00",
+  "question": "Hello",
+  "model": "tokipona-merged-keyword-corrected-v1:latest",
+  "checker": "tokipona-merged-keyword-corrected-v1:latest",
+  "mode": "quote",
+  "model_digest": "d0fcb1b315f43266612b3764e17ae7ae478804d06205333e3b8ea5e50d5b5ca6",
+  "checker_digest": "d0fcb1b315f43266612b3764e17ae7ae478804d06205333e3b8ea5e50d5b5ca6",
+  "index_sha256": "09fa3f4c45e2e70d02aef1154ad322a1a0b6914b58e5af36b0b1f990d6817f1f",
+  "sources": [],
+  "trace": [
+    {
+      "stage": "retrieve",
+      "sources": []
+    }
+  ],
+  "claims": [],
+  "status": "excerpts_only",
+  "answer": "No matching passage was found in the available training-source index.",
+  "caveat": "Quote matching checks provenance. Model review is fallible and is not independent factual verification.",
+  "elapsed_seconds": 0.01
+}

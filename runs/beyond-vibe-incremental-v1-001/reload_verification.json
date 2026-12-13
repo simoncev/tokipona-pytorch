@@ -1,0 +1,10 @@
+{
+  "matches": true,
+  "adapter_sha256": "5281ac239bd7baaec0a95f44d4f78129bafb2f9d26cfd8d92e600e341a6fe739",
+  "generation": {
+    "text": "Vibe coding is a method of coding a musical piece by describing its emotional tone.",
+    "generated_tokens": 18,
+    "ended_with_eos": true,
+    "hit_token_limit": false
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "title": "Essentials of Mathematical Thinking",
+  "author": "Krantz, Steven G.",
+  "source_file": "book_sources\\Essentials_of_Mathematical_Thinking_2017,_Chapman_and_Hall_CRC_libgen.pdf",
+  "source_sha256": "a6b4d2b2cbe95906d4eca3878505b2758befadbdb05f422013fc342ffe42eab7",
+  "pdf_pages": 352,
+  "pages_with_text": 351,
+  "empty_pages": [
+    1
+  ],
+  "extracted_characters": 498958,
+  "extractor": "pypdf 6.21.4",
+  "offset_basis": "One-based PDF page index; NFC-normalized extracted text, no OCR.",
+  "pages_sha256": "476a650e5287870c62119f20e3e5591696522578ac897df98521d6f95f3a3118",
+  "status": "source_extraction_only",
+  "training_started": false,
+  "limitations": [
+    "Not yet checked for reading order, OCR needs, tables, equations, or code fidelity.",
+    "No train/development/test split or question dataset has been created."
+  ]
+}

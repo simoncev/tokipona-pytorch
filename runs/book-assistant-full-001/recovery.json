@@ -1,0 +1,18 @@
+{
+  "recovered_from_step": 100,
+  "last_observed_unsaved_step": 150,
+  "note": "Connection reset left the old progress log inactive; resumed from saved optimizer/RNG state. Added per-step heartbeat and a writer-conflict guard.",
+  "source_sha256": {
+    "scripts/train_full_book.py": "7df6173ca7787ee5a862fb6fc6ded23fb3d4fb5052d3de52645101db03edc205",
+    "scripts/finalize_full_book.py": "bfa8565b7d8ed2155e65ef874291b785f85bc5c8679a86d89d24b337824a2229",
+    "scripts/export_book_ollama.py": "1047eda265beafbbebdc5de69cf731ed46ed7e2646337a6cc08daa5cf5b73b9f",
+    "tokipona_torch/book_chat.py": "e9d105e6484a1b1390d1b107a57d3104919fe859e63680c5bd4f82ed710e969b"
+  },
+  "second_recovery": {
+    "checkpoint_step": 500,
+    "last_observed_unsaved_step": 512,
+    "process_pid": 15936,
+    "wakefulness": "Process-scoped Windows system request; no power-plan changes",
+    "finish_chain": true
+  }
+}

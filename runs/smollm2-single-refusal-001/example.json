@@ -1,0 +1,37 @@
+{
+  "id": "expanded-section-00-05",
+  "split": "train",
+  "task_type": "unanswerable",
+  "passage": "What is your definition of a good leader? A good leader demonstrates empathy and humility and finds a balance between vision and execution. A leader is a visionary who can transform a vision into a plan. A good leader can create a plan that's bigger than what they can do alone, leaving gaps for others to play a role, without dictating. Leading means facilitating the growth of others, toward a shared goal. You have to choose your battles to do that. You must be able to listen to the team that you're leading, as well as the team that manages you, and then build the intermediate layer. You have to see the bigger picture and the details simultaneously. The details help you understand the bigger picture and help you find the balance between theory and reality. For example, when I was focusing on mobile development, I also thought about the business and the product to better prioritize my work. I learned about the server and architecture to understand the best options for the client that I was responsible for. Since I became a manager or a leader, the proportion of my focus shifted. Now I focus more on the bigger picture but make sure to be hands-on enough to be able to dive into the details when I need them. The ability to move between the big picture and the details, between vision and execution, between ideal to pragmatic is a great skill for leaders. As you evolve, I believe that you still need both ends.",
+  "question": "Which issue-tracking software does Britt recommend in this passage?",
+  "key_ideas": [
+    "Explicitly state that the passage lacks the requested information; do not invent it."
+  ],
+  "messages": [
+    {
+      "role": "user",
+      "content": "Answer the question concisely using only the source passage. Do not invent author-specific details. If the source passage is insufficient or unavailable, say so.\n\nSource: interview with Britt Barak\nSource passage:\nWhat is your definition of a good leader? A good leader demonstrates empathy and humility and finds a balance between vision and execution. A leader is a visionary who can transform a vision into a plan. A good leader can create a plan that's bigger than what they can do alone, leaving gaps for others to play a role, without dictating. Leading means facilitating the growth of others, toward a shared goal. You have to choose your battles to do that. You must be able to listen to the team that you're leading, as well as the team that manages you, and then build the intermediate layer. You have to see the bigger picture and the details simultaneously. The details help you understand the bigger picture and help you find the balance between theory and reality. For example, when I was focusing on mobile development, I also thought about the business and the product to better prioritize my work. I learned about the server and architecture to understand the best options for the client that I was responsible for. Since I became a manager or a leader, the proportion of my focus shifted. Now I focus more on the bigger picture but make sure to be hands-on enough to be able to dive into the details when I need them. The ability to move between the big picture and the details, between vision and execution, between ideal to pragmatic is a great skill for leaders. As you evolve, I believe that you still need both ends.\n\nQuestion: Which issue-tracking software does Britt recommend in this passage?"
+    },
+    {
+      "role": "assistant",
+      "content": "The passage does not recommend an issue-tracking tool, so it does not provide enough evidence to name one."
+    }
+  ],
+  "source": {
+    "document_id": "living-by-the-code-2019",
+    "section_id": "section-00",
+    "contributor": "Britt Barak",
+    "group_id": "interview-00",
+    "pdf_pages": [
+      23
+    ],
+    "passage_sha256": "b8f1dba8673f82f63381afa1ad408b4d0962bc5543e6b0d1449fb14cb28d8f94"
+  },
+  "approved_for_training": true,
+  "review_status": "assistant_source_reviewed",
+  "review": {
+    "scope": "Assistant checked target against selected excerpt; negative question is not answered by excerpt.",
+    "rubric": "docs/evaluation_rubric_v1.md",
+    "rubric_sha256": "882410e257dc7b6df7f08691f7ce8bb9ba95a5f52a4fa2ea83abb794a37fdd48"
+  }
+}

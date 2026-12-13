@@ -1,0 +1,117 @@
+{
+  "run": "runs\\smollm2-pilot-001",
+  "method": "CPU float32; fixed prompts; greedy decoding; original 80-token limit",
+  "max_new_tokens": 80,
+  "weights_updated": false,
+  "final_test_used": false,
+  "elapsed_seconds": 29.78031249999185,
+  "comparisons": [
+    {
+      "id": "lbtc-pilot-007",
+      "source": {
+        "document_id": "living-by-the-code-2019",
+        "contributor": "Lara Martin",
+        "section_id": "section-03",
+        "pdf_pages": [
+          56
+        ],
+        "printed_pages": [
+          38
+        ],
+        "group_id": "interview-03"
+      },
+      "prompt": [
+        {
+          "role": "user",
+          "content": "According to Lara Martin, what can help someone move from QA or a nontechnical background into development?"
+        }
+      ],
+      "reference": "Connect with a developer community through meetups and conferences, including people making similar career changes. Those relationships can support learning and professional growth. Contributing back through volunteering, organizing, writing, or teaching can also be valuable.",
+      "before": {
+        "text": "Lara Martin: Great question! For someone with a non-technical background, transitioning into development can be challenging, but there are several strategies that can help.\n\n1. **Take Online Courses**: Online courses can be a great way to learn the basics of software development. Websites like Coursera, Udemy, and edX offer a wide range of courses on topics like programming languages,",
+        "generated_tokens": 80,
+        "ended_with_eos": false,
+        "hit_token_limit": true
+      },
+      "after": {
+        "text": "Lara Martin: Great question! For someone with a non-technical background, transitioning into development can be challenging, but there are several strategies that can help.\n\n1. **Take Online Courses**: Online courses can be a great way to learn the basics of software development. Websites like Coursera, Udemy, and edX offer a wide range of courses on topics like programming languages,",
+        "generated_tokens": 80,
+        "ended_with_eos": false,
+        "hit_token_limit": true
+      },
+      "identical_text": true
+    },
+    {
+      "id": "lbtc-pilot-008",
+      "source": {
+        "document_id": "living-by-the-code-2019",
+        "contributor": "Lara Martin",
+        "section_id": "section-03",
+        "pdf_pages": [
+          56,
+          57
+        ],
+        "printed_pages": [
+          38,
+          39
+        ],
+        "group_id": "interview-03"
+      },
+      "prompt": [
+        {
+          "role": "user",
+          "content": "Why does Lara Martin recommend communication practice for programmers?"
+        }
+      ],
+      "reference": "Development involves communicating with people as well as writing code. She recommends practicing through training, reading, and teaching junior developers. Teaching also helps deepen the teacher's understanding.",
+      "before": {
+        "text": "Lara Martin recommends communication practice for programmers because it helps them to:\n\n1. Clarify their thoughts: By communicating with others, programmers can clarify their thoughts and ensure they are on the same page.\n\n2. Build trust: Effective communication helps build trust with colleagues, clients, and other stakeholders.\n\n3. Reduce misunderstandings: Clear communication reduces misunderstandings and miscommunications, which can lead to errors",
+        "generated_tokens": 80,
+        "ended_with_eos": false,
+        "hit_token_limit": true
+      },
+      "after": {
+        "text": "Lara Martin recommends communication practice for programmers because it helps them to:\n\n1. Clarify their thoughts: By communicating with others, programmers can clarify their thoughts and ensure they are on the same page.\n\n2. Build trust: Effective communication helps build trust with colleagues, clients, and other stakeholders.\n\n3. Reduce misunderstandings: Clear communication reduces misunderstandings and miscommunications, which can lead to errors",
+        "generated_tokens": 80,
+        "ended_with_eos": false,
+        "hit_token_limit": true
+      },
+      "identical_text": true
+    },
+    {
+      "id": "lbtc-pilot-009",
+      "source": {
+        "document_id": "living-by-the-code-2019",
+        "contributor": "Lara Martin",
+        "section_id": "section-03",
+        "pdf_pages": [
+          58
+        ],
+        "printed_pages": [
+          40
+        ],
+        "group_id": "interview-03"
+      },
+      "prompt": [
+        {
+          "role": "user",
+          "content": "How does Lara Martin describe a good leader?"
+        }
+      ],
+      "reference": "She emphasizes helping colleagues develop their abilities. In her view, supporting other people's growth is a central leadership responsibility, and leadership skills can be learned.",
+      "before": {
+        "text": "Lara Martin describes a good leader as someone who is a strong and inspiring individual who is able to motivate and guide their team members to achieve their goals. A good leader is someone who is fair, transparent, and accountable, and who is willing to listen to and consider the perspectives of their team members. They are also someone who is able to inspire and motivate their team members, and who is able",
+        "generated_tokens": 80,
+        "ended_with_eos": false,
+        "hit_token_limit": true
+      },
+      "after": {
+        "text": "Lara Martin describes a good leader as someone who is a strong and inspiring individual who is able to motivate and guide their team members to achieve their goals. A good leader is someone who is fair, transparent, and accountable, and who is willing to listen to and consider the perspectives of their team members. They are also someone who is able to inspire and motivate their team members, and who is able",
+        "generated_tokens": 80,
+        "ended_with_eos": false,
+        "hit_token_limit": true
+      },
+      "identical_text": true
+    }
+  ]
+}

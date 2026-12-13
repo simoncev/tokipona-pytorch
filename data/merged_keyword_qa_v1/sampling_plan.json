@@ -1,0 +1,25 @@
+{
+  "method": "book-balanced weighted sampling",
+  "book_probabilities": {
+    "living": 0.125,
+    "second": 0.125,
+    "design": 0.125,
+    "age": 0.125,
+    "compute": 0.125,
+    "math": 0.125,
+    "thinking": 0.125,
+    "os": 0.125
+  },
+  "train_counts": {
+    "living": 568,
+    "second": 523,
+    "age": 258,
+    "math": 203,
+    "design": 273,
+    "compute": 113,
+    "thinking": 231,
+    "os": 142
+  },
+  "row_weight_field": "sampling_weight",
+  "warning": "A normal shuffled Trainer ignores sampling_weight. Implement the weighted sampler before training; do not assume this metadata balances training automatically."
+}

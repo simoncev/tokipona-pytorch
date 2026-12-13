@@ -1,0 +1,11 @@
+{
+  "matches": true,
+  "id": "merged-216c263809b391213c4b",
+  "generation": {
+    "text": "The Euclidean remainder computation stops when the remainder is 0.",
+    "generated_tokens": 13,
+    "ended_with_eos": true,
+    "hit_token_limit": false
+  },
+  "adapter_sha256": "22aaf01cf9832b3fa5bb42bfdb4fa3619205dd117343fa49868a76e1ae1f72ab"
+}

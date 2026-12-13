@@ -1,0 +1,10 @@
+{
+  "matches": true,
+  "adapter_sha256": "becdedacc8bc32c771ff734f42bdadca7d3f3144896c6d64411bf58c8938fa68",
+  "generation": {
+    "text": "A rule-based system can only use the rules it has been given. It cannot use external knowledge or reasoning.",
+    "generated_tokens": 24,
+    "ended_with_eos": true,
+    "hit_token_limit": false
+  }
+}

@@ -1,0 +1,122 @@
+data/book_assistant_v1/chat_v1/train.jsonl: 17 examples, 0 skipped with no usable targets
+data/book_assistant_v1/chat_v1/validation.jsonl: 8 examples, 0 skipped with no usable targets
+Baseline generation: book-chat-001-answerable
+Baseline generation: book-chat-001-missing_evidence
+Baseline generation: book-chat-012-answerable
+Baseline generation: book-chat-012-missing_evidence
+Baseline generation: book-chat-013-answerable
+Baseline generation: book-chat-014-answerable
+Baseline generation: book-chat-014-missing_evidence
+Baseline generation: book-chat-017-answerable
+Baseline generation: book-chat-018-answerable
+Baseline generation: book-chat-019-answerable
+{
+  "config": {
+    "model": "models/SmolLM2-360M-Instruct",
+    "train": "data/book_assistant_v1/chat_v1/train.jsonl",
+    "valid": "data/book_assistant_v1/chat_v1/validation.jsonl",
+    "output": "runs/book-assistant-v1-sft-001",
+    "steps": 51,
+    "max_length": 512,
+    "max_new_tokens": 128,
+    "learning_rate": 0.0002,
+    "layers": 4,
+    "rank": 4,
+    "alpha": 8,
+    "threads": 4,
+    "seed": 42,
+    "eval_every": 17
+  },
+  "device": "cpu",
+  "dtype": "float32",
+  "batch_size": 1,
+  "base_revision": null,
+  "dependencies": {
+    "torch": "2.15.0+cpu",
+    "transformers": "4.57.6",
+    "peft": "0.18.0",
+    "accelerate": "1.12.0"
+  },
+  "dataset_sha256": {
+    "train": "b4eae79f23a807e109384f646f03eaa3588cf99e6da67ffd0d7bb85f33a575d6",
+    "validation": "a3239d1b30d576403297a892a37f3726f3d4554d8a4c4e4509cbe5142d811619"
+  },
+  "train_examples": 17,
+  "validation_examples": 8,
+  "trainable_parameters": 51200,
+  "total_parameters": 361872320,
+  "initial_validation_loss": 2.0552095662979855,
+  "initial_training_loss": 1.894065018474956,
+  "final_test_used": false
+}
+{"step": 1, "example_id": "book-chat-006-answerable", "training_loss": 1.0100842714309692, "validation_loss": null, "supervised_tokens": 37, "elapsed_seconds": 46.47, "rss_mb": 1920.2}
+{"step": 2, "example_id": "book-chat-008-missing_evidence", "training_loss": 2.8658852577209473, "validation_loss": null, "supervised_tokens": 11, "elapsed_seconds": 47.48, "rss_mb": 1947.4}
+{"step": 3, "example_id": "book-chat-005-answerable", "training_loss": 2.00960111618042, "validation_loss": null, "supervised_tokens": 31, "elapsed_seconds": 48.45, "rss_mb": 1959.6}
+{"step": 4, "example_id": "book-chat-005-missing_evidence", "training_loss": 2.634181022644043, "validation_loss": null, "supervised_tokens": 11, "elapsed_seconds": 49.31, "rss_mb": 1952.4}
+{"step": 5, "example_id": "book-chat-015-answerable", "training_loss": 2.174081325531006, "validation_loss": null, "supervised_tokens": 48, "elapsed_seconds": 50.59, "rss_mb": 1833.1}
+{"step": 6, "example_id": "book-chat-011-answerable", "training_loss": 1.6294095516204834, "validation_loss": null, "supervised_tokens": 40, "elapsed_seconds": 51.56, "rss_mb": 1827.3}
+{"step": 7, "example_id": "book-chat-010-answerable", "training_loss": 2.2484264373779297, "validation_loss": null, "supervised_tokens": 46, "elapsed_seconds": 52.53, "rss_mb": 1822.1}
+{"step": 8, "example_id": "book-chat-008-answerable", "training_loss": 2.2116620540618896, "validation_loss": null, "supervised_tokens": 33, "elapsed_seconds": 53.54, "rss_mb": 1824.1}
+{"step": 9, "example_id": "book-chat-007-answerable", "training_loss": 1.0666471719741821, "validation_loss": null, "supervised_tokens": 51, "elapsed_seconds": 54.65, "rss_mb": 1828.1}
+{"step": 10, "example_id": "book-chat-001-missing_evidence", "training_loss": 2.9659833908081055, "validation_loss": null, "supervised_tokens": 11, "elapsed_seconds": 55.57, "rss_mb": 1821.2}
+{"step": 11, "example_id": "book-chat-002-answerable", "training_loss": 2.323131561279297, "validation_loss": null, "supervised_tokens": 39, "elapsed_seconds": 56.64, "rss_mb": 1827.6}
+{"step": 12, "example_id": "book-chat-009-missing_evidence", "training_loss": 2.535290479660034, "validation_loss": null, "supervised_tokens": 11, "elapsed_seconds": 57.26, "rss_mb": 1911.0}
+{"step": 13, "example_id": "book-chat-016-answerable", "training_loss": 2.144317388534546, "validation_loss": null, "supervised_tokens": 44, "elapsed_seconds": 58.11, "rss_mb": 1949.9}
+{"step": 14, "example_id": "book-chat-004-answerable", "training_loss": 2.301966667175293, "validation_loss": null, "supervised_tokens": 61, "elapsed_seconds": 59.33, "rss_mb": 1831.3}
+{"step": 15, "example_id": "book-chat-009-answerable", "training_loss": 1.4197126626968384, "validation_loss": null, "supervised_tokens": 35, "elapsed_seconds": 60.0, "rss_mb": 1920.0}
+{"step": 16, "example_id": "book-chat-001-answerable", "training_loss": 1.4534319639205933, "validation_loss": null, "supervised_tokens": 47, "elapsed_seconds": 61.03, "rss_mb": 1827.2}
+{"step": 17, "example_id": "book-chat-003-answerable", "training_loss": 1.6094346046447754, "validation_loss": 2.0533771386222233, "supervised_tokens": 41, "elapsed_seconds": 68.9, "rss_mb": 1895.4}
+{"step": 18, "example_id": "book-chat-001-missing_evidence", "training_loss": 2.9551169872283936, "validation_loss": null, "supervised_tokens": 11, "elapsed_seconds": 69.74, "rss_mb": 1948.9}
+{"step": 19, "example_id": "book-chat-016-answerable", "training_loss": 2.1428117752075195, "validation_loss": null, "supervised_tokens": 44, "elapsed_seconds": 70.67, "rss_mb": 1951.4}
+{"step": 20, "example_id": "book-chat-011-answerable", "training_loss": 1.6276977062225342, "validation_loss": null, "supervised_tokens": 40, "elapsed_seconds": 71.71, "rss_mb": 1829.7}
+{"step": 21, "example_id": "book-chat-008-missing_evidence", "training_loss": 2.8407700061798096, "validation_loss": null, "supervised_tokens": 11, "elapsed_seconds": 72.57, "rss_mb": 1821.8}
+{"step": 22, "example_id": "book-chat-001-answerable", "training_loss": 1.4525142908096313, "validation_loss": null, "supervised_tokens": 47, "elapsed_seconds": 73.52, "rss_mb": 1830.3}
+{"step": 23, "example_id": "book-chat-005-answerable", "training_loss": 2.005293846130371, "validation_loss": null, "supervised_tokens": 31, "elapsed_seconds": 74.52, "rss_mb": 1825.1}
+{"step": 24, "example_id": "book-chat-015-answerable", "training_loss": 2.1712770462036133, "validation_loss": null, "supervised_tokens": 48, "elapsed_seconds": 75.93, "rss_mb": 1818.6}
+{"step": 25, "example_id": "book-chat-003-answerable", "training_loss": 1.608070731163025, "validation_loss": null, "supervised_tokens": 41, "elapsed_seconds": 76.8, "rss_mb": 1820.4}
+{"step": 26, "example_id": "book-chat-004-answerable", "training_loss": 2.3000314235687256, "validation_loss": null, "supervised_tokens": 61, "elapsed_seconds": 77.99, "rss_mb": 1832.3}
+{"step": 27, "example_id": "book-chat-010-answerable", "training_loss": 2.246748685836792, "validation_loss": null, "supervised_tokens": 46, "elapsed_seconds": 78.98, "rss_mb": 1826.7}
+{"step": 28, "example_id": "book-chat-009-answerable", "training_loss": 1.4183036088943481, "validation_loss": null, "supervised_tokens": 35, "elapsed_seconds": 79.66, "rss_mb": 1919.4}
+{"step": 29, "example_id": "book-chat-002-answerable", "training_loss": 2.3189780712127686, "validation_loss": null, "supervised_tokens": 39, "elapsed_seconds": 80.7, "rss_mb": 1828.4}
+{"step": 30, "example_id": "book-chat-009-missing_evidence", "training_loss": 2.5084073543548584, "validation_loss": null, "supervised_tokens": 11, "elapsed_seconds": 81.46, "rss_mb": 1911.2}
+{"step": 31, "example_id": "book-chat-005-missing_evidence", "training_loss": 2.600674629211426, "validation_loss": null, "supervised_tokens": 11, "elapsed_seconds": 82.67, "rss_mb": 1950.3}
+{"step": 32, "example_id": "book-chat-007-answerable", "training_loss": 1.0637425184249878, "validation_loss": null, "supervised_tokens": 51, "elapsed_seconds": 83.98, "rss_mb": 1827.4}
+{"step": 33, "example_id": "book-chat-006-answerable", "training_loss": 1.0035632848739624, "validation_loss": null, "supervised_tokens": 37, "elapsed_seconds": 84.79, "rss_mb": 1923.2}
+{"step": 34, "example_id": "book-chat-008-answerable", "training_loss": 2.205313205718994, "validation_loss": 2.049565939297752, "supervised_tokens": 33, "elapsed_seconds": 94.09, "rss_mb": 1893.0}
+{"step": 35, "example_id": "book-chat-005-missing_evidence", "training_loss": 2.5892586708068848, "validation_loss": null, "supervised_tokens": 11, "elapsed_seconds": 95.07, "rss_mb": 1950.4}
+{"step": 36, "example_id": "book-chat-003-answerable", "training_loss": 1.605155348777771, "validation_loss": null, "supervised_tokens": 41, "elapsed_seconds": 96.09, "rss_mb": 1823.4}
+{"step": 37, "example_id": "book-chat-001-missing_evidence", "training_loss": 2.9073312282562256, "validation_loss": null, "supervised_tokens": 11, "elapsed_seconds": 97.1, "rss_mb": 1948.6}
+{"step": 38, "example_id": "book-chat-002-answerable", "training_loss": 2.3146297931671143, "validation_loss": null, "supervised_tokens": 39, "elapsed_seconds": 98.19, "rss_mb": 1827.9}
+{"step": 39, "example_id": "book-chat-001-answerable", "training_loss": 1.4488425254821777, "validation_loss": null, "supervised_tokens": 47, "elapsed_seconds": 99.4, "rss_mb": 1828.0}
+{"step": 40, "example_id": "book-chat-006-answerable", "training_loss": 1.0003207921981812, "validation_loss": null, "supervised_tokens": 37, "elapsed_seconds": 100.29, "rss_mb": 1921.3}
+{"step": 41, "example_id": "book-chat-007-answerable", "training_loss": 1.0611791610717773, "validation_loss": null, "supervised_tokens": 51, "elapsed_seconds": 101.68, "rss_mb": 1828.7}
+{"step": 42, "example_id": "book-chat-010-answerable", "training_loss": 2.2446086406707764, "validation_loss": null, "supervised_tokens": 46, "elapsed_seconds": 102.74, "rss_mb": 1820.1}
+{"step": 43, "example_id": "book-chat-015-answerable", "training_loss": 2.1660706996917725, "validation_loss": null, "supervised_tokens": 48, "elapsed_seconds": 104.12, "rss_mb": 1834.6}
+{"step": 44, "example_id": "book-chat-008-answerable", "training_loss": 2.199798345565796, "validation_loss": null, "supervised_tokens": 33, "elapsed_seconds": 105.15, "rss_mb": 1824.4}
+{"step": 45, "example_id": "book-chat-016-answerable", "training_loss": 2.1328322887420654, "validation_loss": null, "supervised_tokens": 44, "elapsed_seconds": 106.09, "rss_mb": 1950.1}
+{"step": 46, "example_id": "book-chat-005-answerable", "training_loss": 1.9958873987197876, "validation_loss": null, "supervised_tokens": 31, "elapsed_seconds": 107.22, "rss_mb": 1961.6}
+{"step": 47, "example_id": "book-chat-009-missing_evidence", "training_loss": 2.45332670211792, "validation_loss": null, "supervised_tokens": 11, "elapsed_seconds": 107.9, "rss_mb": 1911.9}
+{"step": 48, "example_id": "book-chat-008-missing_evidence", "training_loss": 2.748809814453125, "validation_loss": null, "supervised_tokens": 11, "elapsed_seconds": 109.0, "rss_mb": 1949.3}
+{"step": 49, "example_id": "book-chat-011-answerable", "training_loss": 1.6216942071914673, "validation_loss": null, "supervised_tokens": 40, "elapsed_seconds": 110.06, "rss_mb": 1830.1}
+{"step": 50, "example_id": "book-chat-004-answerable", "training_loss": 2.293715715408325, "validation_loss": null, "supervised_tokens": 61, "elapsed_seconds": 111.37, "rss_mb": 1832.2}
+{"step": 51, "example_id": "book-chat-009-answerable", "training_loss": 1.413094162940979, "validation_loss": 2.042281612895784, "supervised_tokens": 35, "elapsed_seconds": 120.24, "rss_mb": 1895.0}
+Tuned generation: book-chat-001-answerable
+Tuned generation: book-chat-001-missing_evidence
+Tuned generation: book-chat-012-answerable
+Tuned generation: book-chat-012-missing_evidence
+Tuned generation: book-chat-013-answerable
+Tuned generation: book-chat-014-answerable
+Tuned generation: book-chat-014-missing_evidence
+Tuned generation: book-chat-017-answerable
+Tuned generation: book-chat-018-answerable
+Tuned generation: book-chat-019-answerable
+{
+  "status": "completed",
+  "final_test_used": false,
+  "initial_training_loss": 1.894065018474956,
+  "final_training_loss": 1.8730633248835553,
+  "initial_validation_loss": 2.0552095662979855,
+  "final_validation_loss": 2.042281612895784,
+  "elapsed_seconds": 159.73789609991945,
+  "comparison_count": 10
+}

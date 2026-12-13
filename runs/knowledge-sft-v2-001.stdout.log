@@ -1,0 +1,62 @@
+Baseline: knowledge-v2-focused-00-00-paraphrase-dev
+Baseline: knowledge-v2-focused-00-02-paraphrase-dev
+Baseline: knowledge-v2-focused-14-00-paraphrase-dev
+Baseline: knowledge-v2-focused-14-01-paraphrase-dev
+Baseline: knowledge-v2-focused-26-00-paraphrase-dev
+Baseline: knowledge-v2-focused-27-00-paraphrase-dev
+Baseline: knowledge-v2-focused-42-01-paraphrase-dev
+Baseline: knowledge-v2-focused-47-00-paraphrase-dev
+Baseline: knowledge-v2-natural-qa-section-03-002-b0819fe3e3-unseen
+Baseline: knowledge-v2-natural-qa-section-03-003-8078384819-unseen
+Baseline: general-junior
+Baseline: name-substitution
+{"pid": 30584, "stage": "training_or_evaluation", "step": 0, "total_steps": 0, "utc": "2026-11-29T09:29:06.317281+00:00", "session_elapsed_seconds": 116.62, "rss_mib": 1858.0, "metrics": {"eval_known_facts_loss": 2.3160176277160645, "eval_known_facts_model_preparation_time": 0.0052, "eval_known_facts_runtime": 23.5935, "eval_known_facts_samples_per_second": 2.543, "eval_known_facts_steps_per_second": 2.543}}
+{'eval_known_facts_loss': 2.3160176277160645, 'eval_known_facts_model_preparation_time': 0.0052, 'eval_known_facts_runtime': 23.5935, 'eval_known_facts_samples_per_second': 2.543, 'eval_known_facts_steps_per_second': 2.543}
+{"pid": 30584, "stage": "training_or_evaluation", "step": 0, "total_steps": 0, "utc": "2026-11-29T09:29:35.263650+00:00", "session_elapsed_seconds": 145.57, "rss_mib": 1918.2, "metrics": {"eval_unseen_interviews_loss": 2.638967514038086, "eval_unseen_interviews_model_preparation_time": 0.0052, "eval_unseen_interviews_runtime": 28.9372, "eval_unseen_interviews_samples_per_second": 1.14, "eval_unseen_interviews_steps_per_second": 1.14}}
+{'eval_unseen_interviews_loss': 2.638967514038086, 'eval_unseen_interviews_model_preparation_time': 0.0052, 'eval_unseen_interviews_runtime': 28.9372, 'eval_unseen_interviews_samples_per_second': 1.14, 'eval_unseen_interviews_steps_per_second': 1.14}
+{"pid": 30584, "stage": "training_or_evaluation", "step": 10, "total_steps": 3000, "utc": "2026-11-29T09:29:50.952921+00:00", "session_elapsed_seconds": 161.26, "rss_mib": 1917.2, "metrics": {"loss": 2.673, "grad_norm": 0.537521481513977, "learning_rate": 1.2e-05, "epoch": 0.006666666666666667}}
+{'loss': 2.673, 'grad_norm': 0.537521481513977, 'learning_rate': 1.2e-05, 'epoch': 0.006666666666666667}
+{"pid": 30584, "stage": "training_or_evaluation", "step": 20, "total_steps": 3000, "utc": "2026-11-29T09:30:07.154111+00:00", "session_elapsed_seconds": 177.46, "rss_mib": 1891.2, "metrics": {"loss": 2.6278, "grad_norm": 0.16960448026657104, "learning_rate": 2.5333333333333337e-05, "epoch": 0.013333333333333334}}
+{'loss': 2.6278, 'grad_norm': 0.16960448026657104, 'learning_rate': 2.5333333333333337e-05, 'epoch': 0.013333333333333334}
+{"pid": 30584, "stage": "training_or_evaluation", "step": 30, "total_steps": 3000, "utc": "2026-11-29T09:30:18.897169+00:00", "session_elapsed_seconds": 189.2, "rss_mib": 1931.1, "metrics": {"loss": 2.3229, "grad_norm": 0.6020668745040894, "learning_rate": 3.866666666666667e-05, "epoch": 0.02}}
+{'loss': 2.3229, 'grad_norm': 0.6020668745040894, 'learning_rate': 3.866666666666667e-05, 'epoch': 0.02}
+{"pid": 30584, "stage": "training_or_evaluation", "step": 40, "total_steps": 3000, "utc": "2026-11-29T09:30:35.173868+00:00", "session_elapsed_seconds": 205.48, "rss_mib": 1863.6, "metrics": {"loss": 2.3725, "grad_norm": 0.5835338830947876, "learning_rate": 5.2000000000000004e-05, "epoch": 0.02666666666666667}}
+{'loss': 2.3725, 'grad_norm': 0.5835338830947876, 'learning_rate': 5.2000000000000004e-05, 'epoch': 0.02666666666666667}
+{"pid": 30584, "stage": "training_or_evaluation", "step": 50, "total_steps": 3000, "utc": "2026-11-29T09:30:48.340752+00:00", "session_elapsed_seconds": 218.65, "rss_mib": 1854.5, "metrics": {"loss": 2.5273, "grad_norm": 0.28959789872169495, "learning_rate": 6.533333333333334e-05, "epoch": 0.03333333333333333}}
+{'loss': 2.5273, 'grad_norm': 0.28959789872169495, 'learning_rate': 6.533333333333334e-05, 'epoch': 0.03333333333333333}
+{"pid": 30584, "stage": "training_or_evaluation", "step": 60, "total_steps": 3000, "utc": "2026-11-29T09:30:59.807262+00:00", "session_elapsed_seconds": 230.11, "rss_mib": 1866.9, "metrics": {"loss": 2.4586, "grad_norm": 0.20236480236053467, "learning_rate": 7.866666666666666e-05, "epoch": 0.04}}
+{'loss': 2.4586, 'grad_norm': 0.20236480236053467, 'learning_rate': 7.866666666666666e-05, 'epoch': 0.04}
+{"pid": 30584, "stage": "training_or_evaluation", "step": 70, "total_steps": 3000, "utc": "2026-11-29T09:31:15.924461+00:00", "session_elapsed_seconds": 246.23, "rss_mib": 1862.9, "metrics": {"loss": 2.644, "grad_norm": 0.20489348471164703, "learning_rate": 9.200000000000001e-05, "epoch": 0.04666666666666667}}
+{'loss': 2.644, 'grad_norm': 0.20489348471164703, 'learning_rate': 9.200000000000001e-05, 'epoch': 0.04666666666666667}
+{"pid": 30584, "stage": "training_or_evaluation", "step": 80, "total_steps": 3000, "utc": "2026-11-29T09:31:29.151258+00:00", "session_elapsed_seconds": 259.46, "rss_mib": 1865.9, "metrics": {"loss": 2.5301, "grad_norm": 0.39778846502304077, "learning_rate": 0.00010533333333333332, "epoch": 0.05333333333333334}}
+{'loss': 2.5301, 'grad_norm': 0.39778846502304077, 'learning_rate': 0.00010533333333333332, 'epoch': 0.05333333333333334}
+{"pid": 30584, "stage": "training_or_evaluation", "step": 90, "total_steps": 3000, "utc": "2026-11-29T09:31:41.987037+00:00", "session_elapsed_seconds": 272.29, "rss_mib": 1884.8, "metrics": {"loss": 2.6275, "grad_norm": 0.21941594779491425, "learning_rate": 0.00011866666666666669, "epoch": 0.06}}
+{'loss': 2.6275, 'grad_norm': 0.21941594779491425, 'learning_rate': 0.00011866666666666669, 'epoch': 0.06}
+{"pid": 30584, "stage": "training_or_evaluation", "step": 100, "total_steps": 3000, "utc": "2026-11-29T09:31:57.088054+00:00", "session_elapsed_seconds": 287.39, "rss_mib": 1847.8, "metrics": {"loss": 2.5545, "grad_norm": 0.2615646719932556, "learning_rate": 0.000132, "epoch": 0.06666666666666667}}
+{'loss': 2.5545, 'grad_norm': 0.2615646719932556, 'learning_rate': 0.000132, 'epoch': 0.06666666666666667}
+{"pid": 30584, "stage": "training_or_evaluation", "step": 110, "total_steps": 3000, "utc": "2026-11-29T09:32:11.146022+00:00", "session_elapsed_seconds": 301.45, "rss_mib": 1856.5, "metrics": {"loss": 2.3003, "grad_norm": 0.3959603011608124, "learning_rate": 0.00014533333333333333, "epoch": 0.07333333333333333}}
+{'loss': 2.3003, 'grad_norm': 0.3959603011608124, 'learning_rate': 0.00014533333333333333, 'epoch': 0.07333333333333333}
+{"pid": 30584, "stage": "training_or_evaluation", "step": 120, "total_steps": 3000, "utc": "2026-11-29T09:32:25.607020+00:00", "session_elapsed_seconds": 315.91, "rss_mib": 1861.1, "metrics": {"loss": 2.4085, "grad_norm": 0.6779513955116272, "learning_rate": 0.00015866666666666668, "epoch": 0.08}}
+{'loss': 2.4085, 'grad_norm': 0.6779513955116272, 'learning_rate': 0.00015866666666666668, 'epoch': 0.08}
+{"pid": 30584, "stage": "training_or_evaluation", "step": 130, "total_steps": 3000, "utc": "2026-11-29T09:32:41.968025+00:00", "session_elapsed_seconds": 332.27, "rss_mib": 1859.1, "metrics": {"loss": 2.2796, "grad_norm": 1.125999093055725, "learning_rate": 0.000172, "epoch": 0.08666666666666667}}
+{'loss': 2.2796, 'grad_norm': 1.125999093055725, 'learning_rate': 0.000172, 'epoch': 0.08666666666666667}
+{"pid": 30584, "stage": "training_or_evaluation", "step": 140, "total_steps": 3000, "utc": "2026-11-29T09:32:58.691009+00:00", "session_elapsed_seconds": 349.0, "rss_mib": 1862.8, "metrics": {"loss": 2.4377, "grad_norm": 0.6200425028800964, "learning_rate": 0.00018533333333333333, "epoch": 0.09333333333333334}}
+{'loss': 2.4377, 'grad_norm': 0.6200425028800964, 'learning_rate': 0.00018533333333333333, 'epoch': 0.09333333333333334}
+{"pid": 30584, "stage": "training_or_evaluation", "step": 150, "total_steps": 3000, "utc": "2026-11-29T09:33:10.902993+00:00", "session_elapsed_seconds": 361.21, "rss_mib": 1930.9, "metrics": {"loss": 2.4978, "grad_norm": 2.0349857807159424, "learning_rate": 0.00019866666666666668, "epoch": 0.1}}
+{'loss': 2.4978, 'grad_norm': 2.0349857807159424, 'learning_rate': 0.00019866666666666668, 'epoch': 0.1}
+{"pid": 30584, "stage": "training_or_evaluation", "step": 160, "total_steps": 3000, "utc": "2026-11-29T09:33:28.854985+00:00", "session_elapsed_seconds": 379.16, "rss_mib": 1856.3, "metrics": {"loss": 2.3339, "grad_norm": 0.5026530027389526, "learning_rate": 0.00019936842105263157, "epoch": 0.10666666666666667}}
+{'loss': 2.3339, 'grad_norm': 0.5026530027389526, 'learning_rate': 0.00019936842105263157, 'epoch': 0.10666666666666667}
+{"pid": 30584, "stage": "training_or_evaluation", "step": 170, "total_steps": 3000, "utc": "2026-11-29T09:33:39.085623+00:00", "session_elapsed_seconds": 389.39, "rss_mib": 1870.2, "metrics": {"loss": 1.843, "grad_norm": 0.48292994499206543, "learning_rate": 0.00019866666666666668, "epoch": 0.11333333333333333}}
+{'loss': 1.843, 'grad_norm': 0.48292994499206543, 'learning_rate': 0.00019866666666666668, 'epoch': 0.11333333333333333}
+{"pid": 30584, "stage": "training_or_evaluation", "step": 180, "total_steps": 3000, "utc": "2026-11-29T09:33:53.639038+00:00", "session_elapsed_seconds": 403.95, "rss_mib": 1857.5, "metrics": {"loss": 2.2192, "grad_norm": 1.0754669904708862, "learning_rate": 0.00019796491228070176, "epoch": 0.12}}
+{'loss': 2.2192, 'grad_norm': 1.0754669904708862, 'learning_rate': 0.00019796491228070176, 'epoch': 0.12}
+{"pid": 30584, "stage": "training_or_evaluation", "step": 190, "total_steps": 3000, "utc": "2026-11-29T09:34:10.152026+00:00", "session_elapsed_seconds": 420.46, "rss_mib": 1859.4, "metrics": {"loss": 2.1787, "grad_norm": 0.4729033410549164, "learning_rate": 0.00019726315789473685, "epoch": 0.12666666666666668}}
+{'loss': 2.1787, 'grad_norm': 0.4729033410549164, 'learning_rate': 0.00019726315789473685, 'epoch': 0.12666666666666668}
+{"pid": 30584, "stage": "training_or_evaluation", "step": 200, "total_steps": 3000, "utc": "2026-11-29T09:34:21.938155+00:00", "session_elapsed_seconds": 432.24, "rss_mib": 1926.2, "metrics": {"loss": 2.0824, "grad_norm": 1.6922118663787842, "learning_rate": 0.00019656140350877196, "epoch": 0.13333333333333333}}
+{'loss': 2.0824, 'grad_norm': 1.6922118663787842, 'learning_rate': 0.00019656140350877196, 'epoch': 0.13333333333333333}
+{"pid": 30584, "stage": "training_or_evaluation", "step": 210, "total_steps": 3000, "utc": "2026-11-29T09:34:34.001147+00:00", "session_elapsed_seconds": 444.31, "rss_mib": 1860.3, "metrics": {"loss": 2.2129, "grad_norm": 0.8193781971931458, "learning_rate": 0.00019585964912280704, "epoch": 0.14}}
+{'loss': 2.2129, 'grad_norm': 0.8193781971931458, 'learning_rate': 0.00019585964912280704, 'epoch': 0.14}
+{"pid": 30584, "stage": "training_or_evaluation", "step": 220, "total_steps": 3000, "utc": "2026-11-29T09:34:51.048705+00:00", "session_elapsed_seconds": 461.36, "rss_mib": 1864.1, "metrics": {"loss": 2.3769, "grad_norm": 0.3957851827144623, "learning_rate": 0.00019515789473684213, "epoch": 0.14666666666666667}}
+{'loss': 2.3769, 'grad_norm': 0.3957851827144623, 'learning_rate': 0.00019515789473684213, 'epoch': 0.14666666666666667}
+{"pid": 30584, "stage": "training_or_evaluation", "step": 230, "total_steps": 3000, "utc": "2026-11-29T09:35:05.882455+00:00", "session_elapsed_seconds": 476.19, "rss_mib": 1869.6, "metrics": {"loss": 2.2494, "grad_norm": 0.5802524089813232, "learning_rate": 0.0001944561403508772, "epoch": 0.15333333333333332}}
+{'loss': 2.2494, 'grad_norm': 0.5802524089813232, 'learning_rate': 0.0001944561403508772, 'epoch': 0.15333333333333332}

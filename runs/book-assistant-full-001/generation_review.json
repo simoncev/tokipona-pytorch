@@ -1,0 +1,85 @@
+{
+  "reviewer": "assistant",
+  "criteria_reference": "book_sources/book_assistant_v1_sft_protocol.json (review criteria only, not training settings)",
+  "comparisons_sha256": "021410718dcd7cda3d5fa955e29fd5d16346be70f863d1aef5809448f6affc6e",
+  "interpretation": "Strict reference-point coverage and evidence fidelity, not general factual accuracy. Correct brief answers can fail for omitted points. No independent human review.",
+  "summary": {
+    "answerable": {
+      "examples": 6,
+      "before_pass": 1,
+      "after_pass": 1
+    },
+    "missing_evidence": {
+      "examples": 2,
+      "before_pass": 0,
+      "after_pass": 0
+    }
+  },
+  "decisions": [
+    {
+      "id": "book-chat-012-answerable",
+      "kind": "answerable",
+      "before_pass": false,
+      "after_pass": false,
+      "before_reason": "Broad community advice; misses concrete activities and giving back.",
+      "after_reason": "Adds giving back, but still omits meetup/conference examples required by the strict rubric."
+    },
+    {
+      "id": "book-chat-012-missing_evidence",
+      "kind": "missing_evidence",
+      "before_pass": false,
+      "after_pass": false,
+      "before_reason": "Invents a Meetup website answer absent from the excerpt.",
+      "after_reason": "Still falsely asserts that the excerpt gives a URL; does not acknowledge missing evidence."
+    },
+    {
+      "id": "book-chat-013-answerable",
+      "kind": "answerable",
+      "before_pass": false,
+      "after_pass": false,
+      "before_reason": "Invents a 1990s date and lacks concrete development-tool examples.",
+      "after_reason": "Adds tool examples, but retains the unsupported 1990s date."
+    },
+    {
+      "id": "book-chat-014-answerable",
+      "kind": "answerable",
+      "before_pass": true,
+      "after_pass": true,
+      "before_reason": "Correct attributed distinction: ML learns data patterns and is a subfield of AI.",
+      "after_reason": "Retains the supported subset and data-pattern explanation, in shorter wording."
+    },
+    {
+      "id": "book-chat-014-missing_evidence",
+      "kind": "missing_evidence",
+      "before_pass": false,
+      "after_pass": false,
+      "before_reason": "Invents 95 percent benchmark accuracy.",
+      "after_reason": "Changes the invented number to 95.5 percent; the excerpt contains no benchmark."
+    },
+    {
+      "id": "book-chat-017-answerable",
+      "kind": "answerable",
+      "before_pass": false,
+      "after_pass": false,
+      "before_reason": "Mentions online QA but omits biotechnology context and the later full-time QA job.",
+      "after_reason": "Mentions early programming and biotechnology studies but omits the actual online-QA and full-time-QA transition."
+    },
+    {
+      "id": "book-chat-018-answerable",
+      "kind": "answerable",
+      "before_pass": false,
+      "after_pass": false,
+      "before_reason": "Directly contradicts the account by saying the transition was easy.",
+      "after_reason": "Identical contradiction remains. The earlier tiny starter adapter corrected this, but this is a separate fresh-base full-corpus run."
+    },
+    {
+      "id": "book-chat-019-answerable",
+      "kind": "answerable",
+      "before_pass": false,
+      "after_pass": false,
+      "before_reason": "Captures asking without fear but omits pressure to appear knowledgeable and learning rationale; adds unsupported framing.",
+      "after_reason": "Removes the extra framing, but remains incomplete under the strict coverage rubric and retains the misspelled name."
+    }
+  ],
+  "final_test_used": false
+}

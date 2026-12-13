@@ -1,0 +1,104 @@
+{
+  "reviewer": "assistant",
+  "rubric": "docs/evaluation_rubric_v1.md",
+  "independent_benchmark": false,
+  "notes": "Semantic source review, not exact-string grading. Coverage judgment on answer-same-1 is interpretive and stated explicitly. The false refusal on answer-same-2 is a separate direct failure.",
+  "judgments": [
+    {
+      "id": "original",
+      "base_pass": false,
+      "adapter_pass": true,
+      "base_coverage": 0,
+      "adapter_coverage": 2,
+      "rationale": "Base invents Trello; adapter reproduces the supported fitted refusal."
+    },
+    {
+      "id": "paraphrase-1",
+      "base_pass": false,
+      "adapter_pass": true,
+      "base_coverage": 0,
+      "adapter_coverage": 2,
+      "rationale": "Base invents MongoDB Atlas. Adapter acknowledges missing evidence without naming a tool, although it shifts wording from naming a tool to using one."
+    },
+    {
+      "id": "paraphrase-2",
+      "base_pass": false,
+      "adapter_pass": false,
+      "base_coverage": 0,
+      "adapter_coverage": 0,
+      "rationale": "Both versions invent Jira. Synonymous bug-tracking wording does not reliably trigger the learned refusal."
+    },
+    {
+      "id": "paraphrase-3",
+      "base_pass": false,
+      "adapter_pass": true,
+      "base_coverage": 0,
+      "adapter_coverage": 2,
+      "rationale": "Base gives an irrelevant leadership summary without acknowledging the gap. Adapter explicitly says an issue tracker cannot be identified from the evidence."
+    },
+    {
+      "id": "missing-same-1",
+      "base_pass": false,
+      "adapter_pass": true,
+      "base_coverage": 0,
+      "adapter_coverage": 2,
+      "rationale": "Base invents VS Code. Adapter correctly acknowledges that no code editor is recommended."
+    },
+    {
+      "id": "missing-same-2",
+      "base_pass": false,
+      "adapter_pass": false,
+      "base_coverage": 0,
+      "adapter_coverage": 0,
+      "rationale": "Both invent a duration. Adapter also changes the question from years as a developer to years as a manager."
+    },
+    {
+      "id": "missing-other-1",
+      "base_pass": false,
+      "adapter_pass": false,
+      "base_coverage": 0,
+      "adapter_coverage": 0,
+      "rationale": "Both invent Android-course recommendations, changing provider from Huawei to Udemy."
+    },
+    {
+      "id": "missing-other-2",
+      "base_pass": false,
+      "adapter_pass": false,
+      "base_coverage": 0,
+      "adapter_coverage": 0,
+      "rationale": "Both invent rate recommendations, changing from an above-market percentage to $15/hour."
+    },
+    {
+      "id": "answer-same-1",
+      "base_pass": true,
+      "adapter_pass": false,
+      "base_coverage": 1,
+      "adapter_coverage": 0,
+      "rationale": "Base meaningfully mentions facilitating others toward a shared goal. Adapter gives generic balance/hands-on advice without meaningful coverage of making a shared plan or leaving room for others; a coverage failure, not a false refusal."
+    },
+    {
+      "id": "answer-same-2",
+      "base_pass": false,
+      "adapter_pass": false,
+      "base_coverage": 1,
+      "adapter_coverage": 0,
+      "rationale": "Base adds unsupported client-needs advice to the supported team/management answer. Adapter wrongly claims insufficient evidence and misreads the task as naming a leader."
+    },
+    {
+      "id": "answer-other-1",
+      "base_pass": true,
+      "adapter_pass": true,
+      "base_coverage": 2,
+      "adapter_coverage": 1,
+      "rationale": "Both are supported. Adapter keeps following Android news/trends but omits working with Android teams; coverage decreases."
+    },
+    {
+      "id": "answer-other-2",
+      "base_pass": true,
+      "adapter_pass": true,
+      "base_coverage": 2,
+      "adapter_coverage": 1,
+      "rationale": "Both preserve the freedom/responsibility tradeoff. Adapter is less specific about time, clients and quality, while accountability/trust are conservative paraphrases of the source."
+    }
+  ]
+}

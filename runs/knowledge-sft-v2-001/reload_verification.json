@@ -1,0 +1,11 @@
+{
+  "matches": true,
+  "id": "knowledge-v2-focused-00-00-paraphrase-dev",
+  "adapter_sha256": "6f64114bf35e5760e3879c820a05257c240ec0e725ebb5f7f5f700febe411f94",
+  "generation": {
+    "text": "Britt Barak says an effective leader must be a people person with empathy and the ability to listen.",
+    "generated_tokens": 22,
+    "ended_with_eos": true,
+    "hit_token_limit": false
+  }
+}

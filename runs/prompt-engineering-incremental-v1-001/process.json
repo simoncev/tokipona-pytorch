@@ -1,0 +1,6 @@
+{
+  "pid": 15796,
+  "started_utc": "2026-12-13T11:41:18.315202+00:00",
+  "resume": false,
+  "wake_request": "ES_CONTINUOUS | ES_SYSTEM_REQUIRED | ES_DISPLAY_REQUIRED"
+}

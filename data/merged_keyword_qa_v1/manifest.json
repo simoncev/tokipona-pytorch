@@ -1,0 +1,203 @@
+{
+  "version": "merged-keyword-qa-v1",
+  "status": "prepared_experimental",
+  "training_started": false,
+  "books": 8,
+  "examples": 4088,
+  "source_qa_rows": 2300,
+  "source_concepts": 1098,
+  "newly_authored_cards": 52,
+  "newly_authored_questions": 104,
+  "split_counts": {
+    "train": 2311,
+    "test": 477,
+    "validation": 365,
+    "legacy_validation": 935
+  },
+  "concept_families": {
+    "train": 107,
+    "test": 27,
+    "validation": 25,
+    "legacy_validation": 16
+  },
+  "by_book": {
+    "living": {
+      "train": 568,
+      "test": 177,
+      "validation": 70
+    },
+    "second": {
+      "validation": 98,
+      "train": 523,
+      "legacy_validation": 181,
+      "test": 47
+    },
+    "design": {
+      "train": 273,
+      "legacy_validation": 88,
+      "validation": 42,
+      "test": 41
+    },
+    "age": {
+      "train": 258,
+      "legacy_validation": 76,
+      "validation": 29,
+      "test": 36
+    },
+    "compute": {
+      "train": 113,
+      "legacy_validation": 195,
+      "test": 56,
+      "validation": 26
+    },
+    "math": {
+      "train": 203,
+      "legacy_validation": 117,
+      "test": 58,
+      "validation": 45
+    },
+    "thinking": {
+      "legacy_validation": 78,
+      "test": 35,
+      "train": 231,
+      "validation": 40
+    },
+    "os": {
+      "legacy_validation": 200,
+      "train": 142,
+      "test": 27,
+      "validation": 15
+    }
+  },
+  "keywords": {
+    "WHAT": 1185,
+    "HOW": 720,
+    "WHO": 116,
+    "WHY": 678,
+    "WHICH": 1060,
+    "WHERE": 129,
+    "WHEN": 200
+  },
+  "prompt_modes": {
+    "book_scoped": 2300,
+    "named_attribution": 403,
+    "title_free": 1385
+  },
+  "training_keywords": {
+    "WHAT": 644,
+    "HOW": 400,
+    "WHO": 79,
+    "WHY": 385,
+    "WHICH": 618,
+    "WHERE": 79,
+    "WHEN": 106
+  },
+  "training_prompt_modes": {
+    "book_scoped": 1297,
+    "named_attribution": 281,
+    "title_free": 733
+  },
+  "exclusions": {
+    "raw_interview_target_requires_concise_attributed_rewrite": 192
+  },
+  "tokenizer_audited": true,
+  "max_tokens": 150,
+  "duplicates_removed": 0,
+  "system": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient.",
+  "input_sha256": {
+    "book_sources\\5_6145665826218320927.pdf": "321de891a301741a075765c54ec2c30c5fb4aa6fbc42ee5f330588f8dd146a6b",
+    "book_sources\\Design and analysis of algorithms _ a contemporary.pdf": "174a95b89dde1b58769ed0da225708364422d773669023e8185b5f5c33792ac9",
+    "book_sources\\Essentials_of_Mathematical_Thinking_2017,_Chapman_and_Hall_CRC_libgen.pdf": "a6b4d2b2cbe95906d4eca3878505b2758befadbdb05f422013fc342ffe42eab7",
+    "book_sources\\Operating system from 0 to 1.pdf": "5a38b58a0ce679ed4b6083afdc3641059f6173733535db59980a8161e812839e",
+    "book_sources\\The age of algorithms.pdf": "8d98b9327e63f46e8e3ec975c8298031f049c6881544ad414f4d719407e9df40",
+    "book_sources\\The Second Age of Computer Science _ From Algol Genes to.pdf": "ae27a1d70061f3f8fd627b92ee3e074ed1a531040e2d7ef909b6200c054d3582",
+    "book_sources\\What Can Be Computed_ _ A Practical Guide to the Theory.pdf": "edf0a33b204363f74ce2a82f6b4005c3e38b7d8b2ce1de12e618d64f251060d9",
+    "data\\age_algorithms_sft_v6\\manifest.json": "30d855ad570393b8d43ba023a55654e1ea2969f3831e937725bf8c50f0218daa",
+    "data\\age_algorithms_sft_v6\\train.jsonl": "37c585378935c2a321390575aa77a268619424fbbe496f5006793c66ee56f9dd",
+    "data\\age_algorithms_sft_v6\\validation_new_facts.jsonl": "491697609f04ddd3099e9408047abbc47837cabe83134b905ea582d749a2803c",
+    "data\\age_algorithms_v1\\source\\manifest.json": "03deaa8c56a18ddb20b0193567440efa6448fab8f1fcd55f3e8285d6ada90928",
+    "data\\age_algorithms_v1\\source\\pages.jsonl": "3f49e2eef5c7731fd719ec9f6211139225c2cd9b2c16dfe903503ed9416c3ba0",
+    "data\\algorithmic_math_sft_v8\\manifest.json": "2850a7ca1c7246d4a811b0943961ebf45982e0132772c8ef3825f9fd46b51c43",
+    "data\\algorithmic_math_sft_v8\\train.jsonl": "4ea6076859e0b28e5cfcc85a9bb62871857807df294039000a88b581f303ac36",
+    "data\\algorithmic_math_sft_v8\\validation_new_facts.jsonl": "a1d896c9f3fec540594be00ed2056728af6758aafcc370a69327120cffd989db",
+    "data\\algorithmic_math_sft_v8\\validation_paraphrases.jsonl": "2cf1dd7d8b42df4d6d303730448cf90313b442a03fd3e28658e4d9fc67a02ffd",
+    "data\\algorithms_sft_v5\\manifest.json": "552c27287faf3a2d2a1ab09a830095d12fe1d6a1e7df64ffd9cd52ae8d64eec0",
+    "data\\algorithms_sft_v5\\train.jsonl": "0875b4ddc0202d0d4d47fe6993a6e0634a445e8814ee079150d6e3c71f64a7f7",
+    "data\\algorithms_sft_v5\\validation_new_facts.jsonl": "6fec7e1b917dc78cecb919878b187bf45366c07b8ea3f43296636c04cc2030df",
+    "data\\algorithms_v1\\source\\manifest.json": "2b23c9e923fb35f12018a679fb1ca819d448374edc484afc6f8a4a22c43ee486",
+    "data\\algorithms_v1\\source\\pages.jsonl": "0667c79fdd878ca832b3983f7f94d7c8d1ca03b28431eff9ed91d70c12fa0dd2",
+    "data\\book_assistant_v1\\sources\\source_manifest.json": "8feccf8e70a69e4b1608a8c1f7f6a446ea9d11c95ed617239a7765acf019b941",
+    "data\\book_assistant_v1\\sources\\train.passages.jsonl": "63b9b082778e9dcb712b31d227124442f3f8d0de3a1513a224f9a63fd2578f3a",
+    "data\\computability_sft_v7\\manifest.json": "14e0eef8143c3cd73f278d962b911db1b08b040e15435e78f1c54ca4ec4c71e2",
+    "data\\computability_sft_v7\\train.jsonl": "f7f9e88be1f606f5f06b6619df2341958a85ff2586dc0170a4debf370cba94c0",
+    "data\\computability_sft_v7\\validation_new_facts.jsonl": "2f28f4df3b8dd2cbe1112a90988b43da4da37510f332e0b8bdfc4030d0f2a516",
+    "data\\computability_sft_v7\\validation_paraphrases.jsonl": "9bdddb017f9d91b5a4af35d2f9dedc077e241f51cbe1c0dc60e5b9ec635e719f",
+    "data\\computability_v1\\source\\manifest.json": "a4d3096dae5555b63c82543fed0387a21833c355516c7d608f7aeac5c23fc143",
+    "data\\computability_v1\\source\\pages.jsonl": "c814ad2c9303356bc8c1d8a72b056f7753670601be4dca488fce0e4a95f63d0a",
+    "data\\keyword_sft_v3\\manifest.json": "438255dae1a70791dde68319f193c50bc9d7c17ac5958848d719f74adf1006c5",
+    "data\\keyword_sft_v3\\train.jsonl": "4265f398abb707b0811dffa0deaf38d7124b5d8f8de1aaa6656ba2a3634b2c7e",
+    "data\\keyword_sft_v3\\validation_unseen_interviews.jsonl": "47bec3b2cd52a0e702f6bf4077638760d819e8a315609a05df4e1cee16e286a2",
+    "data\\knowledge_sft_v2\\train.jsonl": "34bcafb851a8e4f6cd8d7ce030e3b024aa719d88b60839dbfe5e82b152049603",
+    "data\\math_thinking_sft_v9\\manifest.json": "7c19d9dba3433dc17e82fa0f765919c610fc5503324b0519ce31eef581f09d0c",
+    "data\\math_thinking_sft_v9\\train.jsonl": "306ac8f220abb328bcb74e1b463907ed896a6d4d2924d3f777a5495080f0c17a",
+    "data\\math_thinking_sft_v9\\validation_new_facts.jsonl": "741c22853f25646626072c69f629b2d1b2c512b2c48793ce28e7aa1202cf114b",
+    "data\\math_thinking_sft_v9\\validation_paraphrases.jsonl": "6fe4417dff69aa9a0a62b4d20661541b0531497f3f741a7440941cd248e123b7",
+    "data\\math_thinking_v1\\source\\manifest.json": "08c93b14e523876768fcc70f9f12ecedd59fa07dfaab8d60d569b189e6aef8df",
+    "data\\math_thinking_v1\\source\\pages.jsonl": "476a650e5287870c62119f20e3e5591696522578ac897df98521d6f95f3a3118",
+    "data\\new_book_v8\\source\\manifest.json": "62e859a1e45571c96a2ce124c3c14b8f1ceb1f78bfeb0ad1acdb8b36f772999f",
+    "data\\new_book_v8\\source\\pages.jsonl": "c8ce8b4449d3b7e06270a35eba6cb8541bfe76f8ab241987401ef1e4d3e2918c",
+    "data\\operating_system_sft_v10\\manifest.json": "fff533675ab7329370dde6d7bb0726fade2e7f9ef82a17c019d3041924e687f5",
+    "data\\operating_system_sft_v10\\train.jsonl": "863d074ecffef7b4654f8c0cf0571a863feb1405245f53fadd072d4e979aa27e",
+    "data\\operating_system_sft_v10\\validation_new_facts.jsonl": "290115eed25924e2997cfecdf16ffc46bd021d204c14bee0a7653814257e3f94",
+    "data\\operating_system_sft_v10\\validation_paraphrases.jsonl": "59d632094e0de36ec35e448ef19da1360fefaafc8e4f6c266e1798d87345b1ef",
+    "data\\operating_system_v1\\source\\manifest.json": "3afbf3ba800283d3366a3f32832a951a88d13d85876e4378b7a488a61061352e",
+    "data\\operating_system_v1\\source\\pages.jsonl": "4743de2638a0f268ca17e6795cbe8f7b4d9f8b987c52b3dd3fcbae60630b1f7d",
+    "data\\second_age_sft_v4\\manifest.json": "4c2985ff4673e350191511cd5962e9d540286c99192bf04eaab4b5143be0a1c9",
+    "data\\second_age_sft_v4\\train.jsonl": "083a15e81e0b638e0602021a6e10324a4a50afa6c986fb65df239e1c340dc9dd",
+    "data\\second_age_sft_v4\\validation_new_facts.jsonl": "2e9cfe004d6569aadfbe22c428d959e834e50f02895f528f2af318549e476e8d",
+    "data\\second_age_v1\\source\\manifest.json": "f72be7b04a5c12d2a96c3ee8465c2eb1ca574d7ae3b301e1561a8ae5ab19b74e",
+    "data\\second_age_v1\\source\\pages.jsonl": "3b020448460ae16c5e5efb02fda3ada53266dacae64219bfd08c61d18244b417",
+    "scripts\\merged_qa_expansion.py": "a5c1ba44cc11b9ad57dab172e8ac072413aa2fed4332a3e3aa0e3a536db89ae9",
+    "scripts\\prepare_merged_keyword_qa.py": "e869b450442d57e3e640e2859abca270acf0d0e4197f3e96f597bef1d57ee705"
+  },
+  "tokenizer_sha256": {
+    "special_tokens_map.json": "2b7379f3ae813529281a5c602bc5a11c1d4e0a99107aaa597fe936c1e813ca52",
+    "tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+    "tokenizer_config.json": "4ec77d44f62efeb38d7e044a1db318f6a939438425312dfa333b8382dbad98df"
+  },
+  "output_sha256": {
+    "train.jsonl": "9a7d1863a747fa8eb99152f1cafd27c68d263fc7a0cbcc2cb9b28dfa3812f911",
+    "validation.jsonl": "e52fb87b5a89d331d2c0aba0894a17939d3b4cad45df5d53b0425017f37c285a",
+    "test.jsonl": "4633f6a87da56c8fbc8104ea8a390074d4ee0c34e343699efbd6e0cc7ffd6eac",
+    "legacy_validation.jsonl": "6c780839b0fb8e4d344f23f92a287e875be7d7fc3b1fa0ce494f80a3b4058abd",
+    "all_qa.jsonl": "fb27058e7f8ca3de08e92e7c3af9c55e509c3b5feed2c877f801a9cdcda4a000",
+    "concept_groups.jsonl": "2a55d38aa58474313565a60afaed3a0cfd67b527f971ba93d6c21511c2591f82",
+    "train_living.jsonl": "0cf1dc8bf86e05559ebf1266030255560f6ac8d0e37278a866306425300b1978",
+    "train_second.jsonl": "2fd4d56695f4cd62381210a0faaa2e3dc86d013a05584e91ec75d4842465934a",
+    "train_design.jsonl": "bdb1c95e49280924bfcd803e42bdbf143e5d047d0bf89b1d58d1c007d742c086",
+    "train_age.jsonl": "bd2cf3c565804fc45f61bf96d91bec6f0121239175ec53d8e96b89b755c2fc58",
+    "train_compute.jsonl": "4e892dfa8684a02428734c9621c7ae654dee969fc130684bad745cb78430fa30",
+    "train_math.jsonl": "95187e0c26506a089f03b6c82581068c5b8ac43aae6e2e252c4fad9e6ef719ae",
+    "train_thinking.jsonl": "c6a9f579fb92432665c1aeeee9e61cae3914dfd9967c5deac6ffa2821a68e864",
+    "train_os.jsonl": "d79ef53682ea3cc666d26db4d6d32bc2e8e104927ff3806f87a60dab02b37efa",
+    "evidence.jsonl": "eba615860ecb0683980b7662fb7d2e5deaa47e89f646b140545f5ff49eb4d17a",
+    "excluded.jsonl": "8f6bbef350df2e0240b078d2a8f8c9558b9c18d0901d8c77e35834095b765b8f",
+    "legacy_wording_and_interviews.jsonl": "a2e23e65c7b91a567db3434d1d899b82033fa794c2eeb8b0d3f0ff3bf6b3f14f",
+    "qa_pairs.jsonl": "3049d99c94283afca2ba762b12baf4ffcf10ce26b656cb27febb563cb0b5812e",
+    "questions.csv": "7c1ed38ca1fe87c67e1d9412aabad1c5023d6c4770a791924da17eb11da5fc5e",
+    "coverage.json": "63c02c8e5972e1b1af77660fdad6f7bc42329b3d08cad93091ed71ee2ca19551",
+    "sampling_plan.json": "7d86a73e59de16b6d0288ff34897fa19160d2e62c5840ff59e5f780be7cf402b",
+    "README.md": "b79a576db13abd537e9dbbe65d277d7d367f37c46afdb00f89735ffc637ee0b4"
+  },
+  "limitations": [
+    "Selected Q&A from all eight books, not full text or exhaustive book coverage.",
+    "New source review covers expansion cards; legacy answers retain their earlier assistant review and are not independently verified.",
+    "Whole source pages, interviews, identical questions, substantial identical answers and listed topic families share a split; unrecognized semantic overlap can remain.",
+    "Original concept-held-out development is never admitted to training. Original withheld wording and unseen interviews are retained separately.",
+    "New test groups can have been trained in v10; they are held out for the proposed fresh-base run, not unseen by all old versions.",
+    "The original final-test files were not opened. The new test is available for audit and is not independently sealed.",
+    "Book balancing requires a weighted sampler. Counts of forms are not counts of independent facts.",
+    "Conflicting identical prompts and raw long interview Q&A are quarantined rather than silently accepted.",
+    "Prepared data only. No model training or export has been performed."
+  ]
+}

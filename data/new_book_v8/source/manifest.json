@@ -1,0 +1,19 @@
+{
+  "title": "None",
+  "author": "None",
+  "source_file": "book_sources\\5_6145665826218320927.pdf",
+  "source_sha256": "321de891a301741a075765c54ec2c30c5fb4aa6fbc42ee5f330588f8dd146a6b",
+  "pdf_pages": 167,
+  "pages_with_text": 167,
+  "empty_pages": [],
+  "extracted_characters": 313537,
+  "extractor": "pypdf 6.21.4",
+  "offset_basis": "One-based PDF page index; NFC-normalized extracted text, no OCR.",
+  "pages_sha256": "c8ce8b4449d3b7e06270a35eba6cb8541bfe76f8ab241987401ef1e4d3e2918c",
+  "status": "source_extraction_only",
+  "training_started": false,
+  "limitations": [
+    "Not yet checked for reading order, OCR needs, tables, equations, or code fidelity.",
+    "No train/development/test split or question dataset has been created."
+  ]
+}

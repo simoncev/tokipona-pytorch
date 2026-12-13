@@ -1,0 +1,11 @@
+{
+  "matches": true,
+  "id": "math-thinking-logical-thinking-q0",
+  "adapter_sha256": "64a72271c67656f93c4d9454c223d4b46a73684e5c6be7b8a9d47713d7342664",
+  "generation": {
+    "text": "The author says mathematical thinking is systematic and systematic thinking is systematic.",
+    "generated_tokens": 14,
+    "ended_with_eos": true,
+    "hit_token_limit": false
+  }
+}

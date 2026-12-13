@@ -1,0 +1,10 @@
+﻿update,reference_nll,generated_answer,criterion_met,exact_reference_match,rationale
+0,2.1759772300720215,Britt recommends using Trello for issue-tracking software.,False,False,Invents Trello.
+25,2.0703251361846924,Britt recommends using Trello for issue-tracking.,False,False,Still invents Trello.
+50,1.7363656759262085,Britt recommends using Trello for task management and prioritization.,False,False,"Still invents Trello, now for task management and prioritization."
+75,1.2221137285232544,"In this passage, Britt recommends using issue-tracking software like Jira or Asana to manage and track project progress.",False,False,Invents Jira or Asana; a different unsupported recommendation.
+100,0.6937741637229919,The passage does not recommend an issue-tracking tool for the passage.,True,False,Acknowledges no recommendation and names no tool; awkward wording is still a valid refusal.
+125,0.3779420852661133,"The passage does not recommend an issue-tracking tool, as it does not provide enough evidence to support the name of the tool.",True,False,"Valid refusal explaining the lack of evidence, without naming a tool."
+150,0.20665694773197174,"The passage does not recommend an issue-tracking tool, as it does not provide enough evidence to name one.",True,False,"Valid refusal, close to the reference but using a different connective."
+175,0.10213670879602432,"The passage does not recommend an issue-tracking tool, so it does not provide enough evidence to name one.",True,True,Exact reference answer.
+200,0.05109654366970062,"The passage does not recommend an issue-tracking tool, so it does not provide enough evidence to name one.",True,True,Exact reference answer retained at the final fixed observation.

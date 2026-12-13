@@ -1,0 +1,40 @@
+{
+  "stage": "closed-book supervised LoRA",
+  "candidate_status": "experimental",
+  "base": "models\\SmolLM2-360M-Instruct",
+  "base_sha256": "e6bffe7435d7ddc10fd3b9a9efd429dafbacb1cb17015fb5562664e7532bf86e",
+  "new_adapter": true,
+  "prior_custom_adapter_used": false,
+  "dataset_manifest_sha256": "d619c894801279a1d818b728175c933a62efd108da6d6b11166f273e8fe27015",
+  "system": "Answer questions about programming and professional development accurately. When discussing Living by the Code, attribute views to the named interview contributor and treat the interview as a historical account. Do not invent facts or unsupported attributions.",
+  "train_examples": 1500,
+  "unseen_interview_validation": 33,
+  "known_fact_validation": 60,
+  "seed_pairs": 300,
+  "prompt_forms_per_seed": 5,
+  "device": "cpu",
+  "dtype": "float32",
+  "threads": 4,
+  "epochs": 2,
+  "batch_size": 1,
+  "learning_rate": 0.0002,
+  "schedule": "linear",
+  "warmup_ratio": 0.05,
+  "max_length": 1024,
+  "lora": {
+    "layers": 16,
+    "rank": 16,
+    "alpha": 32,
+    "targets": [
+      "q_proj",
+      "v_proj"
+    ]
+  },
+  "smoke": false,
+  "final_test_used": false,
+  "source_sha256": {
+    "scripts/train_knowledge_1500.py": "6c9d8182fbb0304b16aa1d8cb8426ad2c7b3c14bcd0e0fe6bffa9d987790d4bb",
+    "tokipona_torch/model.py": "b4c93a5d45b64d216a93b11071732cb120e06d31b9e0cc74268e0fe2e5abe39a",
+    "tokipona_torch/data.py": "5e8bd36e09464a425d30a85004cf422dc07ed3e4666154f98e744709f0f421f6"
+  }
+}
