@@ -7,8 +7,8 @@
 <label for="book">Book collection</label><select id="book"><option value="">All books</option></select>
 <label for="model">Answer model</label><select id="model"></select>
 <label for="checker">Review model</label><select id="checker"><option value="">Same as answer model</option></select>
-<label for="mode">Answer style</label><select id="mode"><option value="quote">Exact source wording</option><option value="explain">Checked explanation · experimental</option></select>
-<p class="note">Using the same model twice is a consistency check, not independent verification.</p>
+<label for="mode">Answer style</label><select id="mode"><option value="quote">Quotation</option><option value="contextual">Contextual</option></select>
+<p class="note" id="mode-note">Using the same model twice is a consistency check, not independent verification.</p>
 <div class="collection"><span class="dot"></span><span id="collection">Connecting to local Ollama…</span></div>
 <p class="note" id="scope"></p></aside><main>
 <header><span class="eyebrow">READ · QUESTION · CHECK</span><span class="local">LOCAL OLLAMA</span></header>

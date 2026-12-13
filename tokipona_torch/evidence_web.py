@@ -50,7 +50,7 @@ def make_handler(client):
                     vectors=client.index.semantic
                     building=full and vectors and vectors.done<len(vectors.parts)
                     self.send(200,dict(models=[m['name'] for m in models if not m['name'].startswith(('all-minilm:', 'embeddinggemma:'))],default_model=DEFAULT_MODEL,
-                        scope='full' if full else 'evaluation',
+                        scope='full' if full else 'evaluation', answer_modes=['quote','contextual'],
                         vector_progress=dict(done=vectors.done,total=len(vectors.parts),error=vectors.error) if full and vectors else None,
                         retrieval='BM25 + MiniLM reranking' if building else 'BM25 + MiniLM' if vectors else 'BM25',
                         books=client.index.books,sources=len(client.index.rows),
@@ -111,7 +111,7 @@ def main():
     from .full_books import FullBookIndex, CACHE
     full=args.scope=='full'
     if args.port is None:
-        args.port=8767 if full else 8766
+        args.port=3000 if full else 8766
     index=FullBookIndex() if full else EvidenceIndex()
     api=LocalAPI(args.ollama,timeout=120)
     try:

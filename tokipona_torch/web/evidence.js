@@ -27,9 +27,27 @@ function showError(message) {
     element('error').hidden = false;
 }
 
+function setupAnswerMode(config) {
+    const mode = element('mode');
+    const checker = element('checker');
+    const available = config.answer_modes?.includes('contextual');
+    mode.querySelector('[value="contextual"]').disabled = !available;
+    if (!available) mode.value = 'quote';
+    mode.onchange = () => {
+        const contextual = mode.value === 'contextual';
+        if (checker) checker.disabled = contextual;
+        element('mode-note').textContent = !available
+            ? 'Restart the Python server to enable Contextual mode.'
+            : contextual ? 'AI explanation from retrieved excerpts. Check the numbered sources.'
+            : 'Selects original wording and checks the quotation against the question.';
+    };
+    mode.onchange();
+}
+
 async function initialize() {
     try {
         const config = await requestJson('/api/config');
+        setupAnswerMode(config);
         for (const [id, title] of Object.entries(config.books)) {
             element('book').add(new Option(title, id));
         }
@@ -57,6 +75,8 @@ async function initialize() {
 
 function statusLabel(status) {
     switch (status) {
+        case 'contextual':
+            return 'CONTEXTUAL / AI-GENERATED';
         case 'unverified':
             return 'UNVERIFIED';
         case 'catalog':
@@ -87,7 +107,7 @@ function renderSources(sources) {
     const container = element('sources');
     container.replaceChildren();
     for (const [index, source] of sources.entries()) {
-        const number = String(index + 1).padStart(2, '0');
+        const number = '[S' + (index + 1) + ']';
         const contributor = source.contributor ? `${source.contributor} · ` : '';
         const citation = createTextElement('small', contributor);
         if (source.pdf_url) {
@@ -129,6 +149,7 @@ function renderTrace(trace) {
 
 // Display a verbatim reading aid without changing the recorded model verdict.
 function definitionQuote(result) {
+    if (result.mode === 'contextual') return '';
     if (result.status !== 'excerpts_only' || result.warning) return '';
     // For everyday comparisons, show the two adjacent source sentences when
     // they describe two variants of the same concept. Keep evaluation unchanged.
@@ -182,7 +203,7 @@ function renderResult(result) {
 function updateProgress(startedAt) {
     const elapsedSeconds = Math.floor((Date.now() - startedAt) / 1000);
     element('progress').textContent =
-        'Finding evidence → drafting → checking → revising if needed. ' +
+        (element('mode').value === 'contextual' ? 'Reading excerpts and writing an explanation. ' : 'Selecting and checking a quotation. ') +
         `${elapsedSeconds}s elapsed. CPU generation may take a minute.`;
 }
 
@@ -192,6 +213,7 @@ async function handleSubmit(event) {
         return;
     }
 
+    element('mode').disabled = true;
     element('submit').disabled = true;
     element('error').hidden = true;
     element('progress').hidden = false;
@@ -219,6 +241,7 @@ async function handleSubmit(event) {
         clearInterval(timer);
         element('progress').hidden = true;
         element('submit').disabled = false;
+        element('mode').disabled = false;
     }
 }
 

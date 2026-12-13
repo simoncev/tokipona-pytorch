@@ -35,6 +35,28 @@ def draft(quote=QUOTE):
 
 
 class EvidenceTests(unittest.TestCase):
+    def test_context_uses_every_excerpt_and_maps_citations(self):
+        index=FakeIndex()
+        index.source_limit=5
+        sources=[dict(SOURCE,id=f'book-{i}',excerpt=f'Passage {i}. '+QUOTE) for i in range(5)]
+        index.search=lambda question,book,k: sources[:k]
+        api=FakeAPI([dict(answer='Combined explanation.',citations=['S2','S5'])])
+        with tempfile.TemporaryDirectory() as temp:
+            r=EvidenceClient(index,api,temp).ask('Origin?',model='test:latest',mode='contextual')
+        self.assertEqual(r['status'],'contextual')
+        self.assertEqual(r['citations'],{'S2':'book-1','S5':'book-4'})
+        self.assertEqual(len(api.calls),1)
+        for source in sources:
+            self.assertIn(source['excerpt'],api.calls[0]['messages'][1]['content'])
+
+    def test_context_rejects_missing_and_unknown_citations(self):
+        for ids in ([],['S9']):
+            api=FakeAPI([dict(answer='Unsupported text',citations=ids)])
+            with tempfile.TemporaryDirectory() as temp:
+                r=EvidenceClient(FakeIndex(),api,temp).ask('Origin?',model='test:latest',mode='contextual')
+            self.assertEqual(r['status'],'excerpts_only')
+            self.assertNotIn('Unsupported text',r['answer'])
+
     def test_selection_copies_quote_from_source_not_generated_text(self):
         selected=unpack_draft(dict(quote_id='Q1'),[dict(quote_id='Q1',source_id='origin',quote=QUOTE)])
         self.assertEqual(selected['claims'][0]['text'],QUOTE)

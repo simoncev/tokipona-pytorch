@@ -35,3 +35,6 @@ select {max-width:72%;text-overflow:ellipsis}
 small {display:block;text-align:center;margin-top:9px;font-size:12px}
 .unverified {display:block;width:fit-content;margin-bottom:7px;padding:3px 10px;border-radius:12px;background:#fbebcd;color:#774409;font-size:13px;font-weight:600}
 summary a {display:inline-block;background:#fff;border:1px solid #b7cbbf;border-radius:6px;padding:3px 9px;font-size:14px;color:#165e51;text-underline-offset:3px;white-space:nowrap} summary a:hover {color:#854206}
+.tools #book {flex:1;min-width:0;max-width:none}
+.tools #mode {flex:none;color:#205c4d;font-weight:600}
+@media(max-width:540px){.tools{flex-wrap:wrap;gap:6px}.tools #book{flex-basis:100%}.tools #mode{flex:1}}

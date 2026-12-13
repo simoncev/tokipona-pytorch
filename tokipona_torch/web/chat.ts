@@ -7,12 +7,15 @@ interface Passage {
 }
 
 interface Answer {
+    mode: string;
     status: string;
     answer: string;
     sources: Passage[];
 }
 
 declare function definitionQuote(result: Answer): string;
+const mode = document.querySelector<HTMLSelectElement>("#mode")!;
+declare function setupAnswerMode(config: {answer_modes?: string[]}): void;
 let chatModel: string;
 const book = document.querySelector<HTMLSelectElement>("#book")!;
 const input = document.querySelector("textarea")!;
@@ -51,10 +54,16 @@ function render(node: HTMLElement, result: Answer) {
         quote.textContent = matched || result.answer;
         node.replaceChildren(badge, quote);
     }
-    for (const source of result.sources) {
+    if (result.status !== "catalog") {
+        const label = document.createElement("small");
+        label.textContent = result.mode === "contextual"
+            ? "Contextual / AI-generated, check the sources" : "Quotation";
+        node.prepend(label);
+    }
+    for (const [index, source] of result.sources.entries()) {
         const details = document.createElement("details");
         const title = document.createElement("summary");
-        title.textContent = source.book;
+        title.textContent = "[S" + (index + 1) + "] " + source.book;
         if (source.chapter) {
             title.append(" · EPUB chapter " + source.chapter);
         } else if (source.pages.length) {
@@ -83,7 +92,7 @@ function render(node: HTMLElement, result: Answer) {
 }
 
 function busy(active: boolean) {
-    input.disabled = send.disabled = reset.disabled = book.disabled = active;
+    input.disabled = send.disabled = reset.disabled = book.disabled = mode.disabled = active;
     if (!active) input.focus({preventScroll: true});
 }
 
@@ -100,7 +109,7 @@ form.onsubmit = async event => {
         const result = await request<Answer>("/api/ask", {
             method: "POST",
             headers: {"Content-Type": "application/json"},
-            body: JSON.stringify({question, book: book.value, mode: "quote", model: chatModel, checker: chatModel})
+            body: JSON.stringify({question, book: book.value, mode: mode.value, model: chatModel, checker: chatModel})
         });
         render(reply, result);
     } catch (error) {
@@ -126,12 +135,13 @@ reset.onclick = () => {
 };
 
 async function start() {
-    const config = await request<{books: Record<string,string>, sources: number, scope?: string, retrieval?: string, default_model: string, models: string[]}>("/api/config");
+    const config = await request<{books: Record<string,string>, sources: number, answer_modes?: string[], scope?: string, retrieval?: string, default_model: string, models: string[]}>("/api/config");
     // Old launchers may still serve a pre-update index on the standalone port.
     if (location.port === "8772" && !config.books["beyond-vibe"]) {
-        location.replace("http://127.0.0.1:8767/chat");
+        location.replace("http://127.0.0.1:3000/chat");
         return;
     }
+    setupAnswerMode(config);
     chatModel = config.default_model;
     if (!config.models.includes(chatModel)) {
         throw new Error(`Ollama model ${chatModel} is unavailable.`);

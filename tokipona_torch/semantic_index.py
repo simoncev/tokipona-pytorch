@@ -115,7 +115,9 @@ class FullBookVectors(SemanticIndex):
                     self.done = i+len(batch)
                     for j in range(i,self.done):
                         self.pending.pop(j,None)
-                if self.done % 1200 == 0:
+                if self.done == len(self.parts):
+                    print(f'Full book vectors ready: {self.done}/{len(self.parts)}. BM25 + MiniLM search active.', flush=True)
+                elif self.done % 1200 == 0:
                     print('Full book vectors',self.done,len(self.parts),flush=True)
         except Exception as exc:
             self.error = str(exc)

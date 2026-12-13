@@ -27,10 +27,11 @@
     <textarea rows="2" maxlength="2000" aria-label="Question" placeholder="Ask a question about your books…" required disabled></textarea>
     <div class="tools">
       <select id="book" aria-label="Search within book"><option value="">All books</option></select>
+      <select id="mode" aria-label="Answer mode"><option value="quote">Quotation</option><option value="contextual">Contextual</option></select>
       <button id="send" disabled>Send ↑</button>
     </div>
   </form>
-  <small>Each question searches independently. Check the cited passage for context.</small>
+  <small id="mode-note">Quotation selects original wording. Contextual explains the retrieved passages.</small>
 </footer>
 </body>
 </html>
