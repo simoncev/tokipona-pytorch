@@ -1,0 +1,112 @@
+{
+  "ai-coders": {
+    "title": "AI and Machine Learning for Coders",
+    "filename": "dokumen.pub_ai-and-machine-learning-for-coders-a-programmers-guide-to-artificial-intelligence-1nbsped-1492078190-9781492078197.pdf",
+    "sha256": "2e36ac54569c91734b4e6d51832965fcad70611c14f25705e9133083c7d02de1"
+  },
+  "math": {
+    "title": "Algorithmic Mathematics",
+    "filename": "5_6145665826218320927.pdf",
+    "sha256": "321de891a301741a075765c54ec2c30c5fb4aa6fbc42ee5f330588f8dd146a6b"
+  },
+  "beyond-vibe": {
+    "title": "Beyond Vibe Coding",
+    "filename": "Beyond_Vibe_Coding_From_Coder_to_AI_Era_Developer_Addy_Osmani_Z.epub",
+    "sha256": "3df8029974dd7b7f1bb264caf8fd6020cff1b0462fb7cfc5195d932541655915"
+  },
+  "design": {
+    "title": "Design and Analysis of Algorithms: A Contemporary Perspective",
+    "filename": "Design and analysis of algorithms _ a contemporary.pdf",
+    "sha256": "174a95b89dde1b58769ed0da225708364422d773669023e8185b5f5c33792ac9"
+  },
+  "thinking": {
+    "title": "Essentials of Mathematical Thinking",
+    "filename": "Essentials_of_Mathematical_Thinking_2017,_Chapman_and_Hall_CRC_libgen.pdf",
+    "sha256": "a6b4d2b2cbe95906d4eca3878505b2758befadbdb05f422013fc342ffe42eab7"
+  },
+  "neuron-brain": {
+    "title": "From Neuron to Brain, Fifth Edition",
+    "filename": "From Neuron to Brain, Fifth Editio.pdf",
+    "sha256": "4dd3019637aa69c67b0bd3511d2345e73ec5c6364ec6079ca685dc2cfac8aad0"
+  },
+  "llm-projects": {
+    "title": "Large Language Models Projects",
+    "filename": "Large_Language_Models_Projects_Apply_and_Implement_Strategies_for.pdf",
+    "sha256": "7a17a38f7cc28cbabb12976965711237a0b51274d76729ea9d0b10db5b8f6d5e"
+  },
+  "learn-code": {
+    "title": "Learn to Code by Solving Problems: A Python Programming Primer",
+    "filename": "5_6332311326647393620.pdf",
+    "sha256": "230ecfb8c68470b25b72b8b5782f037db0dd7d64ba9be40be937b8e175aaeffb"
+  },
+  "living": {
+    "title": "Living by the Code",
+    "filename": "Living by the Code.pdf",
+    "sha256": "0fc5740db3bb6c9077647af36f4ffc45832ba8040b5ffb56a90a9472c9171728"
+  },
+  "os-concepts": {
+    "title": "Operating System Concepts, 10th Edition",
+    "filename": "Operating System Concepts, 10th.pdf",
+    "sha256": "de9b93a78ef461e292ec381a7e30c12c99707158d1d79fad4ea43e93d7aed737"
+  },
+  "os": {
+    "title": "Operating Systems: From 0 to 1",
+    "filename": "Operating system from 0 to 1.pdf",
+    "sha256": "5a38b58a0ce679ed4b6083afdc3641059f6173733535db59980a8161e812839e"
+  },
+  "rust-language": {
+    "title": "Programming with Rust",
+    "filename": "5_6143459626072414209.pdf",
+    "sha256": "6e99e9485269cfbd9ce32294477d1a430019c0e6ed003293e34e57edefe2c1fd"
+  },
+  "prompt-engineering": {
+    "title": "Prompt Engineering for Generative AI",
+    "filename": "Prompt_Engineering_for_Generative_AI_Future_Proof_Inputs_for_Reliable.pdf",
+    "sha256": "f07e661830c02128d6545038e326fe388975f6d3f6f9ffd5d2572f5cb0941202"
+  },
+  "quantum-concepts": {
+    "title": "Quantum Computing Concepts",
+    "filename": "Quantum Computing Concepts.pdf",
+    "sha256": "700ea3ad0d722f97a947d9e2d5bc979e4ab5612c47f9c9839f6c68eca44ac8d6"
+  },
+  "age": {
+    "title": "The Age of Algorithms",
+    "filename": "The age of algorithms.pdf",
+    "sha256": "8d98b9327e63f46e8e3ec975c8298031f049c6881544ad414f4d719407e9df40"
+  },
+  "creativity-code": {
+    "title": "The Creativity Code",
+    "filename": "The Creativity Code Art and Innovation in the Age of AI .pdf",
+    "sha256": "b8f593a4de8f4e20eb8d3aba8bbfc241d5095e13e2af2417fb93d7b09d73dba6"
+  },
+  "programmers-brain": {
+    "title": "The Programmer's Brain",
+    "filename": "The_Programmer's_Brain_What_Every_Programmer_Needs_to_Know.pdf",
+    "sha256": "2880ae910d74fa46dd19368b59e6ec0b8126691d6d6bb14019a27acbd1a03afe"
+  },
+  "ruby-language": {
+    "title": "The Ruby Programming Language",
+    "filename": "David_Flanagan,_Yukihiro_Matsumoto-The_Ruby_Programming_Language-Oreily(2008).pdf",
+    "sha256": "abecaf3a698c1b0aa5f278376b9539e686d9b1187ab5736ecb2cfe705c431830"
+  },
+  "second": {
+    "title": "The Second Age of Computer Science: From ALGOL Genes to Neural Nets",
+    "filename": "The Second Age of Computer Science _ From Algol Genes to.pdf",
+    "sha256": "ae27a1d70061f3f8fd627b92ee3e074ed1a531040e2d7ef909b6200c054d3582"
+  },
+  "steinhart": {
+    "title": "The Secret Life of Programs",
+    "filename": "The_Secret_Life_of_Programs_Understand_Computers_Craft_Better_Code.pdf",
+    "sha256": "7da06bf342588e4245b51e2a646349b7a5d3256dc2b90119d00133a560731d20"
+  },
+  "we-programmers": {
+    "title": "We, Programmers",
+    "filename": "We, Programmers A Chronicle of Coders from ADA to AI.epub",
+    "sha256": "6f2d5e9033a3630f56c0d9a9a36f8efcf41fd19e360959639a177bd959f7260a"
+  },
+  "compute": {
+    "title": "What Can Be Computed?",
+    "filename": "What Can Be Computed_ _ A Practical Guide to the Theory.pdf",
+    "sha256": "edf0a33b204363f74ce2a82f6b4005c3e38b7d8b2ce1de12e618d64f251060d9"
+  }
+}

@@ -69,7 +69,8 @@ class EvidenceTests(unittest.TestCase):
                      draft(),dict(verdict='uncertain',reason='Not enough evidence')])
         with tempfile.TemporaryDirectory() as temp:
             r=EvidenceClient(FakeIndex(),api,temp).ask('Origin?',model='test:latest')
-            self.assertEqual(r['status'],'excerpts_only')
+            self.assertEqual(r['status'],'unverified')
+            self.assertEqual(r['answer'],QUOTE)
             self.assertEqual(len(api.calls),4)
             self.assertFalse(r['claims'])
             self.assertEqual(len(list(Path(temp).glob('*.json'))),1)
@@ -132,6 +133,15 @@ class EvidenceTests(unittest.TestCase):
             self.assertEqual([r['id'] for r in index.rows],['allowed'])
             self.assertNotIn('target',index.counts[0])
             self.assertTrue(index.search('algorithm',book='example'))
+            from unittest.mock import Mock
+            index.semantic=Mock()
+            index.semantic.search.return_value=[(.81, 0)]
+            hit=index.search('recipe', book='example')[0]
+            self.assertEqual(hit['cosine'], .81)
+            self.assertEqual(hit['bm25'], 0)
+            index.semantic.search.side_effect=RuntimeError('offline')
+            self.assertIsNone(index.search('algorithm')[0]['cosine'])
+            self.assertEqual(index.search('recipe'), [])
             with self.assertRaises(ValueError):
                 index.search('algorithm',book='fake')
 

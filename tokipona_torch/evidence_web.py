@@ -38,16 +38,30 @@ def make_handler(client):
             if not self.local_request():
                 return self.send(403,dict(error='Use the local client URL'))
             route=urlparse(self.path).path
+            if route.startswith('/books/') and route.endswith('.pdf'):
+                path = client.index.pdf_files.get(route[7:-4])
+                if not path or not path.is_file() or path.is_symlink():
+                    return self.send(404, dict(error='PDF unavailable'))
+                return self.send(200, path.read_bytes(), 'application/pdf')
             if route=='/api/config':
                 try:
                     models=client.api.call('/api/tags').get('models',[])
-                    self.send(200,dict(models=[m['name'] for m in models],default_model=DEFAULT_MODEL,
+                    full=getattr(client.index,'scope','evaluation')=='full'
+                    vectors=client.index.semantic
+                    building=full and vectors and vectors.done<len(vectors.parts)
+                    self.send(200,dict(models=[m['name'] for m in models if not m['name'].startswith(('all-minilm:', 'embeddinggemma:'))],default_model=DEFAULT_MODEL,
+                        scope='full' if full else 'evaluation',
+                        vector_progress=dict(done=vectors.done,total=len(vectors.parts),error=vectors.error) if full and vectors else None,
+                        retrieval='BM25 + MiniLM reranking' if building else 'BM25 + MiniLM' if vectors else 'BM25',
                         books=client.index.books,sources=len(client.index.rows),
-                        index_scope='Training-referenced passages only; reserved test sources excluded.'))
+                        index_scope='Full books · up to five passages. For reading only.' if full else 'Evaluation · training-referenced passages only.'))
                 except (RuntimeError,OSError) as exc:
                     self.send(503,dict(error=str(exc)))
                 return
             files={'/':('evidence.html','text/html; charset=utf-8'),
+                   '/chat':('chat.html','text/html; charset=utf-8'),
+                   '/chat.js':('chat.js','text/javascript; charset=utf-8'),
+                   '/chat.css':('chat.css','text/css; charset=utf-8'),
                    '/app.js':('evidence.js','text/javascript; charset=utf-8'),
                    '/app.css':('evidence.css','text/css; charset=utf-8')}
             if route not in files:
@@ -90,10 +104,22 @@ def make_handler(client):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--port',type=int,default=8765)
+    parser.add_argument('--port',type=int)
+    parser.add_argument('--scope',choices=('full','evaluation'),default='full')
     parser.add_argument('--ollama',default='http://localhost:11434')
     args=parser.parse_args()
-    client=EvidenceClient(EvidenceIndex(),LocalAPI(args.ollama,timeout=120))
+    from .full_books import FullBookIndex, CACHE
+    full=args.scope=='full'
+    if args.port is None:
+        args.port=8767 if full else 8766
+    index=FullBookIndex() if full else EvidenceIndex()
+    api=LocalAPI(args.ollama,timeout=120)
+    try:
+        from .semantic_index import SemanticIndex, FullBookVectors
+        index.semantic=FullBookVectors(index,api,CACHE/'vectors') if full else SemanticIndex(index,api,ASSETS.parents[1]/'runs/embeddings')
+    except (ImportError, RuntimeError, OSError, ValueError, KeyError, StopIteration) as exc:
+        print(f'MiniLM unavailable, using BM25: {exc}',flush=True)
+    client=EvidenceClient(index,api,CACHE/'logs' if full else ASSETS.parents[1]/'runs/evidence-client')
     server=ThreadingHTTPServer(('127.0.0.1',args.port),make_handler(client))
     print(f'Book Evidence: http://127.0.0.1:{args.port} ({len(client.index.rows)} sources)',flush=True)
     try:

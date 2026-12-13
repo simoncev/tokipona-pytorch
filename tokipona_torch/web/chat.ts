@@ -1,0 +1,163 @@
+interface Passage {
+    book: string;
+    pages: number[];
+    pdf_url?: string;
+    chapter?: number;
+    excerpt: string;
+}
+
+interface Answer {
+    status: string;
+    answer: string;
+    sources: Passage[];
+}
+
+declare function definitionQuote(result: Answer): string;
+let chatModel: string;
+const book = document.querySelector<HTMLSelectElement>("#book")!;
+const input = document.querySelector("textarea")!;
+const form = document.querySelector("form")!;
+const send = document.querySelector<HTMLButtonElement>("#send")!;
+const reset = document.querySelector<HTMLButtonElement>("#reset")!;
+const messages = document.querySelector<HTMLElement>("#messages")!;
+const welcome = document.querySelector<HTMLElement>("#welcome")!;
+const summaryLine = document.querySelector<HTMLElement>("#summary")!;
+
+async function request<T>(path: string, options?: RequestInit): Promise<T> {
+    const response = await fetch(path, options);
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "Request failed");
+    return data;
+}
+
+function message(text: string, role: string) {
+    const node = document.createElement("article");
+    node.className = role;
+    node.textContent = text;
+    messages.append(node);
+    node.scrollIntoView({block: "nearest"});
+    return node;
+}
+
+function render(node: HTMLElement, result: Answer) {
+    node.textContent = result.answer;
+    const matched = definitionQuote(result);
+    if (matched || result.status === "unverified") {
+        const badge = document.createElement("span");
+        badge.className = "unverified";
+        badge.textContent = matched ? "Source quote · Unverified" : "Unverified";
+        badge.title = "The model did not confirm that this passage answers your question.";
+        const quote = document.createElement("q");
+        quote.textContent = matched || result.answer;
+        node.replaceChildren(badge, quote);
+    }
+    for (const source of result.sources) {
+        const details = document.createElement("details");
+        const title = document.createElement("summary");
+        title.textContent = source.book;
+        if (source.chapter) {
+            title.append(" · EPUB chapter " + source.chapter);
+        } else if (source.pages.length) {
+            for (const page of source.pages) {
+                title.append(" · ");
+                const label = "PDF page " + page;
+                if (source.pdf_url) {
+                    const link = document.createElement("a");
+                    link.href = source.pdf_url + "#page=" + page;
+                    link.target = "_blank";
+                    link.rel = "noopener";
+                    link.textContent = label + " ↗";
+                    link.title = "Open " + source.book + " at page " + page;
+                    link.onclick = event => event.stopPropagation();
+                    title.append(link);
+                } else {
+                    title.append(label + " (file unavailable)");
+                }
+            }
+        }
+        details.append(title, document.createTextNode("\n" + source.excerpt));
+        details.open = source === result.sources[0] && result.status === "excerpts_only" && !matched;
+        node.append(details);
+    }
+    node.scrollIntoView({block: "start"});
+}
+
+function busy(active: boolean) {
+    input.disabled = send.disabled = reset.disabled = book.disabled = active;
+    if (!active) input.focus({preventScroll: true});
+}
+
+form.onsubmit = async event => {
+    event.preventDefault();
+    const question = input.value.trim();
+    if (!question || send.disabled) return;
+    welcome.hidden = true;
+    message(question, "user");
+    input.value = "";
+    busy(true);
+    const reply = message("Searching your books…", "assistant");
+    try {
+        const result = await request<Answer>("/api/ask", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({question, book: book.value, mode: "quote", model: chatModel, checker: chatModel})
+        });
+        render(reply, result);
+    } catch (error) {
+        reply.textContent = String(error);
+        input.value = question;
+    } finally {
+        busy(false);
+    }
+};
+
+input.onkeydown = event => {
+    if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
+        event.preventDefault();
+        form.requestSubmit();
+    }
+};
+
+reset.onclick = () => {
+    messages.replaceChildren();
+    welcome.hidden = false;
+    input.value = book.value = "";
+    input.focus();
+};
+
+async function start() {
+    const config = await request<{books: Record<string,string>, sources: number, scope?: string, retrieval?: string, default_model: string, models: string[]}>("/api/config");
+    // Old launchers may still serve a pre-update index on the standalone port.
+    if (location.port === "8772" && !config.books["beyond-vibe"]) {
+        location.replace("http://127.0.0.1:8767/chat");
+        return;
+    }
+    chatModel = config.default_model;
+    if (!config.models.includes(chatModel)) {
+        throw new Error(`Ollama model ${chatModel} is unavailable.`);
+    }
+    const entries = Object.entries(config.books);
+    for (const [id, title] of entries) book.add(new Option(title, id));
+    const scope = config.scope === "full" ? "Full books" : "Evaluation only";
+    document.querySelector("header strong")!.append(" / " + scope);
+    summaryLine.textContent = entries.length + " books · " + config.sources + " passages · " + (config.retrieval || "BM25");
+    const examples = [
+        ["beyond-vibe", "What is the 70% problem in AI-assisted coding?"],
+        ["prompt-engineering", "What are the five principles of prompting?"],
+        ["ai-coders", "How does recurrent dropout differ from input dropout?"]
+    ];
+    for (const [id, question] of examples) {
+        if (!config.books[id]) continue;
+        const button = document.createElement("button");
+        button.textContent = question;
+        button.onclick = () => {
+            book.value = id;
+            input.value = question;
+            form.requestSubmit();
+        };
+        document.querySelector("#ideas")!.append(button);
+    }
+    busy(false);
+}
+start().catch(error => { summaryLine.textContent = String(error); });
+

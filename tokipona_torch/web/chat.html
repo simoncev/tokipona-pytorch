@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Book Chat</title>
+<link rel="stylesheet" href="/chat.css">
+<script src="/app.js" defer></script>
+<script type="module" src="/chat.js"></script>
+</head>
+<body>
+<header>
+  <strong><i aria-hidden="true"></i>Book Chat</strong>
+  <button id="reset">+ New chat</button>
+</header>
+<main>
+  <section id="welcome">
+    <div class="stack" aria-hidden="true"><b></b><b></b><b></b></div>
+    <h1>Ask your library</h1>
+    <p id="summary" role="status">Loading your books…</p>
+    <div id="ideas"></div>
+  </section>
+  <section id="messages" role="log" aria-label="Conversation"></section>
+</main>
+<footer>
+  <form>
+    <textarea rows="2" maxlength="2000" aria-label="Question" placeholder="Ask a question about your books…" required disabled></textarea>
+    <div class="tools">
+      <select id="book" aria-label="Search within book"><option value="">All books</option></select>
+      <button id="send" disabled>Send ↑</button>
+    </div>
+  </form>
+  <small>Each question searches independently. Check the cited passage for context.</small>
+</footer>
+</body>
+</html>

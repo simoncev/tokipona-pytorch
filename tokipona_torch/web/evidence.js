@@ -44,7 +44,7 @@ async function initialize() {
         const bookCount = Object.keys(config.books).length;
         element('collection').textContent =
             `${bookCount} books · ${config.sources} source passages`;
-        element('scope').textContent = config.index_scope;
+        element('scope').textContent = (config.retrieval || 'BM25') + ' · ' + config.index_scope;
         if (!config.models.length) {
             throw new Error('No local Ollama models are installed.');
         }
@@ -57,6 +57,8 @@ async function initialize() {
 
 function statusLabel(status) {
     switch (status) {
+        case 'unverified':
+            return 'UNVERIFIED';
         case 'catalog':
             return 'BOOK CATALOG';
         case 'source_selected':
@@ -87,14 +89,25 @@ function renderSources(sources) {
     for (const [index, source] of sources.entries()) {
         const number = String(index + 1).padStart(2, '0');
         const contributor = source.contributor ? `${source.contributor} · ` : '';
-        const location = source.chapter
-            ? `EPUB chapter ${source.chapter}`
-            : source.pages.length ? `PDF page ${source.pages.join(', ')}` : 'Page unavailable';
-        const citation = `${contributor}${location} · ${source.id}`;
+        const citation = createTextElement('small', contributor);
+        if (source.pdf_url) {
+            for (const page of source.pages) {
+                const link = createTextElement('a', 'PDF page ' + page + ' ↗');
+                link.href = source.pdf_url + '#page=' + page;
+                link.target = '_blank';
+                link.rel = 'noopener';
+                citation.append(link, ' · ');
+            }
+        } else if (source.chapter) {
+            citation.append('EPUB chapter ' + source.chapter + ' · ');
+        } else if (source.pages.length) {
+            citation.append('PDF page ' + source.pages.join(', ') + ' (file unavailable) · ');
+        }
+        citation.append(source.id);
         const card = createTextElement('article', '', 'source');
         card.append(
             createTextElement('h3', `${number} / ${source.book}`),
-            createTextElement('small', citation),
+            citation,
             createTextElement('blockquote', source.excerpt),
         );
         container.append(card);
@@ -114,14 +127,51 @@ function renderTrace(trace) {
     }
 }
 
+// Display a verbatim reading aid without changing the recorded model verdict.
+function definitionQuote(result) {
+    if (result.status !== 'excerpts_only' || result.warning) return '';
+    // For everyday comparisons, show the two adjacent source sentences when
+    // they describe two variants of the same concept. Keep evaluation unchanged.
+    if (result.index_scope === 'full') {
+        const pair = /^how does (\w+) (\w+) differ from (\w+) \2\??$/i.exec(result.question.trim());
+        if (pair) {
+            const [, left, noun, right] = pair;
+            const contains = (sentence, word) => new RegExp('\\b' + word + 's?\\b', 'i').test(sentence);
+            const choices = result.trace.find(event => event.stage === 'quote_candidates');
+            for (const {quote, source_id} of choices?.candidates ?? []) {
+                if (!result.sources.some(s => s.id === source_id && s.excerpt.includes(quote))) continue;
+                const lines = quote.split(/(?<=[.!])\s+/);
+                if (lines.length !== 2 || !/[.!]$/.test(quote) || !lines.every(s => contains(s, noun))) continue;
+                if (lines.some((s,i) => contains(s, left) && contains(lines[1-i], right))) return quote;
+            }
+        }
+    }
+    const match = /^what (?:is|are) (.+?)\??$/i.exec(result.question.trim());
+    if (!match) return '';
+    const subject = match[1].toLowerCase().replace(/^(the|an?) /, '');
+    if (subject.length < 3) return '';
+    const choices = result.trace.find(event => event.stage === 'quote_candidates');
+    for (const {quote, source_id} of choices?.candidates ?? []) {
+        if (!result.sources.some(s => s.id === source_id && s.excerpt.includes(quote))) continue;
+        if (!/^[^.!?]+[.!]$/.test(quote)) continue;
+        const clause = quote.toLowerCase().replace(/^(the|an?) /, '')
+            .replace(/^(chief|main|defining|key) (feature|characteristic|property) of /, '');
+        if ([' is ', ' are ', ' means ', ' refers to '].some(v => clause.startsWith(subject + v))) {
+            return quote;
+        }
+    }
+    return '';
+}
+
 function renderResult(result) {
     currentRecord = result;
     element('empty').hidden = true;
     element('result').hidden = false;
-    element('answer').textContent = result.answer;
-    element('status').textContent = statusLabel(result.status);
+    const quote = definitionQuote(result);
+    element('answer').textContent = quote || result.answer;
+    element('status').textContent = quote ? 'SOURCE QUOTE · UNVERIFIED' : statusLabel(result.status);
     const warning = result.warning ? `${result.warning} ` : '';
-    element('caveat').textContent = warning + result.caveat;
+    element('caveat').textContent = quote ? 'Matched by wording. The model did not confirm this answer.' : warning + result.caveat;
     element('timing').textContent =
         `${result.sources.length} passages · ${result.elapsed_seconds}s`;
     renderClaims(result.claims);
@@ -198,5 +248,7 @@ function registerEventHandlers() {
     }
 }
 
-registerEventHandlers();
-initialize();
+if (element('ask')) {
+    registerEventHandlers();
+    initialize();
+}
