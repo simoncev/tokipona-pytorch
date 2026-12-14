@@ -4,3 +4,5 @@ __pycache__/
 models/
 *.gguf
 tools/llama.cpp/
+/archive/
+/indexes/

@@ -11,11 +11,28 @@ Start Ollama and run one of these commands in the project directory. The launche
 
 ## Components
 
-- `book_server.py` serves static files, PDF references, configuration and the question API.
+- [The shared server](../applications/server.py) serves static files, PDF references, configuration and the question API. See the [application guide](../applications/README.md) for individual launchers and source folders.
 - `book_engine.py` ranks passages, constructs prompts, checks responses and records requests.
 - `book_index.py` reads the full collection from the PDF and EPUB files listed in `book_sources/chat_catalog.json`.
 - `semantic_index.py` provides local MiniLM search alongside BM25. The app can use BM25 alone if embeddings are unavailable.
-- `book_chat_cli.py` is the separate command-line interview application. Both retrieval paths use `book_text.py` for tokenization.
+- [Book CLI](../applications/book_cli/main.py) searches the full collection using BM25 and loads the final PyTorch adapter by default. Pass `--backend ollama` to use the final Ollama model. The original interview-only reader remains available with `--source data/book_assistant_v1/sources/train.passages.jsonl`.
+
+## BM25 indexes
+
+Full collection search uses `indexes/bm25/full.json.gz`. Restricted evaluation uses `indexes/bm25/evaluation.json.gz` and stores approved incremental passages in `indexes/bm25/passages/`. Each index contains per-passage term counts, document frequencies and average passage length.
+
+Startup still checks source hashes and training eligibility. Missing, damaged or outdated caches rebuild automatically. To force a complete BM25 rebuild, stop the server, remove `indexes/bm25/` and start both scopes again. MiniLM vectors and Ollama models are stored separately.
+
+## Final collection
+
+The collection contains 30 books. Book Chat, Evidence and the Ollama console use `tokipona-decoding-llms-v1:latest` by default when installed. Restart a running server after an update so it loads the new catalog and model settings. Refresh the browser after the restart.
+
+With Ollama and `all-minilm:22m` available, run `.\.venv\Scripts\python.exe -m scripts.verify_final_indexes` to check the catalog, fill missing vector caches and verify cited matches in both modes. It writes counts, source checks and index fingerprints to `indexes/final-book-indexes.json`.
+
+```powershell
+.\.venv\Scripts\python.exe -m tokipona_torch.book_chat_cli --backend ollama --book decoding-llms --question "How does LoRA reduce the number of trainable parameters?"
+.\.venv\Scripts\python.exe -m tokipona_torch.book_chat_cli --book think-algorithms --question "What is a loop invariant?"
+```
 
 ## Modes and data separation
 
@@ -25,7 +42,7 @@ Quotation asks the model to select source wording. A reviewer checks the selecti
 
 ## Request logs
 
-Full searches go to `runs/full-books/logs/` and evaluation requests go to `runs/evidence-client/`. The records include questions, source text, prompts and responses. The server binds to loopback and sends model requests to local Ollama.
+Full searches go to `runs/full-book-logs/` and evaluation requests go to `runs/evidence-client/`. The records include questions, source text, prompts and responses. The server binds to loopback and sends model requests to local Ollama.
 
 ## Checks
 

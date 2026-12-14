@@ -2,12 +2,12 @@
 
 Last verified 2026-12-14. The suffix `v1` is local to each model name. Use the recorded parent and book number to follow training order.
 
-## Next training
+## Final model
 
-- **Book 31** continues from Book 30, Decoding Large Language Models by Irena Cronin.
-- Load the original `models/SmolLM2-360M-Instruct` and the saved adapter in `runs/decoding-llms-incremental-v1-001/adapter`. The Ollama GGUF is for inference.
-- Parent `adapter_model.safetensors` SHA-256 is `39cfe77e0fd3100ecdc006432ce0c565f50fe8360932aebf76341f8d99409ef5`.
-- Continue the extended keyword Q&A dataset with prior-book replay, held-out topics, reserved paraphrases and retention checks.
+- **Book 30**, Decoding Large Language Models by Irena Cronin, concludes this training series. The final Ollama tag is `tokipona-decoding-llms-v1:latest`.
+- PyTorch loads `models/SmolLM2-360M-Instruct` with `models/tokipona-decoding-llms-v1/training/adapter`.
+- Final adapter SHA-256 is `39cfe77e0fd3100ecdc006432ce0c565f50fe8360932aebf76341f8d99409ef5`.
+- The final run completed 2,096 steps. The 68 final-test prompts remain reserved.
 
 ## Current chain
 
@@ -56,7 +56,3 @@ Book 24 has no separate local Ollama tag. Its adapter was used to train Book 25.
 8. `tokipona-operating-system-v10`
 
 The v10 weights were not the parent of the merged run.
-
-## Updating this note
-
-For each new book, check the latest completed run, reload verification and adapter SHA-256 against the saved weights. Confirm the new run records that parent. After verified training, append a row even if deployment is pending, then update the next book number, parent path, hash and verification date. After deployment, match `deployment.json` to the adapter hash and record the actual Ollama tag. Keep independent experiments in separate branches.

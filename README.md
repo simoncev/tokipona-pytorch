@@ -1,6 +1,10 @@
-# Tokipona on PyTorch
+# Tokipona on PyTorch 0.1
 
-For each new book, check the [incremental training lineage](docs/incremental_training_lineage.md) for the latest verified parent adapter. Update the record after training and deployment. Several different models share the `v1` suffix.
+**[Release handbook](docs/0.1/README.md)** | [Model card](docs/0.1/model.md) | [Application manual](docs/0.1/applications.md) | [Operations](docs/0.1/operations.md) | [Book catalog](docs/0.1/catalog.md)
+
+Start with the [application guide](applications/README.md) for launch commands, source files and storage locations.
+
+The [30-book training series](docs/incremental_training_lineage.md) ended with Irena Cronin’s *Decoding Large Language Models*. The final Ollama model is **`tokipona-decoding-llms-v1:latest`**. Book Chat searches all 30 books. Evaluation searches only source passages referenced by the training examples.
 
 [Book Chat and Evidence](docs/evidence_client.md) share a local Python server. Start it from PowerShell with Ollama running.
 

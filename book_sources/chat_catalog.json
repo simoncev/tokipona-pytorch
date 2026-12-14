@@ -139,5 +139,15 @@
     "filename": "rtificial_intelligence_an_illustrated_history_from_medieval_robots.pdf",
     "sha256": "9e34d4c273337ff2051e708ee49bbacd1f9c4aa66ad7d43272fb67d60d8c8660",
     "last_page": 391
+  },
+  "think-algorithms": {
+    "title": "How to Think about Algorithms, Second Edition",
+    "filename": "How to Think About Algorithms, 2ed.pdf",
+    "sha256": "ae274216792bea7df6b5407f5261fb434839ffccb30e589d70d5739ab33664df"
+  },
+  "decoding-llms": {
+    "title": "Decoding Large Language Models",
+    "filename": "Decoding Large Language Models.epub",
+    "sha256": "145756fc930af0ea474712417f78218f627d51d5ac76c2edd94aa76c219bf4bd"
   }
 }
