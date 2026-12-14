@@ -57,7 +57,7 @@ def main():
         if record['adapter_sha256'] != adapter_sha or sha(OUT / 'model.safetensors') != record['merged_weights_sha256']:
             raise ValueError('Existing export differs; preserve it')
     else:
-        if OUT.exists() and any(OUT.iterdir()):
+        if OUT.exists() and any(item != RUN for item in OUT.iterdir()):
             raise ValueError('Partial export exists; preserve it for inspection')
         import torch
         from tokipona_torch.model import load_adapter

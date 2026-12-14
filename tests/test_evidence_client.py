@@ -167,6 +167,28 @@ class EvidenceTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 index.search('algorithm',book='fake')
 
+    def test_both_frontends_are_served_from_their_application_folders(self):
+        from applications.server import ASSETS, __version__
+        with ThreadingHTTPServer(('127.0.0.1', 0), make_handler(object())) as server:
+            thread = threading.Thread(target=server.serve_forever, daemon=True)
+            thread.start()
+            conn = HTTPConnection('127.0.0.1', server.server_port)
+            try:
+                for prefix, folder, stem in [('/chat', 'book_chat', 'chat'), ('/app', 'evidence', 'evidence')]:
+                    for suffix in ['.html', '.css', '.js']:
+                        route = ('/' if folder == 'evidence' else '/chat') if suffix == '.html' else prefix + suffix
+                        conn.request('GET', route)
+                        response = conn.getresponse()
+                        self.assertEqual(response.status, 200)
+                        expected = (ASSETS/folder/(stem+suffix)).read_bytes()
+                        if suffix == '.html':
+                            self.assertIn(b'{{version}}', expected)
+                            expected = expected.replace(b'{{version}}', __version__.encode())
+                        self.assertEqual(response.read(), expected)
+            finally:
+                conn.close()
+                server.shutdown()
+
     def test_http_rejects_cross_origin_and_non_json_posts(self):
         server=ThreadingHTTPServer(('127.0.0.1',0),make_handler(object()))
         thread=threading.Thread(target=server.serve_forever,daemon=True)

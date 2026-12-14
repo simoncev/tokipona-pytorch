@@ -48,7 +48,7 @@ async function initialize() {
     try {
         const config = await requestJson('/api/config');
         setupAnswerMode(config);
-        for (const [id, title] of Object.entries(config.books)) {
+        for (const [id, title] of Object.entries(config.books).sort((a,b) => a[1].localeCompare(b[1]))) {
             element('book').add(new Option(title, id));
         }
         for (const name of config.models) {

@@ -6,10 +6,11 @@ from datetime import datetime, timezone
 from urllib.request import Request, urlopen
 
 from scripts.export_knowledge_ollama import ROOT, read, save, sha
+from tokipona_torch.paths import FINAL_TRAINING
 
 NAME = 'tokipona-decoding-llms-v1'
 OUT = ROOT / 'models' / NAME
-RUN = ROOT / 'runs/decoding-llms-incremental-v1-001'
+RUN = FINAL_TRAINING
 
 
 def deploy(port=11434, project=False):

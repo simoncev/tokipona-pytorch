@@ -1,49 +1,29 @@
-interface Passage {
-    book: string;
-    pages: number[];
-    pdf_url?: string;
-    chapter?: number;
-    excerpt: string;
-}
-
-interface Answer {
-    mode: string;
-    status: string;
-    answer: string;
-    sources: Passage[];
-}
-
-declare function definitionQuote(result: Answer): string;
-declare function answerText(result: Answer): string;
-const mode = document.querySelector<HTMLSelectElement>("#mode")!;
-declare function setupAnswerMode(config: {answer_modes?: string[]}): void;
-let chatModel: string;
-const book = document.querySelector<HTMLSelectElement>("#book")!;
-const input = document.querySelector("textarea")!;
-const form = document.querySelector("form")!;
-const send = document.querySelector<HTMLButtonElement>("#send")!;
-const reset = document.querySelector<HTMLButtonElement>("#reset")!;
-const messages = document.querySelector<HTMLElement>("#messages")!;
-const welcome = document.querySelector<HTMLElement>("#welcome")!;
-const summaryLine = document.querySelector<HTMLElement>("#summary")!;
-
-async function request<T>(path: string, options?: RequestInit): Promise<T> {
+const mode = document.querySelector("#mode");
+let chatModel;
+const book = document.querySelector("#book");
+const input = document.querySelector("textarea");
+const form = document.querySelector("form");
+const send = document.querySelector("#send");
+const reset = document.querySelector("#reset");
+const messages = document.querySelector("#messages");
+const welcome = document.querySelector("#welcome");
+const summaryLine = document.querySelector("#summary");
+async function request(path, options) {
     const response = await fetch(path, options);
     const data = await response.json();
-    if (!response.ok) throw new Error(data.error || "Request failed");
+    if (!response.ok)
+        throw new Error(data.error || "Request failed");
     return data;
 }
-
-function message(text: string, role: string) {
+function message(text, role) {
     const node = document.createElement("article");
     node.className = role;
     node.textContent = text;
     messages.append(node);
-    node.scrollIntoView({block: "nearest"});
+    node.scrollIntoView({ block: "nearest" });
     return node;
 }
-
-function render(node: HTMLElement, result: Answer) {
+function render(node, result) {
     node.textContent = answerText(result);
     const matched = definitionQuote(result);
     if (matched || result.status === "unverified") {
@@ -60,7 +40,7 @@ function render(node: HTMLElement, result: Answer) {
         label.textContent = result.status === "excerpts_only" && !matched
             ? (result.mode === "contextual" ? "Contextual" : "Quotation")
             : result.mode === "contextual"
-            ? "Contextual / AI-generated, check the sources" : "Quotation";
+                ? "Contextual / AI-generated, check the sources" : "Quotation";
         node.prepend(label);
     }
     for (const [index, source] of result.sources.entries()) {
@@ -69,7 +49,8 @@ function render(node: HTMLElement, result: Answer) {
         title.textContent = "[S" + (index + 1) + "] " + source.book;
         if (source.chapter) {
             title.append(" · EPUB chapter " + source.chapter);
-        } else if (source.pages.length) {
+        }
+        else if (source.pages.length) {
             for (const page of source.pages) {
                 title.append(" · ");
                 const label = "PDF page " + page;
@@ -82,7 +63,8 @@ function render(node: HTMLElement, result: Answer) {
                     link.title = "Open " + source.book + " at page " + page;
                     link.onclick = event => event.stopPropagation();
                     title.append(link);
-                } else {
+                }
+                else {
                     title.append(label + " (file unavailable)");
                 }
             }
@@ -91,56 +73,55 @@ function render(node: HTMLElement, result: Answer) {
         details.open = source === result.sources[0] && result.status === "excerpts_only" && !matched;
         node.append(details);
     }
-    node.scrollIntoView({block: "start"});
+    node.scrollIntoView({ block: "start" });
 }
-
-function busy(active: boolean) {
+function busy(active) {
     input.disabled = send.disabled = reset.disabled = book.disabled = mode.disabled = active;
-    if (!active) input.focus({preventScroll: true});
+    if (!active)
+        input.focus({ preventScroll: true });
 }
-
-form.onsubmit = async event => {
+form.onsubmit = async (event) => {
     event.preventDefault();
     const question = input.value.trim();
-    if (!question || send.disabled) return;
+    if (!question || send.disabled)
+        return;
     welcome.hidden = true;
     message(question, "user");
     input.value = "";
     busy(true);
     const reply = message("Searching your books…", "assistant");
     try {
-        const result = await request<Answer>("/api/ask", {
+        const result = await request("/api/ask", {
             method: "POST",
-            headers: {"Content-Type": "application/json"},
-            body: JSON.stringify({question, book: book.value, mode: mode.value, model: chatModel, checker: chatModel})
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ question, book: book.value, mode: mode.value, model: chatModel, checker: chatModel })
         });
         render(reply, result);
-    } catch (error) {
+    }
+    catch (error) {
         reply.textContent = String(error);
         input.value = question;
-    } finally {
+    }
+    finally {
         busy(false);
     }
 };
-
 input.onkeydown = event => {
     if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
         event.preventDefault();
         form.requestSubmit();
     }
 };
-
 reset.onclick = () => {
     messages.replaceChildren();
     welcome.hidden = false;
     input.value = book.value = "";
     input.focus();
 };
-
 async function start() {
-    const config = await request<{books: Record<string,string>, sources: number, answer_modes?: string[], scope?: string, retrieval?: string, default_model: string, models: string[]}>("/api/config");
+    const config = await request("/api/config");
     // Old launchers may still serve a pre-update index on the standalone port.
-    if (location.port === "8772" && !config.books["beyond-vibe"]) {
+    if (location.port === "8772" && !config.books["decoding-llms"]) {
         location.replace("http://127.0.0.1:3000/chat");
         return;
     }
@@ -149,18 +130,21 @@ async function start() {
     if (!config.models.includes(chatModel)) {
         throw new Error(`Ollama model ${chatModel} is unavailable.`);
     }
-    const entries = Object.entries(config.books);
-    for (const [id, title] of entries) book.add(new Option(title, id));
+    const entries = Object.entries(config.books).sort((a, b) => a[1].localeCompare(b[1]));
+    for (const [id, title] of entries)
+        book.add(new Option(title, id));
     const scope = config.scope === "full" ? "Full books" : "Evaluation only";
-    document.querySelector("header strong")!.append(" / " + scope);
-    summaryLine.textContent = entries.length + " books · " + config.sources + " passages · " + (config.retrieval || "BM25");
+    document.querySelector("header strong").append(" / " + scope);
+    summaryLine.textContent = entries.length + " books · " + config.sources + " passages · " + (config.retrieval || "BM25") + " · " + chatModel;
     const examples = [
-        ["beyond-vibe", "What is the 70% problem in AI-assisted coding?"],
+        ["decoding-llms", "How does LoRA reduce the number of trainable parameters?"],
+        ["think-algorithms", "What is a loop invariant?"],
         ["prompt-engineering", "What are the five principles of prompting?"],
         ["ai-coders", "How does recurrent dropout differ from input dropout?"]
     ];
     for (const [id, question] of examples) {
-        if (!config.books[id]) continue;
+        if (!config.books[id])
+            continue;
         const button = document.createElement("button");
         button.textContent = question;
         button.onclick = () => {
@@ -168,9 +152,9 @@ async function start() {
             input.value = question;
             form.requestSubmit();
         };
-        document.querySelector("#ideas")!.append(button);
+        document.querySelector("#ideas").append(button);
     }
     busy(false);
 }
 start().catch(error => { summaryLine.textContent = String(error); });
-
+export {};

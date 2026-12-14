@@ -17,7 +17,7 @@ def main():
     api = LocalAPI('http://127.0.0.1:11434', timeout=120)
     for mode in ('BM25', 'Hybrid'):
         if mode == 'Hybrid':
-            index.semantic = SemanticIndex(index, api, ROOT/'runs/embeddings')
+            index.semantic = SemanticIndex(index, api, ROOT/'indexes/embeddings')
         first = top3 = 0
         for row in questions:
             question = row['messages'][-2]['content']

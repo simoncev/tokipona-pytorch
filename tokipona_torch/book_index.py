@@ -7,9 +7,11 @@ import unicodedata
 from urllib.parse import unquote
 from xml.etree import ElementTree as ET
 from zipfile import ZipFile
-from .book_engine import EvidenceIndex, ROOT, normalized
+from .book_engine import BM25_DIR, EvidenceIndex, ROOT, normalized
 
-CACHE = ROOT/'runs/full-books'
+from .paths import INDEXES
+
+CACHE = INDEXES/'full-books'
 
 
 def contents(path):
@@ -30,7 +32,7 @@ def contents(path):
             body = ET.fromstring(z.read(href)).find('.//{*}body')
             if body is None:
                 continue
-            number = re.search(r'/ch(\d+)', href)
+            number = re.search(r'/(?:ch|B21242_)(\d+)', href)
             chapter = int(number[1]) if number else posixpath.basename(name).split('.')[0]
             yield [], chapter, href, ' '.join(body.itertext())
 
@@ -99,4 +101,4 @@ class FullBookIndex(EvidenceIndex):
                 tmp.replace(target)
                 print(key,len(rows),flush=True)
             self.rows.extend(json.loads(target.read_text(encoding='utf8')))
-        self.prepare_search()
+        self.prepare_search(BM25_DIR if cache == CACHE else cache/'bm25')

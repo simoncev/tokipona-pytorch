@@ -1,9 +1,11 @@
 """Local project book catalog for chat greetings."""
 import json
 from pathlib import Path
+from .paths import FINAL_TRAINING
 
-DEFAULT_MODEL = 'tokipona-ai-history-v1:latest'
-PREVIOUS_MODEL = 'tokipona-beyond-vibe-v1:latest'
+DEFAULT_MODEL = 'tokipona-decoding-llms-v1:latest'
+PREVIOUS_MODEL = 'tokipona-think-algorithms-v1:latest'
+FINAL_ADAPTER = FINAL_TRAINING / 'adapter'
 
 DATA = Path(__file__).resolve().parents[1] / 'data'
 

@@ -6,17 +6,19 @@ import sys
 sys.stdout.reconfigure(encoding='utf-8')
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
-from tokipona_torch.book_engine import EvidenceClient, EvidenceIndex
+from tokipona_torch.book_engine import DEFAULT_MODEL, EvidenceClient, EvidenceIndex
 
 
 def main():
     parser=argparse.ArgumentParser()
-    parser.add_argument('--model',default='tokipona-merged-keyword-corrected-v1:latest')
-    parser.add_argument('--label',default='corrected')
+    parser.add_argument('--model',default=DEFAULT_MODEL)
+    parser.add_argument('--label',default='final-30')
     args=parser.parse_args()
     index=EvidenceIndex()
     client=EvidenceClient(index)
-    cases=[("The word algorithm derives from which person's name?",''),
+    cases=[('How does LoRA reduce the number of trainable parameters?', 'decoding-llms'),
+           ('What is a loop invariant?', 'think-algorithms'),
+           ("The word algorithm derives from which person's name?",''),
            ('In Living by the Code, what qualities does Britt Barak emphasize in a good leader?','living'),
            ('What is the greatest common divisor of two positive integers?','math')]
     results=[]

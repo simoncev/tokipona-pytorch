@@ -12,11 +12,16 @@ from xml.etree import ElementTree
 from zipfile import ZipFile
 from uuid import uuid4
 
+from .bm25_cache import read_cache, write_cache
 from .book_text import words
 from .book_catalog import DEFAULT_MODEL, greeting, is_hello
-from .ollama_console import LocalAPI
+from .ollama_api import LocalAPI
 
-ROOT = Path(__file__).resolve().parents[1]
+from .paths import ROOT, INDEXES, RUNS
+
+BM25_DIR = INDEXES/'bm25'
+ENGINE_VERSION = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+LEXICAL_VERSION = ENGINE_VERSION + hashlib.sha256(Path(__file__).with_name('book_text.py').read_bytes()).hexdigest()
 
 # Original 520-page edition. Legacy interview spans stored only per-page hashes.
 DOCUMENT_HASHES = {
@@ -48,7 +53,7 @@ def latest_book_datasets(directory):
     return sorted(folder for _, folder in latest.values())
 
 
-def incremental_passages(directory):
+def incremental_passages(directory, cache_dir=None):
     """Read only locations cited by approved new-book examples, excluding replay."""
     from pypdf import PdfReader
 
@@ -71,23 +76,44 @@ def incremental_passages(directory):
             break
         else:
             raise ValueError(f'Missing book reference in {training}')
+        cache = cache_dir / (folder.name + '.json.gz') if cache_dir else None
+        key = ENGINE_VERSION + folder.name + json.dumps(manifest)
+        passages = read_cache(cache, key)
+        if passages is not None and [p['id'] for p in passages] == list(locations):
+            yield from passages
+            continue
+        passages = []
         with path.open('rb') as stream:
             epub = path.suffix.lower() == '.epub'
-            reader = ZipFile(stream) if epub else PdfReader(stream)
+            # Use the same text extraction as the edition's training references.
+            use_mupdf = folder.name == 'think_algorithms_sft_v1'
+            if use_mupdf:
+                import pymupdf
+                with pymupdf.open(path) as pdf:
+                    page_numbers = {examples[0]['pdf_page'] for examples in locations.values()}
+                    extracted = {n: unicodedata.normalize('NFKC', pdf[n-1].get_text()).replace(chr(173),'')
+                                 for n in page_numbers}
+            else:
+                reader = ZipFile(stream) if epub else PdfReader(stream)
+            chapters = {}
             for group, examples in locations.items():
                 row = examples[0]
                 ref = row.get('provenance', row)
                 pages = []
                 if epub:
-                    root = ElementTree.fromstring(reader.read(ref['epub_href']))
-                    text = normalized(' '.join(''.join(p.itertext()) for p in root.findall('.//{*}p')))
+                    href = ref['epub_href'].partition('#')[0]
+                    if href not in chapters:
+                        root = ElementTree.fromstring(reader.read(href))
+                        paragraphs = normalized(' '.join(''.join(p.itertext()) for p in root.findall('.//{*}p')))
+                        chapters[href] = (paragraphs, normalized(' '.join(root.itertext())))
+                    text, chapter_text = chapters[href]
                 else:
                     pages = ref.get('supporting_pdf_pages') or [ref['pdf_page']]
-                    text = normalized(' '.join(reader.pages[n-1].extract_text() for n in pages))
+                    text = normalized(' '.join(extracted[n] if use_mupdf else reader.pages[n-1].extract_text() for n in pages))
                 anchor = normalized(ref['evidence_anchor'])
                 if epub and anchor not in text:
                     # Some EPUB references start at a heading or span inline markup.
-                    text = normalized(' '.join(root.itertext()))
+                    text = chapter_text
                 if anchor not in text:
                     text = re.sub(r'(\w)- (\w)', r'\1\2', text)
                 offset = text.casefold().find(anchor.casefold())
@@ -98,10 +124,12 @@ def incremental_passages(directory):
                     start = text.rfind('. ', 0, max(0, offset-350))
                     end = text.find('. ', offset+650)
                     text = text[start+2 if start >= 0 else 0:end+1 if end >= 0 else None]
-                yield dict(id=group, book=manifest['title'], book_key=row['book_key'],
+                passages.append(dict(id=group, book=manifest['title'], book_key=row['book_key'],
                            source_sha256=digest,
-                           contributor=ref.get('author',''), pages=pages, chapter=ref.get('chapter'),
-                           text=text, questions=[e['messages'][-2]['content'] for e in examples])
+                           contributor=ref.get('author',''), pages=pages, chapter=ref.get('chapter', ref.get('chapter_number') if epub else None),
+                           text=text, questions=[e['messages'][-2]['content'] for e in examples]))
+        write_cache(cache, key, passages)
+        yield from passages
 
 
 class EvidenceIndex:
@@ -135,8 +163,10 @@ class EvidenceIndex:
             self.rows.append(dict(id=eid, **meta[eid], contributor=e.get('contributor',''),
                 pages=pages, text=text, questions=sorted(hints[eid]),
                 source_sha256=e.get('source_sha256') or DOCUMENT_HASHES.get(e.get('document_id'))))
+        cache_dir = None
         if data == ROOT/'data/merged_keyword_qa_v1':
-            self.rows.extend(incremental_passages(data.parent))
+            cache_dir = BM25_DIR
+            self.rows.extend(incremental_passages(data.parent, cache_dir/'passages'))
             titles = {row['book_key']: row['book'] for row in self.rows}
             self.books = dict(sorted(titles.items(), key=lambda item: item[1]))
         self.pdf_files = {}
@@ -148,13 +178,24 @@ class EvidenceIndex:
             digest = row.pop('source_sha256')
             if row['pages'] and row['book_key'] in self.pdf_files and (not digest or digest in files_by_hash):
                 row['pdf_url'] = '/books/' + row['book_key'] + '.pdf'
-        self.prepare_search()
+        self.prepare_search(cache_dir)
 
-    def prepare_search(self):
-        self.counts = [Counter(terms(r['text']+' '+' '.join(r['questions'])+' '+r['contributor'])) for r in self.rows]
-        self.df = Counter(t for c in self.counts for t in c)
-        self.avg = sum(sum(c.values()) for c in self.counts)/max(1,len(self.counts))
+    def prepare_search(self, cache_dir=None):
         self.fingerprint = hashlib.sha256(json.dumps(self.rows, sort_keys=True).encode()).hexdigest()
+        scope = getattr(self, 'scope', 'evaluation')
+        path = cache_dir / f'{scope}.json.gz' if cache_dir else None
+        key = LEXICAL_VERSION + scope + self.fingerprint
+        saved = read_cache(path, key)
+        self.bm25_cache_hit = saved is not None
+        if self.bm25_cache_hit:
+            self.counts = [Counter(c) for c in saved['counts']]
+            self.df = Counter(saved['df'])
+            self.avg = saved['avg']
+        else:
+            self.counts = [Counter(terms(r['text']+' '+' '.join(r['questions'])+' '+r['contributor'])) for r in self.rows]
+            self.df = Counter(t for c in self.counts for t in c)
+            self.avg = sum(sum(c.values()) for c in self.counts)/max(1,len(self.counts))
+            write_cache(path, key, dict(counts=self.counts, df=self.df, avg=self.avg))
         self.semantic = None
 
     def search(self, question, book='', k=3):
@@ -363,7 +404,7 @@ def contextual_answer(call, model, question, sources):
 
 
 class EvidenceClient:
-    def __init__(self,index,api=None,logs=ROOT/'runs/evidence-client'):
+    def __init__(self,index,api=None,logs=RUNS/'evidence-client'):
         self.index=index
         self.api=api or LocalAPI('http://localhost:11434',timeout=120)
         self.logs=Path(logs)

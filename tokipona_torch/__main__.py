@@ -1,6 +1,7 @@
 """Command line for preparing data, CPU instruction tuning, and using adapters."""
 
 import argparse
+from tokipona_torch import __version__
 from pathlib import Path
 
 from .data import chat_messages, load_dataset, split_jsonl
@@ -124,6 +125,7 @@ DEFAULT_MODEL = "HuggingFaceTB/SmolLM2-360M-Instruct"
 
 def main():
     parser = argparse.ArgumentParser(prog="python -m tokipona_torch")
+    parser.add_argument('--version', action='version', version=f'Tokipona {__version__}')
     commands = parser.add_subparsers(dest="command", required=True)
     split = commands.add_parser("split", help="split an existing JSONL in the original 90/10 order")
     split.add_argument("source", type=Path)
