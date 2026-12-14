@@ -8,7 +8,7 @@ from scripts.train_book_assistant_v1 import sha
 from tokipona_torch.pilot import dump
 
 OUT=Path('runs/base-vs-book-16-001')
-PROTOCOL=Path('book_sources/comparison_16_protocol.json')
+PROTOCOL=Path('protocols/comparison_16_protocol.json')
 
 
 def api(endpoint,body=None):

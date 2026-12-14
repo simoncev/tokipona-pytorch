@@ -142,9 +142,10 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output',type=Path)
     args=parser.parse_args()
-    policy_path=Path('book_sources/book_assistant_v1_qa.json')
+    policy_path=Path('protocols/book_assistant_v1_qa.json')
     policy=json.loads(policy_path.read_text())
-    source_policy=json.loads(Path(policy['source_policy']).read_text())
+    # The signed-off policy records the original location of its sibling.
+    source_policy=json.loads(policy_path.with_name(Path(policy['source_policy']).name).read_text())
     lock=json.loads(Path(policy['source_lock']).read_text())
     source=Path(source_policy['source_sections'])
     if sha(source.read_bytes())!=lock['sections_sha256']:

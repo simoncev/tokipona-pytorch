@@ -8,6 +8,7 @@ from pathlib import Path
 import unittest
 
 from transformers import AutoTokenizer
+from tokipona_torch.paths import manifest_input
 from tokipona_torch.data import inspect_example, load_dataset
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -56,7 +57,7 @@ class BookChatTests(unittest.TestCase):
         for filename, expected in self.manifest['output_sha256'].items():
             self.assertEqual(hashlib.sha256((DATA/filename).read_bytes()).hexdigest(),expected)
         for filename, expected in self.manifest['input_sha256'].items():
-            self.assertEqual(hashlib.sha256((ROOT/filename).read_bytes()).hexdigest(),expected)
+            self.assertEqual(hashlib.sha256(manifest_input(filename).read_bytes()).hexdigest(),expected)
 
 
 if __name__=='__main__':

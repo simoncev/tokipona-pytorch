@@ -81,13 +81,19 @@ def select_excerpt(pair, spec, pages):
 
 
 def build():
-    review_path = ROOT / 'book_sources/book_assistant_v1_chat_review.json'
-    boundary_path = ROOT / 'book_sources/book_assistant_v1_qa_boundary_review.json'
+    review_path = ROOT / 'protocols/book_assistant_v1_chat_review.json'
+    boundary_path = ROOT / 'protocols/book_assistant_v1_qa_boundary_review.json'
     section_path = ROOT / 'data/prepared/living_by_the_code/sections.jsonl'
     specs = json.loads(review_path.read_text(encoding='utf8'))
     boundary = json.loads(boundary_path.read_text(encoding='utf8'))
-    inputs = {str(p.relative_to(ROOT)): digest(p.read_bytes())
-              for p in (review_path, boundary_path, section_path)}
+    # Preserve the original v1 manifest keys when checking a frozen dataset.
+    manifest_path = OUTPUT/'manifest.json'
+    recorded = json.loads(manifest_path.read_text(encoding='utf8'))['input_sha256'] if manifest_path.exists() else {}
+    inputs = {}
+    for p in (review_path, boundary_path, section_path):
+        legacy = 'book_sources\\' + p.name
+        key = legacy if p != section_path and legacy in recorded else str(p.relative_to(ROOT))
+        inputs[key] = digest(p.read_bytes())
     candidates = {}
     for split in ('train', 'validation'):
         path = ROOT / f'data/book_assistant_v1/qa_pairs_v1/{split}.candidates.jsonl'

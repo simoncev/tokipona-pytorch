@@ -9,10 +9,11 @@ from tokipona_torch.pilot import dump
 
 def main():
     run = Path('runs/book-assistant-v1-sft-001')
-    ledger_path = Path('book_sources/book_assistant_v1_sft_review.json')
+    ledger_path = Path('protocols/book_assistant_v1_sft_review.json')
     ledger = json.loads(ledger_path.read_text(encoding='utf8'))
+    protocol_path = ledger_path.with_name(Path(ledger['protocol']).name)
     if (sha(run/'before_after.json') != ledger['comparisons_sha256'] or
-            sha(ledger['protocol']) != ledger['protocol_sha256']):
+            sha(protocol_path) != ledger['protocol_sha256']):
         raise ValueError('Reviewed comparisons or fixed protocol changed')
     records = json.loads((run/'before_after.json').read_text(encoding='utf8'))
     decisions = {r['id']:r for r in ledger['decisions']}
@@ -31,7 +32,7 @@ def main():
             before_token_limit_hits=sum(r['before_generation']['hit_token_limit'] for r in subset),
             after_token_limit_hits=sum(r['after_generation']['hit_token_limit'] for r in subset))
     result = dict(reviewer=ledger['reviewer'],interpretation=ledger['interpretation'],
-                  protocol_sha256=sha(ledger['protocol']), review_sha256=sha(ledger_path),
+                  protocol_sha256=sha(protocol_path), review_sha256=sha(ledger_path),
                   comparisons_sha256=sha(run/'before_after.json'),summary=summary,
                   decisions=ledger['decisions'],final_test_used=False)
     dump(run/'generation_review.json',result)

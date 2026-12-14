@@ -13,7 +13,7 @@ Start Ollama and run one of these commands in the project directory. The launche
 
 - [The shared server](../applications/server.py) serves static files, PDF references, configuration and the question API. See the [application guide](0.1/source-map.md) for individual launchers and source folders.
 - `book_engine.py` ranks passages, constructs prompts, checks responses and records requests.
-- `book_index.py` reads the full collection from the PDF and EPUB files listed in `book_sources/chat_catalog.json`.
+- `book_index.py` reads the full collection from the PDF and EPUB files listed in `catalog/chat_catalog.json`.
 - `semantic_index.py` provides local MiniLM search alongside BM25. The app can use BM25 alone if embeddings are unavailable.
 - [Book CLI](../applications/book_cli/main.py) searches the full collection using BM25 and loads the final PyTorch adapter by default. Pass `--backend ollama` to use the final Ollama model. The original interview-only reader remains available with `--source data/book_assistant_v1/sources/train.passages.jsonl`.
 

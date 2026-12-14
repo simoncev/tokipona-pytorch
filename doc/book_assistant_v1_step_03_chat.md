@@ -26,7 +26,7 @@ The reviewer was the assistant. This is not independent human approval, bibliogr
 
 ## Files and reproducibility
 
-- `book_sources/book_assistant_v1_chat_review.json`: explicit excerpt anchors, rewritten questions, targets, and repair notes.
+- `protocols/book_assistant_v1_chat_review.json`: explicit excerpt anchors, rewritten questions, targets, and repair notes.
 - `scripts/prepare_book_chat_v1.py`: checks the Step 2 candidate hashes, reconstructs exact evidence offsets, preserves split membership, applies the real local tokenizer, and rejects invalid masks or truncation.
 - `data/book_assistant_v1/chat_v1/train.jsonl`: 17 training chats.
 - `data/book_assistant_v1/chat_v1/validation.jsonl`: 8 validation chats, marked for validation use.

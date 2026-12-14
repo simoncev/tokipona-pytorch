@@ -70,7 +70,7 @@ Folder: `data/book_assistant_v1/qa_pairs_v1/`.
 - `boundary_reviewed/held.jsonl`: the three held examples and their review reasons.
 - `boundary_reviewed/reviewed_pair_examples.csv`: readable question/answer examples with the 17 review decisions.
 
-The parser policy is `book_sources/book_assistant_v1_qa.json`. Explicit review decisions are versioned in `book_sources/book_assistant_v1_qa_boundary_review.json`; applying them does not grant model-training approval.
+The parser policy is `protocols/book_assistant_v1_qa.json`. Explicit review decisions are versioned in `protocols/book_assistant_v1_qa_boundary_review.json`; applying them does not grant model-training approval.
 
 Reproduce with:
 

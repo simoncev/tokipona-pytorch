@@ -34,7 +34,10 @@ Paths below are relative to the repository root. [Storage settings](../../tokipo
 |---|---|
 | `models/` | Back up the base model and final export. The final adapter and verification records are in `tokipona-decoding-llms-v1/training/`. |
 | `archive/training/` | Keep completed historical results, including adapters where available. The legacy interview reader uses `book-assistant-full-001/adapter/`. |
-| `book_sources/` and `data/` | Keep the original editions, catalog, manifests and training references. The search engines verify these files on startup. |
+| `book_sources/` | Original PDF and EPUB editions only. |
+| `catalog/` | The 30-book search catalog and the original Living by the Code section metadata. |
+| `protocols/` | Training policies, comparison protocols and review decisions. Preserve exact file contents for hash checks. |
+| `data/` | Prepared datasets, manifests and training references used for restricted search and training. |
 | `indexes/` | Reusable BM25 indexes, extracted passages, MiniLM vectors and the verification report. Rebuild with `.\.venv\Scripts\python.exe -m scripts.verify_final_indexes` with Ollama and MiniLM available. |
 | `runs/` | Working directories, checkpoints, diagnostics and request logs. Logs can contain questions, source text and answers. Preserve any experiments, local Ollama store or logs you still need before cleanup. |
 

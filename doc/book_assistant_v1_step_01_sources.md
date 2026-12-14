@@ -46,7 +46,7 @@ The validation interviews have already informed earlier development experiments 
 
 ## Where to inspect
 
-Policy: `book_sources/book_assistant_v1.json`.
+Policy: `protocols/book_assistant_v1.json`.
 
 Output folder: `data/book_assistant_v1/sources/`.
 

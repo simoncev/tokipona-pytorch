@@ -79,7 +79,8 @@ class SplitTests(unittest.TestCase):
                 doc.save(pdf)
             catalog = {'example':dict(filename=pdf.name,title='Example',
                         sha256=hashlib.sha256(pdf.read_bytes()).hexdigest())}
-            (books/'chat_catalog.json').write_text(json.dumps(catalog))
+            (root/'catalog').mkdir()
+            (root/'catalog/chat_catalog.json').write_text(json.dumps(catalog))
             data = root/'data/merged_keyword_qa_v1'
             data.mkdir(parents=True)
             row = dict(split='train', approved_for_training=True, book='Example',

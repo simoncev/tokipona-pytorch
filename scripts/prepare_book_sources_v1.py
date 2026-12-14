@@ -60,7 +60,7 @@ def windows(text, tokenizer, maximum, minimum):
 
 def main():
     from transformers import AutoTokenizer
-    policy_path=Path('book_sources/book_assistant_v1.json')
+    policy_path=Path('protocols/book_assistant_v1.json')
     policy=json.loads(policy_path.read_text(encoding='utf-8'))
     source=Path(policy['source_sections'])
     manifest_path=Path(policy['source_manifest'])

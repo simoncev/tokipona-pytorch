@@ -58,7 +58,7 @@ The supplied excerpt is Britt Barak's discussion of leadership on PDF page 23. I
 | Sequence / output limits | 512 / 128 tokens |
 | Generation | Greedy, same prompt and settings at every observation |
 
-The adapter configuration and learning rate match the expanded experiment. Concentrating 200 exposures on one item is deliberately different from exposing each of 50 items twice. This is not a fair comparison of overall model quality; it is a fitting diagnostic. The criterion is fixed in `book_sources/single_refusal_protocol.json`: acknowledge the missing recommendation without inventing a tool. Exact wording is not required. Exact target matching is logged separately.
+The adapter configuration and learning rate match the expanded experiment. Concentrating 200 exposures on one item is deliberately different from exposing each of 50 items twice. This is not a fair comparison of overall model quality; it is a fitting diagnostic. The criterion is fixed in `protocols/single_refusal_protocol.json`: acknowledge the missing recommendation without inventing a tool. Exact wording is not required. Exact target matching is logged separately.
 
 ## What is measured
 
@@ -74,7 +74,7 @@ For comparison, the expanded experiment exposed this item only twice. By update 
 
 ## Files and reproduction
 
-- Frozen settings and criterion: `book_sources/single_refusal_protocol.json`.
+- Frozen settings and criterion: `protocols/single_refusal_protocol.json`.
 - Script: `scripts/fit_single_refusal.py`.
 - Read-only result inspector: `notebooks/02_single_refusal_fit.ipynb` (unexecuted notebook; select the project kernel).
 - Run artifacts: `runs/smollm2-single-refusal-001/`.

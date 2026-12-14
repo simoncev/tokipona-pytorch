@@ -67,7 +67,7 @@ def prepare(config_path, pages_path, output):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--config', type=Path, default=Path('book_sources/living_by_the_code.json'))
+    parser.add_argument('--config', type=Path, default=Path('catalog/living_by_the_code.json'))
     parser.add_argument('--pages', type=Path, default=Path('data/extracted/living_by_the_code/pages.jsonl'))
     parser.add_argument('--output', type=Path, default=Path('data/prepared/living_by_the_code'))
     args = parser.parse_args()

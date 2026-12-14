@@ -77,7 +77,7 @@ The assistant prepared the examples and performs the review. This is not indepen
 ## Files and reproduction
 
 - Frozen rubric: `doc/evaluation_rubric_v1.md`.
-- Fixed settings, source-spec hash and dataset hashes: `book_sources/expanded_pilot_protocol.json`.
+- Fixed settings, source-spec hash and dataset hashes: `protocols/expanded_pilot_protocol.json`.
 - Assistant-reviewed specifications: `data/instructions/living_by_the_code/expanded_specs_v1.json`.
 - Prepared examples and token audit: `data/instructions/living_by_the_code/expanded_context_v1/`.
 - Preparation script: `scripts/prepare_expanded_pilot.py`.

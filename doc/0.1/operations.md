@@ -29,7 +29,9 @@ Installation requires access to the package sources or a local wheel cache. The 
 
 | Path from repository root | Purpose |
 |---|---|
-| `book_sources/chat_catalog.json` and listed PDF/EPUB files | Full search and source verification. Preserve filenames, edition limits and hashes. |
+| `book_sources/` | Original PDF and EPUB files. Preserve the filenames and editions listed in the catalog. |
+| `catalog/` | Full search reads `chat_catalog.json` for file names, hashes and edition limits. The original preparation script reads `living_by_the_code.json` for section boundaries. |
+| `protocols/` | Preserve training policies, comparison settings and reviews for reproducibility. The browser apps do not need these files. Some frozen records retain historical paths under `book_sources/`. The scripts resolve those references in `protocols/` without modifying the records. |
 | `data/merged_keyword_qa_v1/`, incremental datasets and manifests | Evaluation eligibility, question hints and provenance. Keep all of `data/` for reproducibility. |
 | `models/SmolLM2-360M-Instruct/` | Original base model and tokenizer for PyTorch. |
 | `models/tokipona-decoding-llms-v1/training/` | Final adapter, protocol, metrics and verification records. |

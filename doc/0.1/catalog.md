@@ -1,6 +1,6 @@
 # Collection catalog · Tokipona 0.1
 
-[Handbook](README.md) · [Application manual](applications.md) · [Source catalog](../../book_sources/chat_catalog.json)
+[Handbook](README.md) · [Application manual](applications.md) · [Source catalog](../../catalog/chat_catalog.json)
 
 Use the key with Book CLI `--book` or the HTTP `book` field. The browser shows titles. Full passages come from the cataloged editions. Evaluation passages come from approved training references. The two extraction methods use different boundaries, so dividing these counts does not measure training coverage.
 

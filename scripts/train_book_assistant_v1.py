@@ -7,6 +7,7 @@ import platform
 import time
 
 import psutil
+from tokipona_torch.paths import manifest_input
 
 from tokipona_torch.pilot import PilotConfig, dump, run_pilot
 
@@ -23,7 +24,7 @@ def main():
     # Only local assets are authorized for this reproducible CPU run.
     os.environ['HF_HUB_OFFLINE'] = '1'
     os.environ['TRANSFORMERS_OFFLINE'] = '1'
-    protocol_path = Path('book_sources/book_assistant_v1_sft_protocol.json')
+    protocol_path = Path('protocols/book_assistant_v1_sft_protocol.json')
     protocol = json.loads(protocol_path.read_text(encoding='utf8'))
     config = PilotConfig(**protocol['config'])
     for split, expected in protocol['dataset_sha256'].items():
@@ -31,7 +32,7 @@ def main():
             raise ValueError(f'{split} dataset changed since protocol was fixed')
     dataset_manifest = json.loads(Path('data/book_assistant_v1/chat_v1/manifest.json').read_text(encoding='utf8'))
     for filename, expected in dataset_manifest['input_sha256'].items():
-        if sha(filename) != expected:
+        if sha(manifest_input(filename)) != expected:
             raise ValueError(f'Reviewed source/specification changed: {filename}')
     for filename, expected in dataset_manifest['tokenizer_sha256'].items():
         if sha(Path(config.model)/filename) != expected:

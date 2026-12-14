@@ -22,7 +22,7 @@ def main():
     from tokipona_torch.pilot import batch_for, dump, generate_answer
 
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--protocol',type=Path,default=Path('book_sources/single_refusal_protocol.json'))
+    parser.add_argument('--protocol',type=Path,default=Path('protocols/single_refusal_protocol.json'))
     args=parser.parse_args()
     protocol=json.loads(args.protocol.read_text(encoding='utf-8'))
     out=Path(protocol['output'])

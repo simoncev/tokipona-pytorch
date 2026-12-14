@@ -65,7 +65,7 @@ Important artifacts:
 - `reload_verification.json`: exactly matching validation loss and first validation generation after reload, plus adapter file hashes.
 - `console.log` and `checks.log`: retained run and test output.
 
-The fixed protocol is `book_sources/book_assistant_v1_sft_protocol.json`. The assistant's review decisions are in `book_sources/book_assistant_v1_sft_review.json`. These were not independent human judgments. Source extraction still has not been checked against rendered PDF pages.
+The fixed protocol is `protocols/book_assistant_v1_sft_protocol.json`. The assistant's review decisions are in `protocols/book_assistant_v1_sft_review.json`. These were not independent human judgments. Source extraction still has not been checked against rendered PDF pages.
 
 ```powershell
 # Original training invocation. Refuses to overwrite this completed run.

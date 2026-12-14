@@ -23,7 +23,7 @@ def main():
     completed=json.loads((OUT/'completed.json').read_text(encoding='utf8'))
     if len(results)!=32 or not completed['cpu_verified']:
         raise ValueError('Comparison generation is incomplete')
-    for field,path in [('protocol_sha256',Path('book_sources/comparison_16_protocol.json')),
+    for field,path in [('protocol_sha256',Path('protocols/comparison_16_protocol.json')),
                        ('prompts_sha256',OUT/'prompts.json'),('results_sha256',OUT/'results.json')]:
         if sha(path)!=review[field]: raise ValueError('Review inputs changed')
     models=frozen['protocol']['models']

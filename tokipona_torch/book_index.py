@@ -59,8 +59,10 @@ class FullBookIndex(EvidenceIndex):
     scope = 'full'
     source_limit = 5
 
-    def __init__(self, directory=ROOT/'book_sources', cache=CACHE):
-        catalog = json.loads((directory/'chat_catalog.json').read_text(encoding='utf8'))
+    def __init__(self, directory=ROOT/'book_sources', cache=CACHE, *, catalog_path=None):
+        if catalog_path is None:
+            catalog_path = directory.parent/'catalog/chat_catalog.json'
+        catalog = json.loads(catalog_path.read_text(encoding='utf8'))
         self.books, self.pdf_files, self.rows = {}, {}, []
         cache.mkdir(parents=True, exist_ok=True)
         for key, item in catalog.items():

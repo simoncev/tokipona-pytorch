@@ -8,7 +8,7 @@ from pathlib import Path
 
 def main():
     root=Path('data/book_assistant_v1/qa_pairs_v1')
-    ledger_path=Path('book_sources/book_assistant_v1_qa_boundary_review.json')
+    ledger_path=Path('protocols/book_assistant_v1_qa_boundary_review.json')
     ledger=json.loads(ledger_path.read_text(encoding='utf-8'))
     candidates={}
     for split in ('train','validation'):
