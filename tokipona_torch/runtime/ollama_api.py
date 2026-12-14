@@ -9,7 +9,7 @@ class LocalAPI:
     def __init__(self, host, timeout=300):
         parsed = urlparse(host)
         if (parsed.scheme != 'http' or parsed.hostname not in ('localhost', '127.0.0.1', '::1')
-                or parsed.username or parsed.password or parsed.path not in ('', '/')
+                or parsed.port == 0 or parsed.username is not None or parsed.password is not None or parsed.path not in ('', '/')
                 or parsed.query or parsed.fragment):
             raise ValueError('Use a local HTTP origin, e.g. http://localhost:11434')
         self.host = host.rstrip('/')

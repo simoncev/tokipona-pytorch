@@ -1,0 +1,7 @@
+[inference]
+backend = "torch"
+model_dir = "../models/tokipona-decoding-llms-v1"
+threads = 4
+
+[embeddings]
+backend = "off"

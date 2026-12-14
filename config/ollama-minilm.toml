@@ -1,0 +1,9 @@
+[inference]
+backend = "ollama"
+host = "http://localhost:11434"
+model = "tokipona-decoding-llms-v1:latest"
+threads = 4
+
+[embeddings]
+backend = "ollama"
+model = "all-minilm:22m"

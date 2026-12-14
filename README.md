@@ -16,6 +16,12 @@ For [Evidence](http://127.0.0.1:8766/), run `.\applications\research\evidence\st
 
 Book Chat and Book CLI now require a prepared [knowledge collection](doc/migration/03-collection.md). The default is `collections/books-v1`. For another directory use `-Collection` in Book Chat or `--collection` in Book CLI. See [runtime requirements](doc/migration/04-runtime.md) for model files and setup.
 
+[Phase 5 backend settings](doc/migration/05-backends.md) let you choose generation and embeddings independently. Book Chat still defaults to Ollama with optional MiniLM. Book CLI still defaults to PyTorch and BM25. To run Book Chat without Ollama, use the merged CPU model and lexical search.
+
+```powershell
+.\applications\end_user\book_chat\start.ps1 -Config .\config\torch-bm25.toml
+```
+
 The earlier [knowledge SFT v2](doc/knowledge_sft_v2.md) experiment used
 **1,500 closed-book candidates**, built as five prompt forms of 300 seed pairs,
 with a fresh adapter from the unchanged original instruction-tuned base. It has

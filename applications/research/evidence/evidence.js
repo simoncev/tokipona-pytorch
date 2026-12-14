@@ -27,6 +27,7 @@ async function initialize() {
     try {
         const config = await requestJson('/api/config');
         setupAnswerMode(config);
+        document.querySelector('.local').textContent = 'LOCAL ' + config.inference_backend.toUpperCase();
         for (const [id, title] of Object.entries(config.books).sort((a,b) => a[1].localeCompare(b[1]))) {
             element('book').add(new Option(title, id));
         }
@@ -43,12 +44,12 @@ async function initialize() {
             `${bookCount} books · ${config.sources} source passages`;
         element('scope').textContent = (config.retrieval || 'BM25') + ' · ' + config.index_scope;
         if (!config.models.length) {
-            throw new Error('No local Ollama models are installed.');
+            throw new Error('No local answer models are installed.');
         }
     } catch (error) {
         showError(error.message);
         element('submit').disabled = true;
-        element('collection').textContent = 'Ollama connection unavailable';
+        element('collection').textContent = 'Inference unavailable';
     }
 }
 

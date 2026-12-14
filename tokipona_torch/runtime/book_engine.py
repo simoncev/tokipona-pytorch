@@ -9,6 +9,7 @@ from uuid import uuid4
 
 from .book_catalog import DEFAULT_MODEL, index_greeting, is_hello
 from .ollama_api import LocalAPI
+from .inference import OllamaInference
 from .paths import RUNS
 from .search import normalized, terms
 
@@ -146,12 +147,14 @@ def contextual_answer(call, model, question, sources):
 
 
 class EvidenceClient:
-    def __init__(self,index,api=None,logs=RUNS/'evidence-client'):
+    def __init__(self,index,api=None,logs=RUNS/'evidence-client', *, backend=None):
         self.index=index
-        self.api=api or LocalAPI('http://localhost:11434',timeout=120)
+        self.backend = backend or OllamaInference(api or LocalAPI('http://localhost:11434', timeout=120))
         self.logs=Path(logs)
 
-    def ask(self,question,model=DEFAULT_MODEL,checker=None,book='',mode='quote'):
+    def ask(self,question,model=None,checker=None,book='',mode='quote'):
+        if model is None:
+            model = self.backend.model
         if not isinstance(question,str) or not 1<=len(question.strip())<=2000:
             raise ValueError('Enter a question of 1 to 2000 characters')
         if not isinstance(model,str) or not isinstance(checker or model,str):
@@ -161,18 +164,18 @@ class EvidenceClient:
         if mode not in ('quote','contextual','explain'):
             raise ValueError('Select quotation or contextual mode')
         question=question.strip(); checker=model if mode=='contextual' else checker or model
-        tags=self.api.call('/api/tags').get('models',[])
+        tags=self.backend.models()
         available={r['name']:r.get('digest') for r in tags}
         for name in (model,checker):
             if name not in available:
-                raise ValueError('Select an installed Ollama model')
+                raise ValueError('Select an available inference model')
         started=time.perf_counter()
         trace=[]
         catalog=is_hello(question)
         sources=[] if catalog else self.index.search(question,book,k=getattr(self.index,'source_limit',1))
         trace.append(dict(stage='catalog') if catalog else dict(stage='retrieve',sources=sources))
         result=dict(id=uuid4().hex,utc=datetime.now(timezone.utc).isoformat(),question=question,
-            model=model,checker=checker,mode=mode,model_digest=available[model],checker_digest=available[checker],
+            backend=self.backend.backend,model=model,checker=checker,mode=mode,model_digest=available[model],checker_digest=available[checker],
             index_scope=getattr(self.index,'scope','evaluation'),
             index_sha256=self.index.fingerprint,sources=sources,trace=trace,claims=[],
             status='excerpts_only',answer=('No cited explanation was generated. Review the passages below.'
@@ -181,10 +184,10 @@ class EvidenceClient:
         def call(stage,selected,system,user,schema):
             body=dict(model=selected,stream=False,keep_alive='5m',format=schema,
                 messages=[dict(role='system',content=system),dict(role='user',content=user)],
-                options=dict(temperature=0,seed=42,num_ctx=4096,num_predict=384,num_gpu=0,num_thread=4))
+                options=dict(temperature=0,seed=42,num_ctx=4096,num_predict=384,num_gpu=0,num_thread=self.backend.threads))
             event=dict(stage=stage,request=body)
             trace.append(event)
-            response=self.api.call('/api/chat',body)
+            response=self.backend.chat(body)
             event['response']=response
             if response.get('done') is not True or response.get('done_reason')=='length':
                 raise ValueError('Model output was incomplete')

@@ -11,7 +11,10 @@ import threading
 from urllib.parse import urlparse
 
 from tokipona_torch.runtime.book_engine import EvidenceClient
-from tokipona_torch.runtime.ollama_api import LocalAPI
+from tokipona_torch.runtime.embeddings import configure_search
+from tokipona_torch.runtime.inference import inference
+from tokipona_torch.runtime.settings import Settings, MINILM
+from .options import add_backends
 from tokipona_torch.runtime.book_catalog import DEFAULT_MODEL, PREVIOUS_MODEL
 
 from tokipona_torch.runtime.paths import RUNS
@@ -23,11 +26,11 @@ def web_parser(description, port):
     parser = argparse.ArgumentParser(description=description)
     parser.add_argument('--version', action='version', version=f'Tokipona {__version__}')
     parser.add_argument('--port', type=int, default=port)
-    parser.add_argument('--ollama', default='http://localhost:11434')
+    add_backends(parser)
     return parser
 
 
-def make_handler(client, files, role):
+def make_handler(client, files, role, *, custom_settings=False):
     busy=threading.Lock()
     class Handler(BaseHTTPRequestHandler):
         def send(self,status,value,kind='application/json; charset=utf-8'):
@@ -57,16 +60,32 @@ def make_handler(client, files, role):
                 return self.send(200, path.read_bytes(), 'application/pdf')
             if route=='/api/config':
                 try:
-                    models=client.api.call('/api/tags').get('models',[])
-                    names = {m['name'] for m in models}
-                    default = next((name for name in (DEFAULT_MODEL, PREVIOUS_MODEL, 'tokipona-ai-history-v1:latest', 'tokipona-math-foundation-v1:latest', 'tokipona-beyond-vibe-v1:latest') if name in names), DEFAULT_MODEL)
-                    full=getattr(client.index,'scope','evaluation')=='full'
-                    vectors=client.index.semantic
-                    building=full and vectors and vectors.done<len(vectors.parts)
-                    self.send(200,dict(version=__version__,application=role,models=[m['name'] for m in models if not m['name'].startswith(('all-minilm:', 'embeddinggemma:'))],default_model=default,
+                    names = [m['name'] for m in client.backend.models()]
+                    default = client.backend.model
+                    if default == DEFAULT_MODEL and default not in names:
+                        default = next((name for name in (PREVIOUS_MODEL, 'tokipona-ai-history-v1:latest',
+                            'tokipona-math-foundation-v1:latest', 'tokipona-beyond-vibe-v1:latest')
+                            if name in names), default)
+                    full = getattr(client.index, 'scope', 'evaluation') == 'full'
+                    vectors = client.index.semantic
+                    provider = vectors.provider if vectors else None
+                    label = 'MiniLM' if provider and provider.model == MINILM else getattr(provider, 'model', '')
+                    retrieval = 'BM25'
+                    if vectors:
+                        retrieval += ' + ' + label
+                        if full and vectors.done < len(vectors.parts):
+                            retrieval += ' reranking'
+                    models = [name for name in names if name == default or (
+                        not name.startswith(('all-minilm:', 'embeddinggemma:')) and
+                        name != getattr(provider, 'model', None))]
+                    self.send(200,dict(version=__version__, application=role, models=models, custom_settings=custom_settings,
+                        default_model=default, inference_backend=client.backend.backend,
+                        embedding_backend=provider.backend if provider else 'off',
+                        embedding_model=provider.model if provider else None,
+                        embedding_dimension=provider.dimension if provider else None,
                         scope='full' if full else 'evaluation', answer_modes=['quote','contextual'],
                         vector_progress=dict(done=vectors.done,total=len(vectors.parts),error=vectors.error) if full and vectors else None,
-                        retrieval='BM25 + MiniLM reranking' if building else 'BM25 + MiniLM' if vectors else 'BM25',
+                        retrieval=retrieval,
                         books=client.index.books,sources=len(client.index.rows),
                         collection=getattr(client.index,'collection',None),
                         index_scope='Full books · up to five passages. For reading only.' if full else 'Evaluation · training-referenced passages only.'))
@@ -103,7 +122,7 @@ def make_handler(client, files, role):
             if not busy.acquire(blocking=False):
                 return self.send(409,dict(error='A question is already running; wait for its result'))
             try:
-                result=client.ask(body.get('question'),body.get('model',DEFAULT_MODEL),
+                result=client.ask(body.get('question'),body.get('model'),
                                   body.get('checker'),body.get('book',''),body.get('mode','quote'))
                 if role == 'book_chat':
                     result = reading_response(result)
@@ -128,13 +147,20 @@ def reading_response(result):
 
 
 def serve(args, index, vectors, log_folder, files, role):
-    api = LocalAPI(args.ollama, timeout=120)
+    settings = Settings.load(args, web=True)
     try:
-        index.semantic = vectors(index, api)
-    except (ImportError, RuntimeError, OSError, ValueError, KeyError, StopIteration) as exc:
-        print(f'MiniLM unavailable, using BM25: {exc}', flush=True)
-    client = EvidenceClient(index, api, RUNS / log_folder)
-    handler = make_handler(client, files, role)
+        backend = inference(settings)
+        if settings.backend == 'ollama' and settings.model:
+            if settings.model not in {m['name'] for m in backend.models()}:
+                raise ValueError(f'Unavailable Ollama model: {settings.model}')
+        configure_search(index, settings, vectors)
+    except (ImportError, RuntimeError) as exc:
+        raise ValueError(str(exc)) from exc
+    client = EvidenceClient(index, logs=RUNS / log_folder, backend=backend)
+    custom = any(getattr(args, key) is not None for key in (
+        'config', 'backend', 'model', 'host', 'model_dir', 'threads',
+        'embeddings', 'embedding_host', 'embedding_model'))
+    handler = make_handler(client, files, role, custom_settings=custom)
     with ThreadingHTTPServer(('127.0.0.1', args.port), handler) as server:
         print(f'{role}: http://127.0.0.1:{server.server_port} ({len(index.rows)} sources)', flush=True)
         try:

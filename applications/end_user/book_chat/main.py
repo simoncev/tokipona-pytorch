@@ -2,7 +2,7 @@
 from pathlib import Path
 
 from applications.shared.web import ANSWERS, serve, web_parser
-from tokipona_torch.runtime.paths import FULL_CACHE
+from tokipona_torch.runtime.embeddings import full_vectors as vectors
 from tokipona_torch.runtime.collection import reading_index
 
 ASSETS = Path(__file__).resolve().parent
@@ -12,11 +12,6 @@ FILES = {
     '/chat.js': ASSETS / 'chat.js',
     '/answers.js': ANSWERS,
 }
-
-
-def vectors(index, api):
-    from tokipona_torch.runtime.semantic_index import FullBookVectors
-    return FullBookVectors(index, api, FULL_CACHE / 'vectors')
 
 
 def launch(args, files=FILES, role='book_chat'):

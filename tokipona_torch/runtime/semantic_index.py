@@ -1,4 +1,4 @@
-"""Local MiniLM retrieval over approved source text only."""
+"""Cached semantic retrieval over source passages."""
 import hashlib
 import os
 import tempfile
@@ -6,7 +6,8 @@ from pathlib import Path
 
 import numpy as np
 
-MODEL = 'all-minilm:22m'
+from .embeddings import OllamaEmbeddings
+from .settings import MINILM as MODEL
 
 
 def windows(text):
@@ -22,12 +23,14 @@ def windows(text):
 
 
 class SemanticIndex:
+    def bind(self, provider):
+        # Compatibility with 0.1 scripts passing an Ollama transport.
+        self.provider = provider if hasattr(provider, 'encode') else OllamaEmbeddings(provider)
+        self.digest = self.provider.digest
+        self.dimension = self.provider.dimension
+
     def __init__(self, index, api, directory):
-        self.api = api
-        tags = api.call('/api/tags')['models']
-        self.digest = next((m['digest'] for m in tags if m['name'] == MODEL), None)
-        if not self.digest:
-            raise RuntimeError('Install all-minilm:22m with ollama pull all-minilm:22m')
+        self.bind(api)
         parts = []
         self.offsets = []
         for row in index.rows:
@@ -35,7 +38,7 @@ class SemanticIndex:
             for start, end in windows(row['text']):
                 parts.append((start, row['text'][start:end]))
         self.starts = [start for start, _ in parts]
-        key = hashlib.sha256(f'v1:{index.fingerprint}:{self.digest}'.encode()).hexdigest()
+        key = hashlib.sha256(f'v1:{index.fingerprint}:{self.provider.cache_id}'.encode()).hexdigest()
         directory = Path(directory)
         directory.mkdir(parents=True, exist_ok=True)
         path = directory / (key + '.npy')
@@ -49,26 +52,23 @@ class SemanticIndex:
         for i in range(0, len(parts), 24):
             batches.append(self.embed([text for _, text in parts[i:i+24]]))
             if i % 240 == 0:
-                print(f'MiniLM: {i}/{len(parts)} windows', flush=True)
+                print(f'{self.provider.model}: {i}/{len(parts)} windows', flush=True)
         self.vectors = np.concatenate(batches)
         with tempfile.NamedTemporaryFile(dir=directory, delete=False) as tmp:
             np.save(tmp, self.vectors, allow_pickle=False)
         os.replace(tmp.name, path)
 
-    @staticmethod
-    def validate(data, size):
+    def validate(self, data, size):
         vectors = np.asarray(data, dtype=np.float32)
-        if vectors.shape != (size, 384) or not np.isfinite(vectors).all():
-            raise ValueError('Invalid MiniLM embeddings')
+        if vectors.shape != (size, self.dimension) or not np.isfinite(vectors).all():
+            raise ValueError('Invalid embeddings')
         lengths = np.linalg.norm(vectors, axis=1, keepdims=True)
         if np.any(lengths == 0):
             raise ValueError('Empty embedding')
         return vectors / lengths
 
     def embed(self, texts):
-        data = self.api.call('/api/embed', dict(model=MODEL, input=texts,
-            options=dict(num_gpu=0, num_thread=4, num_ctx=512), truncate=True))
-        return self.validate(data['embeddings'], len(texts))
+        return self.validate(self.provider.encode(texts), len(texts))
 
     def search(self, question):
         scores = self.vectors @ self.embed([question])[0]
@@ -78,25 +78,26 @@ class SemanticIndex:
 
 class FullBookVectors(SemanticIndex):
     """Persist each batch separately so an interrupted build resumes locally."""
-    def __init__(self, index, api, directory):
+    def __init__(self, index, api, directory, *, background=True):
         import threading
-        self.api = api
-        self.digest = next(m['digest'] for m in api.call('/api/tags')['models'] if m['name']==MODEL)
-        key = hashlib.sha256(f'full-v1:{index.fingerprint}:{self.digest}'.encode()).hexdigest()
+        self.bind(api)
+        key = hashlib.sha256(f'full-v1:{index.fingerprint}:{self.provider.cache_id}'.encode()).hexdigest()
         self.folder = Path(directory)/key
-        self.folder.mkdir(parents=True, exist_ok=True)
+
         self.parts, self.starts, self.offsets = [], [], []
         for row in index.rows:
             self.offsets.append(len(self.parts))
             for a,b in windows(row['text']):
                 self.parts.append(row['text'][a:b])
                 self.starts.append(a)
-        self.vectors = np.zeros((len(self.parts),384), dtype=np.float32)
         self.done = 0
         self.error = ''
         self.lock = threading.Lock()
         self.pending = {}
-        threading.Thread(target=self.build, daemon=True).start()
+        if background:
+            self.folder.mkdir(parents=True, exist_ok=True)
+            self.vectors = np.zeros((len(self.parts), self.dimension), dtype=np.float32)
+            threading.Thread(target=self.build, daemon=True).start()
 
     def build(self):
         try:
@@ -116,7 +117,7 @@ class FullBookVectors(SemanticIndex):
                     for j in range(i,self.done):
                         self.pending.pop(j,None)
                 if self.done == len(self.parts):
-                    print(f'Full book vectors ready: {self.done}/{len(self.parts)}. BM25 + MiniLM search active.', flush=True)
+                    print(f'Full book vectors ready: {self.done}/{len(self.parts)}. BM25 + {self.provider.model} search active.', flush=True)
                 elif self.done % 1200 == 0:
                     print('Full book vectors',self.done,len(self.parts),flush=True)
         except Exception as exc:

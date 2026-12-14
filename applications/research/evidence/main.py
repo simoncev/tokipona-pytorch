@@ -24,4 +24,8 @@ def launch(args, files=FILES, role='evidence'):
 
 
 if __name__ == '__main__':
-    launch(web_parser(__doc__, 8766).parse_args())
+    parser = web_parser(__doc__, 8766)
+    try:
+        launch(parser.parse_args())
+    except (OSError, ValueError) as exc:
+        parser.error(str(exc))

@@ -147,7 +147,7 @@ async function start() {
     setupAnswerMode(config);
     chatModel = config.default_model;
     if (!config.models.includes(chatModel)) {
-        throw new Error(`Ollama model ${chatModel} is unavailable.`);
+        throw new Error(`Answer model ${chatModel} is unavailable.`);
     }
     const entries = Object.entries(config.books).sort((a,b) => a[1].localeCompare(b[1]));
     for (const [id, title] of entries) book.add(new Option(title, id));
@@ -174,4 +174,3 @@ async function start() {
     busy(false);
 }
 start().catch(error => { summaryLine.textContent = String(error); });
-

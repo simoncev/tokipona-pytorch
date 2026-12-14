@@ -72,7 +72,7 @@ class PassageIndex:
                 else:
                     matches = self.semantic.search(question)
             except (RuntimeError, OSError, ValueError, KeyError) as exc:
-                print(f'MiniLM unavailable, using BM25: {exc}', flush=True)
+                print(f'Embeddings unavailable, using BM25: {exc}', flush=True)
         for i,score,row,exact in lexical_rows:
             if matches is not None and matches[i][0] is None:
                 continue

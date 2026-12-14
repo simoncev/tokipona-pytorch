@@ -1,7 +1,8 @@
 param([ValidateSet("full", "evaluation")][string]$Scope = "full", [string]$Route = "/chat", [switch]$Build,
       [ValidateSet("legacy", "book_chat", "evidence")][string]$Application = "legacy",
-      [string]$Collection)
+      [string]$Collection, [string]$BackendConfig)
 $ErrorActionPreference = "Stop"
+if ($BackendConfig) { $BackendConfig = (Resolve-Path -LiteralPath $BackendConfig).Path }
 if (!$Collection -and ($Application -eq "book_chat" -or ($Application -eq "legacy" -and $Scope -eq "full"))) {
     $Collection = Join-Path $PSScriptRoot "..\collections\books-v1"
 }
@@ -38,6 +39,9 @@ try {
         if ($_.Exception.Response) { throw }
     }
     if ($config) {
+        if ($BackendConfig -or $config.custom_settings) {
+            throw "Stop the server on port $port before changing or reloading backend settings."
+        }
         if ($config.application -ne $Application) {
             throw "Another application is running on port $port. Stop it before starting $Application."
         }
@@ -57,6 +61,7 @@ try {
     }
     Write-Host "The application will be available at $base$Route"
     $options = @("--port", $port)
+    if ($BackendConfig) { $options += @("--config", $BackendConfig) }
     if ($Collection) { $options += @("--collection", $Collection) }
     if ($Application -eq "legacy") { $options += @("--scope", $Scope) }
     .\.venv\Scripts\python.exe -m $entry @options
