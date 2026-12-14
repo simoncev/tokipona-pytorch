@@ -6,7 +6,9 @@ Start with the [application guide](doc/migration/02-applications.md) for the cur
 
 The [30-book training series](doc/incremental_training_lineage.md) ended with Irena Cronin’s *Decoding Large Language Models*. The final Ollama model is **`tokipona-decoding-llms-v1:latest`**. Book Chat searches all 30 books. Evaluation searches only source passages referenced by the training examples.
 
-With local Ollama running, start [Book Chat](http://127.0.0.1:3000/chat) from PowerShell.
+For a separate Windows installation, follow the [reader distribution guide](doc/migration/06-distribution.md). The packaged reader includes its own Python runtime, CPU model and collection. It defaults to offline BM25 search.
+
+For development with local Ollama running, start [Book Chat](http://127.0.0.1:3000/chat) from PowerShell.
 
 ```powershell
 .\applications\end_user\book_chat\start.ps1

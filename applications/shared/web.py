@@ -163,6 +163,10 @@ def serve(args, index, vectors, log_folder, files, role):
     handler = make_handler(client, files, role, custom_settings=custom)
     with ThreadingHTTPServer(('127.0.0.1', args.port), handler) as server:
         print(f'{role}: http://127.0.0.1:{server.server_port} ({len(index.rows)} sources)', flush=True)
+        if getattr(args, 'open_browser', False):
+            import webbrowser
+            threading.Thread(target=webbrowser.open,
+                             args=(f'http://127.0.0.1:{server.server_port}/chat',), daemon=True).start()
         try:
             server.serve_forever()
         except KeyboardInterrupt:

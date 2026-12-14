@@ -15,9 +15,10 @@ READING = 'applications.end_user'
 RESEARCH = 'applications.research'
 COMMON = 'applications.shared'
 APP_BASE = {'applications', COMMON, RUNTIME, SHARED, PACKAGE}
-PROJECT_ROOTS = {PACKAGE, 'applications', 'scripts', 'tests', 'tools'}
+PROJECT_ROOTS = {PACKAGE, 'applications', 'scripts', 'tests', 'tools', 'distribution'}
 ALLOWED = {
     SHARED: {SHARED},
+    'distribution': {'distribution', SHARED, PACKAGE},
     TRAINING: {TRAINING, SHARED},
     RUNTIME: {RUNTIME, SHARED},
     'applications': set(),
@@ -104,7 +105,7 @@ def violations(files):
 class ArchitectureTests(unittest.TestCase):
     def test_repository_imports(self):
         files = {str(path.relative_to(ROOT)): path.read_bytes()
-                 for folder in (PACKAGE, 'applications')
+                 for folder in (PACKAGE, 'applications', 'distribution')
                  for path in (ROOT / folder).rglob('*.py')}
         for folder in ('training', 'runtime', 'shared'):
             self.assertIn(str(Path(PACKAGE, folder, '__init__.py')), files)
@@ -144,7 +145,11 @@ class ArchitectureTests(unittest.TestCase):
                       'tokipona_torch.training.pilot', errors)
 
     def test_forbidden_directions(self):
+        for target in (TRAINING, RUNTIME, RESEARCH, READING, 'scripts.build_collection'):
+            with self.subTest(target=target):
+                self.assertTrue(violations({'distribution/build.py': f'import {target}'}))
         for folder, target in (
+            ('runtime', 'distribution.build'), ('training', 'distribution.install'),
             ('training', RUNTIME), ('runtime', TRAINING),
             ('shared', TRAINING), ('shared', RUNTIME),
             ('shared', 'applications.server'), ('runtime', 'scripts.prepare'),

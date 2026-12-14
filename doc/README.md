@@ -10,6 +10,7 @@ Start with the [0.1 release handbook](0.1/README.md) for the current model and a
 - [Phase 3 — Portable knowledge collections](migration/03-collection.md)
 - [Phase 4 — Independent runtime](migration/04-runtime.md)
 - [Phase 5 - Inference and embedding backends](migration/05-backends.md)
+- [Phase 6 - Windows reader distribution and installer](migration/06-distribution.md)
 
 ## Version 0.1
 
