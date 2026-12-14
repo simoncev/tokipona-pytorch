@@ -3,15 +3,15 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from tokipona_torch.evidence_client import ROOT, EvidenceIndex, LocalAPI, load_rows
+from tokipona_torch.book_engine import ROOT, EvidenceIndex, LocalAPI, load_rows, latest_book_datasets
 from tokipona_torch.semantic_index import SemanticIndex
 
 
 def main():
     index = EvidenceIndex()
     known = {row['id'] for row in index.rows}
-    questions = [r for path in sorted((ROOT/'data').glob('*_sft_v1/validation_paraphrases.jsonl'))
-                 for r in load_rows(path) if r.get('group_id') in known]
+    questions = [r for folder in latest_book_datasets(ROOT/'data')
+                 for r in load_rows(folder/'validation_paraphrases.jsonl') if r.get('group_id') in known]
     if not questions:
         raise ValueError('No matching reserved paraphrases')
     api = LocalAPI('http://127.0.0.1:11434', timeout=120)

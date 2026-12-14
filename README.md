@@ -1,14 +1,16 @@
 # Tokipona on PyTorch
 
-The new [Book Evidence browser client](docs/evidence_client.md) retrieves selected passages from all eight books, uses bounded answer/review prompts, and shows citations and request traces. Exact source wording is the default; generated explanations remain experimental.
+For each new book, check the [incremental training lineage](docs/incremental_training_lineage.md) for the latest verified parent adapter. Update the record after training and deployment. Several different models share the `v1` suffix.
+
+[Book Chat and Evidence](docs/evidence_client.md) share a local Python server. Start it from PowerShell with Ollama running.
 
 ```powershell
-.\.venv\Scripts\python.exe -m tokipona_torch.evidence_web
+.\.venv\Scripts\python.exe -m tokipona_torch.book_server --port 3000
 ```
 
-Open http://127.0.0.1:8765 while the server is running.
+Open [Book Chat](http://127.0.0.1:3000/chat) or [Evidence](http://127.0.0.1:3000/). The PowerShell launcher `.\start-book-chat.ps1` also rebuilds the TypeScript client.
 
-The next authorized experiment is [knowledge SFT v2](docs/knowledge_sft_v2.md):
+The earlier [knowledge SFT v2](docs/knowledge_sft_v2.md) experiment used
 **1,500 closed-book candidates**, built as five prompt forms of 300 seed pairs,
 with a fresh adapter from the unchanged original instruction-tuned base. It has
 separate checks for recall of training facts and transfer to unseen interviews.
@@ -41,8 +43,8 @@ The goal is to turn an English PDF into traceable instruction/answer examples, t
 **Completed:** one CPU supervised epoch over **742 examples from all 33 training interviews**, with 94 separate validation examples. The adapter, merged model, and local Ollama model **`tokipona-book-v1` (Q8_0, about 386 MB)** are saved and verified. Final-test interviews remain reserved. Validation response loss fell from 0.482553 to 0.152802, but the strict generation-review pass counts did not improve and missing-evidence failures persist. See the [verified result and limitations](docs/full_book_run_result.md), [scope and commands](docs/full_book_training_and_chat.md), and `notebooks/05_full_book_results.ipynb`.
 
 ```powershell
-.\.venv\Scripts\python.exe -m tokipona_torch.book_chat
-.\.venv\Scripts\python.exe -m tokipona_torch.book_chat --backend ollama
+.\.venv\Scripts\python.exe -m tokipona_torch.book_chat_cli
+.\.venv\Scripts\python.exe -m tokipona_torch.book_chat_cli --backend ollama
 ollama run tokipona-book-v1
 ```
 
@@ -55,8 +57,8 @@ ollama run tokipona-base-v1
 ollama run tokipona-book-v1
 
 # Compare with the same automatic book retrieval:
-.\.venv\Scripts\python.exe -m tokipona_torch.book_chat --backend ollama --model tokipona-base-v1
-.\.venv\Scripts\python.exe -m tokipona_torch.book_chat --backend ollama --model tokipona-book-v1
+.\.venv\Scripts\python.exe -m tokipona_torch.book_chat_cli --backend ollama --model tokipona-base-v1
+.\.venv\Scripts\python.exe -m tokipona_torch.book_chat_cli --backend ollama --model tokipona-book-v1
 ```
 
 Use the same question and excerpt for both models. Matching configuration checks and a two-prompt smoke comparison are saved in `runs/base-vs-book-ollama-001/comparison.json`. This baseline is the original instruction-tuned model, not the separate non-instruct SmolLM2 checkpoint. Both models are registered locally; neither was pushed to a public registry.

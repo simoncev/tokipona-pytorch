@@ -1,0 +1,145 @@
+1.5|Why does the range of training text matter?|A mix of domains, languages and styles exposes the model to different patterns and helps it handle a wider range of inputs.
+1.6|Why curate a large text corpus before training?|Filtering unreliable, duplicate and irrelevant material reduces the influence of noise and repeated examples on the learned distribution.
+1.9|What is tokenization?|Tokenization divides text into units such as words, subwords or characters that a language model can encode and process.
+1.10|How does a tokenizer turn text into model input?|It segments the text according to its vocabulary and rules, then maps each token to a numerical identifier.
+1.12|Why can a rare word use several tokens?|A tokenizer may lack a whole-word entry and represent the word as a sequence of familiar pieces. That uses more context positions.
+1.14|What makes the Transformer useful for language modeling?|Attention connects tokens across a sequence and permits parallel processing of positions during training.
+1.15|How does self-attention use context?|A query at one position is compared with keys at allowed positions. The resulting weights determine how their value vectors are combined.
+1.17|Why use several attention heads?|Each head learns separate projections and can focus on different relationships among tokens. The model combines the heads' outputs.
+1.18|What does a position-wise feed-forward layer do?|It applies the same learned nonlinear transformation independently to the representation at each token position.
+1.19|Why use layer normalization in a Transformer?|It normalizes features within a representation and applies learned scaling and shifting, helping stabilize training.
+1.20|What is a token embedding?|It is a learned vector associated with a token ID. The model operates on these vectors to build contextual representations.
+1.25|What role do decoder blocks play in generation?|They transform representations of the available prefix through attention and feed-forward layers so the model can predict the next token.
+1.30|What are a language model's parameters?|They are learned numerical values such as weights and biases that determine how inputs are transformed into predictions.
+2.4|How does a language model represent alternatives for the next token?|It estimates a conditional probability distribution over its vocabulary given the preceding context.
+2.6|Why can the same word lead to different predictions?|Surrounding tokens change the contextual representation and therefore change the probabilities assigned to possible continuations.
+2.8|How can feedback improve later model behavior?|Feedback can identify errors or preferred responses and guide subsequent training or adjustments to the system.
+2.10|Why is a plausible continuation sometimes wrong?|A model learns patterns in text. Ambiguous context and gaps in training data can make an incorrect continuation appear probable.
+2.12|Where can errors in generated answers originate?|Inaccurate examples, biased data and misinterpretation of a prompt can all influence the generated answer.
+2.16|What happens to a prompt before a neural network processes it?|The text is tokenized, converted to identifiers and represented as numerical vectors that carry token and position information.
+2.18|How does decoding affect the answer a model generates?|The decoding rule selects tokens from predicted scores. Choosing the highest score tends to be predictable, while sampling allows more variation.
+2.22|What does autoregressive prediction mean?|The model predicts one token using the available prefix, appends it to that prefix and repeats the process.
+2.23|When does an LLM stop generating?|Generation can end when a designated end token or stop sequence appears, or when the configured length limit is reached.
+2.24|How can an early mistake affect subsequent tokens?|The generated prefix becomes input to later predictions, so an early error can steer the rest of the response off course.
+2.27|What does detokenization do?|It converts generated token identifiers back into text, joining pieces according to the tokenizer's decoding rules.
+3.4|How should a training corpus be selected?|Collect relevant examples from varied sources that represent the intended language, tasks and users.
+3.5|What does data cleaning remove from a training corpus?|Cleaning can remove duplicate passages, corrupt records, irrelevant markup and other noise that would distort learning.
+3.7|Why annotate examples for supervised learning?|Annotations specify the desired labels or outputs so training can compare predictions with a target.
+3.8|What is the purpose of text data augmentation?|It creates varied examples from existing data to broaden coverage while preserving the meaning or label needed for the task.
+3.10|Why hold out a validation set?|It estimates performance on examples excluded from weight updates and helps guide model selection and hyperparameter choices.
+3.12|Why balance examples across categories?|A dominant category can overwhelm training and hide errors on smaller groups. Balanced sampling or weighting can improve coverage.
+3.13|Why standardize the format of training examples?|Consistent fields and encodings let preprocessing and training code interpret every example in the intended way.
+3.15|How does available memory affect training configuration?|Memory must accommodate weights, activations, gradients and optimizer state. Larger batches and longer sequences generally increase the requirement.
+3.17|How does an ML framework support neural network training?|It provides tensor operations, automatic differentiation and optimization routines that implement the forward pass and parameter updates.
+3.19|Why version training code and configurations?|Versioning preserves the changes behind a result and makes it easier to reproduce an experiment or investigate a regression.
+3.20|What should an experiment tracker record?|Record the data version, model, hyperparameters, metrics and saved artifacts so that runs can be compared and reproduced.
+3.25|How should hyperparameters be tuned?|Try candidate settings such as learning rates and batch sizes, then compare them consistently on validation data.
+4.4|What is transfer learning in NLP?|It reuses knowledge learned on an earlier task or large corpus as the starting point for a related target task.
+4.5|Why can pretraining reduce the data needed for a new task?|The starting model has already learned general language patterns, leaving fewer task-specific behaviors to learn from labeled examples.
+4.6|What matters when choosing a pretrained model to adapt?|Consider the match between its pretraining domain and the target task, the available data and the resources required to adapt it.
+4.7|Why can transfer learning hurt performance?|A poor match between source and target data can transfer unhelpful patterns. Excessive adaptation can also weaken earlier capabilities.
+4.9|How is a pretrained model fine-tuned?|Continue training on examples selected for the target task, updating some or all trainable parameters to improve the desired behavior.
+4.18|What is curriculum learning?|It organizes training examples or tasks into a progression, often starting with simpler cases and moving toward harder ones.
+4.20|Why does example order matter in a training curriculum?|Skills learned on simpler examples can prepare the model for later examples requiring several of those skills together.
+4.21|What does pacing control in curriculum learning?|It determines how quickly new or more difficult material is introduced as training progresses.
+4.27|Which signals help monitor a training curriculum?|Track learning curves, validation performance and errors at different difficulty levels to tell when the current material has been learned.
+4.28|How can a curriculum adapt to model performance?|Use feedback from evaluation to adjust the difficulty, order or frequency of examples, revisiting areas where performance remains weak.
+4.33|Why balance breadth and depth during adaptation?|Broad examples support generalization while concentrated practice develops specialized skills. Excessive emphasis on either can leave important gaps.
+5.4|How does LoRA reduce the number of trainable parameters?|LoRA freezes the original weight matrix and learns a low-rank update represented by two smaller matrices.
+5.5|What is parameter-efficient fine-tuning?|PEFT adapts a pretrained model by training a small subset of parameters or added modules, reducing gradient and optimizer memory requirements.
+5.6|Why does PPO constrain policy updates?|It limits how far a policy moves in an update so that improving a reward does not cause abrupt changes in behavior.
+5.7|How does direct preference optimization use feedback?|DPO trains on preferred and rejected responses to the same prompt, favoring the preferred response relative to a reference model without a separate reward-model training stage.
+5.8|How do LoRA and preference optimization address different aspects of fine-tuning?|LoRA controls which parameters change. Preference methods such as DPO specify how feedback guides the updates.
+5.10|Why consider computational efficiency when adapting an LLM?|The training budget, memory available and response-time requirements constrain which model and adaptation method can be used.
+5.11|What does domain adaptation teach a language model?|Targeted examples expose it to specialized terminology, conventions and task patterns in the intended field.
+5.13|What counts as noisy language input?|Misspellings, inconsistent formatting, transcription errors and irrelevant text can obscure the intended meaning of an input.
+5.14|How can an NLP system become more robust to noisy text?|Use representative noisy examples during training, normalize common input problems and evaluate on realistic variations.
+5.23|Why can multilingual performance vary across languages?|Languages differ in data availability, writing systems and grammar, so a shared model may learn some languages much better than others.
+5.31|How can fine-tuning introduce unfair behavior?|Unbalanced examples or biased labels can reinforce unequal patterns in the base model. Evaluate results separately across affected groups.
+6.4|Which numerical measures can help evaluate a language model?|Choose metrics suited to the task, such as perplexity for token prediction or precision, recall and F1 for classification.
+6.5|What can human reviewers assess beyond numerical scores?|Reviewers can judge whether an answer is relevant, coherent, clear and appropriate for its intended context.
+6.7|What should an LLM test case specify?|Describe the input, intended behavior and criteria for judging the result. Include routine requests and difficult edge cases.
+6.8|Why evaluate models on the same benchmark?|Shared tasks, inputs and scoring procedures make performance comparisons more meaningful.
+6.9|What is the purpose of an automated evaluation suite?|It repeats a defined set of checks consistently across model or software changes and flags unexpected results.
+6.11|How can continuous integration support language model evaluation?|Run automated tests when code or model artifacts change so problems are detected before release.
+6.13|What does a stress test reveal about a model service?|It measures how latency, throughput and failures change under heavy traffic or demanding inputs.
+6.14|How does A/B testing compare two model versions?|Assign comparable user groups to different versions and compare outcomes on predefined measures over the same period.
+6.15|What does regression testing check after fine-tuning?|It checks whether previously working behavior has deteriorated while the model learned the new task.
+6.21|Why retain human review in an evaluation pipeline?|People can identify misleading, inappropriate or ambiguous answers that automatic metrics may miss and provide feedback for improvement.
+7.4|How should a team select a production language model?|Compare task quality, response time, memory needs and operating costs under realistic workloads.
+7.6|What does API-based model integration provide?|An application sends inputs to a service and receives predictions through a defined interface, keeping inference separate from application code.
+7.7|Why embed a model directly in an application?|Local inference can reduce network dependence and keep inputs on the device, provided the device has enough computing resources.
+7.10|Why pin software dependencies for deployment?|Compatible versions of libraries and runtimes help reproduce tested behavior and prevent unexpected changes between environments.
+7.12|How does a data pipeline connect to a deployed model?|It collects inputs, validates and transforms them into the expected format, then routes model results to downstream systems.
+7.19|How can a model service scale with demand?|Add capacity to individual machines or distribute requests across multiple replicas, then monitor performance as demand changes.
+7.22|Why choose on-premises inference?|Local infrastructure gives an organization greater control over its data and hardware while making it responsible for maintenance and capacity.
+7.23|What is a hybrid deployment?|It combines local and cloud resources, allowing workloads to be placed according to sensitivity, capacity and cost.
+7.25|How does load balancing help model serving?|It distributes requests among available workers to reduce overload and improve response times and availability.
+7.26|Why monitor resource allocation during inference?|Tracking memory and compute usage helps detect bottlenecks and adjust capacity before requests begin to fail.
+8.3|Why assess compatibility before integrating an LLM?|Check whether the existing infrastructure, software interfaces and data formats can support the model's requirements.
+8.5|Which resource limits can constrain model integration?|Processing capacity, memory and storage determine the model sizes and workloads the system can handle.
+8.9|Why transform data before passing it to a model?|Source records may need normalization, restructuring or tokenization to match the model's expected input.
+8.14|How do APIs simplify integration across languages?|A common request and response contract lets components written in different languages exchange data without sharing an implementation.
+8.16|Where can Django fit into an LLM application?|Django can handle web requests, manage application data and send model inputs to an inference service.
+8.17|How can Spring support an LLM in a Java application?|Spring can expose endpoints and manage service components that connect business logic to a model API.
+8.18|What can middleware do between an existing system and an LLM?|It can translate message formats, coordinate requests and adapt model responses to the receiving application's interface.
+8.26|Why introduce an LLM into a workflow incrementally?|A limited rollout lets the team observe errors and user feedback before extending the integration to other tasks.
+8.27|Why isolate inference in a microservice?|The inference component can be deployed, updated and scaled separately from the applications that call it.
+8.29|How does feedback help after integration?|Monitoring failures and user reactions reveals where the system needs changes to prompts, data handling or model behavior.
+9.3|What is model quantization?|Quantization represents numerical values such as weights with fewer bits, reducing storage and potentially lowering inference costs.
+9.4|How does weight precision affect model size?|With the same parameter count, fewer bits per weight reduce storage. Scale factors and other metadata add some overhead.
+9.5|When can quantization accelerate inference?|Lower precision can reduce memory traffic and speed arithmetic when the runtime and hardware support efficient low-precision operations.
+9.7|Why check hardware compatibility before quantizing?|A device or runtime may lack efficient support for a chosen format, reducing the expected speed benefit.
+9.9|What trade-off should be measured after quantization?|Compare memory use and speed with task quality because lower numerical precision can change the model's predictions.
+9.10|What does neural network pruning remove?|Pruning removes or disables parameters or structures judged to contribute relatively little to model performance.
+9.13|What is sparsity in a pruned network?|It is the proportion of weights that are zero or absent. Efficient storage or execution may require specialized support.
+9.16|How does structured pruning differ from unstructured pruning?|Structured pruning removes whole groups such as channels or heads. Unstructured pruning removes individual weights.
+9.18|Why fine-tune after pruning?|Further training allows the remaining parameters to compensate for removed connections and recover some lost accuracy.
+9.20|What roles do teacher and student models play in distillation?|The teacher supplies target predictions or representations that guide a smaller student toward similar behavior.
+10.4|Which operations benefit from tensor cores?|Tensor cores accelerate matrix multiply-and-accumulate operations used extensively in neural network computation.
+10.5|Why does memory hierarchy matter for GPU performance?|Keeping frequently reused data in faster nearby memory reduces time spent moving it from slower storage.
+10.6|How does asynchronous execution improve hardware use?|Independent computation and data transfers can overlap so processing units spend less time waiting.
+10.7|Why consider an FPGA for inference?|Its reconfigurable hardware can implement specialized data paths and be reprogrammed as workload requirements change.
+10.9|What is the trade-off in using an ASIC?|A chip built for a particular workload can be fast and energy efficient, but is less flexible when algorithms change.
+10.10|What inspires neuromorphic computing?|It draws on biological neural systems, including event-driven processing, to explore more energy-efficient computation.
+10.14|Why optimize data representation as well as computation?|Compact representations reduce memory requirements and can lower the amount of data transferred during processing.
+10.16|How can distillation make inference cheaper?|A smaller model learns to approximate the larger model's behavior and can require less computation per request.
+10.21|What should guide a model serving choice?|Compare expected traffic, response-time requirements, hardware availability and the cost of maintaining the service.
+11.7|Why consider continual learning after deployment?|New examples can help a model adapt to changes in language and tasks, provided earlier capabilities are monitored.
+11.10|Why evaluate a model update before release?|An update can improve one behavior while degrading another. Repeat relevant performance and regression checks before rollout.
+11.14|How can training data affect bias in model responses?|Uneven representation and stereotypes in the corpus can be reflected or amplified in generated text.
+11.19|Which ethical issues should be considered in LLM applications?|Consider fairness, privacy, transparency and responsibility for how generated outputs affect people.
+11.20|How does transparency help users assess an LLM?|Explaining the model's purpose, limitations and role in a workflow helps users judge when its outputs need review.
+11.21|What does accountability mean for an LLM deployment?|Assign responsibility for decisions, provide ways to report problems and establish procedures for reviewing and correcting errors.
+11.23|Why repeat ethical evaluations after launch?|New users, changing inputs and model updates can introduce issues that were absent from initial testing.
+11.26|How can a team respond to evidence of bias?|Investigate the affected examples, improve representation in the data and reassess outcomes across groups after the changes.
+12.7|Why connect a customer service model to existing systems?|Integration lets the assistant use relevant customer and support information within the established service workflow.
+12.8|What can historical customer conversations contribute to model training?|They provide examples of common requests, domain terminology and the responses expected by the service team.
+12.9|How can a customer service team measure the benefit of an LLM?|Compare response times, customer satisfaction and operating costs with their earlier levels.
+12.10|Why provide escalation from an automated customer service assistant?|Complex or unusual requests may require human judgment and context that the model cannot reliably supply.
+12.17|How can a language model personalize marketing content?|It can adapt a draft's wording, emphasis and tone to the interests of a particular audience segment.
+12.18|How can an LLM support search-oriented content creation?|It can suggest relevant terms and draft material addressing common queries while editors check accuracy and usefulness.
+12.23|Which outcomes help assess a search optimization campaign?|Track changes in search rankings, organic traffic and engagement against a baseline.
+12.36|How can language models help with document analysis?|They can extract important information, summarize long passages and highlight material for a reviewer to inspect.
+13.7|Why can open source tools lower initial costs?|They can reduce licensing fees while leaving compute, integration and maintenance expenses to the adopting team.
+13.8|How can an open source community support developers?|Contributors share examples, identify problems, propose fixes and maintain documentation that other users can reuse.
+13.9|What does access to source code make possible?|Developers can inspect implementation details, investigate unexpected behavior and assess whether a tool meets their needs.
+13.10|Why might a team customize an open source framework?|It can adapt components and interfaces to domain requirements or an existing software stack.
+13.12|How can open source software reduce vendor dependence?|Access to the implementation gives a team more freedom to maintain, modify or move the software independently.
+13.15|What resources can a self-managed open source stack require?|The organization may need engineers, infrastructure and ongoing maintenance to operate and update the stack.
+13.21|What support advantage may a commercial tool provide?|A vendor may offer dedicated technical assistance, documentation and agreed service levels.
+13.25|Which costs should be considered for proprietary tools?|Include licensing, subscriptions, usage charges and costs of integration or future expansion.
+13.27|How should a team compare open source and commercial tools?|Compare total cost, customization needs, available expertise, support and compatibility with the intended use.
+14.4|What improvement in context handling did Cronin anticipate?|She anticipated models that could maintain context more effectively across long interactions and interpret subtle relationships in language.
+14.5|What did the book anticipate about multimodal models?|Cronin expected future systems to combine information from different forms of input such as text, images and audio.
+14.6|How might future models personalize interactions in Cronin's account?|They might adapt responses to the user's preferences and prior interactions while respecting privacy.
+14.7|Why did Cronin expect efficiency improvements to matter?|Faster inference and lower resource requirements could make advanced models practical in more settings.
+14.8|Which reasoning capabilities did the author expect to improve?|She anticipated better handling of complex problems requiring several connected reasoning steps.
+14.10|What role did the author foresee for bias mitigation?|She expected future development to put greater emphasis on detecting bias and improving fairness in model behavior.
+14.11|How might future language models cooperate with other AI systems?|They could exchange information with specialized systems and coordinate different capabilities within a larger workflow.
+14.12|Why did Cronin highlight privacy in future AI development?|More capable and personalized systems could handle sensitive information, increasing the importance of safeguards for user data.
+15.4|How does the concluding chapter connect architecture with decision-making?|The model's architecture shapes how it represents context and produces probabilities that guide token selection.
+15.5|What training foundations does Cronin revisit in the conclusion?|She connects preparation of the training data and environment with strategies for adapting and improving models.
+15.6|Why does the conclusion connect fine-tuning with testing and deployment?|Adapting a model to a task is followed by checking its behavior and determining whether it can operate reliably in the intended setting.
+15.7|What concerns remain after improving model performance?|Efficiency, vulnerabilities and responsible use still require attention as the model and its deployment environment change.
+15.8|Why should technical leaders continue learning about LLMs?|Changing research, tools and deployment practices require regular review so teams can reassess technical decisions.

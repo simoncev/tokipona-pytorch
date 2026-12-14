@@ -1,4 +1,4 @@
-"""Loopback browser client: python -m tokipona_torch.evidence_web."""
+"""Local HTTP server for Book Chat and Evidence: python -m tokipona_torch.book_server."""
 import argparse
 import os
 for name in ('VSCMD_SKIP_SENDTELEMETRY','DOTNET_CLI_TELEMETRY_OPTOUT','DO_NOT_TRACK'):
@@ -9,8 +9,9 @@ from pathlib import Path
 import threading
 from urllib.parse import urlparse
 
-from .evidence_client import DEFAULT_MODEL, EvidenceClient, EvidenceIndex
+from .book_engine import DEFAULT_MODEL, EvidenceClient, EvidenceIndex
 from .ollama_console import LocalAPI
+from .book_catalog import PREVIOUS_MODEL
 
 ASSETS=Path(__file__).resolve().parent/'web'
 
@@ -46,10 +47,12 @@ def make_handler(client):
             if route=='/api/config':
                 try:
                     models=client.api.call('/api/tags').get('models',[])
+                    names = {m['name'] for m in models}
+                    default = next((name for name in (DEFAULT_MODEL, 'tokipona-math-foundation-v1:latest', PREVIOUS_MODEL) if name in names), DEFAULT_MODEL)
                     full=getattr(client.index,'scope','evaluation')=='full'
                     vectors=client.index.semantic
                     building=full and vectors and vectors.done<len(vectors.parts)
-                    self.send(200,dict(models=[m['name'] for m in models if not m['name'].startswith(('all-minilm:', 'embeddinggemma:'))],default_model=DEFAULT_MODEL,
+                    self.send(200,dict(models=[m['name'] for m in models if not m['name'].startswith(('all-minilm:', 'embeddinggemma:'))],default_model=default,
                         scope='full' if full else 'evaluation', answer_modes=['quote','contextual'],
                         vector_progress=dict(done=vectors.done,total=len(vectors.parts),error=vectors.error) if full and vectors else None,
                         retrieval='BM25 + MiniLM reranking' if building else 'BM25 + MiniLM' if vectors else 'BM25',
@@ -108,7 +111,7 @@ def main():
     parser.add_argument('--scope',choices=('full','evaluation'),default='full')
     parser.add_argument('--ollama',default='http://localhost:11434')
     args=parser.parse_args()
-    from .full_books import FullBookIndex, CACHE
+    from .book_index import FullBookIndex, CACHE
     full=args.scope=='full'
     if args.port is None:
         args.port=3000 if full else 8766

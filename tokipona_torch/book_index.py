@@ -7,7 +7,7 @@ import unicodedata
 from urllib.parse import unquote
 from xml.etree import ElementTree as ET
 from zipfile import ZipFile
-from .evidence_client import EvidenceIndex, ROOT, normalized
+from .book_engine import EvidenceIndex, ROOT, normalized
 
 CACHE = ROOT/'runs/full-books'
 
@@ -72,6 +72,23 @@ class FullBookIndex(EvidenceIndex):
             self.books[key] = item['title']
             if path.suffix.lower() == '.pdf':
                 self.pdf_files[key] = path
+            # Some source PDFs contain a second, unrelated book.
+            if 'last_page' in item:
+                import pymupdf
+                last = item['last_page']
+                if type(last) is not int or last < 1 or key not in self.pdf_files:
+                    raise ValueError('Invalid PDF page limit')
+                digest = f'{digest}-p{last}'
+                clipped = cache / f'{key}-{digest}.pdf'
+                if not clipped.exists():
+                    with pymupdf.open(path) as source, pymupdf.open() as book:
+                        if last > len(source):
+                            raise ValueError('PDF page limit exceeds source')
+                        book.insert_pdf(source, to_page=last-1)
+                        tmp = clipped.with_suffix('.tmp.pdf')
+                        book.save(tmp)
+                        tmp.replace(clipped)
+                path = self.pdf_files[key] = clipped
             target = cache / f'{key}-{digest}-v1.json'
             if not target.exists():
                 rows = list(extract(key, item['title'], path))

@@ -44,10 +44,10 @@ From the project directory:
 
 ```powershell
 # Interactive local PyTorch model with automatic book-excerpt retrieval
-.\.venv\Scripts\python.exe -m tokipona_torch.book_chat
+.\.venv\Scripts\python.exe -m tokipona_torch.book_chat_cli
 
 # The same source-grounded chat flow through Ollama
-.\.venv\Scripts\python.exe -m tokipona_torch.book_chat --backend ollama
+.\.venv\Scripts\python.exe -m tokipona_torch.book_chat_cli --backend ollama
 
 # Ollama directly; this command does not attach the book index
 ollama run tokipona-book-v1

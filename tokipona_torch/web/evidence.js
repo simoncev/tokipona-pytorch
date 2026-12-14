@@ -184,12 +184,20 @@ function definitionQuote(result) {
     return '';
 }
 
+function answerText(result) {
+    if (result.status !== 'excerpts_only') return result.answer;
+    if (!result.sources.length) return 'No matching passages found. Try different wording or another book.';
+    return result.mode === 'contextual'
+        ? 'No cited explanation was generated. Review the passages below.'
+        : 'No quotation was selected. Review the passages below.';
+}
+
 function renderResult(result) {
     currentRecord = result;
     element('empty').hidden = true;
     element('result').hidden = false;
     const quote = definitionQuote(result);
-    element('answer').textContent = quote || result.answer;
+    element('answer').textContent = quote || answerText(result);
     element('status').textContent = quote ? 'SOURCE QUOTE · UNVERIFIED' : statusLabel(result.status);
     const warning = result.warning ? `${result.warning} ` : '';
     element('caveat').textContent = quote ? 'Matched by wording. The model did not confirm this answer.' : warning + result.caveat;

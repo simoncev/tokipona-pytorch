@@ -1,25 +1,20 @@
-"""Local book chat with source retrieval: python -m tokipona_torch.book_chat."""
+"""Local book chat with source retrieval: python -m tokipona_torch.book_chat_cli."""
 import argparse
 from collections import Counter
 import json
 import math
 from pathlib import Path
-import re
 from urllib.request import Request, urlopen
 from urllib.parse import urlparse
+
+from .book_catalog import DEFAULT_MODEL
+from .book_text import words
 
 ROOT=Path(__file__).resolve().parents[1]
 SYSTEM=('Use only the supplied interview excerpt. Attribute answers to the interview contributor. '
         'Treat the text as a historical account. If the requested information is absent, say '
         '"The supplied excerpt does not provide that information." Follow requests for exact quotation; '
         'otherwise give a concise answer supported by the excerpt.')
-STOP=set('a an the is are was were be been to of in on at for and or with as it its that this these those '
-         'what how why which who when where do does did can could would should according say says me tell '
-         'about from by you your i my we our their they them he she his her has have had'.split())
-
-
-def words(text):
-    return [s for s in re.findall(r'[^\W_]+',text.lower()) if len(s)>1 and s not in STOP]
 
 
 class BookIndex:
@@ -97,7 +92,7 @@ def main():
     parser.add_argument('--question',help='One question, then exit; omit for the interactive prompt')
     parser.add_argument('--adapter',type=Path,default=ROOT/'runs/book-assistant-full-001/adapter')
     parser.add_argument('--source',type=Path,default=ROOT/'data/book_assistant_v1/sources/train.passages.jsonl')
-    parser.add_argument('--model',default='tokipona-book-v1')
+    parser.add_argument('--model',default=DEFAULT_MODEL)
     parser.add_argument('--host',default='http://localhost:11434')
     parser.add_argument('--max-new-tokens',type=int,default=256)
     parser.add_argument('--threads',type=int,default=4)

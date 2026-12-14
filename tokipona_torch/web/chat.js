@@ -24,7 +24,7 @@ function message(text, role) {
     return node;
 }
 function render(node, result) {
-    node.textContent = result.answer;
+    node.textContent = answerText(result);
     const matched = definitionQuote(result);
     if (matched || result.status === "unverified") {
         const badge = document.createElement("span");
@@ -37,8 +37,10 @@ function render(node, result) {
     }
     if (result.status !== "catalog") {
         const label = document.createElement("small");
-        label.textContent = result.mode === "contextual"
-            ? "Contextual / AI-generated, check the sources" : "Quotation";
+        label.textContent = result.status === "excerpts_only" && !matched
+            ? (result.mode === "contextual" ? "Contextual" : "Quotation")
+            : result.mode === "contextual"
+                ? "Contextual / AI-generated, check the sources" : "Quotation";
         node.prepend(label);
     }
     for (const [index, source] of result.sources.entries()) {

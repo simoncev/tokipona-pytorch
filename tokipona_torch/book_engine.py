@@ -12,12 +12,12 @@ from xml.etree import ElementTree
 from zipfile import ZipFile
 from uuid import uuid4
 
-from .book_chat import words
-from .book_catalog import greeting, is_hello
+from .book_text import words
+from .book_catalog import DEFAULT_MODEL, greeting, is_hello
 from .ollama_console import LocalAPI
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_MODEL = 'tokipona-beyond-vibe-v1:latest'
+
 # Original 520-page edition. Legacy interview spans stored only per-page hashes.
 DOCUMENT_HASHES = {
     'living-by-the-code-2019': '0fc5740db3bb6c9077647af36f4ffc45832ba8040b5ffb56a90a9472c9171728',
@@ -36,11 +36,24 @@ def load_rows(path):
     return [json.loads(s) for s in path.read_text(encoding='utf-8-sig').splitlines() if s.strip()]
 
 
+def latest_book_datasets(directory):
+    """Choose one complete version per incremental book for retrieval and evaluation."""
+    latest = {}
+    for path in directory.glob('*_sft_v*/train_new.jsonl'):
+        book, _, version = path.parent.name.rpartition('_sft_v')
+        if not version.isdigit() or not path.with_name('manifest.json').exists():
+            continue
+        if book not in latest or int(version) > latest[book][0]:
+            latest[book] = (int(version), path.parent)
+    return sorted(folder for _, folder in latest.values())
+
+
 def incremental_passages(directory):
     """Read only locations cited by approved new-book examples, excluding replay."""
     from pypdf import PdfReader
 
-    for training in sorted(directory.glob('*_sft_v1/train_new.jsonl')):
+    for folder in latest_book_datasets(directory):
+        training = folder/'train_new.jsonl'
         manifest = json.loads(training.with_name('manifest.json').read_text(encoding='utf-8-sig'))
         if hashlib.sha256(training.read_bytes()).hexdigest() != manifest['output_sha256'][training.name]:
             raise ValueError(f'Training references changed in {training}')
@@ -379,7 +392,8 @@ class EvidenceClient:
             model=model,checker=checker,mode=mode,model_digest=available[model],checker_digest=available[checker],
             index_scope=getattr(self.index,'scope','evaluation'),
             index_sha256=self.index.fingerprint,sources=sources,trace=trace,claims=[],
-            status='excerpts_only',answer='I could not establish a supported answer from the available passages.',
+            status='excerpts_only',answer=('No cited explanation was generated. Review the passages below.'
+                if mode=='contextual' else 'No quotation was selected. Review the passages below.'),
             caveat='Quote matching checks provenance. Model review is fallible and is not independent factual verification.')
         def call(stage,selected,system,user,schema):
             body=dict(model=selected,stream=False,keep_alive='5m',format=schema,
@@ -444,7 +458,7 @@ class EvidenceClient:
                         draft=unpack_draft(call('revise',model,system,user+'\nPrevious draft: '+
                             json.dumps(draft,ensure_ascii=False)+'\nProblem to fix: '+problem,schema),candidates)
             else:
-                result['answer']='No matching passage was found in the available training-source index.'
+                result['answer']='No matching passages found. Try different wording or another book.'
         except (ValueError,KeyError,TypeError,RuntimeError,OSError) as exc:
             trace.append(dict(stage='error',reason=str(exc)))
             result['warning']='The model did not produce a checkable answer. Read the retrieved excerpts below.'

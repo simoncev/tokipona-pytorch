@@ -2,6 +2,9 @@
 import json
 from pathlib import Path
 
+DEFAULT_MODEL = 'tokipona-ai-history-v1:latest'
+PREVIOUS_MODEL = 'tokipona-beyond-vibe-v1:latest'
+
 DATA = Path(__file__).resolve().parents[1] / 'data'
 
 

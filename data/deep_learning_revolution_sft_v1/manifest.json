@@ -1,0 +1,39 @@
+{
+  "title": "The Deep Learning Revolution",
+  "system": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient.",
+  "learning_rate": 2e-05,
+  "expected_steps": 492,
+  "new_train_examples": 36,
+  "replay_examples": 210,
+  "output_sha256": {
+    "train_new.jsonl": "a3ba36ef55c806c8414b91179bc7e52e1342e1c452bb05cb6a965733e95c63ad",
+    "validation_held_cards.jsonl": "4c7838d0e5d7a9589fbb0b0905ec9af23b38585cfcd95fdd385a08c0d3b42d4b",
+    "validation_paraphrases.jsonl": "4e76c072461315a65ef66d7060a167a80e474fcc504561771f72333163107bd7",
+    "validation_seen.jsonl": "8ca3f6acc04639299e0fe5ea302189653e6fd06b5b465a72ebfb15370a38b037",
+    "training.jsonl": "f22745e31baeac3de736706d2aa64cf8aa94c7b569c1270699e3d72593a7f2a7",
+    "validation_retention.jsonl": "1b643d5ce3eb7b297f28a47a1eab1bab18fe06c6816dc1d9c0cc5685f7ee944b"
+  },
+  "input_sha256": {
+    "data\\clean_cpp20_sft_v1\\validation_held_cards.jsonl": "01945c60a20a7ee0844e66828669c4123790c726305c6711d377143a3a7584d2",
+    "data\\beyond_vibe_sft_v1\\validation_held_cards.jsonl": "e70eb53e989aa75f1a62510f2b755f10186d357056ab70c004a830ed093e7468",
+    "data\\prompt_engineering_sft_v1\\validation_held_cards.jsonl": "5d3b1c7e46b1c7a4462e5cc9f3264388b5129fd57fe1e78ecdd1591e89a37854",
+    "data\\ai_coders_sft_v1\\validation_held_cards.jsonl": "405474f510d39cdac3578f8076a49f87c6dfb84fc47371ff39a913ed3b4f03f6",
+    "data\\creativity_code_sft_v1\\validation_held_cards.jsonl": "007ae467a71acc88b68b92ec80e030d2735289f3b837e4069f03fa518679d4f1",
+    "data\\learn_to_code_sft_v1\\validation_held_cards.jsonl": "67fd7abe444f49263aa4460fa4a911e348901364666ef0e36a77b778d23b9059",
+    "data\\llm_projects_sft_v1\\validation_held_cards.jsonl": "130be2f43b47aee540ad35e7452c793995d25365818224f7b9cffdcc8472d4ca",
+    "data\\neuron_brain_sft_v1\\validation_held_cards.jsonl": "cd3c5a522cd4231209f0be175f4cd1183174afb10c7b1c2af7f631f0295fa8af",
+    "data\\os_concepts_sft_v1\\validation_held_cards.jsonl": "ceaabece4230cec8dc08055caf915b92b61b35e1008aca2a5605cc21e491c8b4",
+    "data\\programmers_brain_sft_v1\\validation_held_cards.jsonl": "9a2bda4a1b51a876ca66705aa98d23990662db1e6334d3d3c600a4c727552a5c",
+    "data\\quantum_concepts_sft_v1\\validation_held_cards.jsonl": "953b6f06311e42850d7de1d621b4da2d8bbe108abd93ec1562e7ee0dfa7ded8a",
+    "data\\ruby_language_sft_v1\\validation_held_cards.jsonl": "2fc100eb960bc1bc88655d3b9982c90f2430ff20b271a55bd45f9dcb92e8af38",
+    "data\\rust_language_sft_v1\\validation_held_cards.jsonl": "c43c457799d3ad1dbd6254ab8cb3fbaebe32cbc2ccc31b26a6c9a6bec7cd9f57",
+    "data\\secret_life_sft_v1\\validation_held_cards.jsonl": "3ee3306e74a770ac0ac20d28c2c49e8ab355a03dff2f16d28b9d6d85c30701a9",
+    "data\\we_programmers_sft_v1\\validation_held_cards.jsonl": "36af52da8f0b7c48ce4ee3c9a6f98d4d0b46e84df1fabb02d6d57074980d235c",
+    "scripts\\prepare_deep_learning_revolution.py": "145813085638ee3acf437706df3904dbcd71922f370da3b425e4bf33832b261e",
+    "book_sources\\The Deep Learning Revolution (The MIT Press).pdf": "53630db93d720801e3e5c9846d4fad519fe7d1e556103c8c4eb010ff81f4f4c7",
+    "data\\clean_cpp20_sft_v1\\training.jsonl": "0551ec7d6e050bc695cb87235c2137132b583ece0a4f0bcc86c0d2375a3df7b2",
+    "data\\learn_to_code_sft_v1\\manifest.json": "b0756e8cb891d1a91d70f2d2494927446b9d166ee6ccd56f517f1df450d89b90",
+    "data\\learn_to_code_sft_v1\\validation_retention.jsonl": "a885d230557175d8108ee06e51f8f6ef3e12525ac325aa2158e857ece1a37e54"
+  },
+  "evaluation_note": "Separate-page held cards, reserved wordings, seen examples and earlier-book retention are evaluated separately. Lower loss does not establish factual accuracy."
+}

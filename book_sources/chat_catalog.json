@@ -108,5 +108,36 @@
     "title": "What Can Be Computed?",
     "filename": "What Can Be Computed_ _ A Practical Guide to the Theory.pdf",
     "sha256": "edf0a33b204363f74ce2a82f6b4005c3e38b7d8b2ce1de12e618d64f251060d9"
+  },
+  "clean-cpp20": {
+    "title": "Clean C++20",
+    "filename": "Clean_C  20_Sustainable_Software_Development_Patterns_and_Best_Practices.pdf",
+    "sha256": "2b491561a189d2ae35dce9656ed6499c5e0693172282ea00fb55085968cde0f6"
+  },
+  "deep-learning-revolution": {
+    "title": "The Deep Learning Revolution",
+    "filename": "The Deep Learning Revolution (The MIT Press).pdf",
+    "sha256": "53630db93d720801e3e5c9846d4fad519fe7d1e556103c8c4eb010ff81f4f4c7"
+  },
+  "deep-thinking": {
+    "title": "Deep Thinking: What Mathematics Can Teach Us About the Mind",
+    "filename": "Deep Thinking What Mathematics Can Teach Us About the Mind.pdf",
+    "sha256": "5c8e9896336058c260923fac5c8ca601e67d1b06cda9ee6c7d80551c54cc72c5"
+  },
+  "living-computers": {
+    "title": "Living Computers: Replicators, Information Processing, and the Evolution of Life",
+    "filename": "Living_Computers_Replicators,_Information_Processing,_and_the_Evolution.pdf",
+    "sha256": "515d23bf64027322ccfb91b62cdae708157a3daba27c5ee8bb433f08718ee56a"
+  },
+  "math-foundation": {
+    "title": "A Mathematical Foundation for Computer Science, Preliminary Edition",
+    "filename": "A Mathematical Foundation for Computer Science, Preliminary.pdf",
+    "sha256": "c62d6d06786d0bac0fc9726864919a9769ea549a067b07c290e462386db4cdc3"
+  },
+  "ai-history": {
+    "title": "Artificial Intelligence: An Illustrated History from Medieval Robots to Neural Networks",
+    "filename": "rtificial_intelligence_an_illustrated_history_from_medieval_robots.pdf",
+    "sha256": "9e34d4c273337ff2051e708ee49bbacd1f9c4aa66ad7d43272fb67d60d8c8660",
+    "last_page": 391
   }
 }

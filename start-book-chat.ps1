@@ -21,7 +21,7 @@ try {
         return
     }
     Write-Host "Book Chat will be available at $base/chat"
-    .\.venv\Scripts\python.exe -m tokipona_torch.evidence_web --port $port --scope $Scope
+    .\.venv\Scripts\python.exe -m tokipona_torch.book_server --port $port --scope $Scope
 } finally {
     Pop-Location
 }

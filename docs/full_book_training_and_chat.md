@@ -40,13 +40,13 @@ This run's validation loss averages per-example response losses. The earlier pil
 From the project directory, after training finishes:
 
 ```powershell
-.\.venv\Scripts\python.exe -m tokipona_torch.book_chat
+.\.venv\Scripts\python.exe -m tokipona_torch.book_chat_cli
 ```
 
 For a single question:
 
 ```powershell
-.\.venv\Scripts\python.exe -m tokipona_torch.book_chat --question "What makes a good leader according to Britt Barak?"
+.\.venv\Scripts\python.exe -m tokipona_torch.book_chat_cli --question "What makes a good leader according to Britt Barak?"
 ```
 
 Enter `/exit` to finish. Each question retrieves its own source independently; conversational history is not retained. Retrieval uses training sources only and favors focused Q/A evidence. Contributor names and PDF page references are printed. No matching passage means the model is not called.
@@ -58,7 +58,7 @@ The command automatically supplies excerpts. Training does not replace the sourc
 After export, use the same retrieval flow with Ollama:
 
 ```powershell
-.\.venv\Scripts\python.exe -m tokipona_torch.book_chat --backend ollama
+.\.venv\Scripts\python.exe -m tokipona_torch.book_chat_cli --backend ollama
 ```
 
 Or open the model directly:

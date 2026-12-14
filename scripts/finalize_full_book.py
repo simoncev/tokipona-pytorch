@@ -26,7 +26,7 @@ def main():
     import torch
     from tokipona_torch.model import load_adapter
     from tokipona_torch.pilot import generate_answer
-    from tokipona_torch.book_chat import BookIndex,prompt,ollama_answer
+    from tokipona_torch.book_chat_cli import BookIndex,prompt,ollama_answer
     torch.set_num_threads(4)
     model,tokenizer=load_adapter(RUN/'adapter','models/SmolLM2-360M-Instruct','cpu')
     model.eval()

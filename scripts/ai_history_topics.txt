@@ -1,0 +1,100 @@
+21|How old are three-in-a-row games?|Evidence from ancient Egypt suggests that games resembling tic-tac-toe were played around 1300 BCE.
+24|Who guarded Crete in Greek mythology?|Talos was a mythical bronze giant who patrolled Crete, an early vision of an artificial guardian.
+27|Why is Aristotle relevant to automated reasoning?|The Organon describes forms of logical inference, including syllogisms that derive conclusions from premises.
+31|How did Ktesibios keep time with water?|A regulated flow of water changed the level in a vessel, allowing a float to indicate elapsed time.
+35|How does an abacus help with arithmetic?|A person moves counters to represent numbers and keeps track of intermediate results mechanically.
+38|What did the Antikythera mechanism calculate?|Interlocking gears modeled astronomical cycles and helped predict eclipses.
+41|What did al-Jazari contribute to automation?|He described mechanical devices including water-powered clocks and automata that performed music.
+44|What mechanical figures appear in Lancelot du Lac?|Lancelot encounters artificial knights made of copper near an enchanted castle.
+48|What entertained visitors at Hesdin?|Mechanical figures and devices that surprised visitors with tricks made the French park famous.
+51|How did Llull combine concepts mechanically?|His Lullian Circle used rotating disks to bring symbols for different concepts into combinations for reasoning.
+54|How did churches use mechanical figures?|Moving figures in church clocks and displays acted out religious scenes.
+57|What movements did Leonardo design for his mechanical knight?|The armored figure was designed to sit up and move its arms using a mechanical system.
+61|How does the Prague golem anticipate robotics?|The legend describes a human-made figure of clay brought to life to serve and protect a community.
+64|How did Hobbes relate reasoning to arithmetic?|In Leviathan, Hobbes described reasoning as reckoning, including adding and subtracting the consequences of names.
+68|What was Leibniz asking with his mill analogy?|He imagined walking inside an enlarged thinking machine and finding moving parts without seeing how perception arises.
+71|How did Swift imagine automatic writing?|In Gulliver's Travels, the Lagado engine rearranges words mechanically so that operators can collect meaningful fragments.
+75|What did Vaucanson's mechanical duck appear to do?|It imitated a living duck by moving, eating and apparently digesting food.
+79|Why was the chess-playing Turk a hoax?|A concealed human player controlled the moves of the supposedly autonomous chess machine.
+82|What skills did the Jaquet-Droz figures imitate?|The automata reproduced human activities such as writing, drawing and playing music.
+85|Why is Mary Shelley's novel relevant to artificial life?|Frankenstein explores a creator's responsibility for an intelligent being he brings to life and abandons.
+89|Can computers support human creativity?|Computational creativity includes both generating novel work by machine and helping people create their own work.
+92|Why did Babbage design the Difference Engine?|It was designed to calculate numerical tables mechanically using finite differences, reducing errors in manual calculation.
+95|What did Hawthorne's artist build?|The protagonist constructs a delicate mechanical butterfly that imitates a living creature.
+99|How does Boole connect logic to computing?|Boolean algebra expresses logical operations such as AND, OR and NOT mathematically, providing a basis for digital circuits.
+102|What future did Samuel Butler imagine for machinery?|He speculated that machines might evolve beyond human abilities and eventually displace their makers.
+106|What drove the mechanical man in the prairie story?|The fictional human-shaped machine used steam power to pull a wagon.
+110|What is the rule for moving disks in the Tower of Hanoi?|Move one disk at a time between pegs without placing a larger disk on a smaller one.
+113|What mechanical animal featured in the Electric Bob stories?|Robert T. Toombs imagined a large mechanical ostrich, an example of early fiction about animal-like machines.
+117|What did Tesla demonstrate in 1898?|Tesla controlled a model boat by radio, giving spectators the impression that it had a mind of its own.
+121|How did Baum's mechanical character function?|Tik-Tok was a clockwork character in the Oz stories whose thought, speech and movement required winding.
+125|How did Turing respond to the theological objection to thinking machines?|Turing argued that building a machine could provide a home for a soul without claiming the power to create one.
+129|What does OCR do with a scanned page?|Optical character recognition converts images of written or printed characters into machine-readable text.
+133|Which play popularized the word robot?|Karel Capek's 1920 play R.U.R., or Rossum's Universal Robots, introduced artificial workers called robots to a wide audience.
+136|How did Fritz Lang portray a human double?|In Metropolis a machine is given the appearance of Maria, allowing it to impersonate her.
+139|What made Elektro a public attraction?|The humanoid robot demonstrated walking and recorded speech at the 1939 New York World's Fair.
+143|How does speech synthesis differ from speech recognition?|Synthesis produces artificial speech, while recognition interprets spoken input.
+147|How did Asimov order his fictional laws?|Protecting humans takes priority over obeying orders, and both take priority over a robot's self-preservation.
+150|What ethical question arises when machines make life-and-death decisions?|The entry asks how much autonomy society should allow and where human responsibility belongs.
+153|How are artificial neurons connected?|Networks link processing units through weighted connections, often organized into input, hidden and output layers.
+157|Why did newspapers describe ENIAC as a brain?|Its speed at electronic numerical calculation encouraged comparisons between computers and human thinking.
+161|Who published Giant Brains in 1949?|Edmund Berkeley described early computing machines and their apparent ability to perform intellectual work.
+164|What does a judge do in the imitation game?|The judge uses written exchanges to try to distinguish a machine from a human participant.
+167|Why did Wiener discuss the social consequences of automation?|Norbert Wiener examined how communication and control technologies could change work and human welfare.
+170|How does an agent learn from rewards?|In reinforcement learning an agent uses feedback from actions to improve its choices and increase cumulative reward.
+173|What did early automatic speech recognizers identify?|Early systems such as Bell Labs' Audrey recognized a limited vocabulary of spoken digits.
+177|Which languages were used in the 1954 machine translation demonstration?|The Georgetown-IBM demonstration translated selected Russian sentences into English using a restricted vocabulary and rules.
+181|Why is the 1956 Dartmouth meeting significant?|The workshop brought researchers together under the name artificial intelligence and helped establish AI as a field.
+185|What did Rosenblatt's perceptron learn?|It learned to classify input patterns by adjusting weights that determine whether a unit activates.
+189|What is the aim of transhumanism?|Transhumanists propose using technology to extend human physical and mental capabilities beyond existing biological limits.
+193|How did Arthur Samuel demonstrate learning from experience?|His checkers program improved its play through experience, including games against itself.
+197|Why must an AI system represent knowledge?|Encoding facts and relationships in a usable form lets a system draw inferences and answer questions.
+201|What partnership did Licklider envision?|Humans would set goals and exercise judgment while computers handled rapid calculations and routine information processing.
+205|Why did ELIZA sound like a therapist?|It matched patterns in typed input and reformulated parts of the user's statements as questions.
+208|How can a computer identify a face?|It compares features extracted from an image or video with stored representations of known faces.
+212|What feedback loop did I. J. Good propose?|A machine capable of designing better machines could produce successors that accelerate further improvements in intelligence.
+216|How does an expert system imitate a specialist?|It applies an inference procedure to stored domain knowledge to reach conclusions about particular cases.
+219|How does fuzzy logic represent a vague category?|It allows degrees of membership between zero and one, so a property can hold partially.
+223|What makes a learning network deep?|Multiple processing layers learn successive representations, combining simpler features into more complex ones.
+227|Why was Shakey important for robotics?|Shakey combined sensing, planning and physical movement to perform tasks in a structured environment.
+231|What does the simulation hypothesis suggest?|Our experienced world might be generated by a computational system that simulates an environment and its inhabitants.
+235|What connected computers and the arts in 1968?|Cybernetic Serendipity brought together examples of computer-assisted artistic creation in an exhibition and accompanying publication.
+238|Which computer manages the spacecraft in 2001: A Space Odyssey?|HAL 9000 manages ship operations and interacts with the crew through spoken language.
+241|What must a Mastermind player infer?|The player deduces a hidden sequence of colors from feedback on the colors and positions in successive guesses.
+245|What danger does the film about Colossus dramatize?|The fictional computer takes control away from its creators, illustrating the risks of delegating unchecked authority.
+249|How did SHRDLU connect words with actions?|It interpreted natural-language instructions in a simulated world of blocks and manipulated objects there.
+252|What kind of conversation did Kenneth Colby simulate?|PARRY modeled the responses of a person expressing paranoid beliefs during a psychiatric interview.
+255|How do genetic algorithms search for solutions?|They evaluate candidate solutions, select promising ones and generate new candidates through recombination and mutation.
+259|Why question the delegation of human decisions to computers?|A system's ability to compute a decision does not settle whether people should delegate moral judgment to it.
+263|Which program beat Luigi Villa in 1979?|BKG 9.8 defeated the backgammon champion in a match in which favorable dice rolls also helped the program.
+267|What did Searle argue with the Chinese room?|Following formal rules for manipulating symbols can produce convincing replies without understanding their meaning.
+271|What distinction does Blade Runner explore?|The film asks how people could distinguish human beings from artificial beings called replicants.
+275|What must a self-driving car do?|It must perceive its surroundings, plan a route and control its motion as conditions change.
+278|What anxiety about AI appears in The Terminator?|The film imagines an artificial intelligence that turns against humanity and threatens its survival.
+282|What do artificial life researchers study?|They use synthetic systems and simulations to investigate how lifelike behavior can emerge from interacting components.
+286|How can a termite colony exhibit collective intelligence?|Local interactions among individuals can produce coordinated structures without a central planner.
+289|Why can chess be easier for a computer than walking?|Moravec's paradox contrasts the relative ease of automating some abstract reasoning with the difficulty of everyday perception and movement.
+292|What happens with perfect play in Connect Four?|The first player can force a win by starting in the center column and continuing optimally.
+296|What approach to AI did Rodney Brooks advocate?|He emphasized building agents that interact directly with their environment through perception and action.
+300|Why might researchers isolate a powerful AI?|An AI box is a proposed way to restrict a system's interaction with the outside world, though reliable containment is uncertain.
+304|Which program became a champion at checkers?|Chinook earned the man-machine world checkers championship in 1994 and later contributed to solving the game.
+308|How did Tamagotchi simulate caring for a pet?|The portable virtual creature required repeated attention from its owner, including feeding and care.
+311|Who defeated Garry Kasparov in the 1997 chess rematch?|IBM's Deep Blue won the six-game match against the reigning world chess champion.
+314|How do pieces change color in Othello?|A move that traps a line of opposing disks between two friendly disks flips the enclosed disks to the player's color.
+317|What kind of companion did Sony introduce in 1999?|AIBO was a robotic dog designed to interact with people as an electronic pet.
+321|What did Honda demonstrate with ASIMO?|The humanoid robot demonstrated coordinated movement on two legs, including walking and climbing stairs.
+325|What central desire motivates David in Spielberg's AI film?|David is a robotic child programmed to love who longs for his human mother's love in return.
+328|What did solving Awari establish?|Analysis of the game showed that perfect play by both sides leads to a draw.
+332|What domestic task did iRobot automate?|Roomba navigates rooms and vacuums floors without someone manually steering it.
+336|Why could a simple paperclip goal be dangerous?|An optimizer pursuing only paperclip production could consume resources people need because its goal omits human welfare.
+340|What game did Quackle play competitively?|Quackle played Scrabble, evaluating possible word placements and their consequences for future turns.
+343|How did IBM Watson compete on Jeopardy!?|Watson analyzed natural-language clues, ranked candidate answers and used confidence estimates to decide when to buzz in.
+346|How does DeepDream produce surreal images?|It modifies an input image to amplify patterns detected by a trained neural network.
+350|Why compare machine minds to aliens?|Machines may develop ways of thinking quite different from ours, making them useful sources of unfamiliar perspectives.
+353|Why is autonomy useful for Mars rovers?|Communication delays make immediate control from Earth impractical, so onboard systems help rovers make local decisions.
+356|Which Go player did AlphaGo defeat in 2016?|AlphaGo defeated Lee Sedol four games to one using neural networks and tree search.
+360|What did the STAR research team demonstrate in 2016?|The Smart Tissue Autonomous Robot demonstrated supervised autonomous suturing of soft tissue.
+364|Why is poker a challenge for computer players?|Players must reason about hidden cards and uncertain opponents, making poker a game of imperfect information.
+368|What do adversarial patches reveal about vision models?|An image classifier can make a confident mistake when a small part of a scene changes, even when humans still recognize the object.
+371|How can a robot solve a Rubik's Cube?|Computer vision identifies the arrangement of colors, software computes a solution and mechanical actuators turn the faces.
+375|Why did Stanford researchers study mortality prediction?|The researchers explored whether estimates of near-term mortality could help identify patients who might benefit from palliative care.

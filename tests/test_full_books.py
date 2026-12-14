@@ -7,8 +7,8 @@ from pathlib import Path
 
 import pymupdf
 
-from tokipona_torch.full_books import FullBookIndex
-from tokipona_torch.evidence_client import EvidenceIndex
+from tokipona_torch.book_index import FullBookIndex
+from tokipona_torch.book_engine import EvidenceIndex
 
 
 class SplitTests(unittest.TestCase):

@@ -14,6 +14,7 @@ interface Answer {
 }
 
 declare function definitionQuote(result: Answer): string;
+declare function answerText(result: Answer): string;
 const mode = document.querySelector<HTMLSelectElement>("#mode")!;
 declare function setupAnswerMode(config: {answer_modes?: string[]}): void;
 let chatModel: string;
@@ -43,7 +44,7 @@ function message(text: string, role: string) {
 }
 
 function render(node: HTMLElement, result: Answer) {
-    node.textContent = result.answer;
+    node.textContent = answerText(result);
     const matched = definitionQuote(result);
     if (matched || result.status === "unverified") {
         const badge = document.createElement("span");
@@ -56,7 +57,9 @@ function render(node: HTMLElement, result: Answer) {
     }
     if (result.status !== "catalog") {
         const label = document.createElement("small");
-        label.textContent = result.mode === "contextual"
+        label.textContent = result.status === "excerpts_only" && !matched
+            ? (result.mode === "contextual" ? "Contextual" : "Quotation")
+            : result.mode === "contextual"
             ? "Contextual / AI-generated, check the sources" : "Quotation";
         node.prepend(label);
     }

@@ -6,8 +6,8 @@ import unittest
 from http.client import HTTPConnection
 from http.server import ThreadingHTTPServer
 
-from tokipona_torch.evidence_client import EvidenceClient, EvidenceIndex, validate_claims, quote_candidates, unpack_draft
-from tokipona_torch.evidence_web import make_handler
+from tokipona_torch.book_engine import EvidenceClient, EvidenceIndex, validate_claims, quote_candidates, unpack_draft
+from tokipona_torch.book_server import make_handler
 
 QUOTE='This name gave us the word algorithm.'
 SOURCE=dict(id='origin',book='Example',book_key='example',pages=[8],contributor='',excerpt=QUOTE,score=3)

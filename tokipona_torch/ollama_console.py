@@ -12,7 +12,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 from uuid import uuid4
-from .book_catalog import greeting, is_hello
+from .book_catalog import DEFAULT_MODEL, greeting, is_hello
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OPTIONS = dict(temperature=0.0, seed=42, num_ctx=4096, num_predict=256,
@@ -275,7 +275,7 @@ def main():
             stream.reconfigure(encoding='utf-8')
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--host', default='http://localhost:11434')
-    parser.add_argument('--model', default='tokipona-book-v1')
+    parser.add_argument('--model', default=DEFAULT_MODEL)
     parser.add_argument('--compare-model', default='tokipona-base-v1')
     parser.add_argument('--compare', action='store_true', help='Compare one supplied prompt, then exit')
     prompt_group = parser.add_mutually_exclusive_group()

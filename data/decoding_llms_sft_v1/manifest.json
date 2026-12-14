@@ -1,0 +1,38 @@
+{
+  "title": "Decoding Large Language Models",
+  "chapter_count": 15,
+  "topic_count": 145,
+  "validation_chapters": [
+    8,
+    12
+  ],
+  "test_chapters": [
+    10,
+    14
+  ],
+  "test_examples": 68,
+  "system": "Answer questions accurately and directly. For general concepts, give a precise explanation. For claims about a book or interview, preserve the named source and contributor and treat personal accounts as historical. Do not invent facts, quotations, dates or attributions. State uncertainty when the evidence is insufficient.",
+  "learning_rate": 2e-05,
+  "expected_steps": 2096,
+  "new_train_examples": 330,
+  "replay_examples": 718,
+  "output_sha256": {
+    "train_new.jsonl": "84c29fbd7048a4d9d6319a9861732f235b7a265bfe66b4e0880836e04da6d4ef",
+    "validation_held_cards.jsonl": "ab349506e23683e16d459d6630848c0394d3dfdec385c0ee1cccb4bec39729ee",
+    "validation_paraphrases.jsonl": "f5d6c9538b6d0a7082679cca1c239eda5465f00f780e1fea1730404ac7535674",
+    "validation_seen.jsonl": "b507eb126e4634faaeef157e7a9d354fe17c2c423c26a137441531cc1be704cd",
+    "test.jsonl": "a6d98f5e83ea42f55182fc10488b559ead9ecc5e0d6ac1952aba88273208635e",
+    "training.jsonl": "76a6a771660ba2baa3bdd40749a6bfd356227df555c55545ec0e0f655ff472e3",
+    "validation_retention.jsonl": "91f80b1773843304b560c840e3657f1b9ae8c2428696f970665afd596180dd86"
+  },
+  "input_sha256": {
+    "data\\think_algorithms_sft_v1\\validation_held_cards.jsonl": "56a4ac165f605ff448e37a403754e6ae53e35a9ed333574c56d253cf3d81fbac",
+    "scripts\\decoding_llms_topics.txt": "fa3b6e33c1e9f04926163415caf958b0afbc06a6b1765b668e39324965e9f026",
+    "scripts\\prepare_decoding_llms.py": "8fc041459e941f6c182158d9e5a1f4123565be2c47f55eb0a64d46f44d38b3e4",
+    "book_sources\\Decoding Large Language Models.epub": "145756fc930af0ea474712417f78218f627d51d5ac76c2edd94aa76c219bf4bd",
+    "data\\think_algorithms_sft_v1\\training.jsonl": "fb5ef24981563ec93b0ca2318e0d3fd83286728e27c81bd3a7bc50c6888d46c9",
+    "data\\think_algorithms_sft_v1\\manifest.json": "571ac5011ecba794702440f5d86451c81699ced9be33dc1b4cc6328244607d2e",
+    "data\\think_algorithms_sft_v1\\validation_retention.jsonl": "d7759db58871012cc4435e442578e6e864fe3d335d20a036ecf358359186ea27"
+  },
+  "evaluation_note": "Held-out chapters, reserved wordings, seen examples and earlier-book retention are evaluated separately. Lower loss does not establish factual accuracy."
+}

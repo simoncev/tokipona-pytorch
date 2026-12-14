@@ -1,41 +1,31 @@
-# Book Evidence: local Ollama browser client
+# Book Chat and Evidence
 
-Start from the project directory in PowerShell:
+Start Ollama and run one of these commands in the project directory. The launcher compiles TypeScript first. The Python command uses the compiled JavaScript.
 
 ```powershell
-.\.venv\Scripts\python.exe -m tokipona_torch.evidence_web
+.\start-book-chat.ps1
+.\.venv\Scripts\python.exe -m tokipona_torch.book_server --port 3000
 ```
 
-Open http://127.0.0.1:8765. Keep that terminal running; Ctrl+C stops this client server. An alternative launcher is `scripts\start_evidence_client.ps1`. Use `--port 8766` if the default port is occupied. No new Python packages are required. Ollama must already be running.
+[Book Chat](http://127.0.0.1:3000/chat) and [Evidence](http://127.0.0.1:3000/) share the same server. Stop it with Ctrl+C. Use `--scope evaluation` without a port override for the restricted server on port 8766.
 
-The interface offers the installed Ollama models, an optional different review model, a book filter, the exact supporting passage and PDF page, expandable requests/responses, and a downloadable JSON record. Each question starts with fresh model context. Default answer model: `tokipona-merged-keyword-corrected-v1:latest`. This client does not train, export, pull, delete, or modify models.
+## Components
 
-## Default: exact source wording
+- `book_server.py` serves static files, PDF references, configuration and the question API.
+- `book_engine.py` ranks passages, constructs prompts, checks responses and records requests.
+- `book_index.py` reads the full collection from the PDF and EPUB files listed in `book_sources/chat_catalog.json`.
+- `semantic_index.py` provides local MiniLM search alongside BM25. The app can use BM25 alone if embeddings are unavailable.
+- `book_chat_cli.py` is the separate command-line interview application. Both retrieval paths use `book_text.py` for tokenization.
 
-The prior correction experiment showed that generated explanations and even model reviews can be wrong. Exact source wording is therefore the default:
+## Modes and data separation
 
-1. Retrieve the best passage using a local BM25-style index, contributor names, and training-question hints. Target answers are not indexed or supplied as ground truth.
-2. Build short quotation candidates deterministically from that passage.
-3. Ask Ollama to select a quotation ID, or none. Python resolves that ID to the actual text; the model does not write the displayed quotation.
-4. Ask the review model whether the selection answers the question. Retry selection once if it fails; otherwise show excerpts without asserting an answer.
+Full search retrieves up to five passages and can include material reserved for evaluation. Evaluation searches only training-referenced passages and returns one. Keep the two sets of results separate when measuring performance.
 
-There are at most four model calls per question. A separate reviewer can be selected, but using the same model twice is not independent verification. Quote matching establishes provenance, not factual truth or relevance. A selected passage can still be incomplete, irrelevant, or wrong in its source. OCR defects are preserved in exact quotations.
+Quotation asks the model to select source wording. A reviewer checks the selection and the engine can retry once. The UI labels unverified matches. Contextual sends the retrieved excerpts to the model for an explanation. The engine checks citation identifiers. Inspect the cited text to assess factual support.
 
-Checked explanation is experimental: the model may supply one short claim linked to a selected quotation. The client applies source matching, a conservative lexical-overlap check, a check for newly introduced numbers, and model review. These checks can reject valid paraphrases and can miss semantic errors. Do not interpret the badge as independent factual verification.
+## Request logs
 
-## Collection and test separation
-
-The current index contains 669 evidence records referenced by approved training rows in `data/merged_keyword_qa_v1/train.jsonl`, across all eight books. These are selected passages, not the full books. Only eligible IDs enter the index; development/test-only evidence is discarded. Protected test Q&A files are not loaded. Duplicate passage text is suppressed in retrieval results.
-
-Retrieval uses book titles and question hints to improve matching. An explicit book selection takes priority; otherwise an exact book title in the question restricts search. The first version uses one passage per answer to keep the 360M model's task small. Cross-book synthesis and long multi-part questions can therefore be incomplete.
-
-All model stages receive explicit source attribution: book title, contributor when available, PDF pages, and source ID. Quotation IDs are linked to their source IDs in the initial selection/explanation prompt; revisions inherit that same context. Review and recheck use the same attribution labels with the full retrieved excerpt. Selecting a book therefore both filters retrieval and supplies the retrieved book's title in the prompts, even when the question does not name the book.
-
-## Traceability and operation
-
-Each result is saved under `runs/evidence-client/<request-id>.json`: question, model digests, source fingerprint, retrieved excerpt, quotation candidates, exact prompts, raw outputs, rejection reasons, and elapsed time. Prompts and passages remain within the local client/Ollama workflow. The server binds only to loopback and rejects cross-origin browser POSTs, non-JSON submissions, and concurrent questions. The UI renders content as text rather than HTML. Request logs contain the user's questions and source text.
-
-Python components: `tokipona_torch/evidence_client.py`, `tokipona_torch/evidence_web.py`; static interface: `tokipona_torch/web/`. The API uses Ollama's `/api/chat` JSON-schema format: https://docs.ollama.com/capabilities/structured-outputs. Structured formatting does not ensure correct content; every response is validated by the client.
+Full searches go to `runs/full-books/logs/` and evaluation requests go to `runs/evidence-client/`. The records include questions, source text, prompts and responses. The server binds to loopback and sends model requests to local Ollama.
 
 ## Checks
 

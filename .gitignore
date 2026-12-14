@@ -1,8 +1,6 @@
 .venv/
 __pycache__/
-/runs/**/*.lock
-/runs/**/*.tmp
-/runs/explain-*.webp
+/runs/
 models/
 *.gguf
 tools/llama.cpp/
