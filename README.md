@@ -2,17 +2,19 @@
 
 [Documentation index](doc/README.md) | **[Release handbook](doc/0.1/README.md)** | [Model card](doc/0.1/model.md) | [Application manual](doc/0.1/applications.md) | [Operations](doc/0.1/operations.md) | [Book catalog](doc/0.1/catalog.md)
 
-Start with the [application guide](doc/0.1/source-map.md) for launch commands, source files and storage locations.
+Start with the [application guide](doc/migration/02-applications.md) for the current launch commands and the [0.1 source map](doc/0.1/source-map.md) for compatibility commands and storage locations.
 
 The [30-book training series](doc/incremental_training_lineage.md) ended with Irena Cronin’s *Decoding Large Language Models*. The final Ollama model is **`tokipona-decoding-llms-v1:latest`**. Book Chat searches all 30 books. Evaluation searches only source passages referenced by the training examples.
 
-[Book Chat and Evidence](doc/evidence_client.md) share a local Python server. Start it from PowerShell with Ollama running.
+With local Ollama running, start [Book Chat](http://127.0.0.1:3000/chat) from PowerShell.
 
 ```powershell
-.\.venv\Scripts\python.exe -m tokipona_torch.book_server --port 3000
+.\applications\end_user\book_chat\start.ps1
 ```
 
-Open [Book Chat](http://127.0.0.1:3000/chat) or [Evidence](http://127.0.0.1:3000/). The PowerShell launcher `.\start-book-chat.ps1` also rebuilds the TypeScript client.
+For [Evidence](http://127.0.0.1:8766/), run `.\applications\research\evidence\start.ps1` in a separate terminal. The original combined server remains available through `python -m applications.server`.
+
+Book Chat and Book CLI now require a prepared [knowledge collection](doc/migration/03-collection.md). The default is `collections/books-v1`. For another directory use `-Collection` in Book Chat or `--collection` in Book CLI. See [runtime requirements](doc/migration/04-runtime.md) for model files and setup.
 
 The earlier [knowledge SFT v2](doc/knowledge_sft_v2.md) experiment used
 **1,500 closed-book candidates**, built as five prompt forms of 300 seed pairs,

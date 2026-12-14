@@ -4,8 +4,9 @@ import os
 from pathlib import Path
 
 from scripts.train_book_assistant_v1 import sha
-from tokipona_torch.data import load_dataset
-from tokipona_torch.pilot import dump, generate_answer, validation_loss
+from tokipona_torch.training.data import load_dataset
+from tokipona_torch.shared.generation import generate_answer
+from tokipona_torch.training.pilot import dump, validation_loss
 
 
 def main():
@@ -13,7 +14,7 @@ def main():
     os.environ['TRANSFORMERS_OFFLINE'] = '1'
     import torch
     from safetensors.torch import load_file
-    from tokipona_torch.model import load_adapter
+    from tokipona_torch.shared.model import load_adapter
     run = Path('runs/book-assistant-v1-sft-001')
     manifest = json.loads((run/'run.json').read_text(encoding='utf8'))
     provenance = json.loads((run/'provenance.json').read_text(encoding='utf8'))

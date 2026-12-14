@@ -8,8 +8,8 @@ from pathlib import Path
 import unittest
 
 from transformers import AutoTokenizer
-from tokipona_torch.paths import manifest_input
-from tokipona_torch.data import inspect_example, load_dataset
+from tokipona_torch.training.paths import manifest_input
+from tokipona_torch.training.data import inspect_example, load_dataset
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT/'data/book_assistant_v1/chat_v1'

@@ -3,7 +3,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 
-from tokipona_torch.semantic_index import SemanticIndex, MODEL
+from tokipona_torch.runtime.semantic_index import SemanticIndex, MODEL
 
 
 class FakeEmbeddings:

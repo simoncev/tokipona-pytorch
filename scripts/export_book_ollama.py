@@ -10,9 +10,9 @@ import time
 import torch
 
 from scripts.train_book_assistant_v1 import sha
-from tokipona_torch.model import load_adapter
-from tokipona_torch.book_chat_cli import SYSTEM
-from tokipona_torch.pilot import dump
+from tokipona_torch.shared.model import load_adapter
+from applications.research.interview_cli.main import SYSTEM
+from tokipona_torch.training.pilot import dump
 
 RUN=Path('runs/book-assistant-full-001')
 EXPORT=Path('models/tokipona-book-v1')

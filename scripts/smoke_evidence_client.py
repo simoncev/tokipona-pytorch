@@ -6,7 +6,9 @@ import sys
 sys.stdout.reconfigure(encoding='utf-8')
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
-from tokipona_torch.book_engine import DEFAULT_MODEL, EvidenceClient, EvidenceIndex
+from tokipona_torch.runtime.book_catalog import DEFAULT_MODEL
+from tokipona_torch.runtime.book_engine import EvidenceClient
+from applications.research.evidence.index import EvidenceIndex
 
 
 def main():

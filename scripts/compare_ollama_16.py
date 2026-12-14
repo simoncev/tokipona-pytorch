@@ -5,7 +5,7 @@ import time
 from urllib.request import Request,urlopen
 
 from scripts.train_book_assistant_v1 import sha
-from tokipona_torch.pilot import dump
+from tokipona_torch.training.pilot import dump
 
 OUT=Path('runs/base-vs-book-16-001')
 PROTOCOL=Path('protocols/comparison_16_protocol.json')

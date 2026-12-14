@@ -9,9 +9,10 @@ def main():
     import torch
     from peft import PeftModel
     from transformers import set_seed
-    from tokipona_torch.data import read_rows
-    from tokipona_torch.model import load_base
-    from tokipona_torch.pilot import generate_answer,dump
+    from tokipona_torch.training.data import read_rows
+    from tokipona_torch.shared.model import load_base
+    from tokipona_torch.shared.generation import generate_answer
+    from tokipona_torch.training.pilot import dump
 
     run=Path('runs/smollm2-single-refusal-001')
     manifest=json.loads((run/'run.json').read_text())

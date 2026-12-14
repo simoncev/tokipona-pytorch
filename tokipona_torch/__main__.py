@@ -4,7 +4,7 @@ import argparse
 from tokipona_torch import __version__
 from pathlib import Path
 
-from .data import chat_messages, load_dataset, split_jsonl
+from .shared.messages import chat_messages
 
 
 def positive(value):
@@ -18,7 +18,9 @@ def train(args):
     import torch
     from transformers import DataCollatorForSeq2Seq, Trainer, TrainingArguments, set_seed
 
-    from .model import add_lora, device_for, load_base
+    from .shared.model import device_for, load_base
+    from .training.data import load_dataset
+    from .training.model import add_lora
 
     if args.max_length < 2 or args.learning_rate <= 0:
         raise ValueError("training requires --max-length >= 2 and a positive learning rate")
@@ -73,7 +75,7 @@ def train(args):
 def generate(args):
     import torch
 
-    from .model import device_for, load_adapter, load_base
+    from .shared.model import device_for, load_adapter, load_base
 
     device = device_for(args.device)
     if args.adapter:
@@ -108,7 +110,7 @@ def generate(args):
 
 
 def merge(args):
-    from .model import load_adapter
+    from .shared.model import load_adapter
 
     if args.output.exists() and any(args.output.iterdir()):
         raise ValueError("merge output already contains files; choose a new directory")
@@ -173,6 +175,7 @@ def main():
     args = parser.parse_args()
     try:
         if args.command == "split":
+            from .training.data import split_jsonl
             split_jsonl(args.source, args.destination)
         else:
             {"train": train, "generate": generate, "merge": merge}[args.command](args)

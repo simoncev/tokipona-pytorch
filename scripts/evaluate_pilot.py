@@ -10,8 +10,9 @@ def main():
     import torch
     from peft import PeftModel
     from transformers import set_seed
-    from tokipona_torch.data import chat_messages, read_rows
-    from tokipona_torch.model import load_base
+    from tokipona_torch.shared.messages import chat_messages
+    from tokipona_torch.training.data import read_rows
+    from tokipona_torch.shared.model import load_base
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--run',type=Path,default=Path('runs/smollm2-pilot-001'))

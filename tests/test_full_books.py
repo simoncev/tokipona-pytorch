@@ -1,6 +1,8 @@
 """Regression checks for isolation between reading and evaluation."""
 import hashlib
 import json
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -14,6 +16,28 @@ from tokipona_torch.book_engine import EvidenceIndex, incremental_passages
 
 
 class SplitTests(unittest.TestCase):
+    def test_full_search_does_not_load_evaluation_or_training(self):
+        probe = """
+import sys
+from applications import server
+from tokipona_torch.runtime.collection import CollectionIndex
+from tokipona_torch.runtime.search import PassageIndex
+assert issubclass(CollectionIndex, PassageIndex)
+assert 'tokipona_torch.training' not in sys.modules
+assert not {'applications.research.evidence.index', 'tokipona_torch.pilot',
+            'tokipona_torch.data', 'tokipona_torch.model', 'torch',
+            'peft', 'transformers'}.intersection(sys.modules)
+"""
+        subprocess.run([sys.executable, '-S', '-c', probe], check=True,
+                       cwd=Path(__file__).resolve().parents[1])
+
+    def test_legacy_imports_point_to_independent_readers(self):
+        from scripts import collection_sources as book_index
+        from applications.research.evidence import index as evaluation
+        self.assertIs(FullBookIndex, book_index.FullBookIndex)
+        self.assertIs(EvidenceIndex, evaluation.EvidenceIndex)
+        self.assertFalse(issubclass(FullBookIndex, EvidenceIndex))
+
     def test_epub_fragment_and_chapter_number(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
@@ -36,7 +60,7 @@ class SplitTests(unittest.TestCase):
             self.assertEqual(passage['chapter'],5)
             self.assertEqual(passage['text'],'Low-rank updates')
             self.assertEqual(passage['questions'],['What is LoRA?'])
-            with patch('tokipona_torch.book_engine.ZipFile', side_effect=AssertionError):
+            with patch('applications.research.evidence.index.ZipFile', side_effect=AssertionError):
                 self.assertEqual(list(incremental_passages(root/'data', root/'cache')), [passage])
             source.write_bytes(b'changed')
             with self.assertRaisesRegex(ValueError, 'Book differs'):
@@ -49,7 +73,7 @@ class SplitTests(unittest.TestCase):
             index.rows = [dict(text='recurrent dropout', questions=[], contributor='')]
             index.prepare_search(cache)
             self.assertFalse(index.bm25_cache_hit)
-            with patch('tokipona_torch.book_engine.terms', side_effect=AssertionError):
+            with patch('tokipona_torch.runtime.search.terms', side_effect=AssertionError):
                 index.prepare_search(cache)
                 self.assertTrue(index.bm25_cache_hit)
             self.assertEqual(index.counts[0]['missing'], 0)

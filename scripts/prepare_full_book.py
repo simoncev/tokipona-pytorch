@@ -7,8 +7,8 @@ from pathlib import Path
 
 from transformers import AutoTokenizer
 from scripts.train_book_assistant_v1 import sha
-from tokipona_torch.data import inspect_example
-from tokipona_torch.pilot import validate_split_rows
+from tokipona_torch.training.data import inspect_example
+from tokipona_torch.training.pilot import validate_split_rows
 
 OUT = Path('data/book_assistant_v1/full_v1')
 SYSTEM = ('Use only the supplied interview excerpt. Attribute answers to the interview contributor. '

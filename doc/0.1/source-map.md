@@ -15,14 +15,16 @@ For a browser app, follow the printed URL and keep the terminal open. Press Ctrl
 
 ## Where to read the code
 
+The commands above start the compatibility applications. See [Phase 2](../migration/02-applications.md) for the independent launchers. The links below follow the current implementation.
+
 | Feature | Source | What to look for |
 |---|---|---|
-| Book Chat | [HTML](../../applications/book_chat/chat.html), [CSS](../../applications/book_chat/chat.css), [TypeScript](../../applications/book_chat/chat.ts) | Page structure, presentation, event handlers and API calls. The root `start-book-chat.ps1` recompiles TypeScript into `chat.js`. |
-| Evidence | [HTML](../../applications/evidence/evidence.html), [CSS](../../applications/evidence/evidence.css), [JavaScript](../../applications/evidence/evidence.js) | Question submission, retrieval settings and source display. |
-| Book CLI | [Python](../../applications/book_cli/main.py) | Argument parsing, passage selection and the PyTorch or Ollama answer loop. |
-| Ollama Console | [Python](../../applications/ollama_console/main.py) | Model selection, conversation history, comparisons and logging. |
-| Shared HTTP server | [Python](../../applications/server.py) | Both pages use the same endpoints. The server scope determines which passages are searchable. |
-| Shared retrieval | [Book index](../../tokipona_torch/book_index.py), [ranking and answers](../../tokipona_torch/book_engine.py), [vectors](../../tokipona_torch/semantic_index.py) | Source loading, BM25 scores, MiniLM similarity and citations. |
+| Book Chat | [HTML](../../applications/end_user/book_chat/chat.html), [CSS](../../applications/end_user/book_chat/chat.css), [TypeScript](../../applications/end_user/book_chat/chat.ts) | Page structure, presentation, event handlers and API calls. The root `start-book-chat.ps1` recompiles TypeScript into `chat.js`. |
+| Evidence | [HTML](../../applications/research/evidence/evidence.html), [CSS](../../applications/research/evidence/evidence.css), [JavaScript](../../applications/research/evidence/evidence.js) | Question submission, retrieval settings and source display. |
+| Book CLI | [Python](../../applications/end_user/book_cli/main.py) | Argument parsing, passage selection and the PyTorch or Ollama answer loop. |
+| Ollama Console | [Python](../../applications/research/ollama_console/main.py) | Model selection, conversation history, comparisons and logging. |
+| Shared HTTP server | [Python](../../applications/shared/web.py) | Both pages use the same endpoints. The server scope determines which passages are searchable. |
+| Shared retrieval | [Book index](../../tokipona_torch/runtime/collection.py), [ranking and answers](../../tokipona_torch/runtime/book_engine.py), [vectors](../../tokipona_torch/runtime/semantic_index.py) | Source loading, BM25 scores, MiniLM similarity and citations. |
 
 To inspect full-book evidence, open [Evidence on the full server](http://127.0.0.1:3000/) while Book Chat is running. To chat with restricted passages, open [Chat on the evaluation server](http://127.0.0.1:8766/chat) while Evidence is running.
 

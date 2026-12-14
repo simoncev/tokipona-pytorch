@@ -7,7 +7,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from tokipona_torch.ollama_console import Console, DEFAULT_OPTIONS, Journal, LocalAPI, parameter_map, validate_options
+from applications.ollama_console.main import Console, DEFAULT_OPTIONS, Journal, LocalAPI, parameter_map, validate_options
 
 
 class FakeAPI:

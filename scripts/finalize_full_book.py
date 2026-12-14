@@ -9,7 +9,7 @@ import time
 from urllib.request import urlopen
 
 from scripts.train_book_assistant_v1 import sha
-from tokipona_torch.pilot import dump
+from tokipona_torch.training.pilot import dump
 
 RUN=Path('runs/book-assistant-full-001')
 
@@ -24,9 +24,10 @@ def main():
     os.environ['HF_HUB_OFFLINE']='1'
     os.environ['TRANSFORMERS_OFFLINE']='1'
     import torch
-    from tokipona_torch.model import load_adapter
-    from tokipona_torch.pilot import generate_answer
-    from tokipona_torch.book_chat_cli import BookIndex,prompt,ollama_answer
+    from tokipona_torch.shared.model import load_adapter
+    from tokipona_torch.shared.generation import generate_answer
+    from applications.research.interview_cli.main import BookIndex, prompt
+    from applications.shared.cli import ollama_answer
     torch.set_num_threads(4)
     model,tokenizer=load_adapter(RUN/'adapter','models/SmolLM2-360M-Instruct','cpu')
     model.eval()

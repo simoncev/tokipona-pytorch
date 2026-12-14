@@ -15,7 +15,7 @@ def normalize(text):
 
 def main():
     from transformers import AutoTokenizer
-    from tokipona_torch.data import inspect_example
+    from tokipona_torch.training.data import inspect_example
 
     root=Path('data/instructions/living_by_the_code')
     spec_path=root/'expanded_specs_v1.json'

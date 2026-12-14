@@ -11,6 +11,8 @@ from pathlib import Path
 import time
 from types import SimpleNamespace
 
+from scripts.training_sources import TRAINING_SOURCES
+
 for key in ('HF_HUB_OFFLINE','TRANSFORMERS_OFFLINE','HF_HUB_DISABLE_TELEMETRY','DO_NOT_TRACK',
             'WANDB_DISABLED','VSCMD_SKIP_SENDTELEMETRY','DOTNET_CLI_TELEMETRY_OPTOUT'):
     os.environ[key] = '1'
@@ -123,7 +125,7 @@ def main():
         train_rows=[r for book in books for r in [v for v in train_rows if v['book_key']==book][:2]]
         valid_rows=[next(r for r in valid_rows if r['book_key']==book) for book in books]
         seen_rows=[next(r for r in train_rows if r['book_key']==book) for book in books]
-    from tokipona_torch.book_sampling import BookBalancedSampler
+    from tokipona_torch.training.book_sampling import BookBalancedSampler
     sampler=BookBalancedSampler(train_rows,seed=42)
     schedule=[sampler.indices(e) for e in range(3)]
     for e,sequence in enumerate(schedule):
@@ -139,9 +141,10 @@ def main():
     import psutil
     import torch
     from transformers import Trainer, TrainerCallback, TrainingArguments, DataCollatorForSeq2Seq, set_seed
-    from tokipona_torch.model import load_base, add_lora, load_adapter
-    from tokipona_torch.data import encode, inspect_example
-    from tokipona_torch.pilot import generate_answer
+    from tokipona_torch.shared.model import load_base, load_adapter
+    from tokipona_torch.training.model import add_lora
+    from tokipona_torch.training.data import encode, inspect_example
+    from tokipona_torch.shared.generation import generate_answer
     if psutil.virtual_memory().available<5*2**30: raise ValueError('Need at least 5 GiB available RAM')
     torch.set_num_threads(4)
     set_seed(42)
@@ -154,8 +157,8 @@ def main():
         lora=dict(layers=16,rank=16,alpha=32,targets=['q_proj','v_proj']),
         sampling='deterministic book-balanced cycling: per-book quotas differ by at most one per epoch; every row covered across three epochs',
         new_test_used=False,original_final_test_used=False,legacy_validation_used=False,
-        source_sha256={p:sha(ROOT/p) for p in ('scripts/train_merged_keyword_base.py','tokipona_torch/book_sampling.py',
-                       'tokipona_torch/model.py','tokipona_torch/data.py','tokipona_torch/pilot.py')})
+        source_sha256={p:sha(ROOT/p) for p in ('scripts/train_merged_keyword_base.py', 'tokipona_torch/training/book_sampling.py',
+            *TRAINING_SOURCES)})
     if (out/'protocol.json').exists() and read(out/'protocol.json')!=protocol: raise ValueError('Resume protocol changed')
     save(out/'protocol.json',protocol)
     save(out/'sampling_schedule.json',dict(epochs=[dict(epoch=e,book_draws=sampler.quotas(e),

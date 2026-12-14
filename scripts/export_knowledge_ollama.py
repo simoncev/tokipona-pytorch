@@ -60,7 +60,7 @@ def main():
         if OUT.exists() and any(item != RUN for item in OUT.iterdir()):
             raise ValueError('Partial export exists; preserve it for inspection')
         import torch
-        from tokipona_torch.model import load_adapter
+        from tokipona_torch.shared.model import load_adapter
         torch.set_num_threads(2)
         model, tokenizer = load_adapter(RUN / 'adapter', str(BASE), 'cpu')
         model = model.merge_and_unload(safe_merge=True)

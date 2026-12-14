@@ -7,9 +7,10 @@ import platform
 import time
 
 import psutil
-from tokipona_torch.paths import manifest_input
+from scripts.training_sources import TRAINING_SOURCES
+from tokipona_torch.training.paths import manifest_input
 
-from tokipona_torch.pilot import PilotConfig, dump, run_pilot
+from tokipona_torch.training.pilot import PilotConfig, dump, run_pilot
 
 
 def sha(path):
@@ -40,8 +41,8 @@ def main():
     if psutil.virtual_memory().available < 4*2**30:
         raise ValueError('Less than 4 GiB RAM available; free memory before the CPU run')
     provenance = dict(protocol=protocol, protocol_sha256=sha(protocol_path),
-        source_sha256={p:sha(p) for p in ('tokipona_torch/pilot.py','tokipona_torch/model.py',
-                                        'tokipona_torch/data.py','scripts/train_book_assistant_v1.py')},
+        source_sha256={p:sha(p) for p in ('scripts/train_book_assistant_v1.py',
+            *TRAINING_SOURCES)},
         base_file_sha256={p.name:sha(p) for p in Path(config.model).iterdir()
                          if p.suffix in ('.safetensors','.json')},
         host=dict(platform=platform.platform(), processor=platform.processor(),

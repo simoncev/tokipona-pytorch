@@ -17,9 +17,11 @@ def main():
     import psutil
     import torch
     from transformers import set_seed
-    from tokipona_torch.data import read_rows, encode, inspect_example
-    from tokipona_torch.model import load_base, add_lora
-    from tokipona_torch.pilot import batch_for, dump, generate_answer
+    from tokipona_torch.training.data import read_rows, encode, inspect_example
+    from tokipona_torch.shared.model import load_base
+    from tokipona_torch.training.model import add_lora
+    from tokipona_torch.shared.generation import generate_answer
+    from tokipona_torch.training.pilot import batch_for, dump
 
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--protocol',type=Path,default=Path('protocols/single_refusal_protocol.json'))

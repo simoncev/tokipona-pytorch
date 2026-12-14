@@ -7,7 +7,7 @@ from pathlib import Path
 import re
 
 from transformers import AutoTokenizer
-from tokipona_torch.data import inspect_example
+from tokipona_torch.training.data import inspect_example
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / 'data/book_assistant_v1/chat_v1'

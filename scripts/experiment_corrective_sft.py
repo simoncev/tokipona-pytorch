@@ -149,9 +149,9 @@ def main():
     import torch
     from peft import PeftModel
     from transformers import set_seed
-    from tokipona_torch.model import load_base
-    from tokipona_torch.data import encode, inspect_example
-    from tokipona_torch.pilot import generate_answer
+    from tokipona_torch.shared.model import load_base
+    from tokipona_torch.training.data import encode, inspect_example
+    from tokipona_torch.shared.generation import generate_answer
     torch.set_num_threads(4)
     set_seed(20261208)
     heartbeat('loading_parent')

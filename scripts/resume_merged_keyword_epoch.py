@@ -37,7 +37,7 @@ def main():
     from accelerate import PartialState
     from accelerate.data_loader import DataLoaderShard
     from torch.utils.data import BatchSampler
-    from tokipona_torch.book_sampling import BookBalancedSampler
+    from tokipona_torch.training.book_sampling import BookBalancedSampler
     PartialState(cpu=True)
     data=[json.loads(s) for s in (ROOT/'data/merged_keyword_qa_v1/train.jsonl').read_text(encoding='utf-8').splitlines()]
     original=trainer_module.skip_first_batches

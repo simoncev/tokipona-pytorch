@@ -121,7 +121,7 @@ reset.onclick = () => {
 async function start() {
     const config = await request("/api/config");
     // Old launchers may still serve a pre-update index on the standalone port.
-    if (location.port === "8772" && !config.books["decoding-llms"]) {
+    if (!config.collection && location.port === "8772" && !config.books["decoding-llms"]) {
         location.replace("http://127.0.0.1:3000/chat");
         return;
     }
@@ -134,7 +134,7 @@ async function start() {
     for (const [id, title] of entries)
         book.add(new Option(title, id));
     const scope = config.scope === "full" ? "Full books" : "Evaluation only";
-    document.querySelector("header strong").append(" / " + scope);
+    document.querySelector("header strong").append(" / " + (config.collection?.name ?? scope));
     summaryLine.textContent = entries.length + " books · " + config.sources + " passages · " + (config.retrieval || "BM25") + " · " + chatModel;
     const examples = [
         ["decoding-llms", "How does LoRA reduce the number of trainable parameters?"],

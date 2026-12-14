@@ -7,7 +7,7 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 
 from scripts.export_knowledge_ollama import ROOT, read, save, sha
-from tokipona_torch.book_catalog import DEFAULT_MODEL
+from tokipona_torch.runtime.book_catalog import DEFAULT_MODEL
 
 NAME = 'tokipona-ai-history-v1'
 OUT = ROOT / 'models' / NAME

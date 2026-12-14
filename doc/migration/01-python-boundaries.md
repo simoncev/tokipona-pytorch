@@ -4,7 +4,41 @@
 
 **Baseline** — Git commit `02ddff6`. A static scan of import statements, including function-local imports, covered 170 Git-tracked Python files across the package (17), applications (6), scripts (137) and tests (10). The tables distinguish observed dependencies from proposed ownership. Counts are distinct importing files per module and overlap. This review also inspected selected file reads, paths and hashes. It does not measure execution, dynamic imports, notebook use or installed dependencies on a clean PC.
 
-## What crosses boundaries today
+## Implementation through Step 1.7
+
+The tables below describe the 0.1 baseline. For new code, use these module paths.
+
+| Responsibility | Implementation |
+|---|---|
+| Prompt formatting, CPU generation, model loading and common locations | [shared](../../tokipona_torch/shared/) |
+| Dataset preparation, response masking, sampling, LoRA setup, pilot training and manifest resolution | [training](../../tokipona_torch/training/) |
+| Full collection reader | [runtime.collection](../../tokipona_torch/runtime/collection.py) |
+| Training-referenced evaluation reader | [research evaluation reader](../../applications/research/evidence/index.py) |
+| Common ranking, excerpts and BM25 preparation | [runtime.search](../../tokipona_torch/runtime/search.py) |
+| Query handling, quote selection and answer validation | [runtime.book_engine](../../tokipona_torch/runtime/book_engine.py) |
+| MiniLM search and Ollama transport | [runtime.semantic_index](../../tokipona_torch/runtime/semantic_index.py) and [runtime.ollama_api](../../tokipona_torch/runtime/ollama_api.py) |
+
+The server imports the selected reader on demand. Both readers extend PassageIndex independently. Keep the top-level compatibility imports for 0.1 callers. Importing the old combined book_engine still loads both evaluation and answer code.
+
+Use `python -m tokipona_torch.training.pilot` for the CPU pilot. The original `python -m tokipona_torch.pilot` command forwards to the same implementation. The package dispatcher loads training code only for split and train. Generation and merging use the shared model loaders.
+
+Eleven historical preparation scripts retain their 0.1 imports because the datasets record the SHA-256 hashes of those scripts. Editing even one import invalidates the frozen input check. Preserve these scripts and their manifests together. New training protocols use the [implementation file list](../../scripts/training_sources.py). For a checkpoint that requires exact 0.1 source hashes, resume with the matching original revision.
+
+[Phase 4](04-runtime.md) replaced the original training-derived greetings and default adapter path. Training-referenced evaluation now lives under research.
+
+### Checking module boundaries
+
+Run the [architecture tests](../../tests/test_architecture.py) from the repository root with the standard library alone.
+
+```powershell
+.\.venv\Scripts\python.exe -S -m unittest discover -s tests -p test_architecture.py -v
+```
+
+The tests parse Python files under `tokipona_torch` and `applications`. They follow imports through package initializers, function bodies and compatibility re-exports. A failure lists the importing modules and line numbers along the path to the forbidden dependency. Fix the first inappropriate import in that chain. For example, Book CLI gets its adapter locations from `runtime.paths` because the old combined paths module also reaches training code.
+
+[Phase 2](02-applications.md) adds separate rules for reading, research and common application code. Scripts and tests may orchestrate experiments outside the inner modules. Static checks include ordinary imports and literal calls to `__import__`, `import_module` and `importlib.import_module`. Computed module names, arbitrary aliases of dynamic import functions and file access require separate review.
+
+## What crosses boundaries in 0.1
 
 | Entry point | Observed path | Consequence |
 |---|---|---|

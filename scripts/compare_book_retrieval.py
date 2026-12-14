@@ -3,8 +3,10 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from tokipona_torch.book_engine import ROOT, EvidenceIndex, LocalAPI, load_rows, latest_book_datasets
-from tokipona_torch.semantic_index import SemanticIndex
+from tokipona_torch.shared.paths import ROOT
+from tokipona_torch.runtime.ollama_api import LocalAPI
+from applications.research.evidence.index import EvidenceIndex, load_rows, latest_book_datasets
+from tokipona_torch.runtime.semantic_index import SemanticIndex
 
 
 def main():

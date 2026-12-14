@@ -13,13 +13,13 @@ Start Ollama and run one of these commands in the project directory. The launche
 
 - [The shared server](../applications/server.py) serves static files, PDF references, configuration and the question API. See the [application guide](0.1/source-map.md) for individual launchers and source folders.
 - `book_engine.py` ranks passages, constructs prompts, checks responses and records requests.
-- `book_index.py` reads the full collection from the PDF and EPUB files listed in `catalog/chat_catalog.json`.
+- [The collection reader](../tokipona_torch/runtime/collection.py) reads prepared passages and publications from `collections/books-v1` by default.
 - `semantic_index.py` provides local MiniLM search alongside BM25. The app can use BM25 alone if embeddings are unavailable.
-- [Book CLI](../applications/book_cli/main.py) searches the full collection using BM25 and loads the final PyTorch adapter by default. Pass `--backend ollama` to use the final Ollama model. The original interview-only reader remains available with `--source data/book_assistant_v1/sources/train.passages.jsonl`.
+- [Book CLI](../applications/book_cli/main.py) searches the full collection using BM25 and loads the merged PyTorch model by default. Pass `--backend ollama` to use the final Ollama model. The original interview-only reader remains available with `--source data/book_assistant_v1/sources/train.passages.jsonl`.
 
 ## BM25 indexes
 
-Full collection search uses `indexes/bm25/full.json.gz`. Restricted evaluation uses `indexes/bm25/evaluation.json.gz` and stores approved incremental passages in `indexes/bm25/passages/`. Each index contains per-passage term counts, document frequencies and average passage length.
+Full collection search uses `indexes/bm25/collections/<manifest-digest>/full.json.gz`. Restricted evaluation uses `indexes/bm25/evaluation.json.gz` and stores approved incremental passages in `indexes/bm25/passages/`. Each index contains per-passage term counts, document frequencies and average passage length.
 
 Startup still checks source hashes and training eligibility. Missing, damaged or outdated caches rebuild automatically. To force a complete BM25 rebuild, stop the server, remove `indexes/bm25/` and start both scopes again. MiniLM vectors and Ollama models are stored separately.
 

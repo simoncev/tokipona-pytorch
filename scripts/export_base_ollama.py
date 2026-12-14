@@ -6,7 +6,7 @@ import subprocess
 import sys
 
 from scripts.train_book_assistant_v1 import sha
-from tokipona_torch.pilot import dump
+from tokipona_torch.training.pilot import dump
 
 BASE=Path('models/SmolLM2-360M-Instruct')
 OUT=Path('models/tokipona-base-v1')

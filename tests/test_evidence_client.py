@@ -6,11 +6,20 @@ import unittest
 from http.client import HTTPConnection
 from http.server import ThreadingHTTPServer
 
-from tokipona_torch.book_engine import EvidenceClient, EvidenceIndex, validate_claims, quote_candidates, unpack_draft
-from tokipona_torch.book_server import make_handler
+from applications.research.evidence.index import EvidenceIndex
+from tokipona_torch.runtime.book_engine import EvidenceClient, validate_claims, quote_candidates, unpack_draft
+from applications.server import make_handler
 
 QUOTE='This name gave us the word algorithm.'
 SOURCE=dict(id='origin',book='Example',book_key='example',pages=[8],contributor='',excerpt=QUOTE,score=3)
+
+
+class QuoteBoundaryTests(unittest.TestCase):
+    def test_curly_quoted_sentence_can_be_selected_independently(self):
+        sentence = '\u201cAn invariant holds before every iteration.\u201d'
+        source = dict(SOURCE, excerpt='We begin with a definition. ' + sentence)
+        candidates = quote_candidates([source], 'What is an invariant?')
+        self.assertEqual(candidates[0]['quote'], sentence)
 
 
 class FakeIndex:
@@ -180,7 +189,8 @@ class EvidenceTests(unittest.TestCase):
                         conn.request('GET', route)
                         response = conn.getresponse()
                         self.assertEqual(response.status, 200)
-                        expected = (ASSETS/folder/(stem+suffix)).read_bytes()
+                        group = 'research' if folder == 'evidence' else 'end_user'
+                        expected = (ASSETS/group/folder/(stem+suffix)).read_bytes()
                         if suffix == '.html':
                             self.assertIn(b'{{version}}', expected)
                             expected = expected.replace(b'{{version}}', __version__.encode())

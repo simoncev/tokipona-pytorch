@@ -44,7 +44,7 @@ def main():
         if OUT.exists() and any(OUT.iterdir()):
             raise ValueError('Incomplete earlier merge requires inspection')
         import torch
-        from tokipona_torch.model import load_adapter
+        from tokipona_torch.shared.model import load_adapter
 
         torch.set_num_threads(2)
         model, tokenizer = load_adapter(ADAPTER, str(BASE), 'cpu')

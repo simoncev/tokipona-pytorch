@@ -1,6 +1,6 @@
 """Ensure new evaluation approvals cannot accidentally authorize training."""
 import unittest
-from tokipona_torch.pilot import validate_split_rows
+from tokipona_torch.training.pilot import validate_split_rows
 
 
 class SplitGuards(unittest.TestCase):

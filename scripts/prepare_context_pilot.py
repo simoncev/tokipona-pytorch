@@ -53,7 +53,7 @@ def build_rows(rows, sections):
 
 def main():
     from transformers import AutoTokenizer
-    from tokipona_torch.data import inspect_example
+    from tokipona_torch.training.data import inspect_example
     source=Path('data/prepared/living_by_the_code/sections.jsonl')
     sections={row['section_id']:row for row in map(json.loads,source.read_text(encoding='utf-8').splitlines())}
     destination=Path('data/instructions/living_by_the_code/context_reviewed_v2')

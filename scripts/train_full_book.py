@@ -14,9 +14,11 @@ from transformers import Trainer, TrainerCallback, TrainingArguments, DataCollat
 
 from scripts.prepare_full_book import read
 from scripts.train_book_assistant_v1 import sha
-from tokipona_torch.data import load_dataset
-from tokipona_torch.model import load_base, add_lora
-from tokipona_torch.pilot import dump, generate_answer, validate_split_rows
+from tokipona_torch.training.data import load_dataset
+from tokipona_torch.shared.model import load_base
+from tokipona_torch.training.model import add_lora
+from tokipona_torch.shared.generation import generate_answer
+from tokipona_torch.training.pilot import dump, validate_split_rows
 
 OUT = Path('runs/book-assistant-full-001')
 DATA = Path('data/book_assistant_v1/full_v1')

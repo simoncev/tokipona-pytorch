@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 from scripts.train_book_assistant_v1 import sha
-from tokipona_torch.pilot import dump
+from tokipona_torch.training.pilot import dump
 
 
 def main():

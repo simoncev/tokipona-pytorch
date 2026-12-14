@@ -5,6 +5,10 @@ Start with the [0.1 release handbook](0.1/README.md) for the current model and a
 ## Migration planning
 
 - [Phase 1.1 — Python dependencies and module boundaries](migration/01-python-boundaries.md)
+- [Phase 1.8 — Regression results and Phase 1 closure](migration/01-regression.md)
+- [Phase 2 — Reading and research applications](migration/02-applications.md)
+- [Phase 3 — Portable knowledge collections](migration/03-collection.md)
+- [Phase 4 — Independent runtime](migration/04-runtime.md)
 
 ## Version 0.1
 

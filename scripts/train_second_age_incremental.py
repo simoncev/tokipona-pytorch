@@ -15,6 +15,7 @@ from pathlib import Path
 import time
 from types import SimpleNamespace
 
+from scripts.training_sources import TRAINING_SOURCES
 from scripts.prepare_knowledge_1500 import read, sha
 
 # Offline and telemetry settings apply before importing ML dependencies.
@@ -44,7 +45,7 @@ def utc():
 
 
 def validate_dataset():
-    from tokipona_torch.pilot import validate_split_rows
+    from tokipona_torch.training.pilot import validate_split_rows
     manifest = json.loads((DATA / 'manifest.json').read_text(encoding='utf-8'))
     if manifest['questions'] != 500 or manifest['fact_cards'] != 250:
         raise ValueError('Unexpected source-card count')
@@ -114,9 +115,10 @@ def main():
     import psutil
     import torch
     from transformers import Trainer, TrainerCallback, TrainingArguments, DataCollatorForSeq2Seq, set_seed
-    from tokipona_torch.data import encode
-    from tokipona_torch.model import load_base, add_lora, load_adapter
-    from tokipona_torch.pilot import generate_answer
+    from tokipona_torch.training.data import encode
+    from tokipona_torch.shared.model import load_base, load_adapter
+    from tokipona_torch.training.model import add_lora
+    from tokipona_torch.shared.generation import generate_answer
 
     if psutil.virtual_memory().available < 5 * 2**30:
         raise ValueError('Less than 5 GiB available RAM; free memory before training')
@@ -152,7 +154,7 @@ def main():
         max_length=MAX_LENGTH, lora=dict(layers=16, rank=16, alpha=32, targets=['q_proj', 'v_proj']),
         smoke=args.smoke, final_test_used=False,
         source_sha256={p: sha(p) for p in ('scripts/train_second_age_incremental.py',
-            'tokipona_torch/model.py', 'tokipona_torch/data.py')})
+            *TRAINING_SOURCES)})
     protocol_path = out / 'protocol.json'
     if protocol_path.exists():
         if json.loads(protocol_path.read_text(encoding='utf-8')) != protocol:

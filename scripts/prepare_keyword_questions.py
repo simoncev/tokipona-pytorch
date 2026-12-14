@@ -112,7 +112,7 @@ def main():
     assert all(r['messages'][2]['content'] not in r['messages'][1]['content'] for r in rows + dev)
     # Verify the entire response survives formatting and tokenization.
     from transformers import AutoTokenizer
-    from tokipona_torch.data import inspect_example
+    from tokipona_torch.training.data import inspect_example
     tokenizer = AutoTokenizer.from_pretrained(str(ROOT / 'models/SmolLM2-360M-Instruct'), local_files_only=True)
     for row in rows + dev:
         audit = inspect_example(row, tokenizer, 1024)

@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from tokipona_torch.book_chat_cli import BookIndex, SYSTEM
+from applications.book_cli.main import BookIndex, SYSTEM
 
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/'data/book_assistant_v1/full_v1'

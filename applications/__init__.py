@@ -1,1 +1,1 @@
-"""User applications for the local book collection."""
+"""End-user and research applications for the local book collection."""

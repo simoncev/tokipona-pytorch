@@ -49,8 +49,8 @@ def main():
         conditions=['parent','checkpoint-192'], probes=grounded+controls))
     import torch
     from peft import PeftModel
-    from tokipona_torch.model import load_base
-    from tokipona_torch.pilot import generate_answer
+    from tokipona_torch.shared.model import load_base
+    from tokipona_torch.shared.generation import generate_answer
     torch.set_num_threads(4)
     outputs = read(OUT/'grounding_audit_partial.json') if (OUT/'grounding_audit_partial.json').exists() else []
     done = {(r['model'], r['id']) for r in outputs}

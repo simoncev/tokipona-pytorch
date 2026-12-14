@@ -4,10 +4,12 @@ import json
 import time
 from collections import Counter
 
-from tokipona_torch.book_engine import EvidenceIndex, ROOT, load_rows
-from tokipona_torch.book_index import CACHE, FullBookIndex
-from tokipona_torch.ollama_api import LocalAPI
-from tokipona_torch.semantic_index import FullBookVectors, SemanticIndex
+from tokipona_torch.shared.paths import ROOT
+from applications.research.evidence.index import EvidenceIndex, load_rows
+from tokipona_torch.runtime.collection import reading_index
+from tokipona_torch.runtime.paths import FULL_CACHE
+from tokipona_torch.runtime.ollama_api import LocalAPI
+from tokipona_torch.runtime.semantic_index import FullBookVectors, SemanticIndex
 
 
 def verify(index, api, full):
@@ -16,7 +18,7 @@ def verify(index, api, full):
     if len(counts) != 30 or counts.keys() != index.books.keys():
         raise ValueError(f'Incomplete {scope} catalog')
     if full:
-        vectors = FullBookVectors(index, api, CACHE/'vectors')
+        vectors = FullBookVectors(index, api, FULL_CACHE/'vectors')
         while vectors.done < len(vectors.parts):
             if vectors.error:
                 raise RuntimeError(vectors.error)
@@ -54,7 +56,7 @@ def main():
     api = LocalAPI(args.ollama)
     report = []
     for full in (False, True):
-        index = FullBookIndex() if full else EvidenceIndex()
+        index = reading_index() if full else EvidenceIndex()
         entry = verify(index, api, full)
         report.append(entry)
         print(entry['scope'], entry['passages'], entry['windows'], entry['checks'], flush=True)

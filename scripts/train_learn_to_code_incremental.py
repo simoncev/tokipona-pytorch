@@ -118,9 +118,9 @@ def main():
     from transformers import Trainer,TrainerCallback,TrainingArguments,DataCollatorForSeq2Seq,set_seed
     from peft import PeftModel,get_peft_model_state_dict
     from safetensors.torch import load_file
-    from tokipona_torch.model import load_base,load_adapter
-    from tokipona_torch.data import encode,inspect_example
-    from tokipona_torch.pilot import generate_answer
+    from tokipona_torch.shared.model import load_base, load_adapter
+    from tokipona_torch.training.data import encode, inspect_example
+    from tokipona_torch.shared.generation import generate_answer
     torch.set_num_threads(4)
     set_seed(42)
     heartbeat('loading_parent')

@@ -12,9 +12,11 @@ import torch
 from tokenizers import Tokenizer, models, trainers, pre_tokenizers, decoders
 from transformers import PreTrainedTokenizerFast, LlamaConfig, LlamaForCausalLM, DataCollatorForSeq2Seq
 
-from tokipona_torch.data import encode, inspect_example, chat_messages, load_dataset
-from tokipona_torch.model import add_lora, load_adapter
-from tokipona_torch.pilot import PilotConfig, run_pilot
+from tokipona_torch.shared.messages import chat_messages
+from tokipona_torch.training.data import encode, inspect_example, load_dataset
+from tokipona_torch.shared.model import load_adapter
+from tokipona_torch.training.model import add_lora
+from tokipona_torch.training.pilot import PilotConfig, run_pilot
 from scripts.prepare_book import clean
 
 # Published SmolLM2 chat template structure; vocabulary below is synthetic.
