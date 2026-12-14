@@ -2,6 +2,10 @@
 
 Start with the [0.1 release handbook](0.1/README.md) for the current model and applications. Earlier experiment reports describe the configuration used at the time.
 
+## Migration planning
+
+- [Phase 1.1 — Python dependencies and module boundaries](migration/01-python-boundaries.md)
+
 ## Version 0.1
 
 - [Model card](0.1/model.md)
