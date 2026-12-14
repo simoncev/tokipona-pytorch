@@ -55,8 +55,8 @@ def main():
     if out.exists() and any(out.iterdir()):
         raise ValueError('Existing control results are protected')
     out.mkdir(parents=True,exist_ok=True)
-    frozen=dict(cases=cases,rubric='docs/evaluation_rubric_v1.md',
-        rubric_sha256=hashlib.sha256(Path('docs/evaluation_rubric_v1.md').read_bytes()).hexdigest(),
+    frozen=dict(cases=cases,rubric='doc/evaluation_rubric_v1.md',
+        rubric_sha256=hashlib.sha256(Path('doc/evaluation_rubric_v1.md').read_bytes()).hexdigest(),
         model=protocol['model'],adapter=str(run/'adapter'),max_new_tokens=protocol['max_new_tokens'],
         seed=protocol['seed'],device='cpu',dtype='float32',decoding='greedy',training_updates=0,
         validation_used=False,final_test_used=False,

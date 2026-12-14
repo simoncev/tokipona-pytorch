@@ -1,6 +1,6 @@
 # Application manual · Tokipona 0.1
 
-[Handbook](README.md) · [Book keys](catalog.md) · [Installation and recovery](operations.md) · [Source map](../../applications/README.md)
+[Handbook](README.md) · [Book keys](catalog.md) · [Installation and recovery](operations.md) · [Source map](source-map.md)
 
 ## Choose a tool
 

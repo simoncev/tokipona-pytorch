@@ -14,7 +14,7 @@ Completed **882/882 updates** at **2026-12-04 00:48:52 Europe/Warsaw**. The non-
 
 The first-book loss worsened. Generation quality remains unreliable: the user's dynamic-programming prompt still receives the incorrect answer “When the table entry is not needed again.” Several new-book answers remain unchanged and unsupported. These diagnostics are not a scored accuracy benchmark, and the loss reductions do not establish learning or correct recall of the book's claims.
 
-Final adapter: `runs/age-algorithms-incremental-v6-001/adapter/`. Full report: `runs/age-algorithms-incremental-v6-001/report.md`. A subsequent user-authorized deployment registered `tokipona-age-algorithms-v6`; see `docs/age_algorithms_v6_ollama.md`. Earlier model tags remain available.
+Final adapter: `runs/age-algorithms-incremental-v6-001/adapter/`. Full report: `runs/age-algorithms-incremental-v6-001/report.md`. A subsequent user-authorized deployment registered `tokipona-age-algorithms-v6`; see `doc/age_algorithms_v6_ollama.md`. Earlier model tags remain available.
 
 Source: *The Age of Algorithms*, Serge Abiteboul and Gilles Dowek, English translation credited to K-Rae Nelson. The source is the 168-page PDF `book_sources/The age of algorithms.pdf` (SHA256 `8d98b9327e63f46e8e3ec975c8298031f049c6881544ad414f4d719407e9df40`). Chapter 20 is physically located between chapters 2 and 3; dataset provenance records PDF and printed pages accordingly.
 

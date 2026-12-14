@@ -47,7 +47,7 @@ Before scaling further or adding reinforcement learning, the next useful diagnos
 
 ## Design fixed before generation
 
-We expanded the supervised dataset and froze a source-based review rubric before producing this experiment's model answers. The rubric evaluates support, coverage of the main ideas, unsupported claims and acknowledgment of missing evidence. It is recorded in `docs/evaluation_rubric_v1.md`, with its checksum in the experiment protocol and each dataset row.
+We expanded the supervised dataset and froze a source-based review rubric before producing this experiment's model answers. The rubric evaluates support, coverage of the main ideas, unsupported claims and acknowledgment of missing evidence. It is recorded in `doc/evaluation_rubric_v1.md`, with its checksum in the experiment protocol and each dataset row.
 
 | Split | Examples | Answerable | Unanswerable | Contributors | Distinct excerpts |
 |---|---:|---:|---:|---:|---:|
@@ -76,7 +76,7 @@ The assistant prepared the examples and performs the review. This is not indepen
 
 ## Files and reproduction
 
-- Frozen rubric: `docs/evaluation_rubric_v1.md`.
+- Frozen rubric: `doc/evaluation_rubric_v1.md`.
 - Fixed settings, source-spec hash and dataset hashes: `book_sources/expanded_pilot_protocol.json`.
 - Assistant-reviewed specifications: `data/instructions/living_by_the_code/expanded_specs_v1.json`.
 - Prepared examples and token audit: `data/instructions/living_by_the_code/expanded_context_v1/`.

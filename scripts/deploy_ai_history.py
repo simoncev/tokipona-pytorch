@@ -49,7 +49,7 @@ def deploy(port=11434, project=False):
          adapter_sha256=adapter,source_run=str(RUN),smoke_verified=True,store='project' if project else 'desktop'))
     print(tag, model['digest'], checks)
     if not project and DEFAULT_MODEL == tag:
-        note = ROOT/'docs/incremental_training_lineage.md'
+        note = ROOT/'doc/incremental_training_lineage.md'
         line = '| 28 | Artificial Intelligence: An Illustrated History from Medieval Robots to Neural Networks | '
         text = note.read_text(encoding='utf8')
         note.write_text(text.replace(line+'Project Ollama only',line+chr(96)+NAME+chr(96)),encoding='utf8')

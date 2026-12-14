@@ -11,7 +11,7 @@ Tokipona combines an instruction-tuned language model with local book search. A 
 | Find a title, book key or passage count | [Collection catalog](catalog.md) |
 | Install, verify, back up or recover the system | [Operations guide](operations.md) |
 | Trace an earlier model | [Training lineage](../incremental_training_lineage.md) |
-| Find the implementation of a feature | [Application source map](../../applications/README.md) |
+| Find the implementation of a feature | [Application source map](source-map.md) |
 
 ## First question
 

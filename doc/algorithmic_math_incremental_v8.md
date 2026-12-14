@@ -17,7 +17,7 @@ The full run completed **1290/1290 updates** at **2026-12-04 10:01:12 Europe/War
 
 Generated explanations remain unreliable despite lower losses. The exact trained injectivity question receives a general function definition instead of the distinct-input/distinct-output condition. Weak connectivity is confused with strong connectivity, the strong-connectivity answer is incorrect, and the rounding/regrouping answer wrongly says the result is unchanged. The partial-order paraphrase remains correct, but it was already correct before training. The mechanic/traffic-officer and dynamic-programming regression prompts remain incorrect. First-book loss worsened. These are qualitative development observations, not a scored accuracy benchmark or proof of an improved model.
 
-Report: `runs/algorithmic-math-incremental-v8-001/report.md`. Saved adapter: `runs/algorithmic-math-incremental-v8-001/adapter/`. A subsequent user-authorized export registered `tokipona-algorithmic-math-v8`; see `docs/algorithmic_math_v8_ollama.md`. Previous deployments remain available.
+Report: `runs/algorithmic-math-incremental-v8-001/report.md`. Saved adapter: `runs/algorithmic-math-incremental-v8-001/adapter/`. A subsequent user-authorized export registered `tokipona-algorithmic-math-v8`; see `doc/algorithmic_math_v8_ollama.md`. Previous deployments remain available.
 
 Source: *Algorithmic Mathematics*, Stefan Hougardy and Jens Vygen, English translation by Rabe von Randow, Springer 2016. PDF: `book_sources/5_6145665826218320927.pdf`, 167 pages, SHA256 `321de891a301741a075765c54ec2c30c5fb4aa6fbc42ee5f330588f8dd146a6b`.
 

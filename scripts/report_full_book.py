@@ -96,8 +96,8 @@ Enter `/exit` to leave the Python chat. Each question selects its own evidence i
 
 See [full scope and recovery instructions](full_book_training_and_chat.md).
 '''
-    Path('docs/full_book_run_result.md').write_text(report,encoding='utf8')
-    print('Saved docs/full_book_run_result.md and the full comparison CSV')
+    Path('doc/full_book_run_result.md').write_text(report,encoding='utf8')
+    print('Saved doc/full_book_run_result.md and the full comparison CSV')
 
 
 if __name__=='__main__': main()

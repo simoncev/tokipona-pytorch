@@ -70,7 +70,7 @@ This check alone cannot determine whether the limiting factor is update count, a
 - Generations, target losses, sources and stopping reasons: `runs/smollm2-expanded-001/diagnostics/training_abstention_v1.json`.
 - Assistant review and readable side-by-side answers: `training_abstention_review.json` and `training_abstention_review.csv` in the same diagnostics directory.
 - Source training examples: `data/instructions/living_by_the_code/expanded_context_v1/train.jsonl`.
-- Frozen criterion: `docs/evaluation_rubric_v1.md`.
+- Frozen criterion: `doc/evaluation_rubric_v1.md`.
 
 ```powershell
 .\.venv\Scripts\python.exe -m scripts.diagnose_training_abstention

@@ -47,7 +47,7 @@ def deploy(port=11434, project=False):
          adapter_sha256=adapter,source_run=str(RUN),smoke_verified=True,store='project' if project else 'desktop'))
     print(tag, model['digest'], checks)
     if not project:
-        note = ROOT/'docs/incremental_training_lineage.md'
+        note = ROOT/'doc/incremental_training_lineage.md'
         line = '| 29 | How to Think about Algorithms, Second Edition | '
         text = note.read_text(encoding='utf8')
         note.write_text(text.replace(line+f'Project Ollama only (`{NAME}`)',line+f'`{NAME}`'),encoding='utf8')

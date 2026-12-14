@@ -13,7 +13,7 @@ def main():
     run=json.loads((args.run/'run.json').read_text(encoding='utf-8'))
     data={r['id']:r for r in map(json.loads,Path(run['config']['valid']).read_text(encoding='utf-8').splitlines())}
     comparisons={r['id']:r for r in json.loads((args.run/'before_after.json').read_text(encoding='utf-8')) if r['split']=='validation'}
-    rubric=Path('docs/evaluation_rubric_v1.md')
+    rubric=Path('doc/evaluation_rubric_v1.md')
     if any(r['review']['rubric_sha256']!=hashlib.sha256(rubric.read_bytes()).hexdigest() for r in data.values()):
         raise ValueError('Rubric changed after dataset preparation')
     phases={}

@@ -1,6 +1,6 @@
 # Tokipona 0.1 applications
 
-See the [application manual](../docs/0.1/applications.md) for examples, answer modes, HTTP requests and troubleshooting.
+See the [application manual](applications.md) for examples, answer modes, HTTP requests and troubleshooting.
 
 Run one command in PowerShell from the repository root. The browser apps and Ollama console require local Ollama. Book CLI uses the local PyTorch model by default.
 
@@ -17,18 +17,18 @@ For a browser app, follow the printed URL and keep the terminal open. Press Ctrl
 
 | Feature | Source | What to look for |
 |---|---|---|
-| Book Chat | [HTML](book_chat/chat.html), [CSS](book_chat/chat.css), [TypeScript](book_chat/chat.ts) | Page structure, presentation, event handlers and API calls. The root `start-book-chat.ps1` recompiles TypeScript into `chat.js`. |
-| Evidence | [HTML](evidence/evidence.html), [CSS](evidence/evidence.css), [JavaScript](evidence/evidence.js) | Question submission, retrieval settings and source display. |
-| Book CLI | [Python](book_cli/main.py) | Argument parsing, passage selection and the PyTorch or Ollama answer loop. |
-| Ollama Console | [Python](ollama_console/main.py) | Model selection, conversation history, comparisons and logging. |
-| Shared HTTP server | [Python](server.py) | Both pages use the same endpoints. The server scope determines which passages are searchable. |
-| Shared retrieval | [Book index](../tokipona_torch/book_index.py), [ranking and answers](../tokipona_torch/book_engine.py), [vectors](../tokipona_torch/semantic_index.py) | Source loading, BM25 scores, MiniLM similarity and citations. |
+| Book Chat | [HTML](../../applications/book_chat/chat.html), [CSS](../../applications/book_chat/chat.css), [TypeScript](../../applications/book_chat/chat.ts) | Page structure, presentation, event handlers and API calls. The root `start-book-chat.ps1` recompiles TypeScript into `chat.js`. |
+| Evidence | [HTML](../../applications/evidence/evidence.html), [CSS](../../applications/evidence/evidence.css), [JavaScript](../../applications/evidence/evidence.js) | Question submission, retrieval settings and source display. |
+| Book CLI | [Python](../../applications/book_cli/main.py) | Argument parsing, passage selection and the PyTorch or Ollama answer loop. |
+| Ollama Console | [Python](../../applications/ollama_console/main.py) | Model selection, conversation history, comparisons and logging. |
+| Shared HTTP server | [Python](../../applications/server.py) | Both pages use the same endpoints. The server scope determines which passages are searchable. |
+| Shared retrieval | [Book index](../../tokipona_torch/book_index.py), [ranking and answers](../../tokipona_torch/book_engine.py), [vectors](../../tokipona_torch/semantic_index.py) | Source loading, BM25 scores, MiniLM similarity and citations. |
 
 To inspect full-book evidence, open [Evidence on the full server](http://127.0.0.1:3000/) while Book Chat is running. To chat with restricted passages, open [Chat on the evaluation server](http://127.0.0.1:8766/chat) while Evidence is running.
 
 ## What to back up
 
-Paths below are relative to the repository root. [Storage settings](../tokipona_torch/paths.py) define the main locations.
+Paths below are relative to the repository root. [Storage settings](../../tokipona_torch/paths.py) define the main locations.
 
 | Folder | Contents and retention |
 |---|---|

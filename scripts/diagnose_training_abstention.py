@@ -33,7 +33,7 @@ def main():
     adapter_hash=hashlib.sha256(adapter_file.read_bytes()).hexdigest()
     result=dict(run=str(args.run),mode='diagnostic only; no weight updates',device='cpu',dtype='float32',
         decoding='greedy',max_new_tokens=config['max_new_tokens'],seed=config['seed'],
-        train_sha256=train_hash,adapter_sha256=adapter_hash,rubric='docs/evaluation_rubric_v1.md',
+        train_sha256=train_hash,adapter_sha256=adapter_hash,rubric='doc/evaluation_rubric_v1.md',
         final_test_used=False,items=[dict(id=r['id'],question=r['question'],passage=r['passage'],
             source=r['source'],reference=r['messages'][-1]['content']) for r in rows],status='in_progress')
     destination.parent.mkdir(parents=True,exist_ok=True)

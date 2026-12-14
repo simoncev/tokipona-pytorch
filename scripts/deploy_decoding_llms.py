@@ -47,7 +47,7 @@ def deploy(port=11434, project=False):
     save(OUT/(prefix+'deployment.json'),dict(utc=now,model=tag,digest=model['digest'],size=model['size'],
          adapter_sha256=adapter,source_run=str(RUN),smoke_verified=True,store='project' if project else 'desktop'))
     print(tag, model['digest'], checks)
-    note = ROOT/'docs/incremental_training_lineage.md'
+    note = ROOT/'doc/incremental_training_lineage.md'
     line = '| 30 | Decoding Large Language Models | '
     text = note.read_text(encoding='utf8')
     installed = chr(96) + NAME + chr(96)

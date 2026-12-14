@@ -11,7 +11,7 @@ The full run completed **732/732 updates** at **2026-12-04 00:18:00 Europe/Warsa
 | Living by the Code development questions (21) | 2.391190 | 2.390792 |
 | Second Age exact prior training questions (14) | 1.520872 | 1.469619 |
 
-Adapter: `runs/algorithms-incremental-v5-001/adapter/`. Full report and recorded outputs: `runs/algorithms-incremental-v5-001/report.md`. A subsequent user-authorized deployment exported and registered `tokipona-algorithms-v5`; see `docs/algorithms_v5_ollama.md`.
+Adapter: `runs/algorithms-incremental-v5-001/adapter/`. Full report and recorded outputs: `runs/algorithms-incremental-v5-001/report.md`. A subsequent user-authorized deployment exported and registered `tokipona-algorithms-v5`; see `doc/algorithms_v5_ollama.md`.
 
 Generation checks remain weak despite reduced losses. The tuned model still fails to state the nonnegativity condition for Markov's inequality and gives `1/2k` instead of `1/k` for the recorded bound question. Its linearity-of-expectation answer introduces an unnecessary independence condition. These outputs do not demonstrate reliable mastery of the book.
 

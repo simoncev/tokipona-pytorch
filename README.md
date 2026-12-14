@@ -1,12 +1,12 @@
 # Tokipona on PyTorch 0.1
 
-**[Release handbook](docs/0.1/README.md)** | [Model card](docs/0.1/model.md) | [Application manual](docs/0.1/applications.md) | [Operations](docs/0.1/operations.md) | [Book catalog](docs/0.1/catalog.md)
+[Documentation index](doc/README.md) | **[Release handbook](doc/0.1/README.md)** | [Model card](doc/0.1/model.md) | [Application manual](doc/0.1/applications.md) | [Operations](doc/0.1/operations.md) | [Book catalog](doc/0.1/catalog.md)
 
-Start with the [application guide](applications/README.md) for launch commands, source files and storage locations.
+Start with the [application guide](doc/0.1/source-map.md) for launch commands, source files and storage locations.
 
-The [30-book training series](docs/incremental_training_lineage.md) ended with Irena Cronin’s *Decoding Large Language Models*. The final Ollama model is **`tokipona-decoding-llms-v1:latest`**. Book Chat searches all 30 books. Evaluation searches only source passages referenced by the training examples.
+The [30-book training series](doc/incremental_training_lineage.md) ended with Irena Cronin’s *Decoding Large Language Models*. The final Ollama model is **`tokipona-decoding-llms-v1:latest`**. Book Chat searches all 30 books. Evaluation searches only source passages referenced by the training examples.
 
-[Book Chat and Evidence](docs/evidence_client.md) share a local Python server. Start it from PowerShell with Ollama running.
+[Book Chat and Evidence](doc/evidence_client.md) share a local Python server. Start it from PowerShell with Ollama running.
 
 ```powershell
 .\.venv\Scripts\python.exe -m tokipona_torch.book_server --port 3000
@@ -14,7 +14,7 @@ The [30-book training series](docs/incremental_training_lineage.md) ended with I
 
 Open [Book Chat](http://127.0.0.1:3000/chat) or [Evidence](http://127.0.0.1:3000/). The PowerShell launcher `.\start-book-chat.ps1` also rebuilds the TypeScript client.
 
-The earlier [knowledge SFT v2](docs/knowledge_sft_v2.md) experiment used
+The earlier [knowledge SFT v2](doc/knowledge_sft_v2.md) experiment used
 **1,500 closed-book candidates**, built as five prompt forms of 300 seed pairs,
 with a fresh adapter from the unchanged original instruction-tuned base. It has
 separate checks for recall of training facts and transfer to unseen interviews.
@@ -28,7 +28,7 @@ Run state is recorded under `runs/knowledge-sft-v2-001/`; `completed.json` marks
 successful completion. Both existing Ollama models remain unchanged.
 
 For direct model testing without automatic book retrieval, use the
-[controlled Ollama console](docs/ollama_console.md):
+[controlled Ollama console](doc/ollama_console.md):
 
 ```powershell
 .\.venv\Scripts\python.exe -m tokipona_torch.ollama_console
@@ -44,7 +44,7 @@ The goal is to turn an English PDF into traceable instruction/answer examples, t
 
 ## Book assistant v1: current status
 
-**Completed:** one CPU supervised epoch over **742 examples from all 33 training interviews**, with 94 separate validation examples. The adapter, merged model, and local Ollama model **`tokipona-book-v1` (Q8_0, about 386 MB)** are saved and verified. Final-test interviews remain reserved. Validation response loss fell from 0.482553 to 0.152802, but the strict generation-review pass counts did not improve and missing-evidence failures persist. See the [verified result and limitations](docs/full_book_run_result.md), [scope and commands](docs/full_book_training_and_chat.md), and `notebooks/05_full_book_results.ipynb`.
+**Completed:** one CPU supervised epoch over **742 examples from all 33 training interviews**, with 94 separate validation examples. The adapter, merged model, and local Ollama model **`tokipona-book-v1` (Q8_0, about 386 MB)** are saved and verified. Final-test interviews remain reserved. Validation response loss fell from 0.482553 to 0.152802, but the strict generation-review pass counts did not improve and missing-evidence failures persist. See the [verified result and limitations](doc/full_book_run_result.md), [scope and commands](doc/full_book_training_and_chat.md), and `notebooks/05_full_book_results.ipynb`.
 
 ```powershell
 .\.venv\Scripts\python.exe -m tokipona_torch.book_chat_cli
@@ -67,15 +67,15 @@ ollama run tokipona-book-v1
 
 Use the same question and excerpt for both models. Matching configuration checks and a two-prompt smoke comparison are saved in `runs/base-vs-book-ollama-001/comparison.json`. This baseline is the original instruction-tuned model, not the separate non-instruct SmolLM2 checkpoint. Both models are registered locally; neither was pushed to a public registry.
 
-The [16-prompt comparison report](docs/comparisons/base_vs_book_16.md) includes all 32 answers, task-specific assistant judgments, provenance, and limitations. A [side-by-side HTML report](docs/comparisons/base_vs_book_16.html) and `runs/base-vs-book-16-001/comparison.csv` are also available. On this small development set, the base model wins 5 cases, the trained model wins 3, and 8 tie; there is no consistent quality upgrade. Four format tasks use training-source excerpts, ten cases reuse validation sources, and two test the deployed no-excerpt policy. The final test remains reserved. Frozen prompts and grading rules are in `book_sources/comparison_16_protocol.json`; raw responses and review hashes are in the run directory. Reproduce saved report artifacts with `python -m scripts.report_ollama_16`; the comparison runner preserves existing responses.
+The [16-prompt comparison report](doc/comparisons/base_vs_book_16.md) includes all 32 answers, task-specific assistant judgments, provenance, and limitations. A [side-by-side HTML report](doc/comparisons/base_vs_book_16.html) and `runs/base-vs-book-16-001/comparison.csv` are also available. On this small development set, the base model wins 5 cases, the trained model wins 3, and 8 tie; there is no consistent quality upgrade. Four format tasks use training-source excerpts, ten cases reuse validation sources, and two test the deployed no-excerpt policy. The final test remains reserved. Frozen prompts and grading rules are in `book_sources/comparison_16_protocol.json`; raw responses and review hashes are in the run directory. Reproduce saved report artifacts with `python -m scripts.report_ollama_16`; the comparison runner preserves existing responses.
 
-We are moving from small mechanics experiments to a repeatable book-based assistant. [Step 01: source preparation](docs/book_assistant_v1_step_01_sources.md) is complete: 426 training, 42 validation and 46 reserved final-test source passages, preserving the original 33/4/4 interview split. Five short fragments are quarantined. The ten Further Reading essays remain outside version 1 pending attribution review.
+We are moving from small mechanics experiments to a repeatable book-based assistant. [Step 01: source preparation](doc/book_assistant_v1_step_01_sources.md) is complete: 426 training, 42 validation and 46 reserved final-test source passages, preserving the original 33/4/4 interview split. Five short fragments are quarantined. The ten Further Reading essays remain outside version 1 pending attribution review.
 
 These files are source text rather than instruction targets. Subsequent stages recover and screen interview Q/A, prepare attributed chat tasks, and train the full interview adapter described above. Final-test performance has not been measured.
 
 The policy is `book_sources/book_assistant_v1.json`; outputs are in `data/book_assistant_v1/sources/`. Verify or reproduce them with `python -m scripts.prepare_book_sources_v1`. The script preserves source provenance, enforces token budgets and checks cross-split text duplicates; changed frozen output is rejected.
 
-[Step 02: natural Q/A candidates](docs/book_assistant_v1_step_02_qa.md) is complete: 382 training, 47 validation and 48 reserved test candidates. Of 477 total pairs, 180 are structurally eligible and 297 carry review flags. A targeted assistant review accepted 14 dialogue boundaries and held three cases for repair. The boundary-review export itself does not grant training approval; later stages create separate qualified instruction files. Inspect `data/book_assistant_v1/qa_pairs_v1/boundary_reviewed/reviewed_pair_examples.csv` for readable examples and decisions.
+[Step 02: natural Q/A candidates](doc/book_assistant_v1_step_02_qa.md) is complete: 382 training, 47 validation and 48 reserved test candidates. Of 477 total pairs, 180 are structurally eligible and 297 carry review flags. A targeted assistant review accepted 14 dialogue boundaries and held three cases for repair. The boundary-review export itself does not grant training approval; later stages create separate qualified instruction files. Inspect `data/book_assistant_v1/qa_pairs_v1/boundary_reviewed/reviewed_pair_examples.csv` for readable examples and decisions.
 
 Extract with `python -m scripts.extract_book_qa_v1`, then apply the recorded boundary review with `python -m scripts.apply_book_qa_review_v1`. Subsequent stages prepare attributed source-grounded chat data with complete token budgeting. Original first-person interview replies remain explicitly quoted rather than claims about the assistant itself.
 
@@ -124,7 +124,7 @@ Outputs in `runs/smollm2-pilot-001/`:
 
 Choose a new output path for another run (`--output runs/smollm2-pilot-002`). The runner refuses to overwrite a nonempty run directory. Loss is shifted next-token cross-entropy on answer tokens; validation NLL is weighted by the number of supervised tokens. It is not a reward function.
 
-See [pilot source review](docs/pilot_review.md) for the review scope and dataset limitations.
+See [pilot source review](doc/pilot_review.md) for the review scope and dataset limitations.
 
 ## Local environment baseline
 
@@ -249,7 +249,7 @@ Rebuild sections and assign draft examples with:
 
 The script checks complete page-record coverage, unique draft IDs, contributor identity and cited-page membership. Human review must still check answers against the cited pages, extraction quality, and near-duplicate content across groups. Source-level grouping alone cannot prevent repeated ideas across interviews. Advice is attributed to its speaker; historical technology predictions should not become unqualified present-day recommendations.
 
-Raw book text and generated examples remain in ignored `data/`; only preparation code, metadata and documentation are tracked. The assistant reviewed the pilot against its cited source pages; see `docs/pilot_review.md`. Keep the draft unchanged and edit reviewed copies deliberately. `scripts/prepare_book.py` rebuilds source sections and draft assignments, not the reviewed examples. A larger dataset still needs further review. The training implementation accepts SmolLM2. Subsequent supervised runs and the saved book-assistant starter adapter are documented below.
+Raw book text and generated examples remain in ignored `data/`; only preparation code, metadata and documentation are tracked. The assistant reviewed the pilot against its cited source pages; see `doc/pilot_review.md`. Keep the draft unchanged and edit reviewed copies deliberately. `scripts/prepare_book.py` rebuilds source sections and draft assignments, not the reviewed examples. A larger dataset still needs further review. The training implementation accepts SmolLM2. Subsequent supervised runs and the saved book-assistant starter adapter are documented below.
 
 Run the offline verification suite with:
 
@@ -261,19 +261,19 @@ Architecture and chat-template references: [model config](https://huggingface.co
 
 ## Learning reports
 
-- [01: First supervised pilot](docs/reports/pilot_001_review.md): training completed; generated validation answers were unchanged.
-- [02: Source-context controls](docs/reports/pilot_002_context_control.md): compare longer output, explicit instructions and supplied passages without training.
-- [03: Training with source passages](docs/reports/pilot_003_context_training.md): completed run `smollm2-context-003`; validation loss 2.64823 to 2.62605, with no clear substantive validation-generation improvement.
-- [04: Expanded training and missing evidence](docs/reports/pilot_004_expanded_training.md): completed `smollm2-expanded-001` with 50 training and 12 validation examples. Loss fell 2.72935 to 2.64784, but the frozen assistant-review rubric found one regression and no improved pass/fail outcomes. Missing-evidence responses remained incorrect on 4/4 validation questions.
-- [05: Training-set refusal diagnostic](docs/reports/pilot_005_training_abstention.md): the same adapter also failed all 10 missing-evidence training prompts. Loss on the correct refusal targets decreased 5.64%, but generated behavior did not become reliable. This is not solely a held-out transfer failure.
-- [06: Fitting one refusal example](docs/reports/pilot_006_single_refusal_fit.md): a fresh adapter trained 200 times on one unchanged training example. A correct refusal first appeared at observation 100; the exact target appeared at observations 175 and 200. Loss fell 2.17598 to 0.05110. Saved-adapter reload reproduced the result. This demonstrates fitting of one prompt, not generalization.
-- [07: Refusal transfer and answerable controls](docs/reports/pilot_007_refusal_transfer_controls.md): read-only evaluation of that adapter. It handles 2/3 rewordings and 1/4 other missing facts, but falsely refuses one answerable question. Local transfer is uneven; broader evidence checking is not established.
+- [01: First supervised pilot](doc/reports/pilot_001_review.md): training completed; generated validation answers were unchanged.
+- [02: Source-context controls](doc/reports/pilot_002_context_control.md): compare longer output, explicit instructions and supplied passages without training.
+- [03: Training with source passages](doc/reports/pilot_003_context_training.md): completed run `smollm2-context-003`; validation loss 2.64823 to 2.62605, with no clear substantive validation-generation improvement.
+- [04: Expanded training and missing evidence](doc/reports/pilot_004_expanded_training.md): completed `smollm2-expanded-001` with 50 training and 12 validation examples. Loss fell 2.72935 to 2.64784, but the frozen assistant-review rubric found one regression and no improved pass/fail outcomes. Missing-evidence responses remained incorrect on 4/4 validation questions.
+- [05: Training-set refusal diagnostic](doc/reports/pilot_005_training_abstention.md): the same adapter also failed all 10 missing-evidence training prompts. Loss on the correct refusal targets decreased 5.64%, but generated behavior did not become reliable. This is not solely a held-out transfer failure.
+- [06: Fitting one refusal example](doc/reports/pilot_006_single_refusal_fit.md): a fresh adapter trained 200 times on one unchanged training example. A correct refusal first appeared at observation 100; the exact target appeared at observations 175 and 200. Loss fell 2.17598 to 0.05110. Saved-adapter reload reproduced the result. This demonstrates fitting of one prompt, not generalization.
+- [07: Refusal transfer and answerable controls](doc/reports/pilot_007_refusal_transfer_controls.md): read-only evaluation of that adapter. It handles 2/3 rewordings and 1/4 other missing facts, but falsely refuses one answerable question. Local transfer is uneven; broader evidence checking is not established.
 
 The corrected context dataset is `data/instructions/living_by_the_code/context_reviewed_v2/`. Prepare it with `python -m scripts.prepare_context_pilot`. Full examples reach 601 tokens, so use the recommended 640-token sequence limit. The desired answers and interview-level splits are preserved. The preparation script will not overwrite a modified dataset.
 
 The expanded dataset is `data/instructions/living_by_the_code/expanded_context_v1/`, built by `python -m scripts.prepare_expanded_pilot` from assistant-reviewed local specifications. It contains 40 answerable and 10 unanswerable training items across 10 source excerpts, plus 8 answerable and 4 unanswerable validation items across four held-out contributors. Questions sharing an excerpt are correlated; this is not 62 independent passages. Final-test interviews remain unused.
 
-Settings and data hashes are fixed in `book_sources/expanded_pilot_protocol.json`. Review criteria are in `docs/evaluation_rubric_v1.md`. The completed run has `review_before.json`, `review_after.json`, `review_summary.json` and `review_details.csv`, in addition to the adapter and ordinary logs. The review summary can be rebuilt with `python -m scripts.summarize_review`; this aggregates explicit assistant judgments and does not automatically judge answer text.
+Settings and data hashes are fixed in `book_sources/expanded_pilot_protocol.json`. Review criteria are in `doc/evaluation_rubric_v1.md`. The completed run has `review_before.json`, `review_after.json`, `review_summary.json` and `review_details.csv`, in addition to the adapter and ordinary logs. The review summary can be rebuilt with `python -m scripts.summarize_review`; this aggregates explicit assistant judgments and does not automatically judge answer text.
 
 The CPU runner accepts `--eval-every` (default 5); the expanded experiment uses 25. Saved comparisons now include generation token counts, end-token and output-limit status. Every validation example is compared, plus two training examples.
 
@@ -281,9 +281,9 @@ The single-example fitting diagnostic uses `book_sources/single_refusal_protocol
 
 ## Book assistant v1: reviewed dataset preparation
 
-The next pipeline uses interview questions and answers from the prepared book source. [Step 2](docs/book_assistant_v1_step_02_qa.md) exports 477 **unapproved candidates** across the existing source splits. Structural checks and dialogue-boundary review are separate from approving training targets.
+The next pipeline uses interview questions and answers from the prepared book source. [Step 2](doc/book_assistant_v1_step_02_qa.md) exports 477 **unapproved candidates** across the existing source splits. Structural checks and dialogue-boundary review are separate from approving training targets.
 
-[Step 3](docs/book_assistant_v1_step_03_chat.md) prepares a reviewed **starter set** at `data/book_assistant_v1/chat_v1/`: 17 training chats (13 answerable, 4 missing evidence) and 8 validation chats (6 answerable, 2 missing evidence). Three problematic candidates are repaired into five source-grounded examples. Advice is attributed, evidence has exact page offsets, and all 25 chats fit within 512 tokens with complete response labels and EOS. Most book candidates still require review. Final-test groups remain reserved; no new model training occurs in this preparation step.
+[Step 3](doc/book_assistant_v1_step_03_chat.md) prepares a reviewed **starter set** at `data/book_assistant_v1/chat_v1/`: 17 training chats (13 answerable, 4 missing evidence) and 8 validation chats (6 answerable, 2 missing evidence). Three problematic candidates are repaired into five source-grounded examples. Advice is attributed, evidence has exact page offsets, and all 25 chats fit within 512 tokens with complete response labels and EOS. Most book candidates still require review. Final-test groups remain reserved; no new model training occurs in this preparation step.
 
 ```powershell
 .\.venv\Scripts\python.exe -m scripts.prepare_book_chat_v1
@@ -292,4 +292,4 @@ The next pipeline uses interview questions and answers from the prepared book so
 
 Inspect source text, targets, and actual token masks with `notebooks/03_book_chat_dataset.ipynb`. The explicit review specification is `book_sources/book_assistant_v1_chat_review.json`; the builder records source and tokenizer hashes and refuses changed outputs. These local book data and model assets are ignored by Git and are required to rebuild. The completed CPU supervised run on this fixed starter set is documented below; broader reviewed coverage remains pending.
 
-[Step 4: CPU supervised training completed](docs/book_assistant_v1_step_04_training.md). The fresh adapter is saved at `runs/book-assistant-v1-sft-001/adapter/`. It trained for 51 updates (3 passes over 17 examples), taking 159.74 seconds, with maximum sampled process RSS of 1,961.6 MiB. Full training loss fell from 1.89407 to 1.87306 and validation loss from 2.05521 to 2.04228. One career-transition contradiction was corrected; missing-evidence hallucinations persisted. Saved-adapter reload reproduced validation loss and one fixed generation. Inspect `notebooks/04_book_sft_results.ipynb`. This is supervised LoRA training; reinforcement learning and final-test evaluation have not occurred.
+[Step 4: CPU supervised training completed](doc/book_assistant_v1_step_04_training.md). The fresh adapter is saved at `runs/book-assistant-v1-sft-001/adapter/`. It trained for 51 updates (3 passes over 17 examples), taking 159.74 seconds, with maximum sampled process RSS of 1,961.6 MiB. Full training loss fell from 1.89407 to 1.87306 and validation loss from 2.05521 to 2.04228. One career-transition contradiction was corrected; missing-evidence hallucinations persisted. Saved-adapter reload reproduced validation loss and one fixed generation. Inspect `notebooks/04_book_sft_results.ipynb`. This is supervised LoRA training; reinforcement learning and final-test evaluation have not occurred.

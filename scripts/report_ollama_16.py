@@ -10,7 +10,7 @@ from scripts.train_book_assistant_v1 import sha
 from tokipona_torch.pilot import dump
 
 OUT=Path('runs/base-vs-book-16-001')
-DOCS=Path('docs/comparisons')
+DOCS=Path('doc/comparisons')
 LABELS={'answerable':'Source questions (validation)', 'missing_evidence':'Missing details (validation)',
         'quotation_format':'Quotation and format (training)', 'no_excerpt':'No excerpt (policy compliance)'}
 RANK={'Fail':0,'Partial':1,'Pass':2}
