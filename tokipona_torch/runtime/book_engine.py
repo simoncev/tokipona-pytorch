@@ -108,16 +108,51 @@ def validate_claims(draft, sources):
     return claims
 
 
+def contextual_focus(question, passages):
+    # A lower-ranked excerpt can contain the direct definition.
+    definition = re.fullmatch(r'what (is|are) (.+?)\??', normalized(question), re.I)
+    if definition:
+        verb, subject = definition.groups()
+        subject = re.sub(r'^(?:a|an|the) ', '', subject, flags=re.I)
+        # Prefer "X is a ..." over incidental uses such as "X is then run ...".
+        pattern = re.compile(r'\b' + re.escape(subject) + ' ' + verb
+                             + r' (?:a|an|the) [^.!?]{5,400}[.!?]', re.I)
+        for label, source in passages.items():
+            match = pattern.search(normalized(source['excerpt']))
+            if match:
+                return label, match.group()
+    pairs = quote_candidates([passages['S1']], question)
+    if pairs:
+        query = set(terms(question))
+        focus = max(pairs, key=lambda p: len(query & set(terms(p['quote']))))
+        return 'S1', focus['quote']
+
+
+def repeated_answer(answer):
+    words = re.findall(r'\w+', answer.casefold())
+    # Catch loops that change a few words or end mid-sentence.
+    seen = set()
+    for i in range(len(words) - 9):
+        phrase = tuple(words[i:i+10])
+        if phrase in seen:
+            return True
+        seen.add(phrase)
+    sentences = set()
+    for sentence in re.split(r'[.!?]+\s*|\n+', answer.casefold()):
+        phrase = tuple(re.findall(r'\w+', sentence))
+        if len(phrase) >= 4 and phrase in sentences:
+            return True
+        sentences.add(phrase)
+    return False
+
+
 def contextual_answer(call, model, question, sources):
     passages = {f'S{i}': s for i,s in enumerate(sources,1)}
     context = '\n\n'.join(
         f'[{key}] {source_attribution(s)}\n{s["excerpt"]}' for key,s in passages.items())
-    # Repeat the most relevant sentence pair near the question for small models.
-    pairs = quote_candidates(sources[:1],question)
-    if pairs:
-        query = set(terms(question))
-        focus = max(pairs,key=lambda p:len(query & set(terms(p['quote']))))
-        context += '\n\nRelevant wording from [S1]: '+focus['quote']
+    focus = contextual_focus(question, passages)
+    if focus:
+        context += f'\n\nRelevant wording from [{focus[0]}]: {focus[1]}'
     schema = dict(type='object', properties=dict(
         answer=dict(type='string', maxLength=1000),
         citations=dict(type='array', items=dict(type='string', enum=list(passages)),
@@ -129,7 +164,7 @@ def contextual_answer(call, model, question, sources):
         'explain both sides. Answer only what was asked. Omit extra advice and unsupported '
         'conclusions. Return JSON with answer (plain text without citation markers) and '
         'citations (only the source labels used, such as S1). If evidence is insufficient, '
-        'return an empty answer and an empty citations list.',
+        'return an empty answer and an empty citations list. Give a brief direct answer. Do not repeat yourself.',
         f'Question: {question}\n\nBook excerpts:\n{context}\n\nQuestion: {question}', schema)
     if not isinstance(value,dict) or not isinstance(value.get('answer'),str):
         raise ValueError('Invalid contextual response')
@@ -138,6 +173,8 @@ def contextual_answer(call, model, question, sources):
         raise ValueError('Unknown contextual reference')
     if not answer or not labels:
         return dict(answer='The model could not give a cited explanation. Review the passages below.')
+    if repeated_answer(answer):
+        return dict(answer='The generated explanation repeated itself. Review the passages below.')
     if re.search(r'\[S\d+\]',answer):
         raise ValueError('Unexpected inline citation')
     labels = list(dict.fromkeys(labels))

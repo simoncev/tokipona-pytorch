@@ -44,6 +44,31 @@ def draft(quote=QUOTE):
 
 
 class EvidenceTests(unittest.TestCase):
+    def test_context_focus_uses_definition_with_its_actual_label(self):
+        index = FakeIndex()
+        definition = 'Assembly language is a symbolic representation of machine code.'
+        index.search = lambda *args, **kwargs: [
+            dict(SOURCE, excerpt='Assembly language is then run through an assembler.'),
+            dict(SOURCE, id='definition', excerpt='2.3 Assembly Language ' + definition)]
+        api = FakeAPI([dict(answer=definition, citations=['S2'])])
+        with tempfile.TemporaryDirectory() as temp:
+            result = EvidenceClient(index, api, temp).ask(
+                'What is assembly language?', model='test:latest', mode='contextual')
+        self.assertIn('Relevant wording from [S2]: ' + definition, api.calls[0]['messages'][1]['content'])
+        self.assertEqual(result['citations'], {'S2': 'definition'})
+
+    def test_context_rejects_repeated_sentences_and_partial_loops(self):
+        phrase = 'The language can be used to generate machine code for a particular target machine'
+        for answer in ('It represents machine code. It represents machine code.',
+                       phrase + '. Another sentence. ' + phrase + ' and the resulting'):
+            api = FakeAPI([dict(answer=answer, citations=['S1'])])
+            with tempfile.TemporaryDirectory() as temp:
+                result = EvidenceClient(FakeIndex(), api, temp).ask(
+                    'What is assembly language?', model='test:latest', mode='contextual')
+            self.assertEqual(result['status'], 'excerpts_only')
+            self.assertNotIn(answer, result['answer'])
+            self.assertEqual(result['sources'], [SOURCE])
+
     def test_context_uses_every_excerpt_and_maps_citations(self):
         index=FakeIndex()
         index.source_limit=5
