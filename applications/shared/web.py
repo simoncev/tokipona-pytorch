@@ -6,6 +6,8 @@ for name in ('VSCMD_SKIP_SENDTELEMETRY','DOTNET_CLI_TELEMETRY_OPTOUT','DO_NOT_TR
     os.environ[name]='1'
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
+import secrets
+import shutil
 from pathlib import Path
 import threading
 from urllib.parse import urlparse
@@ -30,34 +32,56 @@ def web_parser(description, port):
     return parser
 
 
-def make_handler(client, files, role, *, custom_settings=False):
+def make_handler(client, files, role, *, custom_settings=False, audience_hosts=(),
+                 proxy_origin=None, proxy_key=None):
     busy=threading.Lock()
+    slots = threading.BoundedSemaphore(6) if audience_hosts or proxy_origin else None
+    hosts = {'localhost', '127.0.0.1', *audience_hosts}
     class Handler(BaseHTTPRequestHandler):
+        timeout = 30
+
         def send(self,status,value,kind='application/json; charset=utf-8'):
             data=json.dumps(value,ensure_ascii=False).encode('utf-8') if kind.startswith('application/json') else value
+            self.send_metadata(status, len(data), kind)
+            self.wfile.write(data)
+
+        def send_metadata(self, status, length, kind):
             self.send_response(status)
             self.send_header('Content-Type',kind)
-            self.send_header('Content-Length',str(len(data)))
+            self.send_header('Content-Length',str(length))
             self.send_header('Cache-Control','no-store')
             self.send_header('X-Content-Type-Options','nosniff')
             self.send_header('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-ancestors 'none'")
             self.end_headers()
-            self.wfile.write(data)
 
-        def local_request(self):
-            expected=f'127.0.0.1:{self.server.server_port}'
-            host=self.headers.get('Host','')
-            return host in (expected,f'localhost:{self.server.server_port}')
+        def allowed_request(self):
+            port = self.server.server_port
+            authority = self.headers.get('Host', '').lower()
+            if len(self.headers.get_all('Host', [])) != 1:
+                return False
+            origins = self.headers.get_all('Origin', [])
+            if proxy_origin:
+                key = self.headers.get('X-Tokipona-Key', '')
+                return (bool(proxy_key) and key.isascii() and secrets.compare_digest(key, proxy_key)
+                        and 'https://' + authority == proxy_origin
+                        and (not origins or origins == [proxy_origin]))
+            if not any(authority == f'{name}:{port}' or (port == 80 and authority == name)
+                       for name in hosts):
+                return False
+            return not origins or origins == ['http://' + authority]
 
         def do_GET(self):
-            if not self.local_request():
-                return self.send(403,dict(error='Use the local client URL'))
+            if not self.allowed_request():
+                return self.send(403,dict(error='Use the Book Chat server URL'))
             route=urlparse(self.path).path
             if route.startswith('/books/') and route.endswith('.pdf'):
                 path = client.index.pdf_files.get(route[7:-4])
                 if not path or not path.is_file() or path.is_symlink():
                     return self.send(404, dict(error='PDF unavailable'))
-                return self.send(200, path.read_bytes(), 'application/pdf')
+                with path.open('rb') as pdf:
+                    self.send_metadata(200, os.fstat(pdf.fileno()).st_size, 'application/pdf')
+                    shutil.copyfileobj(pdf, self.wfile, 128 * 1024)
+                return
             if route=='/api/config':
                 try:
                     names = [m['name'] for m in client.backend.models()]
@@ -102,10 +126,8 @@ def make_handler(client, files, role, *, custom_settings=False):
             self.send(200,data,kind+'; charset=utf-8')
 
         def do_POST(self):
-            origin=self.headers.get('Origin')
-            if not self.local_request() or (origin and origin not in
-                (f'http://127.0.0.1:{self.server.server_port}',f'http://localhost:{self.server.server_port}')):
-                return self.send(403,dict(error='Only same-origin local requests are accepted'))
+            if not self.allowed_request():
+                return self.send(403,dict(error='Only same-origin requests are accepted'))
             if self.path!='/api/ask':
                 return self.send(404,dict(error='Not found'))
             if self.headers.get('Content-Type','').split(';')[0]!='application/json':
@@ -119,8 +141,20 @@ def make_handler(client, files, role, *, custom_settings=False):
                     raise ValueError('Expected an object')
             except (ValueError,UnicodeError) as exc:
                 return self.send(400,dict(error=str(exc)))
-            if not busy.acquire(blocking=False):
-                return self.send(409,dict(error='A question is already running; wait for its result'))
+            if slots and not slots.acquire(blocking=False):
+                return self.send(429,dict(error='The question queue is full. Please try again shortly.'))
+            try:
+                if not busy.acquire(timeout=90 if slots else 0):
+                    return self.send(409,dict(error='The reader is busy. Please try again shortly.'))
+                try:
+                    self.answer_question(body)
+                finally:
+                    busy.release()
+            finally:
+                if slots:
+                    slots.release()
+
+        def answer_question(self, body):
             try:
                 result=client.ask(body.get('question'),body.get('model'),
                                   body.get('checker'),body.get('book',''),body.get('mode','quote'))
@@ -131,8 +165,6 @@ def make_handler(client, files, role, *, custom_settings=False):
                 self.send(400,dict(error=str(exc)))
             except (RuntimeError,OSError) as exc:
                 self.send(503,dict(error=str(exc)))
-            finally:
-                busy.release()
     return Handler
 
 
@@ -160,9 +192,20 @@ def serve(args, index, vectors, log_folder, files, role):
     custom = any(getattr(args, key) is not None for key in (
         'config', 'backend', 'model', 'host', 'model_dir', 'threads',
         'embeddings', 'embedding_host', 'embedding_model'))
-    handler = make_handler(client, files, role, custom_settings=custom)
-    with ThreadingHTTPServer(('127.0.0.1', args.port), handler) as server:
-        print(f'{role}: http://127.0.0.1:{server.server_port} ({len(index.rows)} sources)', flush=True)
+    serve_client(args, client, files, role, custom)
+
+
+def serve_client(args, client, files, role, custom):
+    index = client.index
+    audience = getattr(args, 'audience_hosts', ())
+    handler = make_handler(client, files, role, custom_settings=custom, audience_hosts=audience)
+    with ThreadingHTTPServer((getattr(args, 'bind', None) or '127.0.0.1', args.port), handler) as server:
+        if audience:
+            print('Presentation mode. Anyone who can connect can read the books and download PDFs over HTTP.')
+            for host in audience:
+                print(f'Audience URL: http://{host}:{server.server_port}/chat', flush=True)
+        else:
+            print(f'{role}: http://127.0.0.1:{server.server_port} ({len(index.rows)} sources)', flush=True)
         if getattr(args, 'open_browser', False):
             import webbrowser
             threading.Thread(target=webbrowser.open,

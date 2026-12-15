@@ -9,6 +9,7 @@ import sys
 from threading import Thread
 import unittest
 from unittest.mock import Mock
+from urllib.parse import urljoin
 
 from applications.end_user.book_chat import main as chat
 from applications.research.evidence import main as evidence
@@ -47,7 +48,7 @@ class ApplicationRoles(unittest.TestCase):
             with self.subTest(role=role), connection(role, files) as conn:
                 conn.request('GET', page)
                 html = conn.getresponse().read().decode()
-                assets = re.findall(r'(?:href|src)="(/[^"]+)"', html)
+                assets = [urljoin(page, path) for path in re.findall(r'(?:href|src)="([^"]+)"', html)]
                 self.assertIn('/answers.js', assets)
                 self.assertEqual(set(assets), set(files) - {page})
                 for route in [*assets, *excluded]:

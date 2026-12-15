@@ -28,7 +28,7 @@ const welcome = document.querySelector<HTMLElement>("#welcome")!;
 const summaryLine = document.querySelector<HTMLElement>("#summary")!;
 
 async function request<T>(path: string, options?: RequestInit): Promise<T> {
-    const response = await fetch(path, options);
+    const response = await fetch("." + path, options);
     const data = await response.json();
     if (!response.ok) throw new Error(data.error || "Request failed");
     return data;
@@ -75,7 +75,7 @@ function render(node: HTMLElement, result: Answer) {
                 const label = "PDF page " + page;
                 if (source.pdf_url) {
                     const link = document.createElement("a");
-                    link.href = source.pdf_url + "#page=" + page;
+                    link.href = "." + source.pdf_url + "#page=" + page;
                     link.target = "_blank";
                     link.rel = "noopener";
                     link.textContent = label + " ↗";

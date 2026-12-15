@@ -54,6 +54,8 @@ def install(source, target):
         raise FileExistsError(f'Choose an unused installation folder: {target}')
     print('Checking installer files...', flush=True)
     info = verify(source)
+    https = info.get('edition') == 'https'
+    server = https or info.get('edition') == 'server'
     target.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=target.parent) as temp:
         stage = Path(temp) / 'reader'
@@ -67,22 +69,32 @@ def install(source, target):
             unpack(archive, stage)
         shutil.copyfile(source / 'manifest.json', stage / 'release.json')
         print('Checking the collection and loading the model...', flush=True)
-        subprocess.run([str(stage / 'python/python.exe'), '-B', '-X', 'utf8', '-m',
-                        'applications.end_user.book_cli.main', '--config',
-                        str(stage / 'app/config/torch-bm25.toml'), '--question', 'hello'],
+        probe = (['applications.end_user.book_chat.server', '--check'] if server else
+                 ['applications.end_user.book_cli.main', '--config',
+                  str(stage / 'app/config/torch-bm25.toml'), '--question', 'hello'])
+        if https:
+            probe.append('--https')
+        subprocess.run([str(stage / 'python/python.exe'), '-B', '-X', 'utf8', '-m', *probe],
                        cwd=stage, env=dict(os.environ, HF_HUB_OFFLINE='1',
                                            HF_HUB_DISABLE_TELEMETRY='1', DO_NOT_TRACK='1'),
                        check=True, stdout=subprocess.DEVNULL)
         stage.rename(target)
     print(f'Installed Tokipona {info["version"]} with {info["collection"]["books"]} books.')
-    print(f'Open {target / "Book Chat.cmd"}')
+    launcher = 'Start Server.cmd' if https else 'Book Server.cmd' if server else 'Book Chat.cmd'
+    print(f'Open {target / launcher}')
+    if server and not https:
+        print(f'For direct audience access open {target / "Present.cmd"} instead.')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--target', type=Path, default=Path(os.environ.get('LOCALAPPDATA', Path.home())) / 'Tokipona')
+    parser.add_argument('--target', type=Path)
     args = parser.parse_args()
     try:
-        install(Path(__file__).resolve().parent, args.target.absolute())
+        source = Path(__file__).resolve().parent
+        edition = json.loads((source / 'manifest.json').read_text(encoding='utf8')).get('edition')
+        folder = {'server': 'TokiponaServer', 'https': 'TokiponaHTTPS'}.get(edition, 'Tokipona')
+        target = args.target or Path(os.environ.get('LOCALAPPDATA', Path.home())) / folder
+        install(source, target.absolute())
     except (OSError, ValueError, BadZipFile, subprocess.CalledProcessError, KeyError) as error:
         sys.exit(f'Installation failed: {error}')

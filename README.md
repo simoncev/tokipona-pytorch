@@ -8,6 +8,8 @@ The [30-book training series](doc/incremental_training_lineage.md) ended with Ir
 
 For a separate Windows installation, follow the [reader distribution guide](doc/migration/06-distribution.md). The packaged reader includes its own Python runtime, CPU model and collection. It defaults to offline BM25 search.
 
+For a remote CPU-only Windows host, use the [HTTPS server edition](doc/migration/06-https.md) with Caddy and llama.cpp. The earlier [HTTP presentation edition](doc/migration/06-windows-server.md) has no login.
+
 For development with local Ollama running, start [Book Chat](http://127.0.0.1:3000/chat) from PowerShell.
 
 ```powershell

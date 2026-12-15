@@ -1,0 +1,19 @@
+Tokipona CPU server for Windows x64
+
+For an audience, run Present.cmd. Share the printed URL reachable by
+attendees, for example http://192.168.1.100:3000/chat. No SSH is required.
+Keep the console open. Stop with Ctrl+C after the presentation.
+
+Present.cmd listens on all IPv4 interfaces by default. For one interface:
+Present.cmd --bind 192.168.1.100
+To allow an additional DNS name or public IP as the browser address:
+Present.cmd --public-host books.example.org
+
+Use --port 3001 to change the port. Allow the chosen TCP port only from
+the intended audience network. No firewall rules are changed automatically.
+HTTP is unencrypted. Anyone who can connect can ask questions and download
+PDFs. Questions are logged under app/runs. Protect the installation folder.
+The CPU processes one question at a time and up to five others can wait.
+
+For local access only run Book Server.cmd. Use Book Server.cmd --check
+to verify the bundled llama.cpp model and exit.

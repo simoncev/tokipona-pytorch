@@ -11,6 +11,8 @@ Start with the [0.1 release handbook](0.1/README.md) for the current model and a
 - [Phase 4 — Independent runtime](migration/04-runtime.md)
 - [Phase 5 - Inference and embedding backends](migration/05-backends.md)
 - [Phase 6 - Windows reader distribution and installer](migration/06-distribution.md)
+- [Phase 6.1 - Windows CPU server with llama.cpp](migration/06-windows-server.md)
+- [Phase 6.2 - HTTPS server with Caddy and an event password](migration/06-https.md)
 
 ## Version 0.1
 

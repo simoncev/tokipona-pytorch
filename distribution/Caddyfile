@@ -1,0 +1,33 @@
+{
+	admin off
+	persist_config off
+	auto_https disable_redirects
+	servers {
+		protocols h1 h2
+		# Older Windows versions require the system TCP probe count.
+		keepalive_count -1
+	}
+}
+
+https://{$TOKIPONA_DOMAIN} {
+	tls {
+		issuer acme https://acme-v02.api.letsencrypt.org/directory {
+			disable_http_challenge
+		}
+	}
+
+	redir /tokipona /tokipona/ 308
+	handle_path /tokipona/* {
+		basic_auth bcrypt Tokipona {
+			guest {$TOKIPONA_HASH}
+		}
+		rewrite / /chat
+		reverse_proxy 127.0.0.1:{$TOKIPONA_PORT} {
+			header_up -Authorization
+			header_up X-Tokipona-Key {$TOKIPONA_PROXY_KEY}
+		}
+	}
+	handle {
+		respond 404
+	}
+}

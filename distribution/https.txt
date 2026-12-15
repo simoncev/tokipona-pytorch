@@ -1,0 +1,27 @@
+Tokipona HTTPS server for Windows x64
+
+Start Server.cmd --check verifies the model and parses the Caddyfile offline.
+Start Server.cmd runs the full server in the foreground for simoncev.org.
+Stop it with Ctrl+C. After each restart share the new guest password
+shown in the console privately with attendees.
+
+Audience URL  https://simoncev.org/tokipona/
+Username      guest
+
+TCP 443 must be free, reachable from the Internet and routed to this host.
+No port 80 redirect or HTTP challenge is configured. IIS can stay on port 80.
+Caddy answers other HTTPS paths with 404. Do not start this configuration
+if another site already needs HTTPS on the same IP and port.
+Only port 443 is public. Book Chat uses loopback port 3000 and llama.cpp
+uses a private dynamic port. No firewall changes are made by the installer.
+
+First production startup requests a Let's Encrypt certificate by TLS-ALPN-01.
+Keep the server running for automatic renewals. Use the same Windows account
+and preserve its %APPDATA%\Caddy storage. No Java keystore is needed.
+Use --domain another.example.org for a different configured DNS hostname.
+Use --port 3001 to change the private Book Chat port.
+
+This edition uses a shared event password, not a Google account. Anyone
+with it can read the collection and download complete PDF files. Keep the
+archive and app\runs logs private. Share only material you may distribute.
+One question runs at a time. Up to five more can wait.
