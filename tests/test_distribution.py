@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 import subprocess
+import tomllib
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
@@ -20,16 +21,45 @@ class DistributionTests(unittest.TestCase):
         self.source = Path(tmp.name).resolve()
         self.target = self.source / 'new reader'
 
-    def release(self, name='app/example.txt'):
+    def release(self, name='app/example.txt', https=False):
         (self.source / 'python').mkdir()
         (self.source / 'python/python.exe').write_bytes(b'fixture')
         (self.source / 'install.py').write_text('# fixture')
         with ZipFile(self.source / 'reader.zip', 'w') as archive:
             archive.writestr(name, 'contents')
+            if https:
+                archive.write(ROOT / 'config/server.toml', 'server.toml')
         files = {name: sha256(self.source / name)
                  for name in ('reader.zip', 'python/python.exe', 'install.py')}
         info = dict(format=1, files=files, version='test', collection=dict(books=1))
+        if https:
+            info['edition'] = 'https'
         (self.source / 'manifest.json').write_text(json.dumps(info))
+
+    def test_public_install_reprompts_and_writes_domain(self):
+        self.release(https=True)
+        answers = ['', '3', '1', 'https://bad.example', 'bad.example:443', ' Books.Example.org ']
+        with patch('builtins.input', side_effect=answers), patch('distribution.install.subprocess.run') as run:
+            install(self.source, self.target)
+        settings = tomllib.loads((self.target / 'server.toml').read_text())
+        self.assertEqual(settings['server'], dict(domain='books.example.org', port=3000, threads=4))
+        self.assertEqual(settings['https'], dict(enabled=True, provider='letsencrypt'))
+        self.assertNotIn('--offline-check', run.call_args.args[0])
+
+    def test_private_install_defers_discovery_without_domain_prompt(self):
+        self.release(https=True)
+        with patch('builtins.input', side_effect=['2']), patch('distribution.install.subprocess.run') as run:
+            install(self.source, self.target)
+        settings = tomllib.loads((self.target / 'server.toml').read_text())
+        self.assertEqual(settings['server']['domain'], 'auto')
+        self.assertEqual(settings['https'], dict(enabled=True, provider='tailscale'))
+        self.assertIn('--offline-check', run.call_args.args[0])
+
+    def test_cancelled_public_prompt_leaves_no_installation(self):
+        self.release(https=True)
+        with patch('builtins.input', side_effect=['1', EOFError]), self.assertRaises(EOFError):
+            install(self.source, self.target)
+        self.assertFalse(self.target.exists())
 
     def test_reader_boundary(self):
         files = set(reader_files())

@@ -1,17 +1,34 @@
 # Windows HTTPS server
 
-Use **Tokipona-0.1-win-x64-https.zip** for [Book Chat](https://simoncev.org/tokipona/). This release includes Caddy 2.11.9, llama.cpp b13304, the Q8_0 model, private Python and the 30-book collection. Search uses BM25. The desktop and plain HTTP packages are separate.
+Use the Windows x64 HTTPS ZIP for Book Chat. This release includes Caddy 2.11.9, llama.cpp b13304, the Q8_0 model, private Python and the 30-book collection. Search uses BM25. The desktop and plain HTTP packages are separate.
 
-## Before starting
+## Private Tailscale startup
 
-- Verify that simoncev.org resolves to this server and that public TCP 443 reaches Caddy directly. Check both IPv4 and IPv6 if an AAAA record exists. Allow outbound HTTPS to Let's Encrypt and make sure any DNS CAA policy permits issuance.
+Install the HTTPS edition below. Skip the public DNS and router requirements for private use. Install Tailscale for Windows in Program Files, sign in and enable MagicDNS and [HTTPS certificates](https://tailscale.com/docs/how-to/set-up-https-certificates). Certificate transparency logs disclose the device hostname. Stop the public launcher first and leave TCP 443 free on the Tailscale interface.
+
+```powershell
+Set-Location "$env:LOCALAPPDATA\TokiponaHTTPS"
+& '.\Start Tailscale.cmd' --check
+& '.\Start Tailscale.cmd'
+```
+
+This shortcut forces private HTTPS for one launch. To use the normal launcher in private mode, set `enabled = true` and `provider = "tailscale"` under `[https]`. The launcher discovers the device's fully qualified `.ts.net` name and IPv4 address from Tailscale. It ignores the configured public domain and rejects an explicit `--domain`. If discovery fails, startup stops.
+
+Caddy binds only to the Tailscale IPv4 address and gets certificates from the local Tailscale service on demand. No Serve or Funnel configuration is created. Allow authorized tailnet clients to reach TCP 443. Open the printed URL ending in `/tokipona/` from another connected device and enter the guest password. The check command verifies discovery, Caddy configuration and inference. A browser visit verifies certificate issuance and connectivity.
+
+## Before starting in public mode
+
+- Verify that your chosen domain resolves to this server and that public TCP 443 reaches Caddy directly. Check both IPv4 and IPv6 if an AAAA record exists. Allow outbound HTTPS to Let's Encrypt and make sure any DNS CAA policy permits issuance.
 - Ensure TCP 443 is free. IIS can continue using TCP 80. This configuration takes responsibility for the entire HTTPS hostname and returns 404 outside /tokipona/. It does not proxy the existing HTTP website. Do not use it unchanged if the hostname already needs other HTTPS routes.
 - Stop any previous presentation launcher. Close public access to port 3000. The new reader binds to 127.0.0.1 and accepts requests only from its proxy with the expected host and a per-launch key. The model API uses a separate loopback port.
 - Keep the ZIP private. It contains complete books and model weights. Give access only to an audience authorized to read and download the books.
 
 ## Install
 
-The initial ZIP has 803,678,158 bytes. Verify it with Get-FileHash before extracting. Its SHA-256 is `6c5d4742978aeac43d9da2822f7a18f2091afa3f9b345efd3cd15c24df346a64`. Rebuilds can have a different digest.
+Compare the ZIP's SHA-256 from Get-FileHash with the digest printed by the build script. Run `Install.cmd` after extraction. Choose one of the two modes to generate `server.toml` beside `Start Server.cmd`.
+
+1. **Public Server** prompts for a DNS name such as `books.example.org` and saves `provider = "letsencrypt"`.
+2. **Tailscale** saves `provider = "tailscale"` and `domain = "auto"`. Installation checks the private proxy template offline. The launcher discovers the actual device name on each start.
 
 Extract the ZIP into a short path on Windows x64. Run Install.cmd from there using the account that will operate the server. The installer refuses to overwrite an existing folder. It verifies the payload, exercises a structured model response and parses the Caddyfile offline. No production certificate is requested during installation. For the default location, run these commands in PowerShell.
 
@@ -21,9 +38,18 @@ Set-Location "$env:LOCALAPPDATA\TokiponaHTTPS"
 & '.\Start Server.cmd'
 ```
 
-The foreground launcher starts all three components. Wait for Caddy to obtain its certificate and open [the audience URL](https://simoncev.org/tokipona/) in a separate browser. Check that the login prompt appears, then try a question and a cited PDF. Share the username **guest** and console password privately. Anyone with the shared password has the same privileges. Restarting changes the password. No credentials are embedded in the ZIP. Google sign-in and individual user accounts are not configured.
+The foreground launcher starts all three components. Open the printed audience URL in a separate browser. Check that the login prompt appears, then try a question and a cited PDF. Share the username **guest** and console password privately. Anyone with the shared password has the same privileges. Restarting changes the password. No credentials are embedded in the ZIP. Google sign-in and individual user accounts are not configured.
 
 Press Ctrl+C to stop. This launcher does not install a Windows service. Keep it running in a persistent session for availability and renewal. Use the same account and preserve its Caddy application data, normally %APPDATA%\\Caddy. Keep the reader's app/runs question logs private.
+
+## Server configuration
+
+Edit `server.toml` beside `Start Server.cmd` and restart the launcher. The builder copies the [deployment template](../../config/server.toml) into the installation. Changing the installed file requires no rebuild. Run `& '.\Start Server.cmd' --check` to see the effective hostname and private port and verify the model and Caddy configuration without requesting a certificate.
+
+- In [server], set domain to a DNS name without a scheme, port or path. The port setting controls the private loopback listener. The public HTTPS port remains 443. The threads setting controls CPU inference.
+- In [https], enabled defaults to true in the template. Setting it to false starts only the local reader at http://127.0.0.1:3000/chat on the configured port without Caddy or authentication. The installer sets the provider according to your choice.
+- Command-line settings override the file for one launch. For example, use `& '.\Start Server.cmd' --check --domain books.example.org --port 3012 --threads 2`.
+- For an existing 0.1 HTTPS installation, stop the launcher and back up the files being replaced. Extract the server configuration update into the installed directory, preserving its app subdirectories. Run the check command and restart with the same Windows account. The update leaves the Caddyfile, certificate storage, model and books untouched.
 
 ## Routing and certificates
 

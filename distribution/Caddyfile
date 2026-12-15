@@ -16,18 +16,5 @@ https://{$TOKIPONA_DOMAIN} {
 		}
 	}
 
-	redir /tokipona /tokipona/ 308
-	handle_path /tokipona/* {
-		basic_auth bcrypt Tokipona {
-			guest {$TOKIPONA_HASH}
-		}
-		rewrite / /chat
-		reverse_proxy 127.0.0.1:{$TOKIPONA_PORT} {
-			header_up -Authorization
-			header_up X-Tokipona-Key {$TOKIPONA_PROXY_KEY}
-		}
-	}
-	handle {
-		respond 404
-	}
+	import book-chat.caddy
 }

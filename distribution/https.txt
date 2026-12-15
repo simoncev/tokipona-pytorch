@@ -1,13 +1,33 @@
 Tokipona HTTPS server for Windows x64
 
-Start Server.cmd --check verifies the model and parses the Caddyfile offline.
-Start Server.cmd runs the full server in the foreground for simoncev.org.
+Install.cmd saves your selection in server.toml.
+1. Public Server asks for a DNS name without a scheme, port or path.
+2. Tailscale saves "auto" and discovers the device name on every launch.
+Start Server.cmd --check verifies the model and parses the Caddyfile.
+In Tailscale mode this check requires a connected Tailscale client.
+Start Server.cmd reads server.toml beside the launcher on every start.
+You can edit [server] port and threads before starting. Set [https] enabled
+to false for local HTTP access without a password.
 Stop it with Ctrl+C. After each restart share the new guest password
 shown in the console privately with attendees.
 
-Audience URL  https://simoncev.org/tokipona/
+Audience URL  https://<configured-domain>/tokipona/
 Username      guest
 
+Private Tailscale mode
+Install Tailscale for Windows in Program Files and sign in. Enable MagicDNS
+and HTTPS certificates in the tailnet DNS settings. Stop the public launcher.
+Run "Start Tailscale.cmd" --check, then open Start Tailscale.cmd. It overrides
+the HTTPS settings for this launch and uses the device's own .ts.net name.
+To make this the default for Start Server.cmd, set enabled = true and
+provider = "tailscale" in server.toml. The configured domain is ignored.
+Caddy listens only on the Tailscale IPv4 address on TCP 443. Allow this
+connection for authorized tailnet devices. No public port or Funnel is needed.
+Keep Tailscale Serve off on that port. Open the printed URL from a connected
+device and sign in as guest. The first visit obtains the certificate through
+Tailscale. The device hostname appears in public certificate transparency logs.
+
+Public mode (provider = "letsencrypt")
 TCP 443 must be free, reachable from the Internet and routed to this host.
 No port 80 redirect or HTTP challenge is configured. IIS can stay on port 80.
 Caddy answers other HTTPS paths with 404. Do not start this configuration
@@ -21,7 +41,7 @@ and preserve its %APPDATA%\Caddy storage. No Java keystore is needed.
 Use --domain another.example.org for a different configured DNS hostname.
 Use --port 3001 to change the private Book Chat port.
 
-This edition uses a shared event password, not a Google account. Anyone
-with it can read the collection and download complete PDF files. Keep the
+Both HTTPS modes use a shared event password. Anyone with access and
+the password can read the collection and download complete PDF files. Keep the
 archive and app\runs logs private. Share only material you may distribute.
 One question runs at a time. Up to five more can wait.

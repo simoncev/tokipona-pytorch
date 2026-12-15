@@ -1,0 +1,9 @@
+# Copy next to Start Server.cmd. Restart the launcher after editing.
+[server]
+domain = "auto"  # Public DNS name or "auto" for Tailscale
+port = 3000  # Private Book Chat listener
+threads = 4
+
+[https]
+enabled = true  # false serves only http://127.0.0.1:<port>/chat
+provider = "tailscale"  # Installer sets "letsencrypt" for Public Server

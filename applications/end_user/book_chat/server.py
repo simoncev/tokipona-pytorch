@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import socket
 import subprocess
+import tomllib
 
 from applications.shared.web import serve_client
 from tokipona_torch.runtime.book_engine import EvidenceClient, draft_schema
@@ -36,26 +37,89 @@ def presentation_hosts(bind, public_host):
     return sorted(hosts)
 
 
+def configure(args):
+    server = {}
+    tailscale = getattr(args, 'tailscale', False)
+    if tailscale and (args.present or args.https):
+        raise ValueError('--tailscale is a separate HTTPS mode')
+    args.https = args.https or tailscale
+    if args.config:
+        data = tomllib.loads(args.config.read_text(encoding='utf-8-sig'))
+        server = data.get('server')
+        https = data.get('https')
+        if (set(data) != {'server', 'https'} or not isinstance(server, dict)
+                or not isinstance(https, dict) or server.keys() - {'domain', 'port', 'threads'}
+                or https.keys() - {'enabled', 'provider'}):
+            raise ValueError('Expected [server] domain, port, threads and [https] enabled, provider')
+        if type(https.get('enabled')) is not bool:
+            raise ValueError('https.enabled must be true or false')
+        if https.get('provider') not in ('letsencrypt', 'tailscale'):
+            raise ValueError('Choose https.provider = "letsencrypt" or "tailscale"')
+        args.https = https['enabled'] or tailscale
+        tailscale = tailscale or https['provider'] == 'tailscale'
+        if not tailscale and args.domain is None:
+            args.domain = server.get('domain')
+    if args.port is None:
+        args.port = server.get('port', 3000)
+    if args.threads is None:
+        args.threads = server.get('threads', 4)
+    if type(args.port) is not int or not 1 <= args.port <= 65535:
+        raise ValueError('server.port must be an integer from 1 to 65535')
+    if type(args.threads) is not int or args.threads < 1:
+        raise ValueError('server.threads must be a positive integer')
+    args.tail_ip = None
+    if args.https:
+        from .https_server import tailscale_endpoint, validate_domain
+        if args.port in (80, 443):
+            raise ValueError('Choose a private reader port other than 80 or 443')
+        if tailscale:
+            if args.domain is not None:
+                raise ValueError('Tailscale discovers its own hostname. Omit --domain.')
+            if getattr(args, 'offline_check', False):
+                # Only parse the Caddy template during installation, before Tailscale sign-in.
+                args.domain, args.tail_ip = 'offline.example.ts.net', '100.64.0.1'
+            else:
+                args.domain, args.tail_ip = tailscale_endpoint()
+        else:
+            args.domain = validate_domain(args.domain)
+    if not args.present and (args.bind or args.public_host):
+        raise ValueError('--bind and --public-host require --present')
+    args.bind = args.bind or ('0.0.0.0' if args.present else '127.0.0.1')
+    if args.present:
+        args.audience_hosts = presentation_hosts(args.bind, args.public_host)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--port', type=int, default=3000)
-    parser.add_argument('--threads', type=int, default=4)
+    parser.add_argument('--port', type=int)
+    parser.add_argument('--threads', type=int)
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument('--present', action='store_true', help='Allow direct browser access over HTTP')
     modes.add_argument('--https', action='store_true', help='Use the bundled HTTPS reverse proxy')
-    parser.add_argument('--domain', default='simoncev.org', help='HTTPS DNS hostname')
+    modes.add_argument('--config', type=Path, help='Deployment settings in server.toml')
+    parser.add_argument('--tailscale', action='store_true', help='Use private Tailscale HTTPS for this launch')
+    parser.add_argument('--domain', help='Override the HTTPS DNS hostname')
     parser.add_argument('--bind', help='Presentation interface IPv4 address, default all interfaces')
     parser.add_argument('--public-host', help='Additional presentation DNS name or public IP')
     parser.add_argument('--check', action='store_true')
+    parser.add_argument('--offline-check', action='store_true', help=argparse.SUPPRESS)
     parser.add_argument('--engine', type=Path, default=ROOT / 'llama/llama-server.exe')
     parser.add_argument('--gguf', type=Path, default=ROOT / 'models/reader.gguf')
     args = parser.parse_args()
+    if args.offline_check and not args.check:
+        parser.error('--offline-check requires --check')
     try:
-        if not args.present and (args.bind or args.public_host):
-            parser.error('--bind and --public-host require --present')
-        args.bind = args.bind or ('0.0.0.0' if args.present else '127.0.0.1')
-        if args.present:
-            args.audience_hosts = presentation_hosts(args.bind, args.public_host)
+        configure(args)
+        if args.config:
+            print(f'Configuration: {args.config.resolve()}', flush=True)
+        if args.tail_ip and not args.offline_check:
+            print(f'Private Tailscale listener: {args.tail_ip}:443', flush=True)
+        if args.offline_check:
+            print('Offline installer check. Live endpoint discovery skipped.', flush=True)
+        elif args.https:
+            print(f'HTTPS: https://{args.domain}/tokipona/ -> 127.0.0.1:{args.port}', flush=True)
+        elif args.config:
+            print(f'HTTPS disabled. Local access only: http://127.0.0.1:{args.port}/chat', flush=True)
         index = reading_index()
         with local_server(args.engine.resolve(), args.gguf.resolve(), args.threads) as backend:
             if args.check:

@@ -5,6 +5,7 @@ import json
 import ntpath
 import os
 from pathlib import Path, PureWindowsPath
+import re
 import shutil
 import subprocess
 import sys
@@ -49,6 +50,34 @@ def unpack(archive, stage):
             shutil.copyfileobj(src, dst, 1024 * 1024)
 
 
+def choose_server():
+    print('\nChoose the server mode\n  1. Public Server\n  2. Tailscale')
+    while True:
+        choice = input('Select 1 or 2 > ').strip()
+        if choice == '2':
+            print('Tailscale will supply this device\'s .ts.net name at each startup.')
+            return 'tailscale', 'auto'
+        if choice == '1':
+            break
+        print('Enter 1 for Public Server or 2 for Tailscale.')
+    label = r'[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?'
+    while True:
+        domain = input('Public domain name (for example books.example.org) > ').strip().lower()
+        if len(domain) <= 253 and re.fullmatch(rf'(?:{label}\.)+[a-z]{{2,63}}', domain):
+            return 'letsencrypt', domain
+        print('Enter a DNS name without https://, a port or a path.')
+
+
+def configure_server(path, provider, domain):
+    template = path.read_text(encoding='utf-8-sig')
+    for key, value in [('domain', domain), ('provider', provider)]:
+        template, count = re.subn(rf'^{key}\s*=\s*"[^"]*"', f'{key} = "{value}"',
+                                  template, flags=re.MULTILINE)
+        if count != 1:
+            raise ValueError(f'Invalid server.toml template for {key}')
+    path.write_text(template, encoding='utf-8')
+
+
 def install(source, target):
     if target.exists() or target.is_symlink():
         raise FileExistsError(f'Choose an unused installation folder: {target}')
@@ -56,6 +85,8 @@ def install(source, target):
     info = verify(source)
     https = info.get('edition') == 'https'
     server = https or info.get('edition') == 'server'
+    if https:
+        provider, domain = choose_server()
     target.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=target.parent) as temp:
         stage = Path(temp) / 'reader'
@@ -73,13 +104,22 @@ def install(source, target):
                  ['applications.end_user.book_cli.main', '--config',
                   str(stage / 'app/config/torch-bm25.toml'), '--question', 'hello'])
         if https:
-            probe.append('--https')
+            configure_server(stage / 'server.toml', provider, domain)
+            probe.extend(['--config', str(stage / 'server.toml')])
+            if provider == 'tailscale':
+                probe.append('--offline-check')
         subprocess.run([str(stage / 'python/python.exe'), '-B', '-X', 'utf8', '-m', *probe],
                        cwd=stage, env=dict(os.environ, HF_HUB_OFFLINE='1',
                                            HF_HUB_DISABLE_TELEMETRY='1', DO_NOT_TRACK='1'),
                        check=True, stdout=subprocess.DEVNULL)
         stage.rename(target)
     print(f'Installed Tokipona {info["version"]} with {info["collection"]["books"]} books.')
+    if https:
+        print(f'Saved {target / "server.toml"}')
+        if provider == 'tailscale':
+            print('Tailscale selected. Connect Tailscale and enable MagicDNS and HTTPS before startup.')
+        else:
+            print(f'Public Server selected. Audience URL https://{domain}/tokipona/')
     launcher = 'Start Server.cmd' if https else 'Book Server.cmd' if server else 'Book Chat.cmd'
     print(f'Open {target / launcher}')
     if server and not https:
@@ -96,5 +136,7 @@ if __name__ == '__main__':
         folder = {'server': 'TokiponaServer', 'https': 'TokiponaHTTPS'}.get(edition, 'Tokipona')
         target = args.target or Path(os.environ.get('LOCALAPPDATA', Path.home())) / folder
         install(source, target.absolute())
+    except (EOFError, KeyboardInterrupt):
+        sys.exit('Installation cancelled.')
     except (OSError, ValueError, BadZipFile, subprocess.CalledProcessError, KeyError) as error:
         sys.exit(f'Installation failed: {error}')

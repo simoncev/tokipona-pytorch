@@ -1,0 +1,18 @@
+{
+	admin off
+	persist_config off
+	auto_https off
+	servers {
+		protocols h1 h2
+		# Older Windows versions require the system TCP probe count.
+		keepalive_count -1
+	}
+}
+
+https://{$TOKIPONA_DOMAIN} {
+	bind {$TOKIPONA_TAIL_IP}
+	tls {
+		get_certificate tailscale
+	}
+	import book-chat.caddy
+}

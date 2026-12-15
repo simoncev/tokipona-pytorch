@@ -117,8 +117,11 @@ def add_caddy(archive, caddy_zip):
     with ZipFile(caddy_zip) as proxy:
         for name in ('caddy.exe', 'LICENSE', 'README.md'):
             archive.writestr('caddy/' + name, proxy.read(name))
-    archive.write(HERE / 'Caddyfile', 'caddy/Caddyfile')
-    archive.write(HERE / 'Start Server.cmd', 'Start Server.cmd')
+    for name in ('Caddyfile', 'Caddyfile.tailscale', 'book-chat.caddy'):
+        archive.write(HERE / name, 'caddy/' + name)
+    for name in ('Start Server.cmd', 'Start Tailscale.cmd'):
+        archive.write(HERE / name, name)
+    archive.write(ROOT / 'config/server.toml', 'server.toml')
     archive.write(HERE / 'https.txt', 'README.txt')
 
 
