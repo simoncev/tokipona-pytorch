@@ -1,0 +1,2 @@
+# Book Chat verifies the session cookie.
+request_header -Authorization

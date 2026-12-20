@@ -49,13 +49,18 @@ def tailscale_endpoint():
 
 def proxy_environment(domain, port, password, key):
     domain = validate_domain(domain)
+    env = dict(os.environ, TOKIPONA_DOMAIN=domain, TOKIPONA_PORT=str(port),
+               TOKIPONA_PROXY_KEY=key, TOKIPONA_AUTH='guest')
+    env.pop('TOKIPONA_SMTP_PASSWORD', None)
+    if password is None:
+        env.update(TOKIPONA_AUTH='email', TOKIPONA_HASH='')
+        return env
     hashed = subprocess.run([str(CADDY / 'caddy.exe'), 'hash-password', '--algorithm', 'bcrypt'],
                             input=password + '\n', text=True, stdout=subprocess.PIPE,
                             check=True, cwd=CADDY).stdout.strip()
     if not hashed.startswith('$2'):
         raise ValueError('Caddy did not generate a password hash')
-    return dict(os.environ, TOKIPONA_DOMAIN=domain, TOKIPONA_PORT=str(port),
-                TOKIPONA_PROXY_KEY=key, TOKIPONA_HASH=hashed)
+    return dict(env, TOKIPONA_HASH=hashed)
 
 
 def proxy_command(action, env, config):
@@ -68,7 +73,7 @@ def proxy_command(action, env, config):
 
 def run_https(args, client, files):
     domain = args.domain.lower()
-    password = secrets.token_urlsafe(12)
+    password = None if args.otp else secrets.token_urlsafe(12)
     key = secrets.token_hex(32)
     env = proxy_environment(domain, args.port, password, key)
     config = 'Caddyfile'
@@ -79,14 +84,16 @@ def run_https(args, client, files):
     if args.check:
         return
     handler = make_handler(client, files, 'book_chat', custom_settings=True,
-                           proxy_origin='https://' + domain, proxy_key=key)
+                           proxy_origin='https://' + domain, proxy_key=key, auth=args.otp)
     with ThreadingHTTPServer(('127.0.0.1', args.port), handler) as server:
         server.timeout = 0.5
         env['TOKIPONA_PORT'] = str(server.server_port)
         process = proxy_command('run', env, config)
         try:
             print(f'Starting https://{domain}/tokipona/ on TCP 443', flush=True)
-            print(f'Username: guest\nEvent password: {password}\nPress Ctrl+C to stop.', flush=True)
+            print('Email login enabled. Any verified email can access all books.' if args.otp
+                  else f'Username: guest\nEvent password: {password}', flush=True)
+            print('Press Ctrl+C to stop.', flush=True)
             while process.poll() is None:
                 server.handle_request()
             raise RuntimeError(f'Caddy stopped (exit {process.returncode}). Check TCP 443 and the Caddy log.')

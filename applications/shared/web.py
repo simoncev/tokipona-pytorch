@@ -33,7 +33,7 @@ def web_parser(description, port):
 
 
 def make_handler(client, files, role, *, custom_settings=False, audience_hosts=(),
-                 proxy_origin=None, proxy_key=None):
+                 proxy_origin=None, proxy_key=None, auth=None):
     busy=threading.Lock()
     slots = threading.BoundedSemaphore(6) if audience_hosts or proxy_origin else None
     hosts = {'localhost', '127.0.0.1', *audience_hosts}
@@ -52,6 +52,8 @@ def make_handler(client, files, role, *, custom_settings=False, audience_hosts=(
             self.send_header('Cache-Control','no-store')
             self.send_header('X-Content-Type-Options','nosniff')
             self.send_header('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-ancestors 'none'")
+            if getattr(self, 'session_cookie', None):
+                self.send_header('Set-Cookie', self.session_cookie)
             self.end_headers()
 
         def allowed_request(self):
@@ -74,6 +76,8 @@ def make_handler(client, files, role, *, custom_settings=False, audience_hosts=(
             if not self.allowed_request():
                 return self.send(403,dict(error='Use the Book Chat server URL'))
             route=urlparse(self.path).path
+            if auth and auth.handle_get(self, route):
+                return
             if route.startswith('/books/') and route.endswith('.pdf'):
                 path = client.index.pdf_files.get(route[7:-4])
                 if not path or not path.is_file() or path.is_symlink():
@@ -123,12 +127,17 @@ def make_handler(client, files, role, *, custom_settings=False, audience_hosts=(
             data = asset.read_bytes()
             if asset.suffix == '.html':
                 data = data.replace(b'{{version}}', __version__.encode())
+                if auth:
+                    data = data.replace(b'<!--logout-->', b'<button id="logout">Sign out</button>')
             self.send(200,data,kind+'; charset=utf-8')
 
         def do_POST(self):
             if not self.allowed_request():
                 return self.send(403,dict(error='Only same-origin requests are accepted'))
-            if self.path!='/api/ask':
+            login = auth and self.path in ('/api/request-code', '/api/login', '/api/logout')
+            if auth and not login and not auth.authorized(self):
+                return self.send(401, dict(error='Please sign in'))
+            if self.path!='/api/ask' and not login:
                 return self.send(404,dict(error='Not found'))
             if self.headers.get('Content-Type','').split(';')[0]!='application/json':
                 return self.send(415,dict(error='Send application/json'))
@@ -141,6 +150,8 @@ def make_handler(client, files, role, *, custom_settings=False, audience_hosts=(
                     raise ValueError('Expected an object')
             except (ValueError,UnicodeError) as exc:
                 return self.send(400,dict(error=str(exc)))
+            if login:
+                return auth.handle_post(self, body)
             if slots and not slots.acquire(blocking=False):
                 return self.send(429,dict(error='The question queue is full. Please try again shortly.'))
             try:

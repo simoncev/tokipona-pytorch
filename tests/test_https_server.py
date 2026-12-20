@@ -37,6 +37,18 @@ class HttpsTests(unittest.TestCase):
         args = self.settings(self.profile, domain='reader.example', port=3013, threads=3)
         self.assertEqual((args.domain, args.port, args.threads), ('reader.example', 3013, 3))
 
+    def test_email_config(self):
+        profile = self.profile + '[otp]\nenabled=true\nsmtp_host="mail.example.org"\nsmtp_user="reader"\nsmtp_password="test"\nsender="reader@example.org"\n'
+        self.assertIsNone(self.settings(self.profile).otp)
+        self.assertIsNotNone(self.settings(profile).otp)
+        with self.assertRaises(ValueError):
+            self.settings(profile.replace('true', 'false', 1))
+        with self.assertRaises(ValueError):
+            self.settings(profile.replace('smtp_password', 'unknown_key'))
+        env = proxy_environment('books.example', 3000, None, 'proxy')
+        self.assertEqual(env['TOKIPONA_AUTH'], 'email')
+        self.assertNotIn('TOKIPONA_SMTP_PASSWORD', env)
+
     def test_disabled_is_local_only(self):
         args = self.settings(self.profile.replace('true', 'false'))
         self.assertFalse(args.https)

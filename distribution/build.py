@@ -117,11 +117,21 @@ def add_caddy(archive, caddy_zip):
     with ZipFile(caddy_zip) as proxy:
         for name in ('caddy.exe', 'LICENSE', 'README.md'):
             archive.writestr('caddy/' + name, proxy.read(name))
-    for name in ('Caddyfile', 'Caddyfile.tailscale', 'book-chat.caddy'):
+    for name in ('Caddyfile', 'Caddyfile.tailscale', 'book-chat.caddy', 'guest.caddy', 'email.caddy'):
         archive.write(HERE / name, 'caddy/' + name)
     for name in ('Start Server.cmd', 'Start Tailscale.cmd'):
         archive.write(HERE / name, name)
-    archive.write(ROOT / 'config/server.toml', 'server.toml')
+    for asset in ('login.html', 'login.js'):
+        name = 'applications/end_user/book_chat/' + asset
+        archive.write(ROOT / name, 'app/' + name)
+    template = ROOT / 'config/server.toml'
+    import tomllib
+    content = template.read_text(encoding='utf-8-sig')
+    otp = tomllib.loads(content).get('otp', {})
+    if (otp.get('smtp_password') or otp.get('smtp_user') or
+            otp.keys() - {'enabled', 'sender', 'smtp_host', 'smtp_port', 'smtp_user', 'smtp_password'}):
+        raise ValueError('Remove credentials or unsupported OTP fields from the distribution template before building')
+    archive.writestr('server.toml', content)
     archive.write(HERE / 'https.txt', 'README.txt')
 
 

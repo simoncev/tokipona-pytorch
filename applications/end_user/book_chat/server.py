@@ -2,6 +2,7 @@
 import argparse
 from ipaddress import IPv4Address
 import json
+import os
 from pathlib import Path
 import re
 import socket
@@ -39,6 +40,7 @@ def presentation_hosts(bind, public_host):
 
 def configure(args):
     server = {}
+    args.otp = None
     tailscale = getattr(args, 'tailscale', False)
     if tailscale and (args.present or args.https):
         raise ValueError('--tailscale is a separate HTTPS mode')
@@ -47,7 +49,7 @@ def configure(args):
         data = tomllib.loads(args.config.read_text(encoding='utf-8-sig'))
         server = data.get('server')
         https = data.get('https')
-        if (set(data) != {'server', 'https'} or not isinstance(server, dict)
+        if (set(data) - {'server', 'https', 'otp'} or not isinstance(server, dict)
                 or not isinstance(https, dict) or server.keys() - {'domain', 'port', 'threads'}
                 or https.keys() - {'enabled', 'provider'}):
             raise ValueError('Expected [server] domain, port, threads and [https] enabled, provider')
@@ -56,6 +58,11 @@ def configure(args):
         if https.get('provider') not in ('letsencrypt', 'tailscale'):
             raise ValueError('Choose https.provider = "letsencrypt" or "tailscale"')
         args.https = https['enabled'] or tailscale
+        if 'otp' in data:
+            from .otp import configure_otp
+            args.otp = configure_otp(data['otp'])
+            if args.otp and not args.https:
+                raise ValueError('Email login requires HTTPS')
         tailscale = tailscale or https['provider'] == 'tailscale'
         if not tailscale and args.domain is None:
             args.domain = server.get('domain')
@@ -110,6 +117,8 @@ def main():
         parser.error('--offline-check requires --check')
     try:
         configure(args)
+        # Keep mail credentials out of the inference subprocess.
+        os.environ.pop("TOKIPONA_SMTP_PASSWORD", None)
         if args.config:
             print(f'Configuration: {args.config.resolve()}', flush=True)
         if args.tail_ip and not args.offline_check:

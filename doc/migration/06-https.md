@@ -2,6 +2,35 @@
 
 Use the Windows x64 HTTPS ZIP for Book Chat. This release includes Caddy 2.11.9, llama.cpp b13304, the Q8_0 model, private Python and the 30-book collection. Search uses BM25. The desktop and plain HTTP packages are separate.
 
+## Email login
+
+Use the private server.toml beside Start Server.cmd. For local development,
+copy config/server.toml to distribution/server.toml if absent and run
+Test SMTP Login.cmd from distribution. Remove the old brevo_api_key field.
+Set the following fields in the private configuration.
+
+[otp]
+enabled = true
+smtp_host = "smtp-relay.brevo.com"
+smtp_port = 587
+smtp_user = "YOUR_SMTP_LOGIN"
+smtp_password = "YOUR_SMTP_KEY"
+sender = "verified@example.org"
+
+Use the provider's verified From address for sender. The password is stored
+in plaintext. Restrict access to the server account. Keep the private file
+out of Git, build templates and shared archives. Port 465 uses implicit
+TLS. Other ports require STARTTLS before authentication. Restart after
+changes. The first code request tests authentication and delivery.
+
+Open /tokipona/ and request a code. Anyone who can reach the site and
+verify an email address can access all books and download PDFs. Email
+login replaces the guest prompt. Codes expire after 30 minutes, five
+incorrect guesses, successful use or a new request for that address.
+Wait one minute between sends. Limits per ten minutes are 10 sends per
+IP and 100 total. Sessions last eight hours or until sign-out. Restarting
+clears all codes and sessions. Email login requires HTTPS.
+
 ## Private Tailscale startup
 
 Install the HTTPS edition below. Skip the public DNS and router requirements for private use. Install Tailscale for Windows in Program Files, sign in and enable MagicDNS and [HTTPS certificates](https://tailscale.com/docs/how-to/set-up-https-certificates). Certificate transparency logs disclose the device hostname. Stop the public launcher first and leave TCP 443 free on the Tailscale interface.
@@ -14,7 +43,7 @@ Set-Location "$env:LOCALAPPDATA\TokiponaHTTPS"
 
 This shortcut forces private HTTPS for one launch. To use the normal launcher in private mode, set `enabled = true` and `provider = "tailscale"` under `[https]`. The launcher discovers the device's fully qualified `.ts.net` name and IPv4 address from Tailscale. It ignores the configured public domain and rejects an explicit `--domain`. If discovery fails, startup stops.
 
-Caddy binds only to the Tailscale IPv4 address and gets certificates from the local Tailscale service on demand. No Serve or Funnel configuration is created. Allow authorized tailnet clients to reach TCP 443. Open the printed URL ending in `/tokipona/` from another connected device and enter the guest password. The check command verifies discovery, Caddy configuration and inference. A browser visit verifies certificate issuance and connectivity.
+Caddy binds only to the Tailscale IPv4 address and gets certificates from the local Tailscale service on demand. No Serve or Funnel configuration is created. Allow authorized tailnet clients to reach TCP 443. Open the printed URL ending in `/tokipona/` from another connected device and sign in. The check command verifies discovery, Caddy configuration and inference. A browser visit verifies certificate issuance and connectivity.
 
 ## Before starting in public mode
 
@@ -38,7 +67,7 @@ Set-Location "$env:LOCALAPPDATA\TokiponaHTTPS"
 & '.\Start Server.cmd'
 ```
 
-The foreground launcher starts all three components. Open the printed audience URL in a separate browser. Check that the login prompt appears, then try a question and a cited PDF. Share the username **guest** and console password privately. Anyone with the shared password has the same privileges. Restarting changes the password. No credentials are embedded in the ZIP. Google sign-in and individual user accounts are not configured.
+The foreground launcher starts all three components. Open the printed audience URL in a separate browser. Check that the login prompt appears, then try a question and a cited PDF. In default guest mode, share the username **guest** and console password privately. Anyone with the shared password has the same privileges. Restarting changes the password. No credentials are embedded in the ZIP. Google sign-in and individual user accounts are not configured.
 
 Press Ctrl+C to stop. This launcher does not install a Windows service. Keep it running in a persistent session for availability and renewal. Use the same account and preserve its Caddy application data, normally %APPDATA%\\Caddy. Keep the reader's app/runs question logs private.
 

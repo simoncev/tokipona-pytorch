@@ -7,3 +7,13 @@ threads = 4
 [https]
 enabled = true  # false serves only http://127.0.0.1:<port>/chat
 provider = "tailscale"  # Installer sets "letsencrypt" for Public Server
+
+# HTTPS only. Any verified email address gets access to all books and PDFs.
+# Enter the SMTP credentials only in the private server.toml on the target PC.
+[otp]
+enabled = false
+smtp_host = ""
+smtp_port = 587  # STARTTLS, or 465 for implicit TLS
+smtp_user = ""
+smtp_password = ""
+sender = ""

@@ -10,6 +10,10 @@ const welcome = document.querySelector("#welcome");
 const summaryLine = document.querySelector("#summary");
 async function request(path, options) {
     const response = await fetch("." + path, options);
+    if (response.status === 401) {
+        location.replace("./");
+        throw new Error("Please sign in again");
+    }
     const data = await response.json();
     if (!response.ok)
         throw new Error(data.error || "Request failed");
@@ -158,3 +162,12 @@ async function start() {
 }
 start().catch(error => { summaryLine.textContent = String(error); });
 export {};
+
+document.querySelector("#logout")?.addEventListener("click", async () => {
+    try {
+        await request("/api/logout", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
+        location.replace("./");
+    } catch {
+        alert("Could not sign out. Please try again.");
+    }
+});
