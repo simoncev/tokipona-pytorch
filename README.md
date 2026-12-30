@@ -16,6 +16,8 @@ For development with local Ollama running, start [Book Chat](http://127.0.0.1:30
 .\applications\end_user\book_chat\start.ps1
 ```
 
+In Book Chat, use **Answer model** beside the book selector to switch between the installed GPU-trained (`tokipona-mellum2-gpu-v1`) and CPU-trained (`tokipona-mellum2-v1`) Mellum2 models and the configured reader. The labels describe training hardware. Both run through local Ollama. The standard launcher prefers the GPU-trained model when available. The browser remembers your choice. To compare replies, keep the book and answer mode unchanged and submit the same question with each model. Each reply shows which model was selected.
+
 For [Evidence](http://127.0.0.1:8766/), run `.\applications\research\evidence\start.ps1` in a separate terminal. The original combined server remains available through `python -m applications.server`.
 
 Book Chat and Book CLI now require a prepared [knowledge collection](doc/migration/03-collection.md). The default is `collections/books-v1`. For another directory use `-Collection` in Book Chat or `--collection` in Book CLI. See [runtime requirements](doc/migration/04-runtime.md) for model files and setup.

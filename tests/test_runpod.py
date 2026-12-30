@@ -10,6 +10,14 @@ from scripts.train_mellum2 import snapshot, restore_gpu
 
 
 class GPUTransfer(unittest.TestCase):
+    def test_pod_precision(self):
+        import runpy
+        precision = runpy.run_path('runpod/pod.py')['precision']
+        self.assertEqual(precision(24467), ['--four-bit'])
+        self.assertEqual(precision(46068), [])
+        with self.assertRaises(SystemExit):
+            precision(16000)
+
     def test_restart(self):
         import torch
         torch.set_num_threads(1)

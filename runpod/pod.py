@@ -1,5 +1,6 @@
 """Run from the extracted training directory with python runpod/pod.py ACTION."""
 import argparse
+import hashlib
 import os
 from pathlib import Path
 import shutil
@@ -8,7 +9,8 @@ import sys
 import time
 
 OUT = Path('runs/mellum2-gpu-v1')
-ENV = Path('.venv/bin/python')
+LOCAL = Path('/tmp/tokipona-runtime')
+ENV = LOCAL/'.venv/bin/python'
 ACTIONS = 'check setup smoke start status pause resume'.split()
 
 
@@ -16,14 +18,26 @@ def run(*args, **kwargs):
     subprocess.run(args, check=True, **kwargs)
 
 
-def setup():
+def precision(vram_mib):
+    if vram_mib < 22000:
+        raise SystemExit('This workflow needs at least a 24 GB class GPU')
+    return ['--four-bit'] if vram_mib < 40000 else []
+
+
+def setup(flags):
     run(sys.executable, '-m', 'scripts.train_mellum2')
     run('nvidia-smi', '--query-gpu=name,memory.total', '--format=csv')
-    run('df', '-h', '/workspace')
-    if shutil.disk_usage('/workspace').free < 40*2**30 and not Path('hf/hub').exists():
-        raise SystemExit('Allow at least 40 GiB free for initial setup')
-    run(sys.executable, '-m', 'venv', '--system-site-packages', '.venv')
-    run(ENV, '-m', 'pip', 'install', 'transformers>=5.12,<6', 'peft', 'accelerate', 'safetensors')
+    run('df', '-h', '/workspace','/tmp')
+    if shutil.disk_usage(LOCAL).free < 32*2**30 and not (LOCAL/'hf/hub').exists():
+        raise SystemExit('Allow at least 32 GiB free on the container for packages and model cache')
+    run(sys.executable, '-m', 'venv', '--system-site-packages', ENV.parents[1])
+    extra = ['bitsandbytes>=0.48'] if flags else []
+    run(ENV, '-m', 'pip', 'install', '--no-cache-dir','transformers>=5.12,<6', 'peft', 'accelerate', 'safetensors',*extra)
+    if flags:
+        run(ENV,'-c',"""import torch,bitsandbytes as b
+x=torch.ones(256,device='cuda',dtype=torch.bfloat16)
+q,state=b.functional.quantize_4bit(x,quant_type='nf4')
+print('NF4 CUDA test OK',b.__version__,q.shape)""")
     run(ENV, '-c', """import torch, transformers, peft
 from transformers import MellumForCausalLM
 assert torch.cuda.is_available() and torch.cuda.is_bf16_supported(), 'BF16 CUDA required'
@@ -33,13 +47,19 @@ print(torch.__version__, transformers.__version__, peft.__version__, torch.cuda.
 
 
 def worker(action, lock):
+    memory = subprocess.check_output(['nvidia-smi','-i','0','--query-gpu=memory.total',
+                                     '--format=csv,noheader,nounits'],text=True)
+    flags = precision(int(memory.strip()))
+    print('GPU memory MiB:',memory.strip(),'Mode:', 'NF4 QLoRA' if flags else 'BF16 LoRA',flush=True)
     if action == 'setup':
-        setup()
+        setup(flags)
         return
     if not ENV.exists():
         raise SystemExit('Run setup first')
-    command = [ENV,'-m','scripts.train_mellum2','--train']
+    command = [ENV,'-m','scripts.train_mellum2','--train',*flags]
     ok = Path('runs/smoke-ok')
+    stamp = hashlib.sha256(Path(__file__).read_bytes()+Path('scripts/train_mellum2.py').read_bytes()
+                           +Path('runs/environment.txt').read_bytes()+memory.encode()).hexdigest()
     if action == 'smoke':
         trial = Path('runs')/f'smoke-{time.time_ns()}'
         ok.unlink(missing_ok=True)
@@ -48,10 +68,10 @@ def worker(action, lock):
         run(*command,'--resume')
         if not (trial/'complete').exists():
             raise SystemExit('Incomplete smoke test')
-        ok.write_text(str(trial))
+        ok.write_text(stamp)
         return
     if action == 'start':
-        if not ok.exists() or OUT.exists():
+        if not ok.exists() or ok.read_text()!=stamp or OUT.exists():
             raise SystemExit('Run smoke first or resume an existing run')
     else:
         if not (OUT/'checkpoint.pt').exists() or (OUT/'complete').exists():
@@ -76,13 +96,14 @@ def main():
         raise SystemExit('Run this action inside the Linux Pod')
     import fcntl
     os.umask(0o077)
-    os.environ.update(HF_HOME=str(Path('hf').absolute()),HF_HUB_DISABLE_TELEMETRY='1',
+    LOCAL.mkdir(exist_ok=True, mode=0o700)
+    os.environ.update(HF_HOME=str(LOCAL/'hf'),HF_HUB_DISABLE_TELEMETRY='1',
                       TOKENIZERS_PARALLELISM='false',PYTHONUNBUFFERED='1')
     if (not Path.cwd().is_relative_to('/workspace') or
             subprocess.run(['mountpoint','-q','/workspace']).returncode or
             subprocess.check_output(['findmnt','-n','-o','FSTYPE','-T','/workspace'],text=True).strip() == 'overlay'):
         raise SystemExit('Separate /workspace mount required. Check persistent storage.')
-    with open('.gpu.lock','a') as lock:
+    with open('/tmp/tokipona-gpu.lock','a') as lock:
         try:
             fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
             busy = False

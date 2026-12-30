@@ -37,7 +37,9 @@ small {display:block;text-align:center;margin-top:9px;font-size:12px}
 summary a {display:inline-block;background:#fff;border:1px solid #b7cbbf;border-radius:6px;padding:3px 9px;font-size:14px;color:#165e51;text-underline-offset:3px;white-space:nowrap} summary a:hover {color:#854206}
 .tools #book {flex:1;min-width:0;max-width:none}
 .tools #mode {flex:none;color:#205c4d;font-weight:600}
-@media(max-width:540px){.tools{flex-wrap:wrap;gap:6px}.tools #book{flex-basis:100%}.tools #mode{flex:1}}
+.tools #model {max-width:34%;min-width:0}
+@media(max-width:660px){.tools{flex-wrap:wrap;gap:6px}.tools #book{flex-basis:100%}.tools #mode{flex:1}.tools #model{max-width:none;flex:1.5}}
+@media(max-width:490px){.tools #model{flex-basis:100%}}
 
 #login {max-width:430px;padding:clamp(20px,5vw,36px)}
 #login h1 {margin:0;font-size:38px}

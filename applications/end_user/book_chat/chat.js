@@ -1,5 +1,36 @@
 const mode = document.querySelector("#mode");
-let chatModel;
+const model = document.querySelector("#model");
+const mellumModels = new Map([
+    ["tokipona-mellum2-gpu-v1:latest", "Mellum2 · GPU-trained"],
+    ["tokipona-mellum2-v1:latest", "Mellum2 · CPU-trained"]
+]);
+function setupModels(config) {
+    for (const name of new Set([...mellumModels.keys(), config.default_model])) {
+        if (!config.models.includes(name))
+            continue;
+        const option = new Option(mellumModels.get(name) ?? name.replace(/:latest$/, ""), name);
+        option.title = name;
+        model.add(option);
+    }
+    if (!model.length)
+        throw new Error(`Answer model ${config.default_model} is unavailable.`);
+    model.hidden = model.length === 1;
+    if (config.custom_settings && config.models.includes(config.default_model))
+        model.value = config.default_model;
+    const key = "book-chat.model." + location.pathname;
+    try {
+        const saved = localStorage.getItem(key);
+        if (saved && Array.from(model.options).some(option => option.value === saved))
+            model.value = saved;
+    }
+    catch { /* Browser storage is optional. */ }
+    model.onchange = () => {
+        try {
+            localStorage.setItem(key, model.value);
+        }
+        catch { /* Keep the session choice. */ }
+    };
+}
 const book = document.querySelector("#book");
 const input = document.querySelector("textarea");
 const form = document.querySelector("form");
@@ -27,8 +58,25 @@ function message(text, role) {
     node.scrollIntoView({ block: "nearest" });
     return node;
 }
-function render(node, result) {
+function render(node, result, modelLabel) {
     node.textContent = answerText(result);
+    if (result.status === "clarification") {
+        const suggestion = result.suggested_question;
+        if (suggestion) {
+            const retry = document.createElement("button");
+            retry.type = "button";
+            retry.textContent = suggestion;
+            retry.onclick = () => {
+                if (send.disabled || input.value.trim())
+                    return;
+                input.value = suggestion;
+                input.focus();
+            };
+            node.append(" ", retry);
+        }
+        node.scrollIntoView({ block: "nearest" });
+        return;
+    }
     const matched = definitionQuote(result);
     if (matched || result.status === "unverified") {
         const badge = document.createElement("span");
@@ -45,6 +93,7 @@ function render(node, result) {
             ? (result.mode === "contextual" ? "Contextual" : "Quotation")
             : result.mode === "contextual"
                 ? "Contextual / AI-generated, check the sources" : "Quotation";
+        label.textContent = modelLabel + " · " + label.textContent;
         node.prepend(label);
     }
     for (const [index, source] of result.sources.entries()) {
@@ -80,7 +129,7 @@ function render(node, result) {
     node.scrollIntoView({ block: "start" });
 }
 function busy(active) {
-    input.disabled = send.disabled = reset.disabled = book.disabled = mode.disabled = active;
+    input.disabled = send.disabled = reset.disabled = book.disabled = mode.disabled = model.disabled = active;
     if (!active)
         input.focus({ preventScroll: true });
 }
@@ -93,6 +142,8 @@ form.onsubmit = async (event) => {
     message(question, "user");
     input.value = "";
     busy(true);
+    const chatModel = model.value;
+    const modelLabel = model.selectedOptions[0].text;
     const reply = message("Searching your books…", "assistant");
     try {
         const result = await request("/api/ask", {
@@ -100,7 +151,7 @@ form.onsubmit = async (event) => {
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ question, book: book.value, mode: mode.value, model: chatModel, checker: chatModel })
         });
-        render(reply, result);
+        render(reply, result, modelLabel);
     }
     catch (error) {
         reply.textContent = String(error);
@@ -130,16 +181,14 @@ async function start() {
         return;
     }
     setupAnswerMode(config);
-    chatModel = config.default_model;
-    if (!config.models.includes(chatModel)) {
-        throw new Error(`Answer model ${chatModel} is unavailable.`);
-    }
+    setupModels(config);
     const entries = Object.entries(config.books).sort((a, b) => a[1].localeCompare(b[1]));
     for (const [id, title] of entries)
         book.add(new Option(title, id));
     const scope = config.scope === "full" ? "Full books" : "Evaluation only";
     document.querySelector("header strong").append(" / " + (config.collection?.name ?? scope));
-    summaryLine.textContent = entries.length + " books · " + config.sources + " passages · " + (config.retrieval || "BM25") + " · " + chatModel;
+    summaryLine.textContent = entries.length + " books · " + config.sources + " passages · " + (config.retrieval || "BM25")
+        + (model.hidden ? " · " + model.selectedOptions[0].text : "");
     const examples = [
         ["decoding-llms", "How does LoRA reduce the number of trainable parameters?"],
         ["think-algorithms", "What is a loop invariant?"],
@@ -161,13 +210,13 @@ async function start() {
     busy(false);
 }
 start().catch(error => { summaryLine.textContent = String(error); });
-export {};
-
 document.querySelector("#logout")?.addEventListener("click", async () => {
     try {
         await request("/api/logout", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
         location.replace("./");
-    } catch {
+    }
+    catch {
         alert("Could not sign out. Please try again.");
     }
 });
+export {};

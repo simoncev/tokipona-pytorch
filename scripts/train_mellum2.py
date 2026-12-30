@@ -114,6 +114,8 @@ def restore_gpu(path, model, optimizer, signature):
 
 
 def train(args, data):
+    # Use native operations during both validation and training.
+    os.environ['USE_HUB_KERNELS'] = '0'
     import torch
     if not torch.cuda.is_available() or not torch.cuda.is_bf16_supported():
         raise SystemExit('A CUDA GPU with BF16 support is required.')
@@ -124,7 +126,7 @@ def train(args, data):
     config = AutoConfig.from_pretrained(MODEL, revision=args.revision)
     if config.model_type != 'mellum':
         raise ValueError('Expected Mellum model support in Transformers')
-    revision = config._commit_hash
+    revision = args.revision
     tokenizer = AutoTokenizer.from_pretrained(MODEL, revision=revision)
     if args.steps:
         data['validation'] = data['validation'][:4]
@@ -134,7 +136,7 @@ def train(args, data):
         # Exercise the longest sequence before committing to the full epoch.
         encoded['train'].sort(key=lambda row:len(row['input_ids']), reverse=True)
         encoded['train'] = encoded['train'][:args.steps * args.accumulate]
-    options = {}
+    options = {'experts_implementation': 'eager', 'use_kernels': False}
     if args.four_bit:
         options['quantization_config'] = transformers.BitsAndBytesConfig(
             load_in_4bit=True, bnb_4bit_quant_type='nf4', bnb_4bit_use_double_quant=True,
@@ -142,12 +144,18 @@ def train(args, data):
     model = AutoModelForCausalLM.from_pretrained(MODEL, revision=revision, dtype=torch.bfloat16,
                                                 device_map={'': 0}, attn_implementation='sdpa', **options)
     if args.four_bit:
-        model = peft.prepare_model_for_kbit_training(model, use_gradient_checkpointing=False)
+        # Keep unquantized MoE weights in BF16. PEFT's general k-bit
+        # preparation can double their footprint by upcasting to FP32.
+        model.requires_grad_(False)
+        print('GPU allocation after loading (GiB)',round(torch.cuda.memory_allocated()/2**30,2),flush=True)
     model.config.use_cache = False
     model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={'use_reentrant': False})
     model = peft.get_peft_model(model, peft.LoraConfig(task_type='CAUSAL_LM', r=8, lora_alpha=16,
                                 target_modules=['q_proj', 'v_proj'], lora_dropout=0.0, bias='none'))
     params = [p for p in model.parameters() if p.requires_grad]
+    if args.four_bit:
+        for p in params:
+            p.data = p.data.float()
     if not params or any(p.requires_grad and 'lora_' not in name for name,p in model.named_parameters()):
         raise ValueError('Expected only LoRA parameters to be trainable')
     model.print_trainable_parameters()
@@ -168,7 +176,12 @@ def train(args, data):
 
     def loss(row):
         batch = {k: torch.tensor([v], device='cuda') for k,v in row.items()}
-        value = model(**batch).loss
+        with torch.autocast('cuda',dtype=torch.bfloat16,enabled=args.four_bit):
+            # Only positions predicting supervised tokens need vocabulary logits.
+            targets = batch.pop('labels')[0, 1:]
+            positions = torch.where(targets != -100)[0]
+            logits = model(**batch, logits_to_keep=positions).logits[0]
+            value = torch.nn.functional.cross_entropy(logits.float(), targets[positions])
         if not torch.isfinite(value):
             raise ValueError('Nonfinite loss')
         return value

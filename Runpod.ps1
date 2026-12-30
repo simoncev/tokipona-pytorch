@@ -1,7 +1,7 @@
 # Windows PowerShell 5.1 and PowerShell 7
 param(
     [Parameter(Position=0)]
-    [ValidateSet('Prepare','Configure','Check','Upload','Setup','Smoke','Start','Status','Pause','Resume','Download','Code')]
+    [ValidateSet('Prepare','Configure','Check','Upload','Sync','Setup','Smoke','Start','Status','Pause','Resume','Download','Code')]
     [string]$Action='Prepare',
     [string]$Address,
     [ValidateRange(1,65535)][int]$Port,
@@ -88,6 +88,15 @@ Host $target
             Invoke-PodCommand "$storage; umask 077; mkdir -p $base && test ! -e $base/scripts/train_mellum2.py"
             Invoke-CheckedProgram 'scp.exe' @('-F',$profilePath,$zip,"${target}:$base/package.zip")
             Invoke-PodCommand "umask 077; cd $base && echo '$digest  package.zip' | sha256sum -c - && python -m zipfile -e package.zip . && python runpod/pod.py check"
+        }
+        'Sync' {
+            $stamp=[guid]::NewGuid().ToString('N')
+            $stage="$base/runs/update-$stamp"
+            $runner=(Get-FileHash runpod/pod.py -Algorithm SHA256).Hash
+            $trainer=(Get-FileHash scripts/train_mellum2.py -Algorithm SHA256).Hash
+            Invoke-PodCommand "$storage; umask 077; cd $base && test -f scripts/train_mellum2.py && test -f runpod/pod.py && mkdir $stage"
+            Invoke-CheckedProgram 'scp.exe' @('-F',$profilePath,'runpod/pod.py','scripts/train_mellum2.py',"${target}:$stage/")
+            Invoke-PodCommand "set -e; cd $base; exec 9>/tmp/tokipona-gpu.lock; flock -n 9; test ! -d runs/mellum2-gpu-v1; echo '$runner  $stage/pod.py' | sha256sum -c -; echo '$trainer  $stage/train_mellum2.py' | sha256sum -c -; cp runpod/pod.py $stage/previous-pod.py; cp scripts/train_mellum2.py $stage/previous-trainer.py; cp $stage/pod.py runpod/pod.py; cp $stage/train_mellum2.py scripts/train_mellum2.py; python runpod/pod.py check"
         }
         'Download' {
             Invoke-PodCommand "cd $remoteRun && test -f complete && test -s adapter/adapter_model.safetensors"
