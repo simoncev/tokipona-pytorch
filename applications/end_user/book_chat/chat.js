@@ -61,8 +61,8 @@ function message(text, role) {
 function render(node, result, modelLabel) {
     node.textContent = answerText(result);
     if (result.status === "clarification") {
-        const suggestion = result.suggested_question;
-        if (suggestion) {
+        const choices = result.suggested_questions ?? (result.suggested_question ? [result.suggested_question] : []);
+        for (const suggestion of choices) {
             const retry = document.createElement("button");
             retry.type = "button";
             retry.textContent = suggestion;

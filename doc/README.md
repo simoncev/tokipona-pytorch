@@ -2,6 +2,11 @@
 
 Start with the [0.1 release handbook](0.1/README.md) for the current model and applications. Earlier experiment reports describe the configuration used at the time.
 
+## Book search
+
+- [Named entity evaluation and persistent index](entity-index.md)
+- [Phase 6 Book Chat model comparison](ner-phase6.md)
+
 ## Migration planning
 
 - [Phase 1.1 — Python dependencies and module boundaries](migration/01-python-boundaries.md)

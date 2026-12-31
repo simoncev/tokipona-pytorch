@@ -113,42 +113,83 @@ class LoginTests(unittest.TestCase):
         with TemporaryDirectory() as folder, ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
             path = Path(folder) / 'sample.pdf'
             path.write_bytes(b'pdf')
-            client.index.pdf_files = {'sample': path}
+            client.index.pdf_files = {'sample': path, 'second': path}
             thread = Thread(target=server.serve_forever, args=(0.02,), daemon=True)
             thread.start()
 
-            def call(route, status, body=None, cookie=''):
+            def call(route, status, body=None, cookie='', accept='*/*', validator=None):
                 conn = HTTPConnection('127.0.0.1', server.server_port, timeout=5)
                 try:
                     conn.request('POST' if body is not None else 'GET', route,
                                  json.dumps(body) if body is not None else None,
                                  {'Host': 'books.example', 'Origin': 'https://books.example',
                                   'X-Tokipona-Key': 'internal', 'Content-Type': 'application/json',
-                                  'Cookie': cookie})
+                                  'Cookie': cookie, 'Accept': accept,
+                                  **({'If-None-Match': validator} if validator else {})})
                     response = conn.getresponse()
                     data = response.read()
                     self.assertEqual(response.status, status, data)
-                    return data, response.getheader('Set-Cookie')
+                    if response.getheader('Content-Type') != 'application/pdf' and status != 304:
+                        self.assertEqual(response.getheader('Cache-Control'), 'no-store')
+                        self.assertIsNone(response.getheader('ETag'))
+                    return data, response.headers
                 finally:
                     conn.close()
             try:
                 self.assertIn(b'Send code', call('/chat', 200)[0])
                 call('/api/config', 401)
                 call('/books/sample.pdf', 401)
+                page, _ = call('/books/sample.pdf', 401, accept='text/html,application/pdf')
+                self.assertIn(b'<base href="../">', page)
+                self.assertIn(b'Send code', page)
+                self.assertFalse(json.loads(call('/api/session', 200)[0])['signed_in'])
                 call('/api/ask', 401, {'question': 'Hello'})
                 call('/api/request-code', 400, {'email': 'bad@example.org\nBcc:x@example.org'})
                 call('/api/request-code', 200, {'email': self.email})
                 body = dict(email=self.email, code=self.mail.call_args.args[1])
-                _, header = call('/api/login', 200, body)
+                _, headers = call('/api/login', 200, body)
+                header = headers['Set-Cookie']
+                self.assertIn('Max-Age=28800;', header)
                 call('/api/login', 401, body)
                 for flag in ('Secure', 'HttpOnly', 'SameSite=Lax'):
                     self.assertIn(flag, header)
                 cookie = header.split(';')[0]
+                self.assertTrue(json.loads(call('/api/session', 200, cookie=cookie)[0])['signed_in'])
+                self.now += 3600
+                stale, _ = call('/api/request-code', 200, {'email': self.email}, cookie)
+                self.assertTrue(json.loads(stale)['signed_in'])
+                self.mail.assert_called_once()
                 self.assertIn(b'Sign out', call('/chat', 200, cookie=cookie)[0])
                 call('/api/ask', 200, {'question': 'Hello'}, cookie)
-                self.assertEqual(call('/books/sample.pdf', 200, cookie=cookie)[0], b'pdf')
+                url = '/books/sample.pdf'
+                data, headers = call(url, 200, cookie=cookie)
+                self.assertEqual(data, b'pdf')
+                self.assertEqual(headers['Cache-Control'], 'private, no-cache, must-revalidate')
+                tag = headers['ETag']
+                self.assertTrue(tag)
+                for validator in (tag, '"old", W/' + tag, '*'):
+                    data, cached = call(url, 304, cookie=cookie, validator=validator)
+                    self.assertEqual(data, b'')
+                    self.assertEqual(cached['ETag'], tag)
+                    self.assertEqual(cached['Cache-Control'], headers['Cache-Control'])
+                path.write_bytes(b'new')
+                data, updated = call(url, 200, cookie=cookie, validator=tag)
+                self.assertEqual(data, b'new')
+                self.assertNotEqual(updated['ETag'], tag)
+                call('/books/missing.pdf', 404, cookie=cookie, validator='*')
+                self.assertEqual(call('/books/second.pdf', 200, cookie=cookie, accept='text/html')[0], b'new')
                 call('/api/logout', 200, {}, cookie)
-                call('/books/sample.pdf', 401, cookie=cookie)
+                call(url, 401, cookie=cookie, validator=updated['ETag'])
+                call('/api/request-code', 200, {'email': self.email})
+                body.update(code=self.mail.call_args.args[1], remember=True)
+                _, headers = call('/api/login', 200, body)
+                header = headers['Set-Cookie']
+                self.assertIn('Max-Age=2592000;', header)
+                remembered = header.split(';')[0]
+                self.now += 2591999
+                call('/books/second.pdf', 200, cookie=remembered)
+                self.now += 1
+                call('/books/second.pdf', 401, cookie=remembered, validator=updated['ETag'])
             finally:
                 server.shutdown()
                 thread.join()

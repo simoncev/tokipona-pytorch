@@ -9,6 +9,9 @@ from http.server import ThreadingHTTPServer
 from applications.research.evidence.index import EvidenceIndex
 from tokipona_torch.runtime.book_engine import EvidenceClient, validate_claims, quote_candidates, unpack_draft
 from applications.server import make_handler
+from tokipona_torch.runtime.collection import CollectionIndex
+from tokipona_torch.runtime.entity_search import CollectionPeople
+from scripts.build_entity_index import build as build_entities
 
 QUOTE='This name gave us the word algorithm.'
 SOURCE=dict(id='origin',book='Example',book_key='example',pages=[8],contributor='',excerpt=QUOTE,score=3)
@@ -26,6 +29,83 @@ class FakeIndex:
     fingerprint='test'
     def search(self,question,book='',k=3):
         return [SOURCE]
+
+
+class IdentityTests(unittest.TestCase):
+    def setUp(self):
+        self.index = CollectionIndex.__new__(CollectionIndex)
+        self.index.books = {'a': 'Book A', 'b': 'Book B'}
+        self.index.rows = [
+            dict(id=str(i), book_key=key, book=self.index.books[key], text=text,
+                 questions=[], contributor='', pages=[i+1], page=i+1)
+            for i,(key,text) in enumerate([
+                ('a', 'Vladimir Voevodsky was a mathematician.'),
+                ('a', 'Notes 15. Sejnowski and colleagues. Sejnowski, T.'),
+                ('a', 'Names: Sejnowski, Terrence J. (Terrence Joseph), author.'),
+                ('b', 'Another name is Anna Sejnowska.'),
+                ('a', 'Terrence J. Sejnowski studies neuroscience.'),
+                ('a', 'Terry Sejnowski studies vision.'),
+                ('a', 'The editor is responsible for the book.'),
+                ('a', 'The editor is speaking.'),
+            ])]
+        self.index.prepare_search()
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        path = Path(tmp.name) / 'index.sqlite3'
+        names = [None, 'Sejnowski', None, 'Anna Sejnowska', 'Terrence J. Sejnowski',
+                 'Terry Sejnowski', None, None]
+        spans = []
+        for row, name in zip(self.index.rows, names, strict=True):
+            start = row['text'].index(name) if name else 0
+            spans.append([(start, start + len(name), 'PERSON', name)] if name else [])
+        build_entities(path, self.index.books, self.index.rows, 'test', spans, {})
+        self.index.people = CollectionPeople(path, 'test')
+
+    def ask(self, question, replies, mode='contextual'):
+        api = FakeAPI(replies)
+        with tempfile.TemporaryDirectory() as temp:
+            result = EvidenceClient(self.index, api, temp).ask(question, 'test:latest', book='a', mode=mode)
+        return result, api.calls
+
+    def test_typo_suggests_only_within_selected_book(self):
+        for mode in ('quote', 'contextual'):
+            result, calls = self.ask('Who is Sejnowsky?', [], mode)
+            self.assertEqual(calls, [])
+            self.assertEqual(result['sources'], [])
+            self.assertEqual(result['suggested_question'], 'Who is Sejnowski?')
+        _, choices = self.index.retrieve('Who is Sejnowsky?')
+        self.assertCountEqual(choices['suggested_questions'], ['Who is Sejnowski?', 'Who is Sejnowska?'])
+
+    def test_no_name_obligation_for_ordinary_questions(self):
+        for question in ('Who is responsible?', 'Who is speaking?', 'Who is the author?'):
+            result, calls = self.ask(question, [dict(answer='The editor.', citations=['S1'])])
+            self.assertEqual(result['status'], 'contextual')
+            self.assertNotIn('Include the requested name', calls[0]['messages'][0]['content'])
+
+    def test_no_heuristic_when_index_is_missing(self):
+        self.index.people = None
+        result, calls = self.ask('Who is Sejnowsky?', [])
+        self.assertEqual(calls, [])
+        self.assertEqual(result['status'], 'excerpts_only')
+        self.assertNotIn('suggested_question', result)
+        result, calls = self.ask('Who is responsible?', [dict(answer='The editor.', citations=['S1'])])
+        self.assertEqual(result['status'], 'contextual')
+
+    def test_full_name_validation_accepts_alias_and_rejects_unrelated_name(self):
+        for question in ('Who was Terrence J. Sejnowski?', 'who is terrence j. sejnowski?'):
+            result, _ = self.ask(question, [dict(answer='Vladimir Voevodsky.', citations=['S1'])])
+            self.assertEqual(result['status'], 'excerpts_only')
+            result, _ = self.ask(question, [dict(answer='Terry Sejnowski studies vision.', citations=['S1'])])
+            self.assertEqual(result['status'], 'contextual')
+
+    def test_name_requires_matching_evidence_and_response(self):
+        result, _ = self.ask('Who is Sejnowski?', [dict(answer='Vladimir Voevodsky', citations=['S1'])])
+        self.assertEqual(result['status'], 'excerpts_only')
+        self.assertNotIn('Voevodsky', result['answer'])
+        self.assertEqual(result['sources'][0]['id'], '2')
+        self.assertTrue(all('Sejnowski' in s['excerpt'] for s in result['sources']))
+        result, _ = self.ask('Who is Sejnowski?', [dict(answer='Terrence J. Sejnowski is the author.', citations=['S1'])])
+        self.assertEqual(result['status'], 'contextual')
 
 
 class FakeAPI:

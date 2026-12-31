@@ -40,8 +40,19 @@ verify an email address can access all books and download PDFs. Email
 login replaces the guest prompt. Codes expire after 30 minutes, five
 incorrect guesses, successful use or a new request for that address.
 Wait one minute between sends. Limits per ten minutes are 10 sends per
-IP and 100 total. Sessions last eight hours or until sign-out. Restarting
-clears all codes and sessions. Email login requires HTTPS.
+IP and 100 total. One sign-in covers chat and all PDF links in the same
+browser profile for eight hours. On a private device, select Remember
+this browser for up to 30 days. Signing out ends access across tabs.
+Restarting clears all codes and sessions, including remembered sessions.
+Opening a PDF while signed out prompts for login and returns to that
+page after verification. Email login requires HTTPS.
+
+PDF page links share a private browser cache entry for each book. The
+browser must check with the server before reusing a cached PDF. If access
+is valid and the file is unchanged, the server returns 304 without sending
+the PDF again. A changed file, a cleared or evicted cache, or a different
+browser profile can require a new transfer. Signing out does not erase
+cached files, close open PDFs or delete copies saved to Downloads.
 
 Private Tailscale mode
 Install Tailscale for Windows in Program Files and sign in. Enable MagicDNS

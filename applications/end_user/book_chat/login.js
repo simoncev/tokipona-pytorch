@@ -25,14 +25,16 @@ async function send(verify) {
     email.readOnly = true;
     submit.textContent = verify ? "Signing in..." : "Sending...";
     try {
-        const response = await fetch(verify ? "api/login" : "api/request-code", {
+        const endpoint = new URL(verify ? "api/login" : "api/request-code", document.baseURI);
+        const response = await fetch(endpoint, {
             method: "POST",
             headers: {"Content-Type": "application/json"},
-            body: JSON.stringify({email: email.value, code: verify ? code.value : undefined})
+            body: JSON.stringify({email: email.value, code: verify ? code.value : undefined,
+                remember: byId("remember").checked})
         });
         const data = await response.json();
         if (!response.ok) throw new Error(data.error);
-        if (verify) location.replace("./");
+        if (verify || data.signed_in) location.reload();
         else showChallenge(true);
     } catch (problem) {
         error.textContent = problem.message || "Please try again.";
@@ -49,3 +51,13 @@ byId("login").onsubmit = event => {
 };
 byId("change").onclick = () => showChallenge(false);
 byId("resend").onclick = () => send(false);
+
+// Another tab may have finished sign-in while this one was waiting.
+async function resume() {
+    try {
+        const response = await fetch(new URL("api/session", document.baseURI), {cache: "no-store"});
+        if (response.ok && (await response.json()).signed_in) location.reload();
+    } catch { /* Leave sign-in available when the server is unreachable. */ }
+}
+window.addEventListener("pageshow", resume);
+window.addEventListener("focus", resume);

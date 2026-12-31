@@ -146,7 +146,7 @@ def repeated_answer(answer):
     return False
 
 
-def contextual_answer(call, model, question, sources):
+def contextual_answer(call, model, question, sources, identity=None):
     passages = {f'S{i}': s for i,s in enumerate(sources,1)}
     context = '\n\n'.join(
         f'[{key}] {source_attribution(s)}\n{s["excerpt"]}' for key,s in passages.items())
@@ -164,7 +164,8 @@ def contextual_answer(call, model, question, sources):
         'explain both sides. Answer only what was asked. Omit extra advice and unsupported '
         'conclusions. Return JSON with answer (plain text without citation markers) and '
         'citations (only the source labels used, such as S1). If evidence is insufficient, '
-        'return an empty answer and an empty citations list. Give a brief direct answer. Do not repeat yourself.',
+        'return an empty answer and an empty citations list. Give a brief direct answer. Do not repeat yourself.'
+        + (' Include the requested name and a supported identifying detail in the answer.' if identity else ''),
         f'Question: {question}\n\nBook excerpts:\n{context}\n\nQuestion: {question}', schema)
     if not isinstance(value,dict) or not isinstance(value.get('answer'),str):
         raise ValueError('Invalid contextual response')
@@ -173,6 +174,8 @@ def contextual_answer(call, model, question, sources):
         raise ValueError('Unknown contextual reference')
     if not answer or not labels:
         return dict(answer='The model could not give a cited explanation. Review the passages below.')
+    if identity and not identity.pattern().search(answer):
+        return dict(answer='The response did not identify the requested person. Review the passages below.')
     if repeated_answer(answer):
         return dict(answer='The generated explanation repeated itself. Review the passages below.')
     if re.search(r'\[S\d+\]',answer):
@@ -209,7 +212,14 @@ class EvidenceClient:
         started=time.perf_counter()
         trace=[]
         catalog=is_hello(question)
-        sources=[] if catalog else self.index.search(question,book,k=getattr(self.index,'source_limit',1))
+        clarification = identity = None
+        limit = getattr(self.index, 'source_limit', 1)
+        if catalog:
+            sources = []
+        elif hasattr(self.index, 'retrieve_for_answer'):
+            sources, clarification, identity = self.index.retrieve_for_answer(question, book, k=limit)
+        else:
+            sources = self.index.search(question, book, k=limit)
         trace.append(dict(stage='catalog') if catalog else dict(stage='retrieve',sources=sources))
         result=dict(id=uuid4().hex,utc=datetime.now(timezone.utc).isoformat(),question=question,
             backend=self.backend.backend,model=model,checker=checker,mode=mode,model_digest=available[model],checker_digest=available[checker],
@@ -234,8 +244,10 @@ class EvidenceClient:
         try:
             if catalog:
                 result.update(status='catalog',answer=index_greeting(self.index),caveat='')
+            elif clarification:
+                result.update(clarification, caveat='')
             elif sources and mode=='contextual':
-                result.update(contextual_answer(call,model,question,sources))
+                result.update(contextual_answer(call,model,question,sources,identity))
             elif sources:
                 candidates=quote_candidates(sources,question)
                 trace.append(dict(stage='quote_candidates',candidates=candidates))

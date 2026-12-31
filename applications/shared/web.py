@@ -1,5 +1,6 @@
 """HTTP transport shared by the reading and research applications."""
 import argparse
+import hashlib
 from tokipona_torch import __version__
 import os
 for name in ('VSCMD_SKIP_SENDTELEMETRY','DOTNET_CLI_TELEMETRY_OPTOUT','DO_NOT_TRACK'):
@@ -45,11 +46,16 @@ def make_handler(client, files, role, *, custom_settings=False, audience_hosts=(
             self.send_metadata(status, len(data), kind)
             self.wfile.write(data)
 
-        def send_metadata(self, status, length, kind):
+        def send_metadata(self, status, length, kind, *, etag=None):
             self.send_response(status)
-            self.send_header('Content-Type',kind)
-            self.send_header('Content-Length',str(length))
-            self.send_header('Cache-Control','no-store')
+            if status != 304:
+                self.send_header('Content-Type',kind)
+                self.send_header('Content-Length',str(length))
+            if etag:
+                self.send_header('ETag', etag)
+                self.send_header('Cache-Control', 'private, no-cache, must-revalidate')
+            else:
+                self.send_header('Cache-Control','no-store')
             self.send_header('X-Content-Type-Options','nosniff')
             self.send_header('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-ancestors 'none'")
             if getattr(self, 'session_cookie', None):
@@ -83,7 +89,15 @@ def make_handler(client, files, role, *, custom_settings=False, audience_hosts=(
                 if not path or not path.is_file() or path.is_symlink():
                     return self.send(404, dict(error='PDF unavailable'))
                 with path.open('rb') as pdf:
-                    self.send_metadata(200, os.fstat(pdf.fileno()).st_size, 'application/pdf')
+                    # Only authorized requests reach this point. Page fragments
+                    # share one URL, and even same-size edits change the validator.
+                    etag = '"' + hashlib.file_digest(pdf, 'sha256').hexdigest() + '"'
+                    validators = self.headers.get_all('If-None-Match', [])
+                    if any(tag.strip() in ('*', etag, 'W/' + etag)
+                           for value in validators for tag in value.split(',')):
+                        return self.send_metadata(304, None, 'application/pdf', etag=etag)
+                    pdf.seek(0)
+                    self.send_metadata(200, os.fstat(pdf.fileno()).st_size, 'application/pdf', etag=etag)
                     shutil.copyfileobj(pdf, self.wfile, 128 * 1024)
                 return
             if route=='/api/config':
@@ -106,6 +120,9 @@ def make_handler(client, files, role, *, custom_settings=False, audience_hosts=(
                     models = [name for name in names if name == default or (
                         not name.startswith(('all-minilm:', 'embeddinggemma:')) and
                         name != getattr(provider, 'model', None))]
+                    people = getattr(client.index, 'people', None)
+                    if people and people.all_names is not None:
+                        retrieval += ' + NER'
                     self.send(200,dict(version=__version__, application=role, models=models, custom_settings=custom_settings,
                         default_model=default, inference_backend=client.backend.backend,
                         embedding_backend=provider.backend if provider else 'off',
@@ -182,7 +199,8 @@ def make_handler(client, files, role, *, custom_settings=False, audience_hosts=(
 def reading_response(result):
     """Keep the excerpt display data without exposing model requests or review traces."""
     public = {key: result[key] for key in (
-        'question', 'answer', 'mode', 'status', 'index_scope', 'sources', 'warning'
+        'question', 'answer', 'mode', 'status', 'index_scope', 'sources', 'warning', 'suggested_question',
+        'suggested_questions'
     ) if key in result}
     public['candidates'] = next((event['candidates'] for event in result['trace']
                                  if event['stage'] == 'quote_candidates'), [])

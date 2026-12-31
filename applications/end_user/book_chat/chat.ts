@@ -8,6 +8,7 @@ interface Passage {
 
 interface Answer {
     suggested_question?: string;
+    suggested_questions?: string[];
     mode: string;
     status: string;
     answer: string;
@@ -75,8 +76,8 @@ function message(text: string, role: string) {
 function render(node: HTMLElement, result: Answer, modelLabel: string) {
     node.textContent = answerText(result);
     if (result.status === "clarification") {
-        const suggestion = result.suggested_question;
-        if (suggestion) {
+        const choices = result.suggested_questions ?? (result.suggested_question ? [result.suggested_question] : []);
+        for (const suggestion of choices) {
             const retry = document.createElement("button");
             retry.type = "button";
             retry.textContent = suggestion;

@@ -1,6 +1,7 @@
 """Read prepared books without opening the project catalog or parsing source text."""
-from .paths import BM25_DIR, DEFAULT_COLLECTION
-from .search import PassageIndex
+from .paths import BM25_DIR, DEFAULT_COLLECTION, INDEXES
+from .search import PassageIndex, terms
+from .entity_search import CollectionPeople
 from ..shared.collection import read_collection
 
 
@@ -24,6 +25,30 @@ class CollectionIndex(PassageIndex):
                 row.update(chapter=record['chapter'], epub_href=record['epub_href'])
             self.rows.append(row)
         self.prepare_search(cache / 'collections' / digest if cache is not None else None)
+        path = INDEXES / 'entities' / digest / 'entities.sqlite3'
+        self.people = CollectionPeople(path, digest) if path.is_file() else None
+
+    def retrieve_for_answer(self, question, book='', k=3):
+        book = self.select_book(question, book)
+        person = None
+        if self.people:
+            def has_word(word):
+                tokens = terms(word)
+                return bool(tokens and tokens[0] in self.df and (not book or any(
+                    row['book_key'] == book and tokens[0] in counts
+                    for row, counts in zip(self.rows, self.counts))))
+            person, clarification = self.people.find(question, book, has_word)
+            if clarification:
+                return [], clarification, None
+        identity = person if person and person.identity else None
+        return super().search(question, book, k, person=person), None, identity
+
+    def retrieve(self, question, book='', k=3):
+        sources, clarification, _ = self.retrieve_for_answer(question, book, k)
+        return sources, clarification
+
+    def search(self, question, book='', k=3):
+        return self.retrieve(question, book, k)[0]
 
 
 def reading_index(directory=None):

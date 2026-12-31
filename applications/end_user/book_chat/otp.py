@@ -15,6 +15,7 @@ ASSETS = Path(__file__).parent
 COOKIE = '__Host-tokipona'
 CODE_TTL = 30 * 60
 SESSION_TTL = 8 * 3600
+REMEMBER_TTL = 30 * 24 * 3600
 
 
 def address(value):
@@ -114,7 +115,7 @@ class EmailLogin:
             return 503
         return 200
 
-    def verify(self, email, code):
+    def verify(self, email, code, *, remember=False):
         if not isinstance(code, str) or not re.fullmatch('[0-9]{8}', code):
             return None
         with self.lock:
@@ -129,7 +130,7 @@ class EmailLogin:
                 return None
             self.sessions = {k: v for k, v in self.sessions.items() if v > now}
             token = secrets.token_urlsafe(32)
-            self.sessions[token] = now + SESSION_TTL
+            self.sessions[token] = now + (REMEMBER_TTL if remember else SESSION_TTL)
             return token
 
     def token(self, handler):
@@ -144,9 +145,17 @@ class EmailLogin:
             return self.sessions.get(self.token(handler), 0) > self.clock()
 
     def handle_get(self, handler, route):
+        if route == '/api/session':
+            handler.send(200, dict(signed_in=self.authorized(handler)))
+            return True
         if route == '/chat.css' or (route != '/login.js' and self.authorized(handler)):
             return False
-        if route in ('/chat', '/login.js'):
+        if re.fullmatch(r'/books/[^/]+\.pdf', route) and 'text/html' in handler.headers.get('Accept', ''):
+            # Keep the requested PDF and #page in the address bar. Resolve login
+            # assets and API calls relative to the app, including under /tokipona/.
+            page = (ASSETS / 'login.html').read_bytes().replace(b'<head>', b'<head><base href="../">')
+            handler.send(401, page, 'text/html; charset=utf-8')
+        elif route in ('/chat', '/login.js'):
             name, kind = ('login.html', 'text/html') if route == '/chat' else ('login.js', 'text/javascript')
             handler.send(200, (ASSETS / name).read_bytes(), kind + '; charset=utf-8')
         else:
@@ -159,6 +168,8 @@ class EmailLogin:
                 self.sessions.pop(self.token(handler), None)
             token, lifetime = '', 0
         else:
+            if self.authorized(handler):
+                return handler.send(200, dict(signed_in=True))
             email = address(body.get('email'))
             if not email:
                 return handler.send(400, dict(error='Enter a valid email address.'))
@@ -169,9 +180,10 @@ class EmailLogin:
                 if status == 503:
                     return handler.send(status, dict(error='Unable to send email. Try again later.'))
                 return handler.send(200, dict(ok=True))
-            token = self.verify(email, body.get('code'))
+            remember = body.get('remember') is True
+            token = self.verify(email, body.get('code'), remember=remember)
             if not token:
                 return handler.send(401, dict(error='Invalid or expired code. Use the latest email or request a new code.'))
-            lifetime = SESSION_TTL
+            lifetime = REMEMBER_TTL if remember else SESSION_TTL
         handler.session_cookie = f'{COOKIE}={token}; Path=/; Max-Age={lifetime}; Secure; HttpOnly; SameSite=Lax'
         handler.send(200, dict(ok=True))
