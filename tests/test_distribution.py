@@ -39,18 +39,24 @@ class DistributionTests(unittest.TestCase):
     def test_public_install_reprompts_and_writes_domain(self):
         self.release(https=True)
         answers = ['', '3', '1', 'https://bad.example', 'bad.example:443', ' Books.Example.org ']
-        with patch('builtins.input', side_effect=answers), patch('distribution.install.subprocess.run') as run:
+        with patch('builtins.input', side_effect=answers), patch('distribution.install.subprocess.run') as run, \
+                patch('distribution.install.sys.stdin.isatty', return_value=True), \
+                patch('distribution.install.getpass.getpass', return_value='test-only-key'):
             install(self.source, self.target)
         settings = tomllib.loads((self.target / 'server.toml').read_text())
+        self.assertEqual(settings['runpod'], dict(endpoint_id='d9aiy49ejad3iy', api_key='test-only-key'))
+        self.assertNotIn('test-only-key', str(run.call_args.args))
         self.assertEqual(settings['server'], dict(domain='books.example.org', port=3000, threads=4))
         self.assertEqual(settings['https'], dict(enabled=True, provider='letsencrypt'))
         self.assertNotIn('--offline-check', run.call_args.args[0])
 
     def test_private_install_defers_discovery_without_domain_prompt(self):
         self.release(https=True)
-        with patch('builtins.input', side_effect=['2']), patch('distribution.install.subprocess.run') as run:
+        with patch('builtins.input', side_effect=['2']), patch('distribution.install.subprocess.run') as run, \
+                patch('distribution.install.getpass.getpass', return_value=''):
             install(self.source, self.target)
         settings = tomllib.loads((self.target / 'server.toml').read_text())
+        self.assertEqual(settings['runpod']['api_key'], '')
         self.assertEqual(settings['server']['domain'], 'auto')
         self.assertEqual(settings['https'], dict(enabled=True, provider='tailscale'))
         self.assertIn('--offline-check', run.call_args.args[0])

@@ -14,6 +14,24 @@ shown in the console privately with attendees.
 Audience URL  https://<configured-domain>/tokipona/
 Username      guest
 
+Optional Runpod GPU
+
+Enter a restricted Serverless endpoint key at the hidden installer prompt
+or press Enter to skip it. To change it later, edit the existing section
+in server.toml beside Start Server.cmd and restart the server.
+
+[runpod]
+endpoint_id = "d9aiy49ejad3iy"
+api_key = ""
+
+Keep this file private. The API key is stored in plain text. A blank key
+keeps generation local unless TOKIPONA_RUNPOD_KEY is set. Environment
+variables TOKIPONA_RUNPOD_KEY and TOKIPONA_RUNPOD_ENDPOINT override the
+corresponding file settings. Remove both variables for file-only setup.
+Start Server.cmd --check validates settings without submitting a GPU job.
+Select Mellum2 - Runpod GPU to send questions and retrieved book excerpts
+to Runpod. Anyone with chat access can incur charges. The CPU stays available.
+
 Optional email login for public HTTPS or Tailscale
 
 Use the private server.toml beside Start Server.cmd. For local development,

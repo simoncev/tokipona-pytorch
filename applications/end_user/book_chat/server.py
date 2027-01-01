@@ -41,6 +41,7 @@ def presentation_hosts(bind, public_host):
 def configure(args):
     server = {}
     args.otp = None
+    runpod = {}
     tailscale = getattr(args, 'tailscale', False)
     if tailscale and (args.present or args.https):
         raise ValueError('--tailscale is a separate HTTPS mode')
@@ -49,7 +50,7 @@ def configure(args):
         data = tomllib.loads(args.config.read_text(encoding='utf-8-sig'))
         server = data.get('server')
         https = data.get('https')
-        if (set(data) - {'server', 'https', 'otp'} or not isinstance(server, dict)
+        if (set(data) - {'server', 'https', 'otp', 'runpod'} or not isinstance(server, dict)
                 or not isinstance(https, dict) or server.keys() - {'domain', 'port', 'threads'}
                 or https.keys() - {'enabled', 'provider'}):
             raise ValueError('Expected [server] domain, port, threads and [https] enabled, provider')
@@ -58,6 +59,10 @@ def configure(args):
         if https.get('provider') not in ('letsencrypt', 'tailscale'):
             raise ValueError('Choose https.provider = "letsencrypt" or "tailscale"')
         args.https = https['enabled'] or tailscale
+        runpod = data.get('runpod', {})
+        if (not isinstance(runpod, dict) or runpod.keys() - {'api_key', 'endpoint_id'}
+                or any(not isinstance(value, str) for value in runpod.values())):
+            raise ValueError('Expected strings for [runpod] endpoint_id and api_key')
         if 'otp' in data:
             from .otp import configure_otp
             args.otp = configure_otp(data['otp'])
@@ -94,6 +99,22 @@ def configure(args):
     args.bind = args.bind or ('0.0.0.0' if args.present else '127.0.0.1')
     if args.present:
         args.audience_hosts = presentation_hosts(args.bind, args.public_host)
+    return runpod
+
+
+def runpod_settings(settings, endpoint, key):
+    from tokipona_torch.runtime.runpod_inference import BOOK_ENDPOINT
+    key = (key or settings.get('api_key', '')).strip()
+    if not key:
+        if endpoint:
+            raise ValueError('Set [runpod] api_key or TOKIPONA_RUNPOD_KEY for the configured endpoint')
+        return '', ''
+    endpoint = (endpoint or settings.get('endpoint_id') or BOOK_ENDPOINT).strip()
+    if not re.fullmatch(r'[A-Za-z0-9_-]{5,80}', endpoint):
+        raise ValueError('Use only the Runpod endpoint ID in [runpod] endpoint_id')
+    if not re.fullmatch(r'[!-~]+', key):
+        raise ValueError('Invalid Runpod API key format. Check [runpod] api_key')
+    return endpoint, key
 
 
 def main():
@@ -115,16 +136,19 @@ def main():
     args = parser.parse_args()
     if args.offline_check and not args.check:
         parser.error('--offline-check requires --check')
+    try:
         # Do not pass the Runpod credential to llama.cpp or Caddy.
         endpoint = os.environ.pop('TOKIPONA_RUNPOD_ENDPOINT', '')
         runpod_key = os.environ.pop('TOKIPONA_RUNPOD_KEY', '')
-        configure(args)
+        endpoint, runpod_key = runpod_settings(configure(args), endpoint, runpod_key)
         if (endpoint or runpod_key) and args.present:
             raise ValueError('Runpod is disabled for unauthenticated presentation mode')
         # Keep mail credentials out of the inference subprocess.
         os.environ.pop("TOKIPONA_SMTP_PASSWORD", None)
         if args.config:
             print(f'Configuration: {args.config.resolve()}', flush=True)
+            print('Runpod configured. Select Mellum2 - Runpod GPU for paid inference.'
+                  if runpod_key else 'Local CPU only. Add [runpod] api_key to enable GPU inference.', flush=True)
         if args.tail_ip and not args.offline_check:
             print(f'Private Tailscale listener: {args.tail_ip}:443', flush=True)
         if args.offline_check:
@@ -142,9 +166,9 @@ def main():
                     run_https(args, None, FILES)
                 print(f'CPU inference ready. {len(index.books)} books.')
                 return
-            if endpoint or runpod_key:
-                from tokipona_torch.runtime.runpod_inference import BOOK_ENDPOINT, RunpodInference
-                backend = RunpodInference(backend, endpoint or BOOK_ENDPOINT, runpod_key, separate_local=True)
+            if runpod_key:
+                from tokipona_torch.runtime.runpod_inference import RunpodInference
+                backend = RunpodInference(backend, endpoint, runpod_key, separate_local=True)
                 print('Mellum2 uses Runpod. Selected passages and questions go to the GPU worker.', flush=True)
             client = EvidenceClient(index, logs=RUNS / 'full-book-logs', backend=backend)
             if args.https:

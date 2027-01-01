@@ -11,7 +11,7 @@ import unittest
 from unittest.mock import Mock, patch
 
 from applications.end_user.book_chat.https_server import proxy_environment
-from applications.end_user.book_chat.server import configure
+from applications.end_user.book_chat.server import configure, runpod_settings
 from applications.shared.web import make_handler
 from distribution.build import add_caddy, build
 
@@ -48,6 +48,17 @@ class HttpsTests(unittest.TestCase):
         env = proxy_environment('books.example', 3000, None, 'proxy')
         self.assertEqual(env['TOKIPONA_AUTH'], 'email')
         self.assertNotIn('TOKIPONA_SMTP_PASSWORD', env)
+
+    def test_runpod_configuration(self):
+        self.assertEqual(runpod_settings({}, '', ''), ('', ''))
+        config = dict(api_key='test-key', endpoint_id='my-endpoint')
+        self.assertEqual(runpod_settings(config, '', ''), ('my-endpoint', 'test-key'))
+        self.assertEqual(runpod_settings(config, 'env-id', 'env-key'), ('env-id', 'env-key'))
+        for field in ('api_key=123', 'unknown="bad"'):
+            with self.assertRaises(ValueError):
+                self.settings(self.profile + '[runpod]\n' + field)
+        with self.assertRaises(ValueError):
+            runpod_settings(dict(config, endpoint_id='https://bad.example'), '', '')
 
     def test_disabled_is_local_only(self):
         args = self.settings(self.profile.replace('true', 'false'))

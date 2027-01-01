@@ -127,7 +127,12 @@ def add_caddy(archive, caddy_zip):
     template = ROOT / 'config/server.toml'
     import tomllib
     content = template.read_text(encoding='utf-8-sig')
-    otp = tomllib.loads(content).get('otp', {})
+    settings = tomllib.loads(content)
+    runpod = settings.get('runpod')
+    if (not isinstance(runpod, dict) or runpod.keys() != {'endpoint_id', 'api_key'}
+            or runpod['api_key'] != ''):
+        raise ValueError('The distribution template requires [runpod] endpoint_id and a blank api_key')
+    otp = settings.get('otp', {})
     if (otp.get('smtp_password') or otp.get('smtp_user') or
             otp.keys() - {'enabled', 'sender', 'smtp_host', 'smtp_port', 'smtp_user', 'smtp_password'}):
         raise ValueError('Remove credentials or unsupported OTP fields from the distribution template before building')

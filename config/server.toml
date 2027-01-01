@@ -17,3 +17,9 @@ smtp_port = 587  # STARTTLS, or 465 for implicit TLS
 smtp_user = ""
 smtp_password = ""
 sender = ""
+
+# Optional paid GPU inference. Enter the key only on the hosting PC.
+# Leave blank for local CPU only, unless a Runpod key is set in the environment.
+[runpod]
+endpoint_id = "d9aiy49ejad3iy"
+api_key = ""

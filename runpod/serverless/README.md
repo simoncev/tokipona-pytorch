@@ -42,6 +42,14 @@ Check for COMPLETED, a digest starting with `dda12688d40f`, positive `vram` in b
 
 From the laptop project root, run `.\start-book-chat.ps1 -Runpod`. Enter the restricted Runpod API key at the hidden prompt. Open http://localhost:3000/chat and select **Mellum2 — Runpod GPU**. The other model entries still run locally.
 
-For the packaged server, supply `TOKIPONA_RUNPOD_KEY` in the launcher's environment and restart. The default endpoint is `d9aiy49ejad3iy`. To override it, set `TOKIPONA_RUNPOD_ENDPOINT` to the endpoint ID. Keep credentials out of source control and browser code. To disable Runpod, remove both variables and restart without the switch.
+For Windows HTTPS hosting, enter a restricted endpoint key during installation or edit the private `server.toml` beside `Start Server.cmd` and restart. The key is stored in plain text. Restrict file access to the server account. Leave the build template blank.
+
+```toml
+[runpod]
+endpoint_id = "d9aiy49ejad3iy"
+api_key = ""
+```
+
+`TOKIPONA_RUNPOD_KEY` and `TOKIPONA_RUNPOD_ENDPOINT` override the corresponding settings. Clear both variables and leave the key blank to disable remote inference.
 
 The worker receives messages including the question and retrieved excerpts, and a JSON schema. Each draft, check or revision can create a separate paid job. The application leaves the CPU option available for manual fallback. No live GPU job runs during startup checks.

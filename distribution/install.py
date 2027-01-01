@@ -1,5 +1,6 @@
 """Offline, per-user Windows installer. No project or pip imports."""
 import argparse
+import getpass
 import hashlib
 import json
 import ntpath
@@ -68,13 +69,19 @@ def choose_server():
         print('Enter a DNS name without https://, a port or a path.')
 
 
-def configure_server(path, provider, domain):
+def configure_server(path, provider, domain, runpod_key=''):
     template = path.read_text(encoding='utf-8-sig')
     for key, value in [('domain', domain), ('provider', provider)]:
         template, count = re.subn(rf'^{key}\s*=\s*"[^"]*"', f'{key} = "{value}"',
                                   template, flags=re.MULTILINE)
         if count != 1:
             raise ValueError(f'Invalid server.toml template for {key}')
+    if runpod_key:
+        template, count = re.subn(r'^api_key[ \t]*=[ \t]*""[ \t]*$',
+                                  lambda _: 'api_key = ' + json.dumps(runpod_key),
+                                  template, flags=re.MULTILINE)
+        if count != 1:
+            raise ValueError('Expected a blank Runpod key in server.toml')
     path.write_text(template, encoding='utf-8')
 
 
@@ -87,6 +94,9 @@ def install(source, target):
     server = https or info.get('edition') == 'server'
     if https:
         provider, domain = choose_server()
+        print('Optional Runpod GPU. Questions and book excerpts go to a paid worker when selected.')
+        print('The key is saved in plain text in the installed server.toml. Press Enter to skip.')
+        runpod_key = getpass.getpass('Runpod endpoint API key (hidden) > ').strip() if sys.stdin.isatty() else ''
     target.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=target.parent) as temp:
         stage = Path(temp) / 'reader'
@@ -104,7 +114,7 @@ def install(source, target):
                  ['applications.end_user.book_cli.main', '--config',
                   str(stage / 'app/config/torch-bm25.toml'), '--question', 'hello'])
         if https:
-            configure_server(stage / 'server.toml', provider, domain)
+            configure_server(stage / 'server.toml', provider, domain, runpod_key)
             probe.extend(['--config', str(stage / 'server.toml')])
             if provider == 'tailscale':
                 probe.append('--offline-check')
@@ -116,6 +126,7 @@ def install(source, target):
     print(f'Installed Tokipona {info["version"]} with {info["collection"]["books"]} books.')
     if https:
         print(f'Saved {target / "server.toml"}')
+        print('Runpod key saved.' if runpod_key else 'You can add a Runpod key later under [runpod].')
         if provider == 'tailscale':
             print('Tailscale selected. Connect Tailscale and enable MagicDNS and HTTPS before startup.')
         else:
