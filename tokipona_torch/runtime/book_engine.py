@@ -186,6 +186,21 @@ def contextual_answer(call, model, question, sources, identity=None):
                 caveat='Generated explanation. Check the cited passages for factual support.')
 
 
+def generation_timing(response):
+    """Expose only performance data from the first generation."""
+    timing = {}
+    for key in ('first_token_seconds', 'queue_seconds', 'tokens_per_second'):
+        value = response.get(key)
+        if isinstance(value, (int, float)) and 0 <= value < float('inf'):
+            timing[key] = round(value, 3)
+    if response.get('first_token_estimated'):
+        timing['estimated'] = True
+    count, duration = response.get('eval_count'), response.get('eval_duration')
+    if isinstance(count, int) and count > 0 and isinstance(duration, int) and duration > 0:
+        timing['tokens_per_second'] = round(count * 1e9 / duration, 2)
+    return timing
+
+
 class EvidenceClient:
     def __init__(self,index,api=None,logs=RUNS/'evidence-client', *, backend=None):
         self.index=index
@@ -235,6 +250,8 @@ class EvidenceClient:
             event=dict(stage=stage,request=body)
             trace.append(event)
             response=self.backend.chat(body)
+            if 'timing' not in result:
+                result['timing'] = generation_timing(response)
             event['response']=response
             if response.get('done') is not True or response.get('done_reason')=='length':
                 raise ValueError('Model output was incomplete')

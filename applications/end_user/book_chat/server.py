@@ -115,8 +115,12 @@ def main():
     args = parser.parse_args()
     if args.offline_check and not args.check:
         parser.error('--offline-check requires --check')
-    try:
+        # Do not pass the Runpod credential to llama.cpp or Caddy.
+        endpoint = os.environ.pop('TOKIPONA_RUNPOD_ENDPOINT', '')
+        runpod_key = os.environ.pop('TOKIPONA_RUNPOD_KEY', '')
         configure(args)
+        if (endpoint or runpod_key) and args.present:
+            raise ValueError('Runpod is disabled for unauthenticated presentation mode')
         # Keep mail credentials out of the inference subprocess.
         os.environ.pop("TOKIPONA_SMTP_PASSWORD", None)
         if args.config:
@@ -138,6 +142,10 @@ def main():
                     run_https(args, None, FILES)
                 print(f'CPU inference ready. {len(index.books)} books.')
                 return
+            if endpoint or runpod_key:
+                from tokipona_torch.runtime.runpod_inference import BOOK_ENDPOINT, RunpodInference
+                backend = RunpodInference(backend, endpoint or BOOK_ENDPOINT, runpod_key, separate_local=True)
+                print('Mellum2 uses Runpod. Selected passages and questions go to the GPU worker.', flush=True)
             client = EvidenceClient(index, logs=RUNS / 'full-book-logs', backend=backend)
             if args.https:
                 from .https_server import run_https

@@ -1,6 +1,7 @@
 const mode = document.querySelector("#mode");
 const model = document.querySelector("#model");
 const mellumModels = new Map([
+    ["runpod/tokipona-mellum2-gpu-v1:latest", "Mellum2 — Runpod GPU"],
     ["tokipona-mellum2-gpu-v1:latest", "Mellum2 · GPU-trained"],
     ["tokipona-mellum2-v1:latest", "Mellum2 · CPU-trained"]
 ]);
@@ -58,7 +59,36 @@ function message(text, role) {
     node.scrollIntoView({ block: "nearest" });
     return node;
 }
-function render(node, result, modelLabel) {
+function duration(seconds) {
+    if (seconds < 1)
+        return Math.round(seconds * 1000) + " ms";
+    if (seconds < 60)
+        return seconds.toFixed(2) + " s";
+    const tenths = Math.round(seconds * 10);
+    return Math.floor(tenths / 600) + "m " + ((tenths % 600) / 10).toFixed(1) + "s";
+}
+function timingLine(timing, elapsed) {
+    const line = document.createElement("div");
+    line.className = "timing";
+    const metric = (label, value, hint) => {
+        const item = document.createElement("span");
+        const number = document.createElement("strong");
+        number.textContent = value;
+        item.append(label + " ", number);
+        item.title = hint;
+        line.append(item);
+    };
+    if (timing?.first_token_seconds != null)
+        metric(timing.estimated ? "First token (est.)" : "First token", duration(timing.first_token_seconds), timing.estimated ? "Model load plus prompt processing on Runpod, excluding queue time."
+            : "From the first model request to its first content chunk, before answer checks.");
+    if (timing?.tokens_per_second != null)
+        metric("Generation", timing.tokens_per_second.toFixed(1) + " tok/s", "Generation speed for the first model call.");
+    if (timing?.queue_seconds != null)
+        metric("Runpod wait", duration(timing.queue_seconds), "Queue and worker startup before the first model call.");
+    metric("Total", duration(elapsed), "From Send to the complete response, including retrieval and any checks.");
+    return line;
+}
+function render(node, result, modelLabel, elapsed) {
     node.textContent = answerText(result);
     if (result.status === "clarification") {
         const choices = result.suggested_questions ?? (result.suggested_question ? [result.suggested_question] : []);
@@ -94,7 +124,7 @@ function render(node, result, modelLabel) {
             : result.mode === "contextual"
                 ? "Contextual / AI-generated, check the sources" : "Quotation";
         label.textContent = modelLabel + " · " + label.textContent;
-        node.prepend(label);
+        node.prepend(label, timingLine(result.timing, elapsed));
     }
     for (const [index, source] of result.sources.entries()) {
         const details = document.createElement("details");
@@ -144,20 +174,29 @@ form.onsubmit = async (event) => {
     busy(true);
     const chatModel = model.value;
     const modelLabel = model.selectedOptions[0].text;
-    const reply = message("Searching your books…", "assistant");
+    const started = performance.now();
+    const reply = message(modelLabel + " · Waiting for answer · ", "assistant");
+    const waiting = document.createElement("span");
+    waiting.setAttribute("role", "timer");
+    reply.append(waiting);
+    const elapsed = () => (performance.now() - started) / 1000;
+    const tick = () => { waiting.textContent = duration(elapsed()); };
+    tick();
+    const timer = window.setInterval(tick, 250);
     try {
         const result = await request("/api/ask", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ question, book: book.value, mode: mode.value, model: chatModel, checker: chatModel })
         });
-        render(reply, result, modelLabel);
+        render(reply, result, modelLabel, elapsed());
     }
     catch (error) {
-        reply.textContent = String(error);
+        reply.textContent = String(error) + " · " + duration(elapsed());
         input.value = question;
     }
     finally {
+        window.clearInterval(timer);
         busy(false);
     }
 };

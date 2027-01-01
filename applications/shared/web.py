@@ -200,7 +200,7 @@ def reading_response(result):
     """Keep the excerpt display data without exposing model requests or review traces."""
     public = {key: result[key] for key in (
         'question', 'answer', 'mode', 'status', 'index_scope', 'sources', 'warning', 'suggested_question',
-        'suggested_questions'
+        'suggested_questions', 'timing'
     ) if key in result}
     public['candidates'] = next((event['candidates'] for event in result['trace']
                                  if event['stage'] == 'quote_candidates'), [])
@@ -209,12 +209,28 @@ def reading_response(result):
 
 def serve(args, index, vectors, log_folder, files, role):
     settings = Settings.load(args, web=True)
+    endpoint = os.environ.pop('TOKIPONA_RUNPOD_ENDPOINT', '')
+    key = os.environ.pop('TOKIPONA_RUNPOD_KEY', '')
+    if getattr(args, 'runpod', False) and not key:
+        import getpass
+        import sys
+        if not sys.stdin.isatty():
+            raise ValueError('Set TOKIPONA_RUNPOD_KEY or run from an interactive terminal')
+        key = getpass.getpass('Runpod API key (hidden, this session only): ').strip()
+        if not key:
+            raise ValueError('A Runpod API key is required')
     try:
         backend = inference(settings)
         if settings.backend == 'ollama' and settings.model:
             if settings.model not in {m['name'] for m in backend.models()}:
                 raise ValueError(f'Unavailable Ollama model: {settings.model}')
         configure_search(index, settings, vectors)
+        if (endpoint or key) and role in ('book_chat', 'legacy') and log_folder == 'full-book-logs':
+            if getattr(args, 'audience_hosts', ()) or getattr(args, 'bind', None) not in (None, '127.0.0.1', 'localhost'):
+                raise ValueError('Runpod requires local access or the authenticated server')
+            from tokipona_torch.runtime.runpod_inference import BOOK_ENDPOINT, RunpodInference
+            backend = RunpodInference(backend, endpoint or BOOK_ENDPOINT, key, separate_local=True)
+            print('Runpod available. Selecting it sends questions and selected passages to the GPU worker.', flush=True)
     except (ImportError, RuntimeError) as exc:
         raise ValueError(str(exc)) from exc
     client = EvidenceClient(index, logs=RUNS / log_folder, backend=backend)

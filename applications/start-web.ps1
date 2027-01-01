@@ -1,6 +1,6 @@
 param([ValidateSet("full", "evaluation")][string]$Scope = "full", [string]$Route = "/chat", [switch]$Build,
       [ValidateSet("legacy", "book_chat", "evidence")][string]$Application = "legacy",
-      [string]$Collection, [string]$BackendConfig)
+      [string]$Collection, [string]$BackendConfig, [switch]$Runpod)
 $ErrorActionPreference = "Stop"
 if ($BackendConfig) { $BackendConfig = (Resolve-Path -LiteralPath $BackendConfig).Path }
 if (!$Collection -and ($Application -eq "book_chat" -or ($Application -eq "legacy" -and $Scope -eq "full"))) {
@@ -39,6 +39,9 @@ try {
         if ($_.Exception.Response) { throw }
     }
     if ($config) {
+        if ($Runpod -and $config.models -notcontains 'runpod/tokipona-mellum2-gpu-v1:latest') {
+            throw "Stop the local-only server on port $port with Ctrl+C and start again with -Runpod."
+        }
         if ($BackendConfig -or $config.custom_settings) {
             throw "Stop the server on port $port before changing or reloading backend settings."
         }
@@ -61,6 +64,7 @@ try {
     }
     Write-Host "The application will be available at $base$Route"
     $options = @("--port", $port)
+    if ($Runpod) { $options += "--runpod" }
     if ($BackendConfig) { $options += @("--config", $BackendConfig) }
     if ($Collection) { $options += @("--collection", $Collection) }
     if ($Application -eq "legacy") { $options += @("--scope", $Scope) }

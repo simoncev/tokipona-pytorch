@@ -21,6 +21,7 @@ def launch(args, files=FILES, role='book_chat'):
 
 if __name__ == '__main__':
     parser = web_parser(__doc__, 3000)
+    parser.add_argument('--runpod', action='store_true', help='Prompt privately for a Runpod key if absent')
     parser.add_argument('--open-browser', action='store_true', help='Open Book Chat after startup')
     parser.add_argument('--collection', help='Directory containing a prepared knowledge collection')
     try:

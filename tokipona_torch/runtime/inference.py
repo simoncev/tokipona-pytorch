@@ -19,6 +19,8 @@ class OllamaInference:
         return self.api.call('/api/tags')['models']
 
     def chat(self, request):
+        if isinstance(self.api, LocalAPI) and 'format' in request:
+            request = dict(request, stream=True)
         return self.api.call('/api/chat', request)
 
     def answer(self, messages, limit):
